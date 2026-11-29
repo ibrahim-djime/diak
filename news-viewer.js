@@ -59,7 +59,9 @@ class NewsViewer {
         button.id = 'news-load-more';
         button.type = 'button';
         button.className = 'info-load-more';
-        button.textContent = 'Voir plus';
+        button.textContent = window.LumesysI18n
+            ? window.LumesysI18n.t("newsSection.more", {}, "Voir plus")
+            : 'Voir plus';
         button.setAttribute('aria-label', 'Afficher plus d\'actualités');
         button.addEventListener('click', () => this.loadMore());
         const target = document.body || document.documentElement;
@@ -271,12 +273,16 @@ class NewsViewer {
         this.loadMoreButton.hidden = false;
         this.loadMoreButton.disabled = false;
         this.loadMoreButton.dataset.hasMore = String(this.hasMore);
-        this.loadMoreButton.textContent = 'Voir plus';
+        this.loadMoreButton.textContent = window.LumesysI18n
+            ? window.LumesysI18n.t("newsSection.more", {}, "Voir plus")
+            : 'Voir plus';
     }
 
     formatDate(dateString) {
         try {
+            if (!dateString) return 'Date inconnue';
             const date = new Date(dateString);
+            if (Number.isNaN(date.getTime())) return 'Date inconnue';
             return date.toLocaleDateString('fr-FR', {
                 day: '2-digit',
                 month: 'short',

@@ -1,0 +1,87 @@
+{
+  "site": {
+    "homeTitle": "Lumesys: Savoirs et Téléchargements Utiles",
+    "ibraTitle": "Lumesys — Univers du savoir et ressources éducatives",
+    "scholarshipsTitle": "Lumesys - Bourses",
+    "messagingTitle": "Lumesys | Messagerie",
+    "aboutTitle": "À Propos",
+    "privacyTitle": "Politique de confidentialité — Lumesys",
+    "termsTitle": "Conditions générales d'utilisation — Lumesys",
+    "funTitle": "Fun & Découvertes - Plateforme Z",
+    "filmsTitle": "Films & Séries — Z L'espace fun",
+    "gamesTitle": "Jeux - Plateforme Z",
+    "zTitle": "Z — L'espace fun"
+  },
+  "greeting": {
+    "morning": "Bonjour",
+    "evening": "Bonsoir"
+  },
+  "bourses": {
+    "title": "Trouvez des bourses d’études internationales facilement"
+  },
+  "messenger": {
+    "searchByName": "Rechercher par nom, prénom ou e-mail…",
+    "messagePlaceholder": "Écrire un message…",
+    "recipient": "Rechercher un destinataire…",
+    "empty": "Une conversation commence toujours par un message.",
+    "sendTitle": "Envoyer",
+    "send": "Envoyer le message"
+  },
+  "z": {
+    "search": "Rechercher une anecdote, un fait scientifique, un mot-clé..."
+  },
+  "dynamic": {
+    "changePhoto": "Changer ma photo de profil",
+    "requiredFields": "Veuillez remplir les deux champs.",
+    "syncError": "Une erreur est survenue pendant la synchronisation.",
+    "publicAddressUnavailable": "L’adresse publique de LUMINA est indisponible sur cette page.",
+    "searchingExact": "Recherche exacte en cours…",
+    "noPhoneSearch": "Aucun utilisateur n'a activé la recherche pour ce numéro.",
+    "noRecentConversations": "Aucune conversation récente.",
+    "noUserFound": "Aucun utilisateur trouvé.",
+    "forwarded": "Transféré",
+    "edited": "Modifié",
+    "reply": "Réponse",
+    "loginMessaging": "Vous devez être connecté pour accéder à la messagerie.",
+    "login": "Vous devez être connecté.",
+    "selectConversation": "Veuillez sélectionner une conversation.",
+    "profile": {
+      "chooseOption": "Sélectionnez une option pour continuer.",
+      "saving": "Enregistrement…",
+      "saveError": "Enregistrement impossible. Vérifiez votre connexion puis réessayez.",
+      "requestPermission": "Demande d'autorisation…",
+      "gpsPrivate": "Position GPS obtenue. Les coordonnées resteront privées.",
+      "locationRequired": "Saisissez au minimum votre pays et votre ville, ou autorisez la géolocalisation.",
+      "locationChoiceError": "Impossible d'enregistrer ce choix. Réessayez.",
+      "deleteError": "Suppression impossible. Vérifiez votre connexion puis réessayez."
+    },
+    "favorite": {
+      "add": "☆ Ajouter aux favoris",
+      "added": "Ajouté aux favoris !",
+      "remove": "Retirer des favoris",
+      "removed": "Retiré des favoris",
+      "inFavorites": "★ Dans mes favoris"
+    },
+    "readMore": "Découvrir la suite",
+    "readingTime": "Lecture : {time}",
+    "verifiedSource": "Source vérifiée et référence :",
+    "share": {
+      "copied": "Le lien du site a été copié dans le presse-papier !",
+      "success": "Section partagée avec succès !",
+      "unsupported": "Le partage n’est pas supporté sur ce navigateur.",
+      "autoUnsupported": "Votre navigateur ne prend pas en charge le partage automatique.",
+      "share": "Partager",
+      "discovery": "Partager cette découverte"
+    },
+    "game": {
+      "wait": "Patientez...",
+      "click": "CLIQUEZ !",
+      "tooEarly": "Trop tôt ! Recommencer",
+      "falseStart": "Faux départ ! Attendez que le cercle devienne vert."
+    },
+    "video": {
+      "playbackError": "Lecture impossible. Passage au contenu suivant.",
+      "catalogError": "Le catalogue vidéo n'a pas pu être chargé. Vérifiez les fichiers video1_1.json etc."
+    }
+  }
+}

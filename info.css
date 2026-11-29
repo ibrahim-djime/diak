@@ -29,6 +29,7 @@
 .info-card-title { font-size:15px; font-weight:700; color:#1a1a1a; margin:0 0 8px; line-height:1.35; }
 .info-card-desc { font-size:13px; color:#555; line-height:1.4; flex:1; margin-bottom:10px; }
 .info-card-meta { display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#888; }
+.info-card-favorite { border:0; background:transparent; color:#b32645; cursor:pointer; font-size:19px; line-height:1; padding:2px 6px; }
 .info-fav-btn { background:none; border:none; cursor:pointer; font-size:18px; color:#bbb; transition:color .2s; padding:0; }
 .info-fav-btn.active { color:#e53935; }
 .info-local-badge { display:inline-block; margin-left:5px; padding:2px 6px; border-radius:9px; background:#e4f4e8; color:#237a3b; font-size:9px; }
@@ -76,4 +77,27 @@
 .info-share-icon-copy_link:hover { border-color:#0056b2; background:#e8f0fb; color:#0056b2; }
 .info-share-feedback { margin-top:7px; color:#237a3b; font-size:12px; line-height:1.4; }
 .info-share-feedback[hidden] { display:none; }
+.info-load-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px auto 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #0056b2;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s;
+}
+.info-load-more:hover { transform: translateY(-1px); }
+.info-load-more[hidden] { display: none !important; }
+.news-status {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #586c82;
+}
+.news-status[hidden] { display: none !important; }
 @media (max-width:600px) { #informations.info-section { padding:14px; } .info-grid { grid-template-columns:1fr; } .info-geo-select, .info-geo-input { flex:1 1 100%; min-width:0; } #informations .info-preferences-card { max-height:78vh; padding:16px; } #informations .info-topic-options { grid-template-columns:1fr; } #informations .info-preferences-actions { align-items:stretch; flex-direction:column; } #informations .info-preferences-actions .info-action-btn { width:100%; } .info-share-controls { gap:3px; } .info-share-icon { width:28px; height:28px; padding:5px; } }

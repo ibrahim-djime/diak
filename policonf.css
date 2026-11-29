@@ -1,0 +1,715 @@
+/* =====================================================
+   LUMESYS
+   Politique de confidentialité
+   Feuille de style principale
+===================================================== */
+
+
+/* =====================================================
+   RESET GÉNÉRAL
+   Réinitialise les styles par défaut du navigateur
+===================================================== */
+
+*{
+    margin:0;                 /* Supprime les marges par défaut */
+    padding:0;                /* Supprime les espacements internes */
+    box-sizing:border-box;    /* Inclut padding et border dans width/height */
+}
+
+html{
+    scroll-behavior:smooth;   /* Défilement fluide vers les ancres */
+}
+
+
+/* =====================================================
+   CORPS DE LA PAGE
+===================================================== */
+
+body{
+
+    font-family:
+        "Segoe UI",            /* Police principale */
+        Roboto,                /* Police de secours */
+        Arial,                 /* Deuxième police de secours */
+        sans-serif;            /* Dernière police disponible */
+
+    color:#17352d;            /* Couleur principale du texte */
+
+    line-height:1.75;         /* Espacement entre les lignes */
+
+    overflow-x:hidden;        /* Empêche le défilement horizontal */
+
+    background:
+        linear-gradient(
+            120deg,           /* Angle du dégradé */
+            #c9efff,          /* Bleu clair */
+            #d8f3dc,          /* Vert clair */
+            #fff3b0           /* Jaune clair */
+        );
+
+    background-size:300% 300%; /* Agrandit le fond pour permettre l'animation */
+
+    animation:natureMove 20s ease infinite; /* Animation continue du fond */
+}
+
+
+/* =====================================================
+   ANIMATION DU FOND
+===================================================== */
+
+@keyframes natureMove{
+
+    0%{
+        background-position:0% 50%;      /* Départ de l'animation */
+    }
+
+    50%{
+        background-position:100% 50%;    /* Milieu de l'animation */
+    }
+
+    100%{
+        background-position:0% 50%;      /* Retour au point de départ */
+    }
+
+}
+
+
+/* =====================================================
+   BARRE DE PROGRESSION DE LECTURE
+===================================================== */
+
+.reading-progress{
+
+    position:fixed;                  /* Toujours visible */
+
+    top:0;                           /* Collée en haut */
+
+    left:0;                          /* Collée au bord gauche */
+
+    width:100%;                      /* Occupe toute la largeur */
+
+    height:5px;                      /* Hauteur de la barre */
+
+    background:rgba(255,255,255,.5); /* Fond semi-transparent */
+
+    z-index:99999;                   /* Passe au-dessus de tous les éléments */
+
+}
+
+
+/* Barre colorée représentant la progression */
+
+#progress-bar{
+
+    height:100%;                     /* Même hauteur que son conteneur */
+
+    width:0;                         /* Commence vide */
+
+    background:
+        linear-gradient(
+            90deg,                   /* Dégradé horizontal */
+            #56cfe1,                 /* Bleu */
+            #80ed99,                 /* Vert */
+            #ffd166                  /* Jaune */
+        );
+
+}
+
+
+/* =====================================================
+   EN-TÊTE
+===================================================== */
+
+.site-header{
+
+    height:75px;                     /* Hauteur du header */
+
+    position:sticky;                 /* Reste visible pendant le défilement */
+
+    top:0;                           /* Fixé en haut */
+
+    z-index:5000;                    /* Passe devant le contenu */
+
+    display:flex;                    /* Utilise Flexbox */
+
+    align-items:center;              /* Centre verticalement les éléments */
+
+    justify-content:space-between;   /* Place le logo à gauche et le menu à droite */
+
+    padding:0 40px;                  /* Espacement intérieur gauche/droite */
+
+    background:rgba(255,255,255,.85); /* Fond blanc transparent */
+
+    backdrop-filter:blur(12px);      /* Effet de flou derrière le header */
+
+    border-bottom:1px solid rgba(0,0,0,.08); /* Ligne de séparation */
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo{
+
+    display:flex;               /* Aligne le logo et le texte sur une ligne */
+
+    align-items:center;         /* Centre verticalement */
+
+    gap:12px;                   /* Espace entre l'image et le texte */
+
+    font-size:34px;             /* Taille du texte */
+
+    font-weight:900;            /* Texte très gras */
+
+    color:#2d6a4f;              /* Couleur du texte */
+
+}
+
+
+/* Image du logo */
+
+.logo img{
+
+    width:42px;                 /* Largeur du logo */
+
+    height:42px;                /* Hauteur du logo */
+
+    object-fit:contain;         /* Garde les proportions */
+
+}
+
+
+/* =====================================================
+   ADAPTATION TABLETTES
+===================================================== */
+
+@media(max-width:1024px){
+
+    .logo{
+
+        font-size:26px;         /* Réduit la taille du texte */
+
+        gap:10px;               /* Réduit l'espace entre logo et texte */
+
+    }
+
+    .logo img{
+
+        width:34px;             /* Réduit la largeur du logo */
+
+        height:34px;            /* Réduit la hauteur du logo */
+
+    }
+
+}
+
+
+/* =====================================================
+   BOUTON MENU MOBILE
+===================================================== */
+
+#menu-button{
+
+    display:none;               /* Caché sur ordinateur */
+
+    font-size:30px;             /* Taille de l'icône */
+
+    border:none;                /* Pas de bordure */
+
+    background:none;            /* Fond transparent */
+
+    cursor:pointer;             /* Curseur main */
+
+    color:#2d6a4f;              /* Couleur de l'icône */
+
+}
+/* =====================================================
+   STRUCTURE PRINCIPALE (ORDINATEUR)
+===================================================== */
+
+.page-layout{
+
+    display:grid;
+
+    grid-template-columns:1fr 300px;
+
+    width:100%;
+
+    max-width:100%;
+
+    margin:0;
+
+    padding:0;
+
+    gap:0;
+
+    align-items:start;
+
+}
+
+/* =====================================================
+   CONTENU PRINCIPAL
+===================================================== */
+
+.privacy-content{
+
+    width:100%;
+
+    max-width:none;
+
+    margin:0;
+
+    padding:30px 45px 80px;
+
+    background:rgba(255,255,255,.88);
+
+}
+
+
+/* =====================================================
+   SECTIONS DU DOCUMENT
+===================================================== */
+
+section{
+
+    padding:40px 0;                   /* Espacement vertical entre les sections */
+
+    border-bottom:
+        1px solid rgba(45,106,79,.15);/* Ligne séparatrice */
+
+    scroll-margin-top:100px;          /* Décalage lors d'un lien d'ancre */
+
+    opacity:0;                        /* Invisible avant animation */
+
+    transform:translateY(35px);       /* Décalée vers le bas */
+
+    animation:
+        sectionAppear .8s ease forwards; /* Animation d'apparition */
+
+}
+
+
+/* Supprime la ligne sous la dernière section */
+
+section:last-child{
+
+    border:none;
+
+}
+
+
+/* =====================================================
+   ANIMATION DES SECTIONS
+===================================================== */
+
+@keyframes sectionAppear{
+
+    to{
+
+        opacity:1;                    /* Rend la section visible */
+
+        transform:translateY(0);      /* Replace la section à sa position normale */
+
+    }
+
+}
+
+
+/* =====================================================
+   TITRE PRINCIPAL
+===================================================== */
+
+h1{
+
+    text-align:center;                /* Centre le titre */
+
+    font-size:44px;                   /* Grande taille */
+
+    font-weight:900;                  /* Très gras */
+
+    color:#1b4332;                    /* Couleur principale */
+
+    margin-bottom:20px;               /* Espace sous le titre */
+
+}
+
+
+/* =====================================================
+   TITRES DE NIVEAU 2
+===================================================== */
+
+h2{
+
+    text-align:center;                /* Centre le titre */
+
+    font-size:30px;                   /* Taille */
+
+    font-weight:800;                  /* Gras */
+
+    color:#2d6a4f;                    /* Couleur */
+
+    margin:40px 0 25px;               /* Haut | côtés | bas */
+
+}
+
+
+/* Ligne décorative sous les titres */
+
+h2::after{
+
+    content:"";                       /* Génère un pseudo-élément */
+
+    display:block;                    /* Devient un bloc */
+
+    width:90px;                       /* Longueur */
+
+    height:4px;                       /* Épaisseur */
+
+    margin:15px auto;                 /* Centre horizontalement */
+
+    background:
+        linear-gradient(
+            90deg,
+            #52b788,
+            #ffd166
+        );
+
+}
+
+
+/* =====================================================
+   TITRES DE NIVEAU 3
+===================================================== */
+
+h3{
+
+    font-size:22px;                   /* Taille */
+
+    color:#40916c;                    /* Couleur */
+
+    margin:30px 0 15px;               /* Haut | côtés | bas */
+
+}
+
+
+/* =====================================================
+   PARAGRAPHES
+===================================================== */
+
+p{
+
+    font-size:17px;                   /* Taille du texte */
+
+    margin-bottom:20px;               /* Espace entre les paragraphes */
+
+}
+
+
+/* =====================================================
+   LISTES
+===================================================== */
+
+ul{
+
+    margin:20px 0 25px 30px;          /* Haut | droite | bas | gauche */
+
+}
+
+
+/* Élément d'une liste */
+
+li{
+
+    margin-bottom:10px;               /* Espace entre les éléments */
+
+}
+
+
+/* Texte important */
+
+strong{
+
+    color:#2d6a4f;                    /* Met en évidence le texte */
+
+}
+
+
+/* =====================================================
+   TABLEAUX
+===================================================== */
+
+.data-table{
+
+    width:100%;                       /* Occupe toute la largeur */
+
+    border-collapse:collapse;         /* Fusionne les bordures */
+
+    margin:35px 0;                    /* Espacement vertical */
+
+    background:white;                 /* Fond blanc */
+
+}
+
+
+/* Cellules d'en-tête */
+
+.data-table th{
+
+    background:#80ed99;               /* Fond vert */
+
+    padding:15px;                     /* Espacement intérieur */
+
+    text-align:left;                  /* Texte aligné à gauche */
+
+}
+
+
+/* Cellules du tableau */
+
+.data-table td{
+
+    padding:15px;                     /* Espacement intérieur */
+
+    border-bottom:1px solid #ddd;     /* Ligne séparatrice */
+
+}
+
+
+/* Effet au survol d'une ligne */
+
+.data-table tr:hover{
+
+    background:#f1faee;               /* Fond légèrement vert */
+
+}
+/* =====================================================
+   BARRE LATÉRALE (ORDINATEUR)
+===================================================== */
+
+.sidebar{
+
+    position:sticky;              /* Reste collée pendant le défilement */
+
+    top:75px;                     /* Commence juste sous le header */
+
+    height:calc(100vh - 75px);    /* Occupe tout le reste de l'écran */
+
+    overflow-y:auto;              /* Défilement interne si nécessaire */
+    background:rgba(249, 250, 249, 0.95); /* Fond blanc semi-transparent */
+
+}
+
+
+/* =====================================================
+   BARRE DE DÉFILEMENT DE LA SIDEBAR
+===================================================== */
+
+.sidebar::-webkit-scrollbar{
+
+    width:8px;                        /* Largeur de la barre */
+
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+    background:#52b788;               /* Couleur de la poignée */
+
+}
+
+.sidebar::-webkit-scrollbar-track{
+
+    background:#e9f5db;               /* Couleur du fond */
+
+}
+
+
+/* =====================================================
+   TITRE DE LA SIDEBAR
+===================================================== */
+
+.sidebar h3{
+
+    text-align:center;                /* Centre le titre */
+
+    font-size:22px;                   /* Taille */
+
+    color:#2d6a4f;                    /* Couleur */
+
+    margin-bottom:25px;               /* Espacement sous le titre */
+
+}
+
+
+/* =====================================================
+   MENU DE NAVIGATION
+===================================================== */
+
+.sidebar nav{
+
+    display:flex;                     /* Utilise Flexbox */
+
+    flex-direction:column;            /* Les liens sont empilés verticalement */
+
+}
+
+
+/* =====================================================
+   LIENS DE NAVIGATION
+===================================================== */
+
+.sidebar a{
+
+    padding:11px 12px;                /* Espacement intérieur */
+
+    text-decoration:none;             /* Supprime le soulignement */
+
+    color:#355834;                    /* Couleur du texte */
+
+    border-left:3px solid transparent;/* Bordure invisible par défaut */
+
+    transition:.3s;                   /* Animation fluide */
+
+}
+
+
+/* État au survol ou actif */
+
+.sidebar a:hover,
+.sidebar a.active{
+
+    background:rgba(128,237,153,.25); /* Fond vert clair */
+
+    border-left-color:#ffd166;        /* Bordure jaune */
+
+    color:#1b4332;                    /* Couleur plus foncée */
+
+}
+
+
+/* =====================================================
+   PIED DE PAGE
+===================================================== */
+
+.privacy-footer{
+
+    text-align:center;                /* Centre le texte */
+
+    padding:40px 0;                   /* Espacement vertical */
+
+    color:#52796f;                    /* Couleur du texte */
+
+}
+
+
+/* =====================================================
+   VERSION MOBILE
+===================================================== */
+
+@media(max-width:1000px){
+
+   .page-layout{
+
+    display:block;
+
+    width:100%;
+
+    max-width:100%;
+
+    margin:0;
+
+    padding:0;
+
+}
+
+.privacy-content{
+
+    width:100%;
+
+    max-width:100%;
+
+    margin:0;
+
+    padding:20px;
+
+}
+
+    #menu-button{
+
+        display:block;                /* Affiche le bouton hamburger */
+
+    }
+
+    .sidebar{
+
+        position:fixed;               /* Fixe le menu */
+
+        top:75px;                     /* Sous le header */
+
+        right:-320px;                 /* Caché hors écran */
+
+        width:300px;                  /* Largeur */
+
+        height:calc(100vh - 75px);    /* Hauteur disponible */
+
+        padding:25px;                 /* Espacement intérieur */
+
+        transition:.4s;               /* Animation */
+
+        z-index:9999;                 /* Passe devant le contenu */
+
+    }
+
+    .sidebar.open{
+
+        right:0;                      /* Affiche le menu */
+
+    }
+
+}
+
+
+/* =====================================================
+   PETITS ÉCRANS
+===================================================== */
+
+@media(max-width:600px){
+
+    .site-header{
+
+        padding:0 20px;               /* Réduit les marges du header */
+
+    }
+
+    .logo{
+
+        font-size:28px;               /* Réduit la taille du texte */
+
+    }
+
+    h1{
+
+        font-size:32px;               /* Réduit le titre principal */
+
+    }
+
+    h2{
+
+        font-size:25px;               /* Réduit les titres */
+
+    }
+
+    p{
+
+        font-size:16px;               /* Réduit la taille du texte */
+
+    }
+
+    .privacy-content{
+
+        padding:20px;                 /* Espacement intérieur */
+
+    }
+
+}

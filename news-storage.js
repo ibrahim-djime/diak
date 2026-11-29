@@ -1,7 +1,8 @@
 /**
  * news-storage.js
- * Gestion du stockage local des actualités pour la section Information
- * Sauvegarde les articles lus, les favoris et les préférences utilisateur
+ * Gestion du stockage local des actualités pour la section Information.
+ * Les articles collectés sont conservés dans localStorage afin de ne pas
+ * relancer une collecte externe à chaque ouverture de page.
  */
 
 class NewsStorage {
@@ -11,150 +12,130 @@ class NewsStorage {
             READ_ARTICLES: this.prefix + 'read',
             FAVORITES: this.prefix + 'favorites',
             PREFERENCES: this.prefix + 'prefs',
-            LAST_FETCH: this.prefix + 'last_fetch'
+            LAST_FETCH: this.prefix + 'last_fetch',
+            ARTICLES: this.prefix + 'articles',
+            PAGE_CURSOR: this.prefix + 'cursor',
+            LAST_SYNC: this.prefix + 'last_sync'
         };
     }
 
-    /**
-     * Récupérer les articles lus
-     */
-    getReadArticles() {
+    readJSON(key, fallback) {
+        if (typeof localStorage === 'undefined') return fallback;
         try {
-            const data = localStorage.getItem(this.keys.READ_ARTICLES);
-            return data ? JSON.parse(data) : [];
+            const value = localStorage.getItem(key);
+            if (!value) return fallback;
+            return JSON.parse(value);
         } catch (error) {
-            console.error('❌ Erreur lecture articles lus:', error);
-            return [];
+            console.warn('Lecture localStorage impossible pour', key, error.message);
+            return fallback;
         }
     }
 
-    /**
-     * Marquer un article comme lu
-     */
-    markAsRead(articleId) {
+    writeJSON(key, value) {
+        if (typeof localStorage === 'undefined') return false;
         try {
-            const read = this.getReadArticles();
-            if (!read.includes(articleId)) {
-                read.push(articleId);
-                localStorage.setItem(this.keys.READ_ARTICLES, JSON.stringify(read));
-            }
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
         } catch (error) {
-            console.error('❌ Erreur marquage article lu:', error);
-        }
-    }
-
-    /**
-     * Récupérer les favoris
-     */
-    getFavorites() {
-        try {
-            const data = localStorage.getItem(this.keys.FAVORITES);
-            return data ? JSON.parse(data) : [];
-        } catch (error) {
-            console.error('❌ Erreur lecture favoris:', error);
-            return [];
-        }
-    }
-
-    /**
-     * Ajouter/Supprimer un favori
-     */
-    toggleFavorite(articleId) {
-        try {
-            const favs = this.getFavorites();
-            const index = favs.indexOf(articleId);
-            
-            if (index > -1) {
-                favs.splice(index, 1);
-            } else {
-                favs.push(articleId);
-            }
-            
-            localStorage.setItem(this.keys.FAVORITES, JSON.stringify(favs));
-            return index === -1; // Retourne true si ajouté
-        } catch (error) {
-            console.error('❌ Erreur gestion favoris:', error);
+            console.warn('Écriture localStorage impossible pour', key, error.message);
             return false;
         }
     }
 
-    /**
-     * Vérifier si un article est en favori
-     */
+    getReadArticles() {
+        return this.readJSON(this.keys.READ_ARTICLES, []);
+    }
+
+    markAsRead(articleId) {
+        const read = this.getReadArticles();
+        if (!read.includes(articleId)) {
+            read.push(articleId);
+            this.writeJSON(this.keys.READ_ARTICLES, read);
+        }
+    }
+
+    getFavorites() {
+        return this.readJSON(this.keys.FAVORITES, []);
+    }
+
+    toggleFavorite(articleId) {
+        const favs = this.getFavorites();
+        const index = favs.indexOf(articleId);
+        if (index > -1) {
+            favs.splice(index, 1);
+        } else {
+            favs.push(articleId);
+        }
+        this.writeJSON(this.keys.FAVORITES, favs);
+        return index === -1;
+    }
+
     isFavorite(articleId) {
         return this.getFavorites().includes(articleId);
     }
 
-    /**
-     * Sauvegarder les préférences
-     */
     savePreferences(prefs) {
-        try {
-            localStorage.setItem(this.keys.PREFERENCES, JSON.stringify(prefs));
-        } catch (error) {
-            console.error('❌ Erreur sauvegarde préférences:', error);
-        }
+        this.writeJSON(this.keys.PREFERENCES, prefs);
     }
 
-    /**
-     * Récupérer les préférences
-     */
     getPreferences() {
-        try {
-            const data = localStorage.getItem(this.keys.PREFERENCES);
-            return data ? JSON.parse(data) : {
-                theme: 'light',
-                autoRefresh: true,
-                refreshInterval: 30,
-                showRead: true,
-                articlesPerPage: 20
-            };
-        } catch (error) {
-            console.error('❌ Erreur lecture préférences:', error);
-            return {};
-        }
+        return this.readJSON(this.keys.PREFERENCES, {
+            theme: 'light',
+            autoRefresh: true,
+            refreshInterval: 30,
+            showRead: true,
+            articlesPerPage: 20
+        });
     }
 
-    /**
-     * Sauvegarder le timestamp du dernier fetch
-     */
+    getArticles() {
+        const articles = this.readJSON(this.keys.ARTICLES, []);
+        return Array.isArray(articles) ? articles : [];
+    }
+
+    saveArticles(articles) {
+        const list = Array.isArray(articles) ? articles : [];
+        this.writeJSON(this.keys.ARTICLES, list);
+        return list;
+    }
+
     setLastFetch(timestamp) {
-        try {
-            localStorage.setItem(this.keys.LAST_FETCH, timestamp.toString());
-        } catch (error) {
-            console.error('❌ Erreur sauvegarde last fetch:', error);
-        }
+        if (typeof localStorage === 'undefined') return;
+        localStorage.setItem(this.keys.LAST_FETCH, String(timestamp));
     }
 
-    /**
-     * Récupérer le timestamp du dernier fetch
-     */
     getLastFetch() {
-        try {
-            const data = localStorage.getItem(this.keys.LAST_FETCH);
-            return data ? parseInt(data) : 0;
-        } catch (error) {
-            console.error('❌ Erreur lecture last fetch:', error);
-            return 0;
-        }
+        if (typeof localStorage === 'undefined') return 0;
+        const value = localStorage.getItem(this.keys.LAST_FETCH);
+        return value ? Number.parseInt(value, 10) || 0 : 0;
     }
 
-    /**
-     * Nettoyer le stockage
-     */
+    setPageCursor(cursor) {
+        this.writeJSON(this.keys.PAGE_CURSOR, cursor || { offset: 0, hasMore: false });
+    }
+
+    getPageCursor() {
+        return this.readJSON(this.keys.PAGE_CURSOR, { offset: 0, hasMore: false });
+    }
+
+    setLastSync(timestamp) {
+        if (typeof localStorage === 'undefined') return;
+        localStorage.setItem(this.keys.LAST_SYNC, String(timestamp));
+    }
+
+    getLastSync() {
+        if (typeof localStorage === 'undefined') return 0;
+        const value = localStorage.getItem(this.keys.LAST_SYNC);
+        return value ? Number.parseInt(value, 10) || 0 : 0;
+    }
+
     clear() {
-        try {
-            Object.values(this.keys).forEach(key => {
-                localStorage.removeItem(key);
-            });
-            console.log('✅ Stockage news nettoyé');
-        } catch (error) {
-            console.error('❌ Erreur nettoyage stockage:', error);
-        }
+        Object.values(this.keys).forEach(key => {
+            localStorage.removeItem(key);
+        });
     }
 }
 
-// Exporter pour utilisation
 if (typeof window !== 'undefined') {
     window.NewsStorage = NewsStorage;
 }

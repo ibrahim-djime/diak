@@ -1,0 +1,87 @@
+{
+  "site": {
+    "homeTitle": "Lumesys: Kalan ni dɔgɔfɛn nafolo",
+    "ibraTitle": "Lumesys — Kalan ni kunnafoni",
+    "scholarshipsTitle": "Lumesys - Bursi",
+    "messagingTitle": "Lumesys | Cikan",
+    "aboutTitle": "An fɛ",
+    "privacyTitle": "Dɔnkɔnɔsi laɲini — Lumesys",
+    "termsTitle": "Baarakɛ sariyaw — Lumesys",
+    "funTitle": "Fɛn ɲɛnajɛw - Z Platforme",
+    "filmsTitle": "Film ni Serie — Z",
+    "gamesTitle": "Jeux - Z Platforme",
+    "zTitle": "Z — Ɲɛnajɛ"
+  },
+  "greeting": {
+    "morning": "I ni sɔgɔma",
+    "evening": "I ni wula"
+  },
+  "bourses": {
+    "title": "Aw ye bursi wɛrɛw sɔrɔ nɔgɔya la"
+  },
+  "messenger": {
+    "searchByName": "Ɲini tɔgɔ, tɔgɔ kɔrɔ, walima email fɛ…",
+    "messagePlaceholder": "Cikan sɛbɛn…",
+    "recipient": "Cikan sɔrɔla ɲini…",
+    "empty": "Kuma bɛ daminɛ cikan kelen na.",
+    "sendTitle": "Ci",
+    "send": "Cikan ci"
+  },
+  "z": {
+    "search": "Ɲini fɛn ɲɛnajɛ, science kunnafoni walima kuma…"
+  },
+  "dynamic": {
+    "changePhoto": "Ka n ka profil foto yɛlɛma",
+    "requiredFields": "Aw ye yɔrɔ fila inw dafalen sɛbɛn.",
+    "syncError": "Fɛn dɔ ma ɲɛ ka baara ni dɔgɔkunw ɲɔgɔn fila.",
+    "publicAddressUnavailable": "LUMINA ka yɔrɔ jatebɔni nin yɔrɔ in na tɛ se ka sɔrɔ.",
+    "searchingExact": "Ɲini kɛra ɲɛfɔlen ye…",
+    "noPhoneSearch": "Mɔgɔ si ma telefɔni nimɔrɔ in na ɲini daminɛ.",
+    "noRecentConversations": "Kuma kura si tɛ yen.",
+    "noUserFound": "Mɔgɔ si ma sɔrɔ.",
+    "forwarded": "A ci kokura",
+    "edited": "A yɛlɛmana",
+    "reply": "Jaabi",
+    "loginMessaging": "Aw ka kan ka don ka kunnafoniw ci.",
+    "login": "Aw ka kan ka don.",
+    "selectConversation": "Aw ye kuma dɔ sugandi.",
+    "profile": {
+      "chooseOption": "Aw ye fɛn dɔ sugandi ka taa ɲɛ.",
+      "saving": "A bɛ mara…",
+      "saveError": "A ma se ka mara. Aw ye jɔyɔrɔ ɲɛnabɔ ka segin ka a kɛ.",
+      "requestPermission": "A bɛ yamaruya ɲini…",
+      "gpsPrivate": "GPS yɔrɔ sɔrɔra. Yɔrɔ jatew bɛna kɔfɛ.",
+      "locationRequired": "Aw ye jamana ni dugu dɔw sɛbɛn, walima yamaruya di GPS ma.",
+      "locationChoiceError": "Sugandili in ma se ka mara. Aw ye a kɛ kokura.",
+      "deleteError": "A ma se ka bɔ. Aw ye jɔyɔrɔ ɲɛnabɔ ka segin ka a kɛ."
+    },
+    "share": {
+      "copied": "Site link bɔra ka don clipboard la!",
+      "success": "Yɔrɔ in tilara ɲɛ!",
+      "unsupported": "Navigatɛri in tɛ se ka tilali kɛ.",
+      "autoUnsupported": "I ka navigatɛri tɛ se ka tilali kɛ kokura.",
+      "share": "Tila",
+      "discovery": "Fɛn in tila"
+    },
+    "favorite": {
+      "add": "☆ A fara n ka fɛnw kan",
+      "added": "A fara i ka fɛnw kan!",
+      "remove": "A bɔ i ka fɛnw la",
+      "removed": "A bɔra i ka fɛnw la",
+      "inFavorites": "★ A bɛ n ka fɛnw la"
+    },
+    "readMore": "Ka fɛn wɛrɛw ye",
+    "readingTime": "Kalan waati: {time}",
+    "verifiedSource": "Sɔrɔda min yɛrɛsira ni lajɛbɔ:",
+    "game": {
+      "wait": "Aw ye mun dɔɔn…",
+      "click": "Aw ye digi!",
+      "tooEarly": "A ka teli! Aw ye a kɛ kokura",
+      "falseStart": "Aw ye a daminɛ ka teli! Aw ye mun dɔɔn ka fɔlɔ kelen yɛlɛma finman."
+    },
+    "video": {
+      "playbackError": "A ma se ka lajɛ. A bɛ taa filɛli nata la.",
+      "catalogError": "Video kunnafoniw ma se ka sɔrɔ. Aw ye video1_1.json ni wɛrɛw ɲɛnabɔ."
+    }
+  }
+}

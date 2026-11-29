@@ -1,0 +1,589 @@
+/* ==========================================================================
+   PLATEFORME Z — PAGE FUN & DÉCOUVERTES
+   Feuille de style indépendante avec variables CSS personnalisables
+   ========================================================================== */
+
+:root {
+  /* Arrière-plans */
+  --z-bg-base: #07070b;
+  --z-bg-surface: #0f0f18;
+  --z-bg-surface-elevated: #161624;
+  --z-bg-card-hover: #1c1c2e;
+
+  /* Couleurs d'accentuation */
+  --z-accent-primary: #8b5cf6;     /* Violet électrique Z */
+  --z-accent-secondary: #06b6d4;   /* Cyan néon */
+  --z-accent-gold: #f59e0b;        /* Or curiosité */
+  --z-accent-rose: #f43f5e;        /* Rose accroche */
+  --z-accent-glow: rgba(139, 92, 246, 0.35);
+
+  /* Typographie & Textes */
+  --z-text-primary: #ffffff;
+  --z-text-secondary: #94a3b8;
+  --z-text-muted: #64748b;
+
+  /* Bordures et Séparateurs */
+  --z-border-subtle: rgba(255, 255, 255, 0.08);
+  --z-border-active: rgba(139, 92, 246, 0.5);
+
+  /* Boutons */
+  --z-btn-primary-bg: #8b5cf6;
+  --z-btn-primary-hover: #7c3aed;
+  --z-btn-ghost-hover: rgba(255, 255, 255, 0.1);
+
+  /* Dimensions & Rayons */
+  --z-radius-sm: 8px;
+  --z-radius-md: 14px;
+  --z-radius-lg: 20px;
+  --z-radius-full: 9999px;
+  --z-nav-height: 64px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--z-bg-base);
+  color: var(--z-text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------
+   NAVIGATION PRINCIPALE UNIFIÉE Z
+   --------------------------------------------------------- */
+.z-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--z-nav-height);
+  background: rgba(7, 7, 11, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--z-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 1000;
+}
+
+.z-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.z-logo-badge {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--z-accent-primary), var(--z-accent-secondary));
+  border-radius: var(--z-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #fff;
+  box-shadow: 0 0 16px var(--z-accent-glow);
+}
+
+.z-brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #fff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.z-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px;
+  border-radius: var(--z-radius-full);
+  border: 1px solid var(--z-border-subtle);
+}
+
+.z-nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--z-radius-full);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--z-text-secondary);
+  transition: all 0.2s ease;
+}
+
+.z-nav-tab:hover {
+  color: var(--z-text-primary);
+  background: var(--z-btn-ghost-hover);
+}
+
+.z-nav-tab.active {
+  color: #fff;
+  background: var(--z-accent-primary);
+  box-shadow: 0 2px 10px var(--z-accent-glow);
+}
+
+.z-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.z-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--z-bg-surface-elevated);
+  border: 1px solid var(--z-border-subtle);
+  color: var(--z-text-primary);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--z-radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.z-avatar-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------
+   CONTENEUR PRINCIPAL & HERO DE DÉCOUVERTE
+   --------------------------------------------------------- */
+.z-main-container {
+  max-width: 1240px;
+  margin: var(--z-nav-height) auto 0 auto;
+  padding: 2rem 1.5rem 5rem 1.5rem;
+}
+
+.z-fun-hero {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.1));
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: var(--z-radius-lg);
+  padding: 2.2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.z-fun-hero-text h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.z-fun-hero-text p {
+  font-size: 1rem;
+  color: #cbd5e1;
+  max-width: 620px;
+}
+
+.z-surprise-btn {
+  background: linear-gradient(135deg, var(--z-accent-primary), var(--z-accent-secondary));
+  color: #fff;
+  border: none;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--z-radius-full);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px var(--z-accent-glow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.z-surprise-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+}
+
+/* ---------------------------------------------------------
+   BARRE DE RECHERCHE & SÉLECTEUR DE CATÉGORIES
+   --------------------------------------------------------- */
+.z-fun-controls {
+  background: var(--z-bg-surface);
+  border: 1px solid var(--z-border-subtle);
+  border-radius: var(--z-radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.z-search-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.z-search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.z-search-input {
+  width: 100%;
+  background: var(--z-bg-base);
+  border: 1px solid var(--z-border-subtle);
+  color: #fff;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border-radius: var(--z-radius-md);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.z-search-input:focus {
+  border-color: var(--z-accent-primary);
+}
+
+.z-search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--z-text-muted);
+  font-size: 1rem;
+}
+
+.z-categories-scroll-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scrollbar-width: thin;
+}
+
+.z-category-pill {
+  white-space: nowrap;
+  background: var(--z-bg-base);
+  border: 1px solid var(--z-border-subtle);
+  color: var(--z-text-secondary);
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--z-radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.z-category-pill:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.z-category-pill.active {
+  background: var(--z-accent-primary);
+  border-color: var(--z-accent-primary);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------
+   GRILLE DES CARTES DE DÉCOUVERTE (CURIOSITÉS)
+   --------------------------------------------------------- */
+.z-fun-count-info {
+  font-size: 0.9rem;
+  color: var(--z-text-secondary);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.z-fun-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.z-fun-card {
+  background: var(--z-bg-surface);
+  border: 1px solid var(--z-border-subtle);
+  border-radius: var(--z-radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+.z-fun-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--z-border-active);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.z-fun-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.z-fun-cat-badge {
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: var(--z-accent-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--z-radius-full);
+}
+
+.z-fun-read-time {
+  font-size: 0.75rem;
+  color: var(--z-text-muted);
+}
+
+.z-fun-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.35;
+  margin-bottom: 0.65rem;
+}
+
+.z-fun-hook {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #38bdf8;
+  line-height: 1.45;
+  margin-bottom: 0.65rem;
+  border-left: 3px solid var(--z-accent-secondary);
+  padding-left: 0.6rem;
+}
+
+.z-fun-teaser {
+  font-size: 0.88rem;
+  color: var(--z-text-secondary);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.z-fun-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--z-border-subtle);
+}
+
+.z-read-more-btn {
+  background: var(--z-btn-primary-bg);
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--z-radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px var(--z-accent-glow);
+}
+
+.z-read-more-btn:hover {
+  background: var(--z-btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.z-fun-action-icons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.z-fun-icon-btn {
+  background: var(--z-bg-base);
+  border: 1px solid var(--z-border-subtle);
+  color: var(--z-text-secondary);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.z-fun-icon-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.z-fun-icon-btn.active {
+  color: var(--z-accent-gold);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+/* ---------------------------------------------------------
+   MODALE DE LECTURE INTÉGRALE
+   --------------------------------------------------------- */
+.z-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.z-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.z-modal {
+  background: var(--z-bg-surface-elevated);
+  border: 1px solid var(--z-border-subtle);
+  border-radius: var(--z-radius-lg);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  padding: 2rem;
+  position: relative;
+}
+
+.z-modal-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: var(--z-bg-surface);
+  border: 1px solid var(--z-border-subtle);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Toast */
+.z-toast {
+  position: fixed;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(16, 16, 24, 0.95);
+  border: 1px solid var(--z-accent-primary);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--z-radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 4000;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.z-toast.active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   RÈGLE OBLIGATOIRE RESPONSIVE MOBILE ET TABLETTE (max-width: 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  :root {
+    --z-nav-height: 58px;
+    --z-bottom-nav-height: 60px;
+  }
+
+  .z-header {
+    padding: 0 1rem;
+  }
+
+  .z-nav-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--z-bottom-nav-height);
+    background: rgba(10, 10, 16, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--z-border-subtle);
+    justify-content: space-around;
+    padding: 0 0.5rem;
+    z-index: 1000;
+  }
+
+  .z-nav-tab {
+    flex-direction: column;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+    gap: 0.15rem;
+  }
+
+  .z-fun-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+
+  .z-fun-hero-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .z-fun-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .z-modal {
+    padding: 1.5rem;
+  }
+}

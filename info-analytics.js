@@ -33,9 +33,9 @@
     return [details.country, details.region].filter(Boolean).join(":") || "global";
   }
 
-  function increment(target, key) {
+  function increment(target, key, amount) {
     if (!key) return;
-    target[key] = Math.min(10000, (target[key] || 0) + 1);
+    target[key] = Math.min(10000, (target[key] || 0) + (amount || 1));
   }
 
   function updateLocalAgg(action, details) {
@@ -50,9 +50,15 @@
         if (!row.sources) row.sources = {};
         if (!row.events) row.events = {};
         increment(row.events, action);
-        if (action === "article_open" || action === "article_view" || action === "favorite_add") {
-          increment(row.categories, details.category);
+        if (action === "article_open" || action === "article_view" || action === "favorite_add" || action === "article_share") {
+          const weight = action === "favorite_add" ? 5 : action === "article_view" ? 1 : 3;
+          increment(row.categories, details.category, weight);
           increment(row.sources, details.source);
+        }
+        if (!row.ignoredCategories) row.ignoredCategories = {};
+        if (action === "category_ignored") increment(row.ignoredCategories, details.category);
+        if (action === "category_interested" && details.category) {
+          row.ignoredCategories[details.category] = Math.max(0, (row.ignoredCategories[details.category] || 0) - 1);
         }
       });
       const regions = Object.keys(aggregate).filter(function (key) { return key !== "global"; });
@@ -110,8 +116,8 @@
     const data = details || {};
     try {
       const seen = JSON.parse(sessionStorage.getItem(DEDUPE_KEY) || "[]");
-      const identity = data.articleId
-        ? [action, data.articleId, data.sharePlatform || ""].join(":")
+      const identity = data.articleId || data.category
+        ? [action, data.articleId || "", data.category || "", data.sharePlatform || ""].join(":")
         : action;
       if (seen.includes(identity)) return;
       seen.push(identity);
@@ -137,9 +143,42 @@
     }
   }
 
+  function getInsights(location) {
+    try {
+      const aggregate = JSON.parse(localStorage.getItem(AGG_KEY) || "{}");
+      const regionalKey = [location && location.country, location && location.region].filter(Boolean).join(":");
+      const rows = [aggregate[regionalKey], aggregate.global].filter(Boolean);
+      const categories = {};
+      const ignoredCategories = {};
+      const sources = {};
+      let sampleSize = 0;
+      rows.forEach(function (row) {
+        Object.keys(row.categories || {}).forEach(function (key) {
+          categories[key] = Math.max(categories[key] || 0, row.categories[key]);
+        });
+        Object.keys(row.ignoredCategories || {}).forEach(function (key) {
+          ignoredCategories[key] = Math.max(ignoredCategories[key] || 0, row.ignoredCategories[key]);
+        });
+        Object.keys(row.sources || {}).forEach(function (key) {
+          sources[key] = Math.max(sources[key] || 0, row.sources[key]);
+        });
+        const events = row.events || {};
+        sampleSize = Math.max(sampleSize,
+          (events.article_view || 0) + (events.article_open || 0) +
+          (events.favorite_add || 0) + (events.article_share || 0)
+        );
+      });
+      return { sampleSize, categories, ignoredCategories, sources };
+    } catch (error) {
+      console.warn("Lecture des intérêts Information impossible:", error.message);
+      return { sampleSize: 0, categories: {}, ignoredCategories: {}, sources: {} };
+    }
+  }
+
   global.addEventListener("info:firebase-ready", flushPendingEvents);
   global.InfoAnalytics = {
     logEvent: logEvent,
-    updateLocalAgg: updateLocalAgg
+    updateLocalAgg: updateLocalAgg,
+    getInsights: getInsights
   };
 })(window);

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Z — L'espace fun : flux vidéo immersif et continu. Découvre des contenus courts, créatifs et insolites." />
+  <title data-i18n="site.zTitle">Z — L'espace fun</title>
+  <link rel="stylesheet" href="z.css" />
+
+    <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10">
+    <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Z accueil">
+      <span>Z</span>
+      <small>FUN</small>
+    </a>
+
+    <nav class="tabs" id="mainTabs" aria-label="Navigation principale">
+      <a class="tab tab-z active" href="index.html" aria-current="page">
+        🏠 <span>Z</span>
+      </a>
+      <a class="tab tab-films" href="film.html">
+        🎬 <span>Films & Séries</span>
+      </a>
+      <a class="tab tab-jeux" href="jeux.html">
+        🎮 <span>Jeux</span>
+      </a>
+      <a class="tab tab-musique nav-desktop-only" href="musique.html">
+        🎵 <span>Musique</span>
+      </a>
+      <a class="tab tab-videos nav-desktop-only" href="videos.html">
+        📺 <span>Vidéos</span>
+      </a>
+      <a class="tab tab-fun" href="fun.html">
+        😂 <span>Memes & Fun</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-container z-feed-page">
+    <section class="z-feed-header-section">
+      <div class="z-feed-intro">
+        <p class="eyebrow">⚡ FLUX VIDÉO CONTINU</p>
+        <h1>Découverte Z</h1>
+        <p>Fais défiler la page pour explorer de nouveaux contenus en lecture continue.</p>
+      </div>
+    </section>
+
+    <section class="z-feed-stream" id="videoFeedStream" aria-label="Flux vidéo continu"></section>
+
+    <div id="feedLoader" class="feed-loader" aria-live="polite">
+      <div class="loader-spinner"></div>
+      <span>Chargement de nouveaux contenus vidéo...</span>
+    </div>
+
+    <div id="feedSentinel" class="feed-sentinel"></div>
+
+    <div id="feedEndMessage" class="feed-end-message" style="display: none;">
+      <div class="end-icon">🎉</div>
+      <h3>Vous êtes à jour !</h3>
+      <p>Vous avez exploré toutes les découvertes vidéo disponibles pour le moment.</p>
+      <button id="backToTopBtn" class="back-top-btn" type="button">↑ Revenir en haut</button>
+    </div>
+  </main>
+
+  <div id="zToast" class="z-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="z.js"></script>
+</body>
+</html>

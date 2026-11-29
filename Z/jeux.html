@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="site.gamesTitle">Jeux - Plateforme Z</title>
+    <meta name="description" content="Jouez directement en ligne à Z-Runner, Cyber Memory, relevez vos défis quotidiens et découvrez notre sélection de jeux premium et open-source." />
+    <link rel="stylesheet" href="jeux.css" />
+  
+    <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10">
+    <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
+</head>
+  <body>
+    <!-- Ambiance lumineuse d'arrière-plan -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <!-- En-tête Principal & Navigation Unifiée -->
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="Z accueil">
+        <span>Z</span>
+        <small>FUN</small>
+      </a>
+
+      <nav class="tabs" id="mainTabs" aria-label="Navigation principale">
+        <a class="tab tab-z" href="index.html">
+          🏠 <span>Z</span>
+        </a>
+        <a class="tab tab-films" href="film.html">
+          🎬 <span>Films & Séries</span>
+        </a>
+        <a class="tab tab-jeux active" href="jeux.html" aria-current="page">
+          🎮 <span>Jeux</span>
+        </a>
+        <a class="tab tab-musique nav-desktop-only" href="musique.html">
+          🎵 <span>Musique</span>
+        </a>
+        <a class="tab tab-videos nav-desktop-only" href="videos.html">
+          📺 <span>Vidéos</span>
+        </a>
+        <a class="tab tab-fun" href="fun.html">
+          😂 <span>Memes & Fun</span>
+        </a>
+        <a class="tab tab-decouvertes nav-desktop-only" href="decouvertes.html">
+          🌟 <span>Découvertes</span>
+        </a>
+        <a class="tab tab-tendances nav-desktop-only" href="tendances.html">
+          🔥 <span>Tendances</span>
+        </a>
+        <a class="tab tab-surprise surprise-tab nav-desktop-only" href="surprise.html">
+          ✨ <span>Surprise</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Bannière publicitaire / partenaire défilante -->
+    <div class="z-ad-marquee-bar" aria-label="Bannière d'annonces et partenariats">
+      <div class="z-ad-badge">Annonce / Partenaire</div>
+      <div class="z-marquee-track">
+        <div class="z-marquee-item">
+          <span>🔥</span>
+          <span><strong>Tournoi Z-Runner de la Semaine :</strong> Battez le record de 500 points pour débloquer le badge légendaire !</span>
+        </div>
+        <div class="z-marquee-item">
+          <span>🎮</span>
+          <span><strong>Boutique Partenaire :</strong> Jusqu'à -50% sur une sélection de titres indépendants vérifiés.</span>
+        </div>
+        <div class="z-marquee-item">
+          <span>⭐</span>
+          <span><strong>Défis Quotidiens :</strong> Complétez vos 3 missions du jour pour doubler vos points d'expérience Z.</span>
+        </div>
+        <div class="z-marquee-item">
+          <span>🕹️</span>
+          <span><strong>Open Source Gaming :</strong> Téléchargez des jeux complets 100% gratuits, sans micro-transactions.</span>
+        </div>
+        <!-- Duplication pour boucle infinie fluide -->
+        <div class="z-marquee-item">
+          <span>🔥</span>
+          <span><strong>Tournoi Z-Runner de la Semaine :</strong> Battez le record de 500 points pour débloquer le badge légendaire !</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conteneur Principal -->
+    <main class="z-main-container">
+      <!-- Tableau de bord Gamification & Progression -->
+      <div id="gamificationDashboard"></div>
+
+      <!-- Section 1 : Jeux Gratuits Jouables Directement -->
+      <section aria-labelledby="secPlayableTitle">
+        <div class="z-section-title-wrap">
+          <div>
+            <h2 id="secPlayableTitle" class="z-section-title">
+              <span>🕹️</span>
+              <span>Jeux Gratuits en Ligne (Jouables Immédiatement)</span>
+            </h2>
+            <p class="z-section-subtitle">Lancez vos parties en un clic directement dans votre navigateur, sans téléchargement.</p>
+          </div>
+        </div>
+        <div id="playableGamesGrid" class="z-games-grid"></div>
+      </section>
+
+      <!-- Section 2 : Jeux Premium avec Liens Légitimes -->
+      <section aria-labelledby="secPremiumTitle">
+        <div class="z-section-title-wrap">
+          <div>
+            <h2 id="secPremiumTitle" class="z-section-title">
+              <span>💎</span>
+              <span>Jeux Premium Recommandés</span>
+            </h2>
+            <p class="z-section-subtitle">Les plus grands chefs-d'œuvre PC & Consoles accessibles via les boutiques officielles réputées.</p>
+          </div>
+        </div>
+        <div id="premiumGamesGrid" class="z-games-grid"></div>
+      </section>
+
+      <!-- Section 3 : Jeux Libres & Open-Source à Télécharger -->
+      <section aria-labelledby="secDownloadTitle">
+        <div class="z-section-title-wrap">
+          <div>
+            <h2 id="secDownloadTitle" class="z-section-title">
+              <span>📦</span>
+              <span>Jeux Complets Libres & Open-Source à Télécharger</span>
+            </h2>
+            <p class="z-section-subtitle">Jeux vidéo de haute qualité développés par des communautés passionnées sous licence libre.</p>
+          </div>
+        </div>
+        <div id="downloadableGamesGrid" class="z-games-grid"></div>
+      </section>
+    </main>
+
+    <!-- Modale de Jeu en Direct (Sans quitter la page) -->
+    <div id="gameModalBackdrop" class="z-game-modal-backdrop">
+      <div class="z-game-modal" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+        <div class="z-game-modal-header">
+          <h3 id="gameModalTitle" style="font-weight: 800; font-size: 1.1rem; color: #fff;">Jeu en Ligne</h3>
+          <button id="gameModalClose" class="z-profile-btn" aria-label="Quitter le jeu" style="padding: 0.35rem 0.8rem;">
+            ✕ Quitter
+          </button>
+        </div>
+        <div id="gameModalBody" class="z-game-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="zToast" class="z-toast" role="status" aria-live="polite"></div>
+
+    <!-- Script JavaScript Natif Jeux -->
+    <script type="module" src="jeux.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "preserveOriginalDynamic": [
+    {
+      "file": "Z/jeux.js",
+      "text": "Z-Runner : Neon Dash",
+      "reason": "Nom original d'un jeu."
+    },
+    {
+      "file": "Z/jeux.js",
+      "text": "Cyber Memory : Matrix Match",
+      "reason": "Nom original d'un jeu."
+    },
+    {
+      "file": "Z/jeux.js",
+      "text": "Reflex Speed : Défi Chrono",
+      "reason": "Nom original d'un jeu."
+    }
+  ],
+  "needsReview": {
+    "bm": [
+      "dynamic.changePhoto",
+      "dynamic.requiredFields",
+      "dynamic.syncError",
+      "dynamic.publicAddressUnavailable",
+      "dynamic.searchingExact",
+      "dynamic.noPhoneSearch",
+      "dynamic.noRecentConversations",
+      "dynamic.noUserFound",
+      "dynamic.forwarded",
+      "dynamic.edited",
+      "dynamic.reply",
+      "dynamic.loginMessaging",
+      "dynamic.login",
+      "dynamic.selectConversation",
+      "dynamic.profile.chooseOption",
+      "dynamic.profile.saving",
+      "dynamic.profile.saveError",
+      "dynamic.profile.requestPermission",
+      "dynamic.profile.gpsPrivate",
+      "dynamic.profile.locationRequired",
+      "dynamic.profile.locationChoiceError",
+      "dynamic.profile.deleteError",
+      "dynamic.share.copied",
+      "dynamic.share.success",
+      "dynamic.share.unsupported",
+      "dynamic.share.autoUnsupported",
+      "dynamic.favorite.add",
+      "dynamic.favorite.added",
+      "dynamic.favorite.remove",
+      "dynamic.favorite.removed",
+      "dynamic.favorite.inFavorites",
+      "dynamic.readMore",
+      "dynamic.readingTime",
+      "dynamic.verifiedSource",
+      "dynamic.share.share",
+      "dynamic.share.discovery",
+      "dynamic.game.wait",
+      "dynamic.game.click",
+      "dynamic.game.tooEarly",
+      "dynamic.game.falseStart",
+      "dynamic.video.playbackError",
+      "dynamic.video.catalogError",
+      "home.introDesktop",
+      "home.introMobile",
+      "home.messagingLabel",
+      "nav.presentationBrand",
+      "nav.ourMission",
+      "nav.informationLabel",
+      "newsSection.feedTooltip",
+      "newsSection.noNews",
+      "newsSection.noMoreNews",
+      "newsSection.collectorStatus",
+      "newsSection.todayAt",
+      "newsSection.recent",
+      "newsSection.defaultCollector",
+      "site.ibraTitle"
+    ]
+  }
+}

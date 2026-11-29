@@ -1,0 +1,87 @@
+{
+  "site": {
+    "homeTitle": "Lumesys: Knowledge and Useful Downloads",
+    "ibraTitle": "Lumesys — Knowledge Hub and Learning Resources",
+    "scholarshipsTitle": "Lumesys - Scholarships",
+    "messagingTitle": "Lumesys | Messaging",
+    "aboutTitle": "About",
+    "privacyTitle": "Privacy Policy — Lumesys",
+    "termsTitle": "Terms of Service — Lumesys",
+    "funTitle": "Fun & Discoveries - Z Platform",
+    "filmsTitle": "Movies & TV Shows — Z Fun Space",
+    "gamesTitle": "Games - Z Platform",
+    "zTitle": "Z — Fun Space"
+  },
+  "greeting": {
+    "morning": "Good morning",
+    "evening": "Good evening"
+  },
+  "bourses": {
+    "title": "Find international scholarships easily"
+  },
+  "messenger": {
+    "searchByName": "Search by name, first name, or email…",
+    "messagePlaceholder": "Write a message…",
+    "recipient": "Search for a recipient…",
+    "empty": "A conversation always starts with a message.",
+    "sendTitle": "Send",
+    "send": "Send message"
+  },
+  "z": {
+    "search": "Search a story, scientific fact, or keyword..."
+  },
+  "dynamic": {
+    "changePhoto": "Change my profile photo",
+    "requiredFields": "Please fill in both fields.",
+    "syncError": "An error occurred while synchronizing.",
+    "publicAddressUnavailable": "LUMINA's public address is unavailable on this page.",
+    "searchingExact": "Searching for an exact match…",
+    "noPhoneSearch": "No user has enabled search for this number.",
+    "noRecentConversations": "No recent conversations.",
+    "noUserFound": "No user found.",
+    "forwarded": "Forwarded",
+    "edited": "Edited",
+    "reply": "Reply",
+    "loginMessaging": "You must be signed in to access messaging.",
+    "login": "You must be signed in.",
+    "selectConversation": "Please select a conversation.",
+    "profile": {
+      "chooseOption": "Select an option to continue.",
+      "saving": "Saving…",
+      "saveError": "Unable to save. Check your connection and try again.",
+      "requestPermission": "Requesting permission…",
+      "gpsPrivate": "GPS location obtained. The coordinates will remain private.",
+      "locationRequired": "Enter at least your country and city, or allow geolocation.",
+      "locationChoiceError": "Unable to save this choice. Try again.",
+      "deleteError": "Unable to delete. Check your connection and try again."
+    },
+    "share": {
+      "copied": "The site link was copied to the clipboard!",
+      "success": "Section shared successfully!",
+      "unsupported": "Sharing is not supported in this browser.",
+      "autoUnsupported": "Your browser does not support automatic sharing.",
+      "share": "Share",
+      "discovery": "Share this discovery"
+    },
+    "favorite": {
+      "add": "☆ Add to favorites",
+      "added": "Added to favorites!",
+      "remove": "Remove from favorites",
+      "removed": "Removed from favorites",
+      "inFavorites": "★ In my favorites"
+    },
+    "readMore": "Discover more",
+    "readingTime": "Reading time: {time}",
+    "verifiedSource": "Verified source and reference:",
+    "game": {
+      "wait": "Please wait...",
+      "click": "CLICK!",
+      "tooEarly": "Too soon! Try again",
+      "falseStart": "False start! Wait for the circle to turn green."
+    },
+    "video": {
+      "playbackError": "Playback failed. Moving to the next item.",
+      "catalogError": "The video catalog could not be loaded. Check the video1_1.json files, etc."
+    }
+  }
+}

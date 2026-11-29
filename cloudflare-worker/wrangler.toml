@@ -1,0 +1,17 @@
+name = "lumesys-rss-collector"
+main = "src/index.js"
+compatibility_date = "2024-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Planification Cron : toutes les 30 minutes (aux minutes :00 et :30 UTC)
+# Alternance avec GitHub Actions (qui s'exécute aux minutes :15 et :45 UTC)
+[triggers]
+crons = ["*/30 * * * *"]
+
+[vars]
+FIREBASE_PROJECT_ID = "lumina-analytics"
+EXPECTED_PROJECT_ID = "lumina-analytics"
+
+# Les secrets de production suivants sont définis via "wrangler secret put" ou le dashboard Cloudflare :
+# - FIREBASE_CLIENT_EMAIL
+# - FIREBASE_PRIVATE_KEY

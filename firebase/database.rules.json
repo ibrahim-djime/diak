@@ -1,0 +1,58 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presenceAccess": {
+      "$ownerUid": {
+        ".read": "auth != null && auth.uid === $ownerUid",
+        ".write": "auth != null && auth.uid === $ownerUid",
+        "$viewerUid": {
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "presence": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('presenceAccess').child($uid).child(auth.uid).val() === true)",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['state', 'lastChanged']) && newData.numChildren() === 2 && newData.child('state').val() in ['online', 'offline'] && newData.child('lastChanged').isNumber()"
+      }
+    },
+    "typing": {
+      "$senderUid": {
+        "$chatKey": {
+          "$recipientUid": {
+            ".read": "auth != null && auth.uid === $recipientUid",
+            ".write": "auth != null && auth.uid === $senderUid",
+            ".validate": "newData.hasChildren(['active', 'updatedAt']) && newData.numChildren() === 2 && newData.child('active').val() === true && newData.child('updatedAt').isNumber()"
+          }
+        }
+      }
+    },
+    "callAccess": {
+      "$calleeUid": {
+        ".read": "auth != null && auth.uid === $calleeUid",
+        ".write": "auth != null && auth.uid === $calleeUid",
+        "$callerUid": {
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "calls": {
+      "$calleeUid": {
+        ".read": "auth != null && auth.uid === $calleeUid",
+        "$callId": {
+          ".read": "auth != null && (auth.uid === $calleeUid || auth.uid === data.child('callerUid').val())",
+          ".write": "auth != null && ((!data.exists() && root.child('calls').child($calleeUid).numChildren() < 10 && auth.uid === newData.child('callerUid').val() && $calleeUid === newData.child('calleeUid').val() && auth.uid !== $calleeUid && root.child('callAccess').child($calleeUid).child(auth.uid).val() === true) || (data.exists() && !newData.exists() && (auth.uid === data.child('callerUid').val() || auth.uid === $calleeUid)))",
+          ".validate": "newData.hasChildren(['callerUid', 'calleeUid', 'media', 'offer', 'createdAt']) && newData.numChildren() === 5 && newData.child('callerUid').isString() && newData.child('calleeUid').val() === $calleeUid && newData.child('media').val() in ['audio', 'video'] && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now && newData.child('offer').hasChildren(['type', 'sdp']) && newData.child('offer').numChildren() === 2 && newData.child('offer').child('type').val() === 'offer' && newData.child('offer').child('sdp').isString() && newData.child('offer').child('sdp').val().length > 0 && newData.child('offer').child('sdp').val().length <= 20000",
+          "signals": {
+            "$signalId": {
+              ".write": "auth != null && !data.exists() && root.child('calls').child($calleeUid).child($callId).child('signals').numChildren() < 100 && newData.child('senderUid').val() === auth.uid && (auth.uid === root.child('calls').child($calleeUid).child($callId).child('callerUid').val() || auth.uid === $calleeUid)",
+              ".validate": "newData.hasChildren(['type', 'senderUid', 'payload']) && newData.numChildren() === 3 && newData.child('senderUid').isString() && newData.child('type').val() in ['answer', 'ice', 'reject', 'end'] && newData.child('payload').isString() && newData.child('payload').val().length <= 20000 && ((newData.child('type').val() === 'answer' && newData.child('senderUid').val() === $calleeUid && newData.child('payload').val().length > 0) || (newData.child('type').val() === 'reject' && newData.child('senderUid').val() === $calleeUid && newData.child('payload').val().length === 0) || (newData.child('type').val() === 'ice' && newData.child('payload').val().length > 0) || (newData.child('type').val() === 'end' && newData.child('payload').val().length === 0))"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "lumesys-cloudflare-rss-collector",
+  "version": "1.0.0",
+  "description": "Collecteur RSS Lumesys pour Cloudflare Workers (toutes les 30 min aux minutes :00 et :30 UTC)",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/index.js",
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.50.0"
+  }
+}

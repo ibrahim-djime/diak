@@ -1,0 +1,87 @@
+{
+  "site": {
+    "homeTitle": "Lumesys：知识与实用下载",
+    "ibraTitle": "Lumesys — 知识与学习资源",
+    "scholarshipsTitle": "Lumesys - 奖学金",
+    "messagingTitle": "Lumesys | 消息",
+    "aboutTitle": "关于",
+    "privacyTitle": "隐私政策 — Lumesys",
+    "termsTitle": "服务条款 — Lumesys",
+    "funTitle": "趣闻与发现 - Z 平台",
+    "filmsTitle": "电影和剧集 — Z 趣味空间",
+    "gamesTitle": "游戏 - Z 平台",
+    "zTitle": "Z — 趣味空间"
+  },
+  "greeting": {
+    "morning": "早上好",
+    "evening": "晚上好"
+  },
+  "bourses": {
+    "title": "轻松查找国际奖学金"
+  },
+  "messenger": {
+    "searchByName": "按姓名、名字或电子邮箱搜索…",
+    "messagePlaceholder": "输入消息…",
+    "recipient": "搜索接收者…",
+    "empty": "对话总是从一条消息开始。",
+    "sendTitle": "发送",
+    "send": "发送消息"
+  },
+  "z": {
+    "search": "搜索趣闻、科学事实或关键词…"
+  },
+  "dynamic": {
+    "changePhoto": "更换我的头像",
+    "requiredFields": "请填写这两个字段。",
+    "syncError": "同步时发生错误。",
+    "publicAddressUnavailable": "此页面无法获取 LUMINA 的公开地址。",
+    "searchingExact": "正在精确搜索…",
+    "noPhoneSearch": "没有用户启用此号码的搜索功能。",
+    "noRecentConversations": "没有最近的对话。",
+    "noUserFound": "未找到用户。",
+    "forwarded": "已转发",
+    "edited": "已编辑",
+    "reply": "回复",
+    "loginMessaging": "请登录后使用消息功能。",
+    "login": "请先登录。",
+    "selectConversation": "请选择一个对话。",
+    "profile": {
+      "chooseOption": "请选择一个选项以继续。",
+      "saving": "正在保存…",
+      "saveError": "无法保存。请检查网络连接后重试。",
+      "requestPermission": "正在请求权限…",
+      "gpsPrivate": "已获取 GPS 位置。坐标将保持私密。",
+      "locationRequired": "请至少输入国家和城市，或允许使用地理定位。",
+      "locationChoiceError": "无法保存此选项，请重试。",
+      "deleteError": "无法删除。请检查网络连接后重试。"
+    },
+    "share": {
+      "copied": "网站链接已复制到剪贴板！",
+      "success": "版块分享成功！",
+      "unsupported": "此浏览器不支持分享。",
+      "autoUnsupported": "您的浏览器不支持自动分享。",
+      "share": "分享",
+      "discovery": "分享此发现"
+    },
+    "favorite": {
+      "add": "☆ 添加到收藏",
+      "added": "已添加到收藏！",
+      "remove": "从收藏中移除",
+      "removed": "已从收藏中移除",
+      "inFavorites": "★ 已在我的收藏中"
+    },
+    "readMore": "了解更多",
+    "readingTime": "阅读时间：{time}",
+    "verifiedSource": "已核实来源与参考资料：",
+    "game": {
+      "wait": "请稍候…",
+      "click": "点击！",
+      "tooEarly": "太早了！再试一次",
+      "falseStart": "抢跑！请等待圆圈变成绿色。"
+    },
+    "video": {
+      "playbackError": "无法播放，正在切换到下一个内容。",
+      "catalogError": "无法加载视频目录。请检查 video1_1.json 等文件。"
+    }
+  }
+}

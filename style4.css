@@ -1,4 +1,4 @@
-/* Définir les polices personnalisées */
+﻿/* DÃ©finir les polices personnalisÃ©es */
 @font-face {
     font-family: 'INGAME';
     src: url('pol/INGAME.ttf');
@@ -78,7 +78,7 @@
 }
 @font-face {
     font-family: 'NewAmsterdam-Regular';
-    src: url('pol/NewAmsterdam-Regular.ttf');
+    src: url('pol/NewAmsterdam-Regula.ttf');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -107,12 +107,12 @@
 
 /* Styles de base pour le corps de la page */
 body {
-       font-family: Arial, sans-serif; /* Police de caractères par défaut */
-    margin: 0; /* Supprime la marge par défaut */
-    padding: 0; /* Supprime le padding par défaut */
+       font-family: Arial, sans-serif; /* Police de caractÃ¨res par dÃ©faut */
+    margin: 0; /* Supprime la marge par dÃ©faut */
+    padding: 0; /* Supprime le padding par dÃ©faut */
     background-color: #f4f4f4; /* Couleur de fond */
     background: url('images/p02.jpg') no-repeat center center; /* Image de fond */
-    background-size: cover; /* L'image couvre entièrement */
+    background-size: cover; /* L'image couvre entiÃ¨rement */
 }
 
 
@@ -133,21 +133,22 @@ main::before {
     width: 100%;
     height: 100%;
     background-color: var(--bgColor);
-    opacity: 0.08; /* voile très fin */
+    opacity: 0.08; /* voile trÃ¨s fin */
     pointer-events: none;
-    z-index: -1; /* derrière ton contenu */
+    z-index: -1; /* derriÃ¨re ton contenu */
 }
 
 /* Style pour le titre d'accueil */
 .verbaccueil {
   font-family: 'NerkoOne-Regula', cursive; /* Police fun et dynamique */
   font-size: 3rem; /* Grande taille pour marquer l'attention */
-  background: linear-gradient(90deg, #7e807f, #182125); /* Dégradé vert -> bleu */
+  border-bottom: 2px solid #1abc9c;
+  background: linear-gradient(90deg, #7e807f, #182125); /* DÃ©gradÃ© vert -> bleu */
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent; /* Texte en dégradé */
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Ombre légère pour relief */
-  letter-spacing: 1px; /* Espace léger entre les lettres */
-  transform: rotate(-1deg); /* Légère inclinaison pour effet fun */
+  -webkit-text-fill-color: transparent; /* Texte en dÃ©gradÃ© */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Ombre lÃ©gÃ¨re pour relief */
+  letter-spacing: 1px; /* Espace lÃ©ger entre les lettres */
+  transform: rotate(-1deg); /* LÃ©gÃ¨re inclinaison pour effet fun */
   text-align: center; /* Centrer horizontalement */
   margin: 0; /* Pas d'espace autour du texte */
   padding: 0; /* Pas d'espace autour du texte */
@@ -156,17 +157,17 @@ main::before {
 
 /* Effet au survol pour dynamiser */
 .verbaccueil:hover {
-  transform: rotate(0deg) scale(1.05); /* léger zoom et redressement */
+  transform: rotate(0deg) scale(1.05); /* lÃ©ger zoom et redressement */
 }
 
 
-/* Centrage général du contenu de la section */
+/* Centrage gÃ©nÃ©ral du contenu de la section */
 #maccueil {
   display: flex;
   flex-direction: column; /* texte au-dessus, liste en dessous */
   justify-content: center; /* centre verticalement */
   align-items: center;     /* centre horizontalement */
-  min-height: 80vh;        /* occupe presque toute la hauteur de l'écran */
+  min-height: 80vh;        /* occupe presque toute la hauteur de l'Ã©cran */
   text-align: center;      /* centre le texte des paragraphes */
   padding: 20px;
 }
@@ -224,7 +225,7 @@ main::before {
   line-height: 1.25;
 }
 
-/* Liste verticale centrée */
+/* Liste verticale centrÃ©e */
 .services-list {
   list-style: none;
   padding: 0;
@@ -245,36 +246,36 @@ main::before {
 
 @media (min-width: 1024px) {
 /* === BARRE DE NAVIGATION === */ /* Titre de section pour la barre de navigation */
-header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
-  position: relative; /* Fixe la barre en haut de la page */
-  top: 0; /* Positionnée tout en haut */
+header.navbar { /* SÃ©lecteur de lâ€™en-tÃªte avec classe navbar */
+   position: sticky; /* Barre fixe en haut pendant le défilement */
+  top: 0; /* PositionnÃ©e tout en haut */
   width: 100%; /* Prend toute la largeur */
     display: flex; /* Utilise un conteneur flex */
   align-items: center; /* Centre verticalement le contenu */
   padding: 6px 12px; /* Espacement interne horizontal et vertical */
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Ajoute une ombre légère en bas */
-  z-index: 1000; /* Met la barre au-dessus des autres éléments */
-  font-family: "Segoe UI", Arial, sans-serif; /* Police du texte utilisée */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Ajoute une ombre lÃ©gÃ¨re en bas */
+  z-index: 1000; /* Met la barre au-dessus des autres Ã©lÃ©ments */
+  font-family: "Segoe UI", Arial, sans-serif; /* Police du texte utilisÃ©e */
 }
 
 .navbar {
   background: linear-gradient(270deg,
-    #fdfcfb,  /* Blanc cassé */
-    #f7f3e9,  /* Crème doux */
-    #f0ebe0,  /* Beige rosé */
-    #dfeffb,  /* Bleu très pâle */
+    #fdfcfb,  /* Blanc cassÃ© */
+    #f7f3e9,  /* CrÃ¨me doux */
+    #f0ebe0,  /* Beige rosÃ© */
+    #dfeffb,  /* Bleu trÃ¨s pÃ¢le */
     #c7e7fb,  /* Bleu clair */
     #b4dcf8,  /* Bleu azur pastel */
-    #cae9ff,  /* Bleu ciel nacré */
-    #fdfcfb   /* Retour blanc crème */
+    #cae9ff,  /* Bleu ciel nacrÃ© */
+    #fdfcfb   /* Retour blanc crÃ¨me */
   );
   background-size: 800% 800%;
   animation: gradientMove 180s ease-in-out infinite;
-  color: #222; /* Texte foncé pour bon contraste */
+  color: #222; /* Texte foncÃ© pour bon contraste */
   transition: all 0.3s ease;
 }
 
-/* Animation fluide du dégradé */
+/* Animation fluide du dÃ©gradÃ© */
 @keyframes gradientMove {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
@@ -286,7 +287,7 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
 .logo { /* Conteneur du logo */
   display: flex; /* Utilise flexbox */
   align-items: center; /* Aligne le contenu verticalement */
-  gap: 8px; /* Espacement entre les éléments internes */
+  gap: 8px; /* Espacement entre les Ã©lÃ©ments internes */
   flex: 1; /* Prend une portion flexible dans le parent */
 }
 .logo-img {
@@ -296,7 +297,7 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
 
 @keyframes logoFade {
   0%, 79%   { opacity: 1; }   /* visible */
-  80%, 100% { opacity: 0; }   /* fondu sur 2s à partir de 8s jusqu'à 10s */
+  80%, 100% { opacity: 0; }   /* fondu sur 2s Ã  partir de 8s jusqu'Ã  10s */
 }
 
 .logo-text { /* Style pour le texte du logo */
@@ -312,7 +313,7 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
   font-size: 4em;
   background: linear-gradient(270deg,
     #4a4a4a,  /* Gris profond */
-    #2c3e50,  /* Gris-bleu foncé */
+    #2c3e50,  /* Gris-bleu foncÃ© */
     #1b66c9,  /* Bleu intense */
     #345678,  /* Bleu acier */
     #4a4a4a   /* Retour gris */
@@ -331,39 +332,39 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
 }
 
 
-/* === BARRE CENTRALE (icônes principales) === */ /* Partie centrale de la navbar */
-.navbar-center { /* Conteneur des icônes principales */
-  display: flex; /* Active le modèle flexbox */
-  justify-content: center; /* Centre horizontalement les icônes */
+/* === BARRE CENTRALE (icÃ´nes principales) === */ /* Partie centrale de la navbar */
+.navbar-center { /* Conteneur des icÃ´nes principales */
+  display: flex; /* Active le modÃ¨le flexbox */
+  justify-content: center; /* Centre horizontalement les icÃ´nes */
   align-items: center; /* Centre verticalement */
-  flex: 2; /* Occupe plus d’espace que le logo */
+  flex: 2; /* Occupe plus dâ€™espace que le logo */
   height: 60px; /* Hauteur fixe */
 }
-.navbar-center ul { /* Liste des icônes principales */
-  display: flex; /* Affiche les icônes en ligne */
-  gap: 36px; /* Espacement entre les icônes */
+.navbar-center ul { /* Liste des icÃ´nes principales */
+  display: flex; /* Affiche les icÃ´nes en ligne */
+  gap: 36px; /* Espacement entre les icÃ´nes */
   list-style: none; /* Supprime les puces */
   margin: 0; /* Supprime les marges */
   padding: 0; /* Supprime les espacements internes */
 }
-.navbar-center li.nav-item { /* Élément individuel de la liste */
+.navbar-center li.nav-item { /* Ã‰lÃ©ment individuel de la liste */
   display: flex; /* Flex pour aligner le contenu */
   align-items: center; /* Centrage vertical */
   justify-content: center; /* Centrage horizontal */
 }
 
-/* === ICÔNES === */ /* Style des boutons/icônes */
+/* === ICÃ”NES === */ /* Style des boutons/icÃ´nes */
 .nav-button { /* Bouton de navigation */
   display: flex; /* Active flexbox */
-  flex-direction: column; /* Empile l’icône et le texte verticalement */
+  flex-direction: column; /* Empile lâ€™icÃ´ne et le texte verticalement */
   align-items: center; /* Centre horizontalement */
   justify-content: center; /* Centre verticalement */
   text-align: center; /* Centre le texte */
-  gap: 4px; /* Espacement entre l’icône et le texte */
+  gap: 4px; /* Espacement entre lâ€™icÃ´ne et le texte */
   padding: 6px; /* Espacement interne */
   border-radius: 8px; /* Coins arrondis */
   transition: background 0.2s ease; /* Animation douce au survol */
-  font-size: 0.9em; /* Taille de police réduite */
+  font-size: 0.9em; /* Taille de police rÃ©duite */
   color: rgb(0,43,85); /* Couleur bleue du texte */
    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; /* Ajout de transform */
   font-weight: 500; /* Poids de texte moyen */
@@ -376,62 +377,62 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
   cursor: pointer; /* Curseur main */
   transform: scale(1.05); /* Augmentation de 5% */
 }
-.nav-icon { /* Icône d’un bouton */
-  width: 26px; /* Largeur de l’icône */
-  height: 26px; /* Hauteur de l’icône */
+.nav-icon { /* IcÃ´ne dâ€™un bouton */
+  width: 26px; /* Largeur de lâ€™icÃ´ne */
+  height: 26px; /* Hauteur de lâ€™icÃ´ne */
   /* Couleur via filtre pour atteindre rgb(0, 43, 85) */
   filter: invert(23%) sepia(53%) saturate(612%) hue-rotate(178deg) brightness(78%) contrast(88%);
   
   transition: transform 0.2s ease, filter 0.3s; /* Animation fluide */
 }
 
-.nav-icon:hover { /* Effet au survol d’une icône */
-  transform: scale(1.15); /* Légère augmentation de taille */
+.nav-icon:hover { /* Effet au survol dâ€™une icÃ´ne */
+  transform: scale(1.15); /* LÃ©gÃ¨re augmentation de taille */
   filter: invert(36%) sepia(99%) saturate(2104%) hue-rotate(191deg) brightness(102%) contrast(98%); /* Ajustement de teinte */
 }
 
-/* === DROPDOWN === */ /* Style du menu déroulant */
-.nav-item.dropdown { /* Élément ayant un sous-menu */
-  position: relative; /* Positionne le sous-menu par rapport à l’élément */
+/* === DROPDOWN === */ /* Style du menu dÃ©roulant */
+.nav-item.dropdown { /* Ã‰lÃ©ment ayant un sous-menu */
+  position: relative; /* Positionne le sous-menu par rapport Ã  lâ€™Ã©lÃ©ment */
   transition: all 0.2s ease; /* Animation douce */
-}.dropdown-content { /* Conteneur du contenu déroulant */
-  position: absolute; /* Positionné par rapport au parent */
+}.dropdown-content { /* Conteneur du contenu dÃ©roulant */
+  position: absolute; /* PositionnÃ© par rapport au parent */
   top: calc(100% ); /* Juste sous le bouton principal */
-  left: 50%; /* Centré horizontalement */
+  left: 50%; /* CentrÃ© horizontalement */
   transform: translateX(-50%); /* Centre exact via transformation */
-  display: none !important; /* Caché par défaut */
-  visibility: hidden; /* Invisibilité */
+  display: none !important; /* CachÃ© par dÃ©faut */
+  visibility: hidden; /* InvisibilitÃ© */
   opacity: 0; /* Transparent */
-  transition: opacity 0.45s ease, visibility 0.45s ease; /* Animation d’apparition */
+  transition: opacity 0.45s ease, visibility 0.45s ease; /* Animation dâ€™apparition */
   background: #ffffff; /* Fond blanc */
-  border: 1px solid #e6e6e6; /* Bordure grise légère */
+  border: 1px solid #e6e6e6; /* Bordure grise lÃ©gÃ¨re */
   box-shadow: 0 8px 20px rgba(15, 30, 50, 0.08); /* Ombre douce */
   padding: 14px 20px; /* Espacement interne */
   z-index: 1100; /* Au-dessus de la navbar */
-  /* ✅ Mise à jour : meilleure disposition en deux colonnes */
-  min-width: auto; /* Largeur minimale supprimée pour adaptation */
-  max-width: 600px; /* Largeur maximale ajustée */
+  /* âœ… Mise Ã  jour : meilleure disposition en deux colonnes */
+  min-width: auto; /* Largeur minimale supprimÃ©e pour adaptation */
+  max-width: 600px; /* Largeur maximale ajustÃ©e */
   width: auto; /* Largeur automatique */
-  grid-template-columns: repeat(2, minmax(150px, 1fr)); /* Deux colonnes équilibrées */
-  flex-wrap: wrap; /* Permet le retour à la ligne (compatibilité) */
-  justify-content: center; /* Centre les éléments internes */
-  gap: 12px 24px; /* Espacement entre éléments */
+  grid-template-columns: repeat(2, minmax(150px, 1fr)); /* Deux colonnes Ã©quilibrÃ©es */
+  flex-wrap: wrap; /* Permet le retour Ã  la ligne (compatibilitÃ©) */
+  justify-content: center; /* Centre les Ã©lÃ©ments internes */
+  gap: 12px 24px; /* Espacement entre Ã©lÃ©ments */
   border-radius: 8px; /* Coins arrondis */
-  pointer-events: none; /* Empêche les interactions tant que caché */
+  pointer-events: none; /* EmpÃªche les interactions tant que cachÃ© */
 }
 
-.dropdown-content li { /* Élément de la liste du menu déroulant */
+.dropdown-content li { /* Ã‰lÃ©ment de la liste du menu dÃ©roulant */
   list-style: none; /* Supprime les puces */
   width: auto; /* Largeur automatique */
   margin: 0; /* Pas de marge */
   padding: 4px 0; /* Espacement vertical */
 }
 
-.dropdown-content li a { /* Lien du menu déroulant */
+.dropdown-content li a { /* Lien du menu dÃ©roulant */
   text-decoration: none; /* Supprime le soulignement */
   color: #1b66c9; /* Couleur bleue */
   font-weight: 500; /* Texte semi-gras */
-  font-size: 0.95rem; /* Taille légèrement inférieure */
+  font-size: 0.95rem; /* Taille lÃ©gÃ¨rement infÃ©rieure */
   padding: 4px 6px; /* Espacement interne */
   display: inline-block; /* Pour appliquer le padding */
 }
@@ -441,26 +442,26 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
 }
 
 .nav-item.dropdown:hover > .dropdown-content { /* Affiche le menu au survol */
-  display: grid !important; /* ✅ Grille visible au survol */
+  display: grid !important; /* âœ… Grille visible au survol */
   visibility: visible; /* Rend visible */
   opacity: 1; /* Rend opaque */
   pointer-events: auto; /* Active les interactions */
-  transition-delay: 0.1s; /* Petit délai avant l’apparition */
+  transition-delay: 0.1s; /* Petit dÃ©lai avant lâ€™apparition */
 }
 
 .nav-item.dropdown:hover > .nav-button { /* Effet sur le bouton parent au survol */
-  background-color: #f1fbff; /* Change légèrement le fond */
+  background-color: #f1fbff; /* Change lÃ©gÃ¨rement le fond */
 }
 
-.dropdown-content li { /* Style répété pour uniformité */
-  min-width: 160px; /* Largeur minimale d’un élément */
+.dropdown-content li { /* Style rÃ©pÃ©tÃ© pour uniformitÃ© */
+  min-width: 160px; /* Largeur minimale dâ€™un Ã©lÃ©ment */
 }
 
 
 
 /* === HAMBURGER === */ /* Bouton menu mobile */
-.hamburger { /* Icône hamburger */
-    display: none; /* Caché par défaut */
+.hamburger { /* IcÃ´ne hamburger */
+    display: none; /* CachÃ© par dÃ©faut */
    }
 
 .Verimobil{
@@ -475,14 +476,14 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
   .intro-desktop { display: none; }
   .intro-mobile { display: block; }
 
-  /* Cacher éléments desktop */
+  /* Cacher Ã©lÃ©ments desktop */
   #dark-mode-toggle,
   .navbar-center,
   #nomobile {
     display: none;
   }
 
-  /* Conteneur général mobile */
+  /* Conteneur gÃ©nÃ©ral mobile */
   .Verimobil {
     display: flex;
     flex-direction: column;
@@ -498,22 +499,22 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
     align-items: center;
     padding: 0 4vw;
     background: linear-gradient(270deg,
-    #fdfcfb,  /* Blanc cassé */
-    #f7f3e9,  /* Crème doux */
-    #f8f6f1,  /* Beige rosé */
-    #edfbfd,  /* Bleu très pâle */
+    #fdfcfb,  /* Blanc cassÃ© */
+    #f7f3e9,  /* CrÃ¨me doux */
+    #f8f6f1,  /* Beige rosÃ© */
+    #edfbfd,  /* Bleu trÃ¨s pÃ¢le */
     #f4f8ee,  /* Bleu clair */
     #f0fcf6,  /* Bleu azur pastel */
-    #eff8ff,  /* Bleu ciel nacré */
-    #fdfcfb   /* Retour blanc crème */
+    #eff8ff,  /* Bleu ciel nacrÃ© */
+    #fdfcfb   /* Retour blanc crÃ¨me */
   );
   background-size: 800% 800%;
   animation: gradientMove 180s ease-in-out infinite;
-  color: #222; /* Texte foncé pour bon contraste */
+  color: #222; /* Texte foncÃ© pour bon contraste */
   transition: all 0.3s ease;
 }
 
-/* Animation fluide du dégradé */
+/* Animation fluide du dÃ©gradÃ© */
 @keyframes gradientMove {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
@@ -533,7 +534,7 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
     font-family: 'PlayfairDisplaySC-Bold', 'Roboto-Black', 'Robot-Rebels', Arial, sans-serif;
    background: linear-gradient(270deg,
     #4a4a4a,  /* Gris profond */
-    #2c3e50,  /* Gris-bleu foncé */
+    #2c3e50,  /* Gris-bleu foncÃ© */
     #227cf1,  /* Bleu intense */
     #345678,  /* Bleu acier */
     #4a4a4a   /* Retour gris */
@@ -556,57 +557,64 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
 .hamburger-wrapper {
   position: relative;
   display: flex;
-  justify-content: flex-end; /* pousse le hamburger à droite */
+  justify-content: flex-end; /* pousse le hamburger Ã  droite */
   align-items: center;
   width: auto; /* laisse la place naturelle */
 }
 
-/* === ICÔNE HAMBURGER === */
+/* === ICÃ”NE HAMBURGER === */
 .hamburger {
-  font-size: 5vw;
+  appearance: none;
+  border: 0;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  font-size: clamp(24px, 5vw, 36px);
+  line-height: 1;
   font-weight: bold;
   cursor: pointer;
-  padding: 2vw 2vw;
-  width: fit-content;
-  background: linear-gradient(270deg,
-      #4a4a4a, 
-      #2c3e50,
-      #cddef3,
-      #345678,
-      #4a4a4a
-    );
-  background-size: 400% 400%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textGradientMove 10s ease-in-out infinite;
+  padding: 8px;
+  color: #183d5a;
+  -webkit-text-fill-color: currentColor;
+  background: transparent;
+  border-radius: 12px;
   z-index: 1000000;
   position: relative;
+  touch-action: manipulation;
 }
+.hamburger:hover { background: rgba(255,255,255,0.65); }
+.hamburger:focus-visible { outline: 3px solid #2478bd; outline-offset: 2px; }
 
-/* Animation icône */
+/* Animation icÃ´ne */
 @keyframes textGradientMove {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-/* === MENU PLEIN ÉCRAN === */
+/* === MENU PLEIN Ã‰CRAN === */
 .hamburger-dropdown {
   display: flex;               /* flex pour colonne */
   flex-direction: column;
   position: fixed;
   top: 0;
-  right: -100%;                /* caché à droite */
-  width: 100vw;
+  right: -100%;                /* cachÃ© Ã  droite */
+  width: 100%;
+  max-width: 100%;
   height: 100vh;
-  background: #ffffff;          /* fond blanc */
-  padding-top: 80px;            /* espace en haut */
-  gap: 25px;
+  height: 100dvh;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  animation: lumaMenuColorCycle 180s ease-in-out infinite;
+  padding-top: 72px;            /* espace pour la commande de fermeture */
   z-index: 999999;              /* au-dessus de tout */
-  overflow-y: auto;             /* scroll si nécessaire */
+  overflow-y: auto;             /* scroll si nÃ©cessaire */
   transition: right 0.4s ease-in-out;
   border-radius: 0;             /* plus de bord arrondi */
-  box-shadow: none;             /* suppression de l’ombre */
+  box-shadow: none;             /* suppression de lâ€™ombre */
 }
 
 /* Quand menu ouvert */
@@ -614,35 +622,145 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
   right: 0;
 }
 
-/* Liens à l'intérieur */
-.hamburger-dropdown a {
+/* Contenu du panneau */
+.hamburger-menu-content {
   display: flex;
-  align-items: center;
-  gap: 3vw;                     /* conserve ton espacement icône-texte */
-  text-decoration: none;
-  padding: 3vw 0;
-  font-size: 4vw;
-  color: #0f3464;
-  font-weight: bold;
-  border-bottom: 1px solid #eee; /* séparation visuelle */
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  padding: 0 20px 24px;
+  box-sizing: border-box;
 }
 
-/* Icône des liens */
+.hamburger-menu-content a,
+.hamburger-category > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  text-decoration: none;
+  padding: 10px 12px;
+  font-size: 17px;
+  color: #0f3464;
+  font-weight: bold;
+}
+
+.hamburger-menu-home {
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.hamburger-category {
+  margin: 4px 0;
+  overflow: hidden;
+  border: 1px solid rgba(47,93,131,0.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.68);
+  box-shadow: 0 2px 8px rgba(27,65,91,0.035);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hamburger-category[open] {
+  border-color: rgba(36,120,189,0.24);
+  background: rgba(255,255,255,0.88);
+  box-shadow: 0 5px 16px rgba(27,65,91,0.07);
+}
+
+.hamburger-category > summary {
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hamburger-category > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hamburger-category > summary::marker { content: ""; }
+
+.hamburger-category > summary::after {
+  content: "âŒ„";
+  margin-left: auto;
+  color: #718096;
+  font-size: 20px;
+  font-weight: 400;
+  transition: transform 0.2s ease;
+}
+
+.hamburger-category[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.hamburger-submenu {
+  display: grid;
+  gap: 2px;
+  padding: 0 0 10px 34px;
+}
+
+.hamburger-submenu a {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #41566c;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.hamburger-category[open] .hamburger-submenu {
+  animation: lumaSubmenuEnter 0.2s ease-out both;
+}
+
+.hamburger-submenu a:hover,
+.hamburger-submenu a:focus-visible {
+  color: #123b5e;
+  background: rgba(217,235,250,0.75);
+  outline: none;
+  transform: translateX(2px);
+}
+
+.hamburger-menu-content a:hover,
+.hamburger-menu-content a:focus-visible,
+.hamburger-category > summary:hover,
+.hamburger-category > summary:focus-visible {
+  background: #f1f7fb;
+  outline: none;
+}
+
+/* IcÃ´ne des liens */
 .nav-icon-hamb {
-  width: 6vw;
-  height: 6vw;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   filter: invert(20%) sepia(50%) saturate(600%) hue-rotate(180deg);
 }
 
-/* Bouton X pour fermer menu (ajout via CSS) */
-.hamburger-dropdown::before {
-  content: "✕";
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 32px;
-  cursor: pointer;
-  z-index: 1000001;
+.hamburger-category.about .nav-icon-hamb { filter: invert(37%) sepia(75%) saturate(1090%) hue-rotate(184deg); }
+.hamburger-category.competitions .nav-icon-hamb { filter: invert(49%) sepia(81%) saturate(1384%) hue-rotate(337deg); }
+.hamburger-category.scholarships .nav-icon-hamb { filter: invert(51%) sepia(62%) saturate(511%) hue-rotate(90deg); }
+.hamburger-category.information .nav-icon-hamb { filter: invert(46%) sepia(51%) saturate(734%) hue-rotate(12deg); }
+.hamburger-category.market .nav-icon-hamb { filter: invert(41%) sepia(53%) saturate(855%) hue-rotate(279deg); }
+.hamburger-category.messaging .nav-icon-hamb { filter: invert(42%) sepia(66%) saturate(750%) hue-rotate(146deg); }
+
+@keyframes lumaMenuColorCycle {
+  0%, 100% { background-color: #ffffff; }
+  33% { background-color: #edf6ff; }
+  66% { background-color: #eff8f1; }
+}
+
+@keyframes lumaSubmenuEnter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger-dropdown { animation: none; background-color: #ffffff; }
+  .hamburger-category,
+  .hamburger-category > summary::after,
+  .hamburger-submenu a { transition: none; }
+  .hamburger-category[open] .hamburger-submenu { animation: none; }
 }
 
 
@@ -650,8 +768,8 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
   
   /* MENU MOBILE */
   .navbar-mobile ul {
-    display: flex;                 /* ⚠ important : le <ul> devient flex row */
-    flex-direction: row;           /* boutons alignés horizontalement */
+    display: flex;                 /* âš  important : le <ul> devient flex row */
+    flex-direction: row;           /* boutons alignÃ©s horizontalement */
     justify-content: space-around; /* espacement uniforme */
     align-items: flex-start;
     padding: 10px 0;
@@ -662,21 +780,21 @@ header.navbar { /* Sélecteur de l’en-tête avec classe navbar */
   /* Chaque bouton vertical */
   .navbar-mobile li.nav-item {
     display: flex;
-    flex-direction: column;       /* icône au-dessus du texte */
+    flex-direction: column;       /* icÃ´ne au-dessus du texte */
     align-items: center;
     text-align: center;
   }
 
   .navbar-mobile .nav-button {
     display: flex;
-    flex-direction: column;       /* icône au-dessus du texte */
+    flex-direction: column;       /* icÃ´ne au-dessus du texte */
     align-items: center;
     text-decoration: none;
     color: #0f3464;
     font-size: 2.8vw;
 
     font-weight: bold;
-    gap: 4px;                     /* espace icône → texte */
+    gap: 4px;                     /* espace icÃ´ne â†’ texte */
   }
 
 
@@ -698,8 +816,8 @@ height: 5vw;
       }
   
   .nav-icon-mobile:hover{
-    /* Effet au survol d’une icône */
-  transform: scale(1.15); /* Légère augmentation de taille */
+    /* Effet au survol dâ€™une icÃ´ne */
+  transform: scale(1.15); /* LÃ©gÃ¨re augmentation de taille */
   filter: invert(36%) sepia(99%) saturate(2104%) hue-rotate(191deg) brightness(102%) contrast(98%); /* Ajustement de teinte */
   }
 
@@ -712,20 +830,20 @@ height: 5vw;
 
 
 
-/* Conteneur du sélecteur de langue */
+/* Conteneur du sÃ©lecteur de langue */
 #languageSelector {
-       display: flex; /* Utilise Flexbox pour aligner les éléments horizontalement */
-    align-items: center; /* Centre verticalement les éléments (select et images) */
-    gap: 10px; /* Ajoute un espace de 10px entre chaque élément */
+       display: flex; /* Utilise Flexbox pour aligner les Ã©lÃ©ments horizontalement */
+    align-items: center; /* Centre verticalement les Ã©lÃ©ments (select et images) */
+    gap: 10px; /* Ajoute un espace de 10px entre chaque Ã©lÃ©ment */
 }
 /* ==== SECTION CONNEXION GOOGLE ==== */
 #liaisons {
     text-align: left;
-    margin: 8px 0 12px 60px; /* léger décalage à gauche sous les langues */
+    margin: 8px 0 12px 60px; /* lÃ©ger dÃ©calage Ã  gauche sous les langues */
     font-family: 'Roboto-Regular', sans-serif;
 }
 
-/* Boutons de connexion / déconnexion */
+/* Boutons de connexion / dÃ©connexion */
 #liaisons button {
     font-family: 'Roboto-Bold', sans-serif;
     background-color: #0078d7;
@@ -748,15 +866,15 @@ height: 5vw;
 
 
 
-/* Style du menu déroulant de sélection de langue */
+/* Style du menu dÃ©roulant de sÃ©lection de langue */
 #languageSwitcher {
-    padding: 5px; /* Ajoute un espace intérieur de 5px pour un meilleur rendu */
+    padding: 5px; /* Ajoute un espace intÃ©rieur de 5px pour un meilleur rendu */
 }
 
 /* Style des drapeaux */
 #languageSelector img {
-    width: 24px; /* Définit la largeur des images des drapeaux à 24px */
-    height: 16px; /* Définit la hauteur des images des drapeaux à 16px */
+    width: 24px; /* DÃ©finit la largeur des images des drapeaux Ã  24px */
+    height: 16px; /* DÃ©finit la hauteur des images des drapeaux Ã  16px */
     cursor: pointer; /* Change le curseur en main pour indiquer que c'est cliquable */
 }
 
@@ -851,11 +969,11 @@ height: 5vw;
 
 /* Mode sombre */
 .dark-mode {
-    background-color: #121212; /* Définit la couleur de fond générale pour le mode sombre en gris très foncé */
-    color: #ffffff; /* Définit la couleur du texte principal en blanc pour un meilleur contraste */
+    background-color: #121212; /* DÃ©finit la couleur de fond gÃ©nÃ©rale pour le mode sombre en gris trÃ¨s foncÃ© */
+    color: #ffffff; /* DÃ©finit la couleur du texte principal en blanc pour un meilleur contraste */
     background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('logo/g2.png') no-repeat center center; 
-    /* Ajoute un dégradé sombre semi-transparent superposé sur une image d'arrière-plan pour améliorer la lisibilité */
-    background-size: cover; /* Assure que l'image d'arrière-plan couvre toute la zone */
+    /* Ajoute un dÃ©gradÃ© sombre semi-transparent superposÃ© sur une image d'arriÃ¨re-plan pour amÃ©liorer la lisibilitÃ© */
+    background-size: cover; /* Assure que l'image d'arriÃ¨re-plan couvre toute la zone */
 }
 
 /* Styles pour les titres et liens en mode sombre */
@@ -867,27 +985,27 @@ height: 5vw;
 .dark-mode h6,
 .dark-mode p,
 .dark-mode a {
-    color: #ffffff !important; /* Définit la couleur de tous les titres, paragraphes et liens en blanc pour les rendre lisibles sur le fond sombre */
+    color: #ffffff !important; /* DÃ©finit la couleur de tous les titres, paragraphes et liens en blanc pour les rendre lisibles sur le fond sombre */
 }
 
 /* Styles pour les cartes en mode sombre */
 .dark-mode .card {
-    background-color: #333; /* Fond des cartes en gris foncé */
+    background-color: #333; /* Fond des cartes en gris foncÃ© */
     color: #ffffff; /* Texte des cartes en blanc */
-    border: 1px solid #444; /* Bordure pour démarquer les cartes */
+    border: 1px solid #444; /* Bordure pour dÃ©marquer les cartes */
 }
 /* Styles pour les cartes en mode sombre */
 .dark-mode .product-card {
-    background-color: #333; /* Fond des cartes en gris foncé */
+    background-color: #333; /* Fond des cartes en gris foncÃ© */
     color: #ffffff; /* Texte des cartes en blanc */
-    border: 1px solid #444; /* Bordure pour démarquer les cartes */
+    border: 1px solid #444; /* Bordure pour dÃ©marquer les cartes */
 }
 /* Boutons des cartes en mode sombre */
 .dark-mode .btn6 {
     background-color: #555; /* Fond du bouton */
     color: #ffffff; /* Couleur du texte du bouton */
-    border: none; /* Retire les bordures par défaut */
-    padding: 10px 20px; /* Ajuste l'espacement intérieur */
+    border: none; /* Retire les bordures par dÃ©faut */
+    padding: 10px 20px; /* Ajuste l'espacement intÃ©rieur */
     border-radius: 5px; /* Ajoute des coins arrondis */
 }
 
@@ -897,13 +1015,13 @@ height: 5vw;
 }
 /* Style pour le bouton */
 #dark-mode-toggle {
-    position: fixed; /* Positionne le bouton de manière fixe pour qu'il reste visible lors du défilement */
+    position: fixed; /* Positionne le bouton de maniÃ¨re fixe pour qu'il reste visible lors du dÃ©filement */
     top: 10px; /* Distance de 10 pixels depuis le haut de la page */
     right: 10px; /* Distance de 10 pixels depuis la droite de la page */
-    padding: 10px; /* Ajoute un espace intérieur de 10 pixels autour du texte du bouton */
-    background-color: #333; /* Définit la couleur de fond du bouton en gris foncé */
-    color: #ffffff; /* Définit la couleur du texte du bouton en blanc */
-    border: none; /* Supprime la bordure par défaut du bouton */
+    padding: 10px; /* Ajoute un espace intÃ©rieur de 10 pixels autour du texte du bouton */
+    background-color: #333; /* DÃ©finit la couleur de fond du bouton en gris foncÃ© */
+    color: #ffffff; /* DÃ©finit la couleur du texte du bouton en blanc */
+    border: none; /* Supprime la bordure par dÃ©faut du bouton */
     border-radius: 5px; /* Arrondit les coins du bouton pour un style plus doux */
     cursor: pointer; /* Change le curseur en pointeur pour indiquer que le bouton est cliquable */
 }
@@ -911,30 +1029,30 @@ height: 5vw;
 /* Style du bouton en mode sombre */
 .dark-mode #dark-mode-toggle {
     background-color: #ffffff; /* Change le fond du bouton en blanc en mode sombre */
-    color: #333; /* Change la couleur du texte du bouton en gris foncé pour contraste avec le fond blanc */
+    color: #333; /* Change la couleur du texte du bouton en gris foncÃ© pour contraste avec le fond blanc */
 }
 
 /* Styles pour le fond flou */
 .blur-background {
-    background: rgba(255, 255, 255, 0.8); /* Crée un fond blanc semi-transparent pour un effet de flou */
-    backdrop-filter: blur(10px); /* Applique un effet de flou de 10 pixels à l'arrière-plan */
+    background: rgba(255, 255, 255, 0.8); /* CrÃ©e un fond blanc semi-transparent pour un effet de flou */
+    backdrop-filter: blur(10px); /* Applique un effet de flou de 10 pixels Ã  l'arriÃ¨re-plan */
     padding: 20px; /* Ajoute un espacement interne de 20 pixels autour du contenu */
 }
 
 /* Styles pour les suggestions en mode sombre */
 .dark-mode #suggestions {
-    background-color: #333; /* Définit la couleur de fond de la boîte de suggestions en gris foncé */
-    color: #ffffff; /* Définit la couleur du texte de la suggestion en blanc */
-    border: 1px solid #444; /* Ajoute une bordure gris foncé pour séparer la boîte de suggestions du reste du contenu */
+    background-color: #333; /* DÃ©finit la couleur de fond de la boÃ®te de suggestions en gris foncÃ© */
+    color: #ffffff; /* DÃ©finit la couleur du texte de la suggestion en blanc */
+    border: 1px solid #444; /* Ajoute une bordure gris foncÃ© pour sÃ©parer la boÃ®te de suggestions du reste du contenu */
 }
 
 .dark-mode .suggestion-item {
-    color: #e0e0e0; /* Définit la couleur des éléments de suggestion en gris clair pour les rendre plus visibles */
-    font-weight: bold; /* Rend le texte en gras pour une meilleure visibilité */
+    color: #e0e0e0; /* DÃ©finit la couleur des Ã©lÃ©ments de suggestion en gris clair pour les rendre plus visibles */
+    font-weight: bold; /* Rend le texte en gras pour une meilleure visibilitÃ© */
 }
 
 .dark-mode .suggestion-item:hover {
-    background-color: #555; /* Change le fond des éléments de suggestion en gris moyen au survol */
+    background-color: #555; /* Change le fond des Ã©lÃ©ments de suggestion en gris moyen au survol */
     color: #ffcc00; /* Change la couleur du texte en jaune vif au survol pour le rendre bien visible */
 }
 
@@ -945,27 +1063,27 @@ height: 5vw;
     padding: 20px; /* Ajout de l'espacement autour du contenu */
 }
 
-/* Styles généraux pour la fenêtre */
+/* Styles gÃ©nÃ©raux pour la fenÃªtre */
 #consent-popup {
-    display: flex; /* Utilise flexbox pour aligner les éléments à l'intérieur. */
-    position: fixed; /* Place la fenêtre en position fixe pour qu'elle reste visible même en faisant défiler la page. */
-    top: 0; /* Positionne la fenêtre en haut de l'écran. */
-    left: 0; /* Positionne la fenêtre à gauche de l'écran. */
-    width: 100%; /* Prend toute la largeur de l'écran. */
-    height: 100%; /* Prend toute la hauteur de l'écran. */
-    background-color: rgba(0, 0, 0, 0.5); /* Ajoute un fond semi-transparent noir pour faire ressortir la fenêtre. */
-    justify-content: center; /* Centre la fenêtre horizontalement. */
-    align-items: center; /* Centre la fenêtre verticalement. */
+    display: flex; /* Utilise flexbox pour aligner les Ã©lÃ©ments Ã  l'intÃ©rieur. */
+    position: fixed; /* Place la fenÃªtre en position fixe pour qu'elle reste visible mÃªme en faisant dÃ©filer la page. */
+    top: 0; /* Positionne la fenÃªtre en haut de l'Ã©cran. */
+    left: 0; /* Positionne la fenÃªtre Ã  gauche de l'Ã©cran. */
+    width: 100%; /* Prend toute la largeur de l'Ã©cran. */
+    height: 100%; /* Prend toute la hauteur de l'Ã©cran. */
+    background-color: rgba(0, 0, 0, 0.5); /* Ajoute un fond semi-transparent noir pour faire ressortir la fenÃªtre. */
+    justify-content: center; /* Centre la fenÃªtre horizontalement. */
+    align-items: center; /* Centre la fenÃªtre verticalement. */
 }
 
 .consent-content {
-    color: #333; /* Utilise une couleur sombre pour le texte, comme un gris foncé */
-    background-color: white; /* Le fond de la fenêtre est blanc. */
+    color: #333; /* Utilise une couleur sombre pour le texte, comme un gris foncÃ© */
+    background-color: white; /* Le fond de la fenÃªtre est blanc. */
     padding: 20px; /* Ajoute un espacement interne de 20px. */
-    text-align: center; /* Centre le texte à l'intérieur. */
-    border-radius: 8px; /* Arrondit les coins de la fenêtre. */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Ajoute une ombre autour de la fenêtre pour un effet de profondeur. */
-    max-width: 400px; /* Limite la largeur de la fenêtre à 400px pour qu'elle ne devienne pas trop large. */
+    text-align: center; /* Centre le texte Ã  l'intÃ©rieur. */
+    border-radius: 8px; /* Arrondit les coins de la fenÃªtre. */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Ajoute une ombre autour de la fenÃªtre pour un effet de profondeur. */
+    max-width: 400px; /* Limite la largeur de la fenÃªtre Ã  400px pour qu'elle ne devienne pas trop large. */
 }
 
 .button-container {
@@ -981,51 +1099,51 @@ height: 5vw;
 }
 
 #share-button {
-    background-color: #007bff; /* Définit une couleur de fond bleue pour le bouton. */
-    color: white; /* Change la couleur du texte à blanc pour un bon contraste. */
+    background-color: #007bff; /* DÃ©finit une couleur de fond bleue pour le bouton. */
+    color: white; /* Change la couleur du texte Ã  blanc pour un bon contraste. */
     border: none; /* Retire les bordures du bouton. */
-    border-radius: 5px; /* Arrondit légèrement les coins du bouton avec un rayon de 5px. */
-    padding: 10px 20px; /* Ajoute du padding de 10px en haut et en bas, et 20px à gauche et à droite pour un bouton plus large. */
-    font-size: 16px; /* Définit la taille de la police à 16px. */
+    border-radius: 5px; /* Arrondit lÃ©gÃ¨rement les coins du bouton avec un rayon de 5px. */
+    padding: 10px 20px; /* Ajoute du padding de 10px en haut et en bas, et 20px Ã  gauche et Ã  droite pour un bouton plus large. */
+    font-size: 16px; /* DÃ©finit la taille de la police Ã  16px. */
     cursor: pointer; /* Change le curseur en forme de main lorsque l'on survole le bouton. */
     transition: background-color 0.3s; /* Ajoute une transition fluide de 0.3 seconde pour la couleur de fond. */
 }
 
 #share-button:hover {
-    background-color: #0056b3; /* Change la couleur de fond en bleu plus foncé lors du survol. */
+    background-color: #0056b3; /* Change la couleur de fond en bleu plus foncÃ© lors du survol. */
 }
 
 .whatsapp-button {
-    display: inline-flex; /* Utilise un conteneur flex en ligne pour aligner les éléments (icône). */
-    align-items: center; /* Centre l'icône verticalement à l'intérieur du bouton. */
+    display: inline-flex; /* Utilise un conteneur flex en ligne pour aligner les Ã©lÃ©ments (icÃ´ne). */
+    align-items: center; /* Centre l'icÃ´ne verticalement Ã  l'intÃ©rieur du bouton. */
     background-color: #25d366; /* Applique la couleur verte typique de WhatsApp en fond. */
     border-radius: 50%; /* Rend le bouton circulaire avec un rayon de bordure de 50%. */
-    padding: 10px; /* Ajoute du padding de 10px autour de l'icône. */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ajoute une ombre portée légère autour du bouton pour un effet de profondeur. */
+    padding: 10px; /* Ajoute du padding de 10px autour de l'icÃ´ne. */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ajoute une ombre portÃ©e lÃ©gÃ¨re autour du bouton pour un effet de profondeur. */
     transition: background-color 0.3s ease, transform 0.3s ease; /* Transition fluide pour la couleur de fond et l'agrandissement du bouton lors de l'interaction. */
-    text-decoration: none; /* Retire toute décoration de texte (comme les soulignements) du lien. */
+    text-decoration: none; /* Retire toute dÃ©coration de texte (comme les soulignements) du lien. */
 }
 
 .whatsapp-button:hover {
-    background-color: #128c7e; /* Change la couleur du bouton en vert plus foncé lors du survol. */
-    transform: scale(1.1); /* Agrandit légèrement le bouton de 10% lors du survol. */
+    background-color: #128c7e; /* Change la couleur du bouton en vert plus foncÃ© lors du survol. */
+    transform: scale(1.1); /* Agrandit lÃ©gÃ¨rement le bouton de 10% lors du survol. */
 }
 
 .whatsapp-button img {
-    width: 40px; /* Définit la largeur de l'icône à 40px pour qu'elle soit bien visible. */
-    height: 40px; /* Définit la hauteur de l'icône à 40px pour garder une forme carrée. */
-    object-fit: cover; /* Assure que l'image couvre entièrement l'espace disponible sans déformation. */
+    width: 40px; /* DÃ©finit la largeur de l'icÃ´ne Ã  40px pour qu'elle soit bien visible. */
+    height: 40px; /* DÃ©finit la hauteur de l'icÃ´ne Ã  40px pour garder une forme carrÃ©e. */
+    object-fit: cover; /* Assure que l'image couvre entiÃ¨rement l'espace disponible sans dÃ©formation. */
 }
 
 @media all and (max-width: 1024px) {
-    /* Applique ces styles uniquement pour les écrans de moins de 1024px (tablettes et petits écrans). */
+    /* Applique ces styles uniquement pour les Ã©crans de moins de 1024px (tablettes et petits Ã©crans). */
     .whatsapp-button {
-        padding: 8px; /* Réduit le padding à 8px pour économiser de l'espace sur les petits écrans. */
+        padding: 8px; /* RÃ©duit le padding Ã  8px pour Ã©conomiser de l'espace sur les petits Ã©crans. */
     }
 
     .whatsapp-button img {
-        width: 35px; /* Réduit la taille de l'icône à 35px pour une meilleure adaptation sur les petits écrans. */
-        height: 35px; /* Réduit la hauteur de l'icône à 35px pour la même raison. */
+        width: 35px; /* RÃ©duit la taille de l'icÃ´ne Ã  35px pour une meilleure adaptation sur les petits Ã©crans. */
+        height: 35px; /* RÃ©duit la hauteur de l'icÃ´ne Ã  35px pour la mÃªme raison. */
     }
 }
 
@@ -1034,46 +1152,46 @@ height: 5vw;
 /* Style pour les boutons */
 .btn {
     padding: 10px 20px; /* Ajoute un espacement interne (10px vertical, 20px horizontal). */
-    font-size: 16px; /* Définit la taille de la police à 16px. */
+    font-size: 16px; /* DÃ©finit la taille de la police Ã  16px. */
     cursor: pointer; /* Change le curseur en une main survolant le bouton. */
-    border: none; /* Enlève la bordure par défaut. */
-    border-radius: 4px; /* Arrondit légèrement les coins du bouton. */
-    font-family: Arial, sans-serif; /* Définit la police pour les boutons. */
+    border: none; /* EnlÃ¨ve la bordure par dÃ©faut. */
+    border-radius: 4px; /* Arrondit lÃ©gÃ¨rement les coins du bouton. */
+    font-family: Arial, sans-serif; /* DÃ©finit la police pour les boutons. */
     transition: background-color 0.2s; /* Ajoute une transition fluide de 0,2s sur la couleur de fond. */
 }
 
 
 
-/* Style des boutons fléchés */
+/* Style des boutons flÃ©chÃ©s */
 .scroll-button {
-    position: fixed; /* Positionne le bouton de manière fixe par rapport à la fenêtre d'affichage, donc il reste en place lorsqu'on fait défiler la page. */
-    right: 20px; /* Distance du côté droit de la fenêtre d'affichage, positionne le bouton à 20 pixels du bord droit. */
-    background-color: rgb(153,217,234); /* Couleur de fond du bouton (bleu). Tu peux changer cette couleur selon tes préférences. */
-    color: white; /* Couleur du texte à l'intérieur du bouton (blanc). */
-    border: none; /* Supprime les bordures par défaut du bouton pour un aspect plus propre. */
-    padding: 10px; /* Espace autour du texte à l'intérieur du bouton, augmentant la taille du bouton. */
+    position: fixed; /* Positionne le bouton de maniÃ¨re fixe par rapport Ã  la fenÃªtre d'affichage, donc il reste en place lorsqu'on fait dÃ©filer la page. */
+    right: 20px; /* Distance du cÃ´tÃ© droit de la fenÃªtre d'affichage, positionne le bouton Ã  20 pixels du bord droit. */
+    background-color: rgb(153,217,234); /* Couleur de fond du bouton (bleu). Tu peux changer cette couleur selon tes prÃ©fÃ©rences. */
+    color: white; /* Couleur du texte Ã  l'intÃ©rieur du bouton (blanc). */
+    border: none; /* Supprime les bordures par dÃ©faut du bouton pour un aspect plus propre. */
+    padding: 10px; /* Espace autour du texte Ã  l'intÃ©rieur du bouton, augmentant la taille du bouton. */
     border-radius: 20%; /* Rend les coins du bouton arrondis et le transforme en cercle. */
     cursor: pointer; /* Change le curseur en une main lorsqu'il survole le bouton, indiquant qu'il est cliquable. */
-    font-size: 24px; /* Taille du texte à l'intérieur du bouton. Ajuste cette taille pour améliorer la lisibilité. */
-    z-index: 1000; /* Définit la priorité d'affichage du bouton pour qu'il soit au-dessus des autres éléments de la page. */
-    display: none; /* Caché par défaut. Les boutons seront affichés dynamiquement en fonction du défilement de la page. */
+    font-size: 24px; /* Taille du texte Ã  l'intÃ©rieur du bouton. Ajuste cette taille pour amÃ©liorer la lisibilitÃ©. */
+    z-index: 1000; /* DÃ©finit la prioritÃ© d'affichage du bouton pour qu'il soit au-dessus des autres Ã©lÃ©ments de la page. */
+    display: none; /* CachÃ© par dÃ©faut. Les boutons seront affichÃ©s dynamiquement en fonction du dÃ©filement de la page. */
 }
 
-/* Positionne le bouton pour défiler vers le haut */
+/* Positionne le bouton pour dÃ©filer vers le haut */
 #scrollUp {
-    bottom: 80%; /* Positionne le bouton à 20% de la hauteur de la fenêtre d'affichage, ce qui le place au centre verticalement. */
-    transform: translateY(20%); /* Décale le bouton vers le bas de 50% de sa propre hauteur pour qu'il soit parfaitement centré verticalement. */
+    bottom: 80%; /* Positionne le bouton Ã  20% de la hauteur de la fenÃªtre d'affichage, ce qui le place au centre verticalement. */
+    transform: translateY(20%); /* DÃ©cale le bouton vers le bas de 50% de sa propre hauteur pour qu'il soit parfaitement centrÃ© verticalement. */
 }
 
-/* Positionne le bouton pour défiler vers le bas */
+/* Positionne le bouton pour dÃ©filer vers le bas */
 #scrollDown {
-    bottom: 20%; /* Positionne le bouton à 20% de la hauteur de la fenêtre d'affichage, ce qui le place au centre verticalement. */
-    transform: translateY(-20%); /* Décale le bouton vers le haut de 20% de sa propre hauteur pour qu'il soit parfaitement centré verticalement. */
+    bottom: 20%; /* Positionne le bouton Ã  20% de la hauteur de la fenÃªtre d'affichage, ce qui le place au centre verticalement. */
+    transform: translateY(-20%); /* DÃ©cale le bouton vers le haut de 20% de sa propre hauteur pour qu'il soit parfaitement centrÃ© verticalement. */
 }
 
 /* Animation de survol */
 .scroll-button:hover {
-    background-color: rgb(16,64,75) /* Couleur de fond du bouton lorsqu'il est survolé (bleu plus foncé) pour donner un effet de survol. */
+    background-color: rgb(16,64,75) /* Couleur de fond du bouton lorsqu'il est survolÃ© (bleu plus foncÃ©) pour donner un effet de survol. */
 }
 
 
@@ -1081,13 +1199,13 @@ height: 5vw;
 
 /* Grille pour organiser les cartes */
 .grid {
-    display: grid; /* Définit la grille */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Grille réactive avec des colonnes minimales de 250px */
-    gap: 1rem; /* Espace entre les éléments */
+    display: grid; /* DÃ©finit la grille */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Grille rÃ©active avec des colonnes minimales de 250px */
+    gap: 1rem; /* Espace entre les Ã©lÃ©ments */
 }
 /* Style des cartes */
 .card:hover {
-    transform: scale(1.05); /* Agrandit légèrement la carte au survol */
+    transform: scale(1.05); /* Agrandit lÃ©gÃ¨rement la carte au survol */
     transition: transform 0.3s ease;
 }
 .card {
@@ -1095,14 +1213,14 @@ height: 5vw;
     border-radius: 8px; /* Arrondit les coins des cartes */
     padding: 1.5rem; /* Ajoute un padding interne */
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ajoute une ombre subtile */
-    text-align: left; /* Aligne le texte à gauche */
+    text-align: left; /* Aligne le texte Ã  gauche */
 }
 
-/* Styles généraux pour les images */
+/* Styles gÃ©nÃ©raux pour les images */
 .image-propos {
     width: 100%; /* Prend toute la largeur disponible */
-    height: 200px; /* Fixe la hauteur à 200px */
-    object-fit: cover; /* Adapte l'image pour couvrir tout le conteneur sans déformer */
+    height: 200px; /* Fixe la hauteur Ã  200px */
+    object-fit: cover; /* Adapte l'image pour couvrir tout le conteneur sans dÃ©former */
     border-radius: 8px; /* Arrondit les coins */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ajoute une ombre subtile */
 }
@@ -1110,9 +1228,9 @@ height: 5vw;
 /* Styles pour le conteneur */
 .grid1, .grid2 {
     display: flex;
-    align-items: center; /* Aligne les éléments au centre */
-    justify-content: space-between; /* Espace égal entre les éléments */
-    gap: 20px; /* Espace entre les éléments */
+    align-items: center; /* Aligne les Ã©lÃ©ments au centre */
+    justify-content: space-between; /* Espace Ã©gal entre les Ã©lÃ©ments */
+    gap: 20px; /* Espace entre les Ã©lÃ©ments */
 }
 
 .c1, .c2 {
@@ -1121,7 +1239,7 @@ height: 5vw;
 }
 
 .c11, .c21 {
-    flex: 1; /* Les images prennent également autant de place que possible */
+    flex: 1; /* Les images prennent Ã©galement autant de place que possible */
     max-width: 400px; /* Limite la largeur des images */
 }
 
@@ -1131,30 +1249,30 @@ height: 5vw;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch; /* pour les appareils mobiles */
-    scroll-snap-type: x mandatory; /* pour un défilement fluide */
+    scroll-snap-type: x mandatory; /* pour un dÃ©filement fluide */
 }
 
 .pjotodev {
     margin: 2px;
     border-radius: 5px;
-    scroll-snap-align: center; /* pour centrer les éléments */
-    flex: 0 0 auto; /* pour éviter que les éléments ne soient compressés */
+    scroll-snap-align: center; /* pour centrer les Ã©lÃ©ments */
+    flex: 0 0 auto; /* pour Ã©viter que les Ã©lÃ©ments ne soient compressÃ©s */
 }
 .loi {
-    font-family: 'Roboto-Regular',Arial, sans-serif; /* Police de caractères par défaut */
+    font-family: 'Roboto-Regular',Arial, sans-serif; /* Police de caractÃ¨res par dÃ©faut */
     font-size: 20px;
     color: red;
 }
 /* Pied de page */
 footer {
     background: url('images/p2.jpg') no-repeat center center; /* Image de fond */
-    background-size: cover; /* L'image couvre entièrement */
+    background-size: cover; /* L'image couvre entiÃ¨rement */
     color: white; /* Couleur du texte */
     padding: 10px 0; /* Espacement vertical */
     text-align: center; /* Centre le texte */
 }
 
-/* Animation (à personnaliser en fonction de votre contenu) */
+/* Animation (Ã  personnaliser en fonction de votre contenu) */
 @keyframes slideIn {
     from {
         transform: translateX(-100%);
@@ -1169,25 +1287,25 @@ footer {
 }
 /* Styles pour les sections */
 .section {
-    position: relative; /* Permet de positionner l'image de fond via pseudo-élément */
-    margin: 0 auto 2rem; /* Centre la section horizontalement et ajoute une marge inférieure de 2rem */
+    position: relative; /* Permet de positionner l'image de fond via pseudo-Ã©lÃ©ment */
+    margin: 0 auto 2rem; /* Centre la section horizontalement et ajoute une marge infÃ©rieure de 2rem */
     background-color: rgba(211, 211, 211, 0.); /* Gris clair avec 50% de transparence */
     padding: 1rem; /* Ajoute un padding interne de 1rem */
     font-family: 'Roboto-Regular',Arial, sans-serif; /* Police neutre */
-    color: #333; /* Couleur de texte gris foncé */
+    color: #333; /* Couleur de texte gris foncÃ© */
     /*box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Ajoute une petite ombre autour de la section */
-    max-width: 1200px; /* Définit une largeur maximale pour la section (ajuste la valeur selon tes besoins) */
+    max-width: 1200px; /* DÃ©finit une largeur maximale pour la section (ajuste la valeur selon tes besoins) */
 }
 
 /* Styles pour les titres */
 h1 {
-    margin: 0; /* Supprime la marge par défaut autour des titres */
-    padding-bottom: 0.5rem; /* Ajoute un padding inférieur de 0.5rem sous les titres */
+    margin: 0; /* Supprime la marge par dÃ©faut autour des titres */
+    padding-bottom: 0.5rem; /* Ajoute un padding infÃ©rieur de 0.5rem sous les titres */
 }
  h2 {
-    margin: 0; /* Supprime la marge par défaut autour des titres */
-    padding-bottom: 0.5rem; /* Ajoute un padding inférieur de 0.5rem sous les titres */
-    border-bottom: 2px solid #1abc9c; /* Ajoute une bordure inférieure de 2px sous les titres avec une couleur vert clair */
+    margin: 0; /* Supprime la marge par dÃ©faut autour des titres */
+    padding-bottom: 0.5rem; /* Ajoute un padding infÃ©rieur de 0.5rem sous les titres */
+    border-bottom: 2px solid #1abc9c; /* Ajoute une bordure infÃ©rieure de 2px sous les titres avec une couleur vert clair */
 }
 
 .section h1,
@@ -1196,24 +1314,24 @@ h1 {
 .section h4,
 .section h5,
 .section h6 {
-    color: #333; /* Couleur des titres gris foncé */
-    margin-bottom: 1rem; /* Ajoute une marge inférieure pour les titres */
+    color: #333; /* Couleur des titres gris foncÃ© */
+    margin-bottom: 1rem; /* Ajoute une marge infÃ©rieure pour les titres */
 }
 
 .section p {
-    line-height: 1.6; /* Définit l'espacement entre les lignes de texte */
-    margin-bottom: 1rem; /* Ajoute une marge inférieure pour les paragraphes */
+    line-height: 1.6; /* DÃ©finit l'espacement entre les lignes de texte */
+    margin-bottom: 1rem; /* Ajoute une marge infÃ©rieure pour les paragraphes */
 }
 
 .section::before {
-    content: ''; /* Crée un pseudo-élément vide pour l'image de fond */
-    position: absolute; /* Positionne le pseudo-élément en fonction de son parent */
-    top: 0; /* Positionne le pseudo-élément en haut de la section */
-    left: 0; /* Positionne le pseudo-élément à gauche de la section */
-    width: 100%; /* Le pseudo-élément couvre toute la largeur de la section */
-    height: 100%; /* Le pseudo-élément couvre toute la hauteur de la section */
-    opacity: 0.8; /* Rend l'image de fond semi-transparente avec une opacité de 50% */
-    z-index: -1; /* Positionne le pseudo-élément derrière le contenu de la section */
+    content: ''; /* CrÃ©e un pseudo-Ã©lÃ©ment vide pour l'image de fond */
+    position: absolute; /* Positionne le pseudo-Ã©lÃ©ment en fonction de son parent */
+    top: 0; /* Positionne le pseudo-Ã©lÃ©ment en haut de la section */
+    left: 0; /* Positionne le pseudo-Ã©lÃ©ment Ã  gauche de la section */
+    width: 100%; /* Le pseudo-Ã©lÃ©ment couvre toute la largeur de la section */
+    height: 100%; /* Le pseudo-Ã©lÃ©ment couvre toute la hauteur de la section */
+    opacity: 0.8; /* Rend l'image de fond semi-transparente avec une opacitÃ© de 50% */
+    z-index: -1; /* Positionne le pseudo-Ã©lÃ©ment derriÃ¨re le contenu de la section */
     pointer-events: none; /* Assure que l'image de fond ne bloque pas les interactions avec le contenu */
 }
 
@@ -1336,10 +1454,10 @@ border-radius: 10px;
 
 
 .imgcard{
-    width: 100%; /* Définit la largeur de l'image pour qu'elle occupe toute la largeur de la carte */
+    width: 100%; /* DÃ©finit la largeur de l'image pour qu'elle occupe toute la largeur de la carte */
     height: auto; /* Ajuste automatiquement la hauteur de l'image en fonction de sa largeur pour maintenir les proportions */
-    border-bottom: 1px solid #ddd; /* Ajoute une bordure en bas de l'image pour la séparer visuellement du reste du contenu */
-    margin-bottom: 15px; /* Ajoute un espace en dessous de l'image pour séparer l'image du texte en dessous */
+    border-bottom: 1px solid #ddd; /* Ajoute une bordure en bas de l'image pour la sÃ©parer visuellement du reste du contenu */
+    margin-bottom: 15px; /* Ajoute un espace en dessous de l'image pour sÃ©parer l'image du texte en dessous */
 }
 
 .product-container {
@@ -1354,7 +1472,7 @@ border-radius: 10px;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch; /* pour les appareils mobiles */
-    scroll-snap-type: x mandatory; /* pour un défilement fluide */
+    scroll-snap-type: x mandatory; /* pour un dÃ©filement fluide */
 }
 
 .ccontainer{
@@ -1363,7 +1481,7 @@ border-radius: 10px;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch; /* pour les appareils mobiles */
-    scroll-snap-type: x mandatory; /* pour un défilement fluide */
+    scroll-snap-type: x mandatory; /* pour un dÃ©filement fluide */
 }
 .bcard{
     display: flex;
@@ -1373,18 +1491,18 @@ border-radius: 10px;
 .ccard{
     background-color: #fff;
     border-radius: 5px;
-    width: 200px; /* La largeur des cartes reste la même */
+    width: 200px; /* La largeur des cartes reste la mÃªme */
     height: 400px;
     padding: 10px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     text-align: center;
-    flex: 0 0 auto; /* pour éviter que les éléments ne soient compressés */
+    flex: 0 0 auto; /* pour Ã©viter que les Ã©lÃ©ments ne soient compressÃ©s */
 }
 .product-image {
-    width: 100%; /* Définit la largeur de l'image pour qu'elle occupe toute la largeur de la carte */
+    width: 100%; /* DÃ©finit la largeur de l'image pour qu'elle occupe toute la largeur de la carte */
     height: 50%; /* Ajuste automatiquement la hauteur de l'image en fonction de sa largeur pour maintenir les proportions */
-    border-bottom: 1px solid #ddd; /* Ajoute une bordure en bas de l'image pour la séparer visuellement du reste du contenu */
-    margin-bottom: 15px; /* Ajoute un espace en dessous de l'image pour séparer l'image du texte en dessous */
+    border-bottom: 1px solid #ddd; /* Ajoute une bordure en bas de l'image pour la sÃ©parer visuellement du reste du contenu */
+    margin-bottom: 15px; /* Ajoute un espace en dessous de l'image pour sÃ©parer l'image du texte en dessous */
 }
 .synb{
     font-size: 150px; /* Augmente la taille du symbole */
@@ -1410,7 +1528,7 @@ border-radius: 10px;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch; /* pour les appareils mobiles */
-    scroll-snap-type: x mandatory; /* pour un défilement fluide */
+    scroll-snap-type: x mandatory; /* pour un dÃ©filement fluide */
 }
 
 .mcard{
@@ -1428,8 +1546,8 @@ border-radius: 10px;
 .mimg{
     width: 100%;
     height: 80%;
-    border-bottom: 1px solid #ddd; /* Ajoute une bordure en bas de l'image pour la séparer visuellement du reste du contenu */
-    margin-bottom: 15px; /* Ajoute un espace en dessous de l'image pour séparer l'image du texte en dessous */   
+    border-bottom: 1px solid #ddd; /* Ajoute une bordure en bas de l'image pour la sÃ©parer visuellement du reste du contenu */
+    margin-bottom: 15px; /* Ajoute un espace en dessous de l'image pour sÃ©parer l'image du texte en dessous */   
 }
 
 .external-link {
@@ -1440,17 +1558,17 @@ border-radius: 10px;
     text-decoration: none; /* Supprime le soulignement du lien */
     border-radius: 5px; /* Arrondit les coins du bouton */
     border: none; /* Supprime les bordures */
-    cursor: pointer; /* Change le curseur pour indiquer un élément cliquable */
-    word-wrap: break-word; /* Gère les longs textes */
-    word-break: break-word; /* Coupe les mots si nécessaire */
-  background-color: #0056b2; /* Bleu plus foncé */
+    cursor: pointer; /* Change le curseur pour indiquer un Ã©lÃ©ment cliquable */
+    word-wrap: break-word; /* GÃ¨re les longs textes */
+    word-break: break-word; /* Coupe les mots si nÃ©cessaire */
+  background-color: #0056b2; /* Bleu plus foncÃ© */
   color: white; /* Couleur du texte en blanc */
   text-decoration: none;
   font-weight: bold;
 }
 
 .external-link:hover {
-    transform: scale(1.05); /* Agrandit légèrement la carte au survol */
+    transform: scale(1.05); /* Agrandit lÃ©gÃ¨rement la carte au survol */
     transition: transform 0.3s ease;
     color: #007bff; /* Bleu clair */
     background-color: #CFCFCF; /* Couleur de fond du bouton (gris par exemple) */
@@ -1458,8 +1576,8 @@ border-radius: 10px;
 
 .lien-info {
   display: flex;
-  justify-content: space-between; /* Aligne les éléments horizontalement */
-  flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si nécessaire */
+  justify-content: space-between; /* Aligne les Ã©lÃ©ments horizontalement */
+  flex-wrap: wrap; /* Permet aux Ã©lÃ©ments de passer Ã  la ligne si nÃ©cessaire */
 }
 
 .lien-info a {
@@ -1468,21 +1586,21 @@ border-radius: 10px;
 
 
 .social-icons {
-    display: flex; /* Affiche les icônes sur une seule ligne */
-    justify-content: center; /* Centre les icônes horizontalement */
+    display: flex; /* Affiche les icÃ´nes sur une seule ligne */
+    justify-content: center; /* Centre les icÃ´nes horizontalement */
 }
 .social-icon {
-    margin: 0 10px; /* Ajoute un espace entre les icônes */
-    color: #fff; /* Couleur des icônes */
-    font-size: 25px; /* Taille des icônes */
+    margin: 0 10px; /* Ajoute un espace entre les icÃ´nes */
+    color: #fff; /* Couleur des icÃ´nes */
+    font-size: 25px; /* Taille des icÃ´nes */
     transition: color 0.3s ease; /* Transition pour le changement de couleur au survol */
 }
 
 .social-icon:hover {
-    color: rgb(114,165,168); /* Couleur des icônes au survol */
+    color: rgb(114,165,168); /* Couleur des icÃ´nes au survol */
 }
 
-/* Styles généraux pour les boutons */
+/* Styles gÃ©nÃ©raux pour les boutons */
 .social-button {
   display: inline-flex;
   align-items: center;
@@ -1562,9 +1680,9 @@ border-radius: 10px;
     text-decoration: none; /* Supprime le soulignement du lien */
     border-radius: 5px; /* Arrondit les coins du bouton */
     border: none; /* Supprime les bordures */
-    cursor: pointer; /* Change le curseur pour indiquer un élément cliquable */
-    word-wrap: break-word; /* Gère les longs textes */
-    word-break: break-word; /* Coupe les mots si nécessaire */
+    cursor: pointer; /* Change le curseur pour indiquer un Ã©lÃ©ment cliquable */
+    word-wrap: break-word; /* GÃ¨re les longs textes */
+    word-break: break-word; /* Coupe les mots si nÃ©cessaire */
 }
 .polisecu {
     color: white;
@@ -1577,9 +1695,9 @@ border-radius: 10px;
 }
 
 .pdf-icon {
-    width: 24px; /* Définit la largeur de l'icône PDF à 24px */
-    height: 24px; /* Définit la hauteur de l'icône PDF à 24px */
-    margin-right: 8px; /* Ajoute une marge droite de 8px entre l'icône et le texte du lien */
+    width: 24px; /* DÃ©finit la largeur de l'icÃ´ne PDF Ã  24px */
+    height: 24px; /* DÃ©finit la hauteur de l'icÃ´ne PDF Ã  24px */
+    margin-right: 8px; /* Ajoute une marge droite de 8px entre l'icÃ´ne et le texte du lien */
 }
 .btn, .btn1, .btn2, .btn3, .btn4, .btn5, .btn6 {
     display: inline-block; /* Assure que le lien ait un comportement de bouton */
@@ -1589,15 +1707,15 @@ border-radius: 10px;
     text-decoration: none; /* Supprime le soulignement du lien */
     border-radius: 5px; /* Arrondit les coins du bouton */
     border: none; /* Supprime les bordures */
-    cursor: pointer; /* Change le curseur pour indiquer un élément cliquable */
-    word-wrap: break-word; /* Gère les longs textes */
-    word-break: break-word; /* Coupe les mots si nécessaire */
+    cursor: pointer; /* Change le curseur pour indiquer un Ã©lÃ©ment cliquable */
+    word-wrap: break-word; /* GÃ¨re les longs textes */
+    word-break: break-word; /* Coupe les mots si nÃ©cessaire */
 }
 .bouton{
     text-decoration: none; /* Supprime le soulignement du lien */
     border-radius: 5px; /* Arrondit les coins du bouton */
     border: none; /* Supprime les bordures */
-    cursor: pointer; /* Change le curseur pour indiquer un élément cliquable */
+    cursor: pointer; /* Change le curseur pour indiquer un Ã©lÃ©ment cliquable */
     background-color: #4CAF50;
     color: #fff;
     padding: 10px 20px;
@@ -1684,7 +1802,7 @@ border-radius: 10px;
     }
     
     .bcard{
-        scroll-snap-align: center; /* pour centrer les éléments */
+        scroll-snap-align: center; /* pour centrer les Ã©lÃ©ments */
     }
 
     .social-button {
@@ -1699,15 +1817,15 @@ border-radius: 10px;
     .scroll-button {
         width: 60px;
         height: 60px;
-        font-size: 30px; /* Ajuste la taille des boutons de défilement pour les tablettes */
+        font-size: 30px; /* Ajuste la taille des boutons de dÃ©filement pour les tablettes */
     }
 
     footer {
-        font-size: 14px; /* Ajuste légèrement la taille du texte du pied de page */
+        font-size: 14px; /* Ajuste lÃ©gÃ¨rement la taille du texte du pied de page */
     }
     /*Reduire la taille des boutrons en savoir plus*/
-    .c2 a{font-size: 15px; /* Taille des icônes */}
-.c1 a{font-size: 15px; /* Taille des icônes */}
+    .c2 a{font-size: 15px; /* Taille des icÃ´nes */}
+.c1 a{font-size: 15px; /* Taille des icÃ´nes */}
     .c11, .c21 {
         display: none;
     }
@@ -1721,7 +1839,7 @@ border-radius: 10px;
     margin-top: 20px;
 }
 
-/* Style général pour chaque bouton social */
+/* Style gÃ©nÃ©ral pour chaque bouton social */
 .social-btn {
     display: flex;
   align-items: center;
@@ -1732,12 +1850,12 @@ border-radius: 10px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     padding: 6px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Ombre légère */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Ombre lÃ©gÃ¨re */
     text-decoration: none;
     flex-wrap: wrap;
 }
 
-/* Styles spécifiques pour chaque plateforme */
+/* Styles spÃ©cifiques pour chaque plateforme */
 .whatsapp-button {
     background-color: #25d366;
 }
@@ -1812,6 +1930,15 @@ border-radius: 10px;
   z-index: 10000;
   text-align: center;
 }
+.popup-overlay[hidden] { display: none !important; }
+.popup-overlay:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
 
 .popup-content {
   background: white;
@@ -1832,6 +1959,56 @@ border-radius: 10px;
   font-size: 16px;
   margin-top: 15px;
 }
+
+#popupPartage .popup-content {
+  position: relative;
+  width: min(460px, 100%);
+  max-width: 460px;
+  margin: auto;
+  padding: 32px 26px 24px;
+  box-sizing: border-box;
+  border: 1px solid #e5edf2;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(24,61,90,0.22);
+}
+
+.share-prompt-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: #506577;
+  background: #f1f5f8;
+  font-size: 24px;
+  cursor: pointer;
+}
+.share-prompt-close:focus-visible,
+.share-prompt-actions button:focus-visible { outline: 3px solid #2478bd; outline-offset: 2px; }
+.share-prompt-eyebrow { margin: 0 0 8px; color: #2478bd; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+#popupPartage h2 { margin: 0 0 12px; color: #183d5a; font-size: 24px; }
+#popupPartage #sharePromptDescription { margin: 0; color: #506577; line-height: 1.55; }
+.share-prompt-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+#popupPartage .btn-whatsapp,
+.share-copy-link,
+.share-later {
+  min-height: 44px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#popupPartage .btn-whatsapp { color: #fff; background: #16834b; }
+#popupPartage .btn-whatsapp:hover { background: #116d3e; }
+.share-copy-link { color: #194f79; border-color: #c8d8e4; background: #f5f9fc; }
+.share-later { color: #596c7a; border-color: transparent; background: transparent; }
+.share-prompt-feedback { min-height: 20px; margin: 10px 0 0; color: #376548; font-size: 13px; }
 
 
 
@@ -1964,50 +2141,50 @@ border-radius: 10px;
 
 
 /* ==============================
-   CONTENEUR DES RÉSULTATS
+   CONTENEUR DES RÃ‰SULTATS
    ============================== */
 
 .resultats {
     margin-top: 20px;
 
     /*
-       Les résultats restent dans
-       une zone limitée en hauteur.
+       Les rÃ©sultats restent dans
+       une zone limitÃ©e en hauteur.
     */
     max-height: 500px;
 
     /*
-       Barre de défilement verticale
-       uniquement si nécessaire.
+       Barre de dÃ©filement verticale
+       uniquement si nÃ©cessaire.
     */
     overflow-y: auto;
 
     /*
-       Évite une barre horizontale.
+       Ã‰vite une barre horizontale.
     */
     overflow-x: hidden;
 
     /*
-       Espace intérieur pour que les
-       cartes ne collent pas à la barre.
+       Espace intÃ©rieur pour que les
+       cartes ne collent pas Ã  la barre.
     */
     padding: 5px 10px 5px 5px;
 
     /*
        Permet d'avoir une zone bien
-       délimitée visuellement.
+       dÃ©limitÃ©e visuellement.
     */
     box-sizing: border-box;
 
     /*
-       Défilement plus agréable.
+       DÃ©filement plus agrÃ©able.
     */
     scroll-behavior: smooth;
 }
 
 
 /* ==============================
-   BARRE DE DÉFILEMENT
+   BARRE DE DÃ‰FILEMENT
    ============================== */
 
 .resultats::-webkit-scrollbar {
@@ -2030,7 +2207,7 @@ border-radius: 10px;
 
 
 /* ==============================
-   CARTE D'UN RÉSULTAT
+   CARTE D'UN RÃ‰SULTAT
    ============================== */
 
 .resultat {
@@ -2047,7 +2224,7 @@ border-radius: 10px;
 
     /*
        Important :
-       la carte ne déborde pas
+       la carte ne dÃ©borde pas
        horizontalement.
     */
     box-sizing: border-box;
@@ -2074,8 +2251,8 @@ border-radius: 10px;
     margin-bottom: 8px;
 
     /*
-       Si le nom du PDF est très long,
-       il revient à la ligne.
+       Si le nom du PDF est trÃ¨s long,
+       il revient Ã  la ligne.
     */
     overflow-wrap: anywhere;
 }
@@ -2093,7 +2270,7 @@ border-radius: 10px;
 
 
 /* ==============================
-   AUCUN RÉSULTAT
+   AUCUN RÃ‰SULTAT
    ============================== */
 
 .aucun {
@@ -2218,7 +2395,7 @@ border-radius: 10px;
 }
 
 
-/* IMAGE ARRIÈRE */
+/* IMAGE ARRIÃˆRE */
 .nouvelle-slide::before {
 
     content: "";
@@ -2245,7 +2422,7 @@ border-radius: 10px;
 }
 
 
-/* ASSOMBRISSEMENT DE L'ARRIÈRE-PLAN */
+/* ASSOMBRISSEMENT DE L'ARRIÃˆRE-PLAN */
 .nouvelle-slide::after {
 
     content: "";
@@ -2304,7 +2481,7 @@ border-radius: 10px;
 }
 
 /* ============================================================
-   VOILE LÉGER POUR QUE LE TEXTE RESTE LISIBLE
+   VOILE LÃ‰GER POUR QUE LE TEXTE RESTE LISIBLE
    ============================================================ */
 
 .nouveau-carrousel-fond::after {
@@ -2326,7 +2503,7 @@ border-radius: 10px;
 
 
 /* ============================================================
-   TES ANCIENS ÉLÉMENTS
+   TES ANCIENS Ã‰LÃ‰MENTS
    ============================================================ */
 
 /*
@@ -2435,7 +2612,7 @@ border-radius: 10px;
 
 
 /* ============================================================
-   ÉTAT DE CHARGEMENT
+   Ã‰TAT DE CHARGEMENT
    ============================================================ */
 
 .nouveau-carrousel-zone.chargement
@@ -2479,7 +2656,7 @@ border-radius: 10px;
 
 
 /* ============================================================
-   PETITS ÉCRANS
+   PETITS Ã‰CRANS
    ============================================================ */
 
 @media (max-width: 480px) {
@@ -2494,7 +2671,7 @@ border-radius: 10px;
 
 
 /* ============================================================
-   ACCESSIBILITÉ
+   ACCESSIBILITÃ‰
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {

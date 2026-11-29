@@ -1,0 +1,9 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/firebase-service-account.json
+**/service-account*.json
+**/firebase-admin*.json
+sk-or-v1-*
+firebase-debug.log
+firebase-debug.*.log

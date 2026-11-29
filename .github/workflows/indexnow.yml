@@ -1,0 +1,42 @@
+name: Notify search engines with IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "*.html"
+      - "**/*.html"
+      - "scripts/generate-sitemap.js"
+      - "scripts/notify-indexnow.js"
+      - "sitemap.xml"
+      - "9196044ab3d05f7cd53d177ed4541896.txt"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate the current public sitemap
+        run: node scripts/generate-sitemap.js
+
+      - name: Submit changed public URLs
+        run: node scripts/notify-indexnow.js
+        env:
+          INDEXNOW_KEY_FILE: 9196044ab3d05f7cd53d177ed4541896.txt
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}

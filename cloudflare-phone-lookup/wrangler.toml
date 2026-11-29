@@ -1,0 +1,12 @@
+name = "lumesys-phone-lookup"
+main = "src/index.js"
+compatibility_date = "2026-11-10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lumesys-phone-lookup"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+FIREBASE_PROJECT_ID = "lumina-analytics"
+ALLOWED_ORIGINS = "https://ibrahim-djime.github.io,https://diak.vercel.app"

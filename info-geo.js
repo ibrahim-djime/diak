@@ -140,4 +140,5 @@
       localStorage.removeItem(MANUAL_KEY);
     }
   };
+  global.dispatchEvent(new Event("info:geo-ready"));
 })(window);

@@ -1,0 +1,6 @@
+{
+  "name": "Z - Plateforme de Divertissement",
+  "description": "Plateforme web de divertissement tout-en-un réunissant flux vidéo courts Z, catalogue et mini-jeux interactifs, fiches films et séries, et curiosités captivantes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

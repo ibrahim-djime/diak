@@ -1,4 +1,4 @@
-const CACHE_NAME = "lumesys-cache-v8";
+const CACHE_NAME = "lumesys-cache-v20";
 
 // ============================================================
 // RESSOURCES À PRÉCHARGER
@@ -7,13 +7,44 @@ const CACHE_NAME = "lumesys-cache-v8";
 const urlsToCache = [
   "./",
   "./index.html",
-  "./index_en.html",
+  "./Lang/language.js",
+  "./Lang/language.js?v=20261124-shared-i18n-r10",
+  "./Lang/language.css",
+  "./Lang/language.css?v=20261124-shared-i18n-r10",
+  "./Lang/fr.json",
+  "./Lang/en.json",
+  "./Lang/zh-CN.json",
+  "./Lang/bm.json",
+  "./Lang/es.json",
+  "./Lang/pt.json",
+  "./Lang/ar.json",
+  "./Lang/fr-pages.json",
+  "./Lang/en-pages.json",
+  "./Lang/zh-CN-pages.json",
+  "./Lang/bm-pages.json",
+  "./Lang/es-pages.json",
+  "./Lang/pt-pages.json",
+  "./Lang/ar-pages.json",
+  "./Lang/fr.json?v=20261124-shared-i18n-r10",
+  "./Lang/en.json?v=20261124-shared-i18n-r10",
+  "./Lang/zh-CN.json?v=20261124-shared-i18n-r10",
+  "./Lang/bm.json?v=20261124-shared-i18n-r10",
+  "./Lang/es.json?v=20261124-shared-i18n-r10",
+  "./Lang/pt.json?v=20261124-shared-i18n-r10",
+  "./Lang/ar.json?v=20261124-shared-i18n-r10",
+  "./Lang/fr-pages.json?v=20261124-shared-i18n-r10",
+  "./Lang/en-pages.json?v=20261124-shared-i18n-r10",
+  "./Lang/zh-CN-pages.json?v=20261124-shared-i18n-r10",
+  "./Lang/bm-pages.json?v=20261124-shared-i18n-r10",
+  "./Lang/es-pages.json?v=20261124-shared-i18n-r10",
+  "./Lang/pt-pages.json?v=20261124-shared-i18n-r10",
+  "./Lang/ar-pages.json?v=20261124-shared-i18n-r10",
   "./messagerie.html",
   "./page5.html",
 
   "./style4.css",
   "./messagerie.css",
-  "./policescu.css",
+  "./polisecu.css",
 
   "./scripts.js",
   "./scripts2.js",
@@ -21,8 +52,7 @@ const urlsToCache = [
 
   "./images/icon-192x192.png",
   "./images/icon-512x512.png",
-  "./images/lumesys.png",
-  "./images/lumesys.jpg",
+  "./images/lumesysa.png",
   "./logo/ls.png",
 
   "./pol/INGAME.ttf",
@@ -36,7 +66,7 @@ const urlsToCache = [
   "./pol/Rostack.otf",
   "./pol/Roboto-Black.ttf",
   "./pol/Matemasie-Regular.ttf",
-  "./pol/NewAmsterdam-Regular.ttf",
+  "./pol/NewAmsterdam-Regula.ttf",
   "./pol/NerkoOne-Regular.ttf",
   "./pol/Roboto-Bold.ttf",
   "./pol/DMSerifText-Regular.ttf"

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Découvrez les concours, les établissements, les pistes d’orientation et les informations utiles pour poursuivre vos études.">
+  <meta name="author" content="Lumesys">
+  <link rel="canonical" href="https://ibrahim-djime.github.io/diak/concours.html">
+  <meta property="og:title" content="Concours — Lumesys">
+  <meta property="og:description" content="Concours, orientation scolaire et résultats d’établissements réunis sur Lumesys.">
+  <meta property="og:image" content="https://ibrahim-djime.github.io/diak/images/icon-512x512.png">
+  <meta property="og:url" content="https://ibrahim-djime.github.io/diak/concours.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Lumesys">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Concours — Lumesys">
+  <meta name="twitter:description" content="Concours, orientation scolaire et résultats d’établissements sur Lumesys.">
+  <meta name="twitter:image" content="https://ibrahim-djime.github.io/diak/images/icon-512x512.png">
+  <link rel="icon" href="images/icon-96x96.png" type="image/png" sizes="96x96">
+  <title data-i18n="contestsPage.title">Concours — Lumesys</title>
+  <link rel="stylesheet" href="concours.css">
+  <link rel="stylesheet" href="Lang/language.css?v=20261124-shared-i18n-r10">
+  <script defer src="Lang/language.js?v=20261124-shared-i18n-r10"></script>
+  <script defer src="concours.js"></script>
+</head>
+<body>
+  <header class="contest-header">
+    <a class="contest-brand" href="index.html" aria-label="Lumesys">
+      <img src="logo/Lumesys1.png" alt="">
+      <span>Lumesys</span>
+    </a>
+    <a class="contest-back" href="index.html" data-i18n="contestsPage.back">Retour à l’accueil</a>
+  </header>
+
+  <main>
+    <section class="contest-hero">
+      <div>
+        <p class="contest-eyebrow" data-i18n="contestsPage.eyebrow">Études et avenir</p>
+        <h1 data-i18n="contestsPage.heading">Trouvez votre voie avec confiance</h1>
+        <p data-i18n="contestsPage.introduction">Explorez les établissements, préparez votre orientation et suivez les concours utiles à votre avenir.</p>
+      </div>
+    </section>
+
+    <section class="important-notices" aria-labelledby="important-notices-title">
+      <div class="notice-heading">
+        <h2 id="important-notices-title" data-i18n="contestsPage.important">Informations importantes</h2>
+        <button id="noticePause" class="notice-pause" type="button" aria-pressed="false" data-i18n="contestsPage.pause">Mettre en pause</button>
+      </div>
+      <div id="noticeTrack" class="notice-track" aria-live="polite">
+        <p class="notice-empty" data-i18n="contestsPage.noAnnouncements">Aucune annonce importante n’est publiée pour le moment.</p>
+      </div>
+    </section>
+
+    <section class="contest-tabs" aria-label="Sections des concours">
+      <div class="tab-list" role="tablist">
+        <button id="tab-establishments" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="panel-establishments" data-i18n="contestsPage.establishments">Établissements</button>
+        <button id="tab-orientation" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-orientation" data-i18n="contestsPage.orientation">Orientation</button>
+        <button id="tab-results" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-results" data-i18n="contestsPage.results">Résultats</button>
+      </div>
+
+      <div id="panel-establishments" class="tab-panel active" role="tabpanel" aria-labelledby="tab-establishments">
+        <div id="establishmentGrid" class="establishment-grid">
+          <div class="empty-state">
+            <span aria-hidden="true">🏫</span>
+            <h2 data-i18n="contestsPage.establishmentsSoonTitle">Établissements à venir</h2>
+            <p data-i18n="contestsPage.establishmentsSoon">Les établissements proposés seront ajoutés dès que leurs informations officielles seront disponibles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-orientation" class="tab-panel" role="tabpanel" aria-labelledby="tab-orientation" hidden>
+        <div class="empty-state">
+          <span aria-hidden="true">🧭</span>
+          <h2 data-i18n="contestsPage.orientationSoonTitle">Conseils d’orientation à venir</h2>
+          <p data-i18n="contestsPage.orientationSoon">Les filières, formations et conseils seront publiés lorsqu’ils auront été vérifiés.</p>
+        </div>
+      </div>
+
+      <div id="panel-results" class="tab-panel" role="tabpanel" aria-labelledby="tab-results" hidden>
+        <div class="empty-state">
+          <span aria-hidden="true">📋</span>
+          <h2 data-i18n="contestsPage.resultsSoonTitle">Aucun résultat publié</h2>
+          <p data-i18n="contestsPage.noResults">Il n’y a pas encore de publication officielle de résultats.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

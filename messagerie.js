@@ -150,7 +150,9 @@ onAuthStateChanged(
         if (!user) {
 
             alert(
-                "Vous devez être connecté pour accéder à la messagerie."
+                window.LumesysI18n
+                    ? window.LumesysI18n.t("dynamic.loginMessaging", {}, "Vous devez être connecté pour accéder à la messagerie.")
+                    : "Vous devez être connecté pour accéder à la messagerie."
             );
 
             window.location.href = "index.html";
@@ -1126,7 +1128,9 @@ async function envoyerMessage() {
     if (!currentUser) {
 
         alert(
-            "Vous devez être connecté."
+            window.LumesysI18n
+                ? window.LumesysI18n.t("dynamic.login", {}, "Vous devez être connecté.")
+                : "Vous devez être connecté."
         );
 
         return;
@@ -1137,7 +1141,9 @@ async function envoyerMessage() {
     if (!selectedUser || !currentChatId) {
 
         alert(
-            "Veuillez sélectionner une conversation."
+            window.LumesysI18n
+                ? window.LumesysI18n.t("dynamic.selectConversation", {}, "Veuillez sélectionner une conversation.")
+                : "Veuillez sélectionner une conversation."
         );
 
         return;

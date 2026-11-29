@@ -1,0 +1,213 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function currentEmail() {
+      return request.auth.token.email;
+    }
+
+    match /utilisateurs/{userKey} {
+      allow read:
+        if isSignedIn();
+
+      allow create, update:
+        if isSignedIn()
+        && (
+          request.auth.uid == userKey
+          || (
+            currentEmail() != null
+            && currentEmail() == userKey
+          )
+        );
+
+      allow delete:
+        if false;
+    }
+
+    match /public_profiles/{userKey} {
+      allow read:
+        if isSignedIn();
+
+      allow create, update:
+        if isSignedIn()
+        && (
+          request.auth.uid == userKey
+          || (
+            currentEmail() != null
+            && currentEmail() == userKey
+          )
+        );
+
+      allow delete:
+        if false;
+    }
+
+    match /users/{userId} {
+      allow read:
+        if isSignedIn();
+
+      allow create, update:
+        if isSignedIn()
+        && request.auth.uid == userId;
+
+      allow delete:
+        if false;
+    }
+
+    match /chats/{chatId} {
+      allow get:
+        if isSignedIn()
+        && currentEmail() != null
+        && currentEmail() in resource.data.participants;
+
+      allow list:
+        if isSignedIn()
+        && currentEmail() != null
+        && currentEmail() in resource.data.participants;
+
+      allow create:
+        if isSignedIn()
+        && currentEmail() != null
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() >= 2
+        && currentEmail() in request.resource.data.participants;
+
+      allow update:
+        if isSignedIn()
+        && currentEmail() != null
+        && currentEmail() in resource.data.participants
+        && (
+          !('participants' in request.resource.data)
+          || request.resource.data.participants == resource.data.participants
+        );
+
+      allow delete:
+        if false;
+
+      match /messages/{messageId} {
+        allow get, list:
+          if isSignedIn()
+          && currentEmail() != null
+          && currentEmail() in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+
+        allow create:
+          if isSignedIn()
+          && currentEmail() != null
+          && currentEmail() in get(/databases/$(database)/documents/chats/$(chatId)).data.participants
+          && request.resource.data.expediteurId == request.auth.uid
+          && request.resource.data.contenu is string
+          && request.resource.data.contenu.size() > 0
+          && request.resource.data.contenu.size() <= 5000;
+
+        allow update:
+          if isSignedIn()
+          && currentEmail() != null
+          && currentEmail() in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+
+        allow delete:
+          if false;
+      }
+    }
+
+    match /bourses_auto/{bourseId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /info_articles/{articleId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /info_sources/{sourceId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /info_analytics/{analyticsId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if false;
+    }
+
+    match /info_article_stats/{statId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /info_topic_stats/{statId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /info_visitor_profiles/{profileId} {
+      allow get, list:
+        if isSignedIn() && request.auth.uid == profileId;
+
+      allow create, update:
+        if isSignedIn() && request.auth.uid == profileId;
+
+      allow delete:
+        if false;
+    }
+
+    match /info_visitor_sessions/{sessionId} {
+      allow get, list:
+        if isSignedIn() && request.auth.uid == resource.data.visitorId;
+
+      allow create, update:
+        if isSignedIn() && request.resource.data.visitorId == request.auth.uid;
+
+      allow delete:
+        if false;
+    }
+
+    match /info_visitor_events/{eventId} {
+      allow get, list:
+        if isSignedIn() && request.auth.uid == resource.data.visitorId;
+
+      allow create:
+        if isSignedIn() && request.resource.data.visitorId == request.auth.uid;
+
+      allow update, delete:
+        if false;
+    }
+
+    match /z_video_events/{eventId} {
+      allow get, list:
+        if isSignedIn() && request.auth.uid == resource.data.visitorId;
+
+      allow create:
+        if isSignedIn()
+        && request.resource.data.visitorId == request.auth.uid
+        && request.resource.data.action is string
+        && request.resource.data.action.size() <= 40;
+
+      allow update, delete:
+        if false;
+    }
+
+    match /z_video_sessions/{sessionId} {
+      allow get, list:
+        if isSignedIn() && request.auth.uid == resource.data.visitorId;
+
+      allow create, update:
+        if isSignedIn()
+        && request.resource.data.visitorId == request.auth.uid
+        && request.resource.data.sessionId is string
+        && request.resource.data.sessionId.size() <= 100;
+
+      allow delete:
+        if false;
+    }
+
+    match /{document=**} {
+      allow read, write:
+        if false;
+    }
+  }
+}

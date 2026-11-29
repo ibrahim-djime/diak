@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="site.funTitle">Fun & Découvertes - Plateforme Z</title>
+    <meta name="description" content="Explorez plus de 1 000 curiosités fascinantes, anecdotes historiques méconnues, mystères scientifiques et psychologiques vérifiés." />
+    <link rel="stylesheet" href="fun.css" />
+  
+    <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10">
+    <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
+</head>
+  <body>
+    <!-- En-tête Principal & Navigation Unifiée -->
+    <header class="z-header">
+      <a href="index.html" class="z-brand" aria-label="Accueil Z">
+        <div class="z-logo-badge">Z</div>
+        <span class="z-brand-title">Plateforme Z</span>
+      </a>
+
+      <!-- 4 Onglets Principaux Unifiés -->
+      <nav class="z-nav-tabs" aria-label="Navigation principale">
+        <a href="index.html" class="z-nav-tab">
+          <span>⚡</span>
+          <span>Z</span>
+        </a>
+        <a href="jeux.html" class="z-nav-tab">
+          <span>🎮</span>
+          <span>Jeux</span>
+        </a>
+        <a href="film.html" class="z-nav-tab">
+          <span>🎬</span>
+          <span>Film</span>
+        </a>
+        <a href="fun.html" class="z-nav-tab active" aria-current="page">
+          <span>💡</span>
+          <span>Fun</span>
+        </a>
+      </nav>
+
+      <!-- Profil Utilisateur -->
+      <div class="z-header-actions">
+        <a href="index.html" id="profileBtn" class="z-profile-btn" aria-label="Mon profil Z">
+          <span class="z-avatar-dot">Z</span>
+          <span id="profileBtnName">Profil</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Conteneur Principal -->
+    <main class="z-main-container">
+      <!-- Bannière Hero Découverte -->
+      <section class="z-fun-hero" aria-labelledby="heroFunTitle">
+        <div class="z-fun-hero-text">
+          <h1 id="heroFunTitle">Curiosités & Découvertes Z</h1>
+          <p>
+            Plongez dans des récits intrigants, des vérités historiques stupéfiantes, des découvertes scientifiques vérifiées et des énigmes captivantes.
+          </p>
+        </div>
+        <button id="surpriseBtn" class="z-surprise-btn" aria-label="Découvrir une curiosité au hasard">
+          <span>🎲</span>
+          <span>Surprenez-moi !</span>
+        </button>
+      </section>
+
+      <!-- Panneau de Contrôles & Filtres -->
+      <section class="z-fun-controls" aria-label="Filtres et recherche de curiosités">
+        <div class="z-search-row">
+          <div class="z-search-input-wrap">
+            <span class="z-search-icon">🔍</span>
+            <input type="text" id="funSearchInput" class="z-search-input" placeholder="Rechercher une anecdote, un fait scientifique, un mot-clé..." data-i18n-placeholder="z.search" />
+          </div>
+          <button id="favFilterBtn" class="z-profile-btn" style="white-space: nowrap; padding: 0.75rem 1.25rem;">
+            ☆ Mes Favoris
+          </button>
+        </div>
+
+        <!-- Pilules de Catégories Défilantes -->
+        <div id="categoriesRow" class="z-categories-scroll-row"></div>
+      </section>
+
+      <!-- Indicateur de Nombre & Architecture Extensible -->
+      <div id="funCountInfo" class="z-fun-count-info">Chargement des découvertes...</div>
+
+      <!-- Grille des Cartes Découvertes -->
+      <div id="funGrid" class="z-fun-grid"></div>
+    </main>
+
+    <!-- Modale de Lecture Intégrale -->
+    <div id="funModalBackdrop" class="z-modal-backdrop">
+      <div class="z-modal" role="dialog" aria-modal="true" aria-label="Fiche complète de découverte">
+        <button id="funModalClose" class="z-modal-close-btn" aria-label="Fermer la fiche">&times;</button>
+        <div id="funModalContent"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="zToast" class="z-toast" role="status" aria-live="polite"></div>
+
+    <!-- Script JavaScript Natif Fun -->
+    <script type="module" src="fun.js"></script>
+  </body>
+</html>

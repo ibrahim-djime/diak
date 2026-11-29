@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Films & Séries — Découvre des plateformes et collections de films sur Z L'espace fun." />
+  <title data-i18n="site.filmsTitle">Films & Séries — Z L'espace fun</title>
+  <link rel="stylesheet" href="film.css" />
+
+    <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10">
+    <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
+</head>
+<body>
+  <!-- Ambiance lumineuse d'arrière-plan -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <!-- En-tête Principal & Navigation Unifiée -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Z accueil">
+      <span>Z</span>
+      <small>FUN</small>
+    </a>
+
+    <nav class="tabs" id="mainTabs" aria-label="Navigation principale">
+      <a class="tab tab-z" href="index.html">
+        🏠 <span>Z</span>
+      </a>
+      <a class="tab tab-films active" href="film.html" aria-current="page">
+        🎬 <span>Films & Séries</span>
+      </a>
+      <a class="tab tab-jeux" href="jeux.html">
+        🎮 <span>Jeux</span>
+      </a>
+      <a class="tab tab-musique nav-desktop-only" href="musique.html">
+        🎵 <span>Musique</span>
+      </a>
+      <a class="tab tab-videos nav-desktop-only" href="videos.html">
+        📺 <span>Vidéos</span>
+      </a>
+      <a class="tab tab-fun" href="fun.html">
+        😂 <span>Memes & Fun</span>
+      </a>
+      <a class="tab tab-decouvertes nav-desktop-only" href="decouvertes.html">
+        🌟 <span>Découvertes</span>
+      </a>
+      <a class="tab tab-tendances nav-desktop-only" href="tendances.html">
+        🔥 <span>Tendances</span>
+      </a>
+      <a class="tab tab-surprise surprise-tab nav-desktop-only" href="surprise.html">
+        ✨ <span>Surprise</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Contenu Principal -->
+  <main class="page-container">
+    <section class="content-section-page active" id="section-films">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">
+            🎬 À REGARDER
+          </p>
+          <h2>Films & Séries</h2>
+          <p>
+            Découvre des plateformes et collections de films.
+          </p>
+        </div>
+
+        <div class="section-tools">
+          <button class="filter-btn active" data-filter="all" type="button">
+            Tout
+          </button>
+          <button class="filter-btn" data-filter="popular" type="button">
+            Populaire
+          </button>
+          <button class="filter-btn" data-filter="new" type="button">
+            Nouveau
+          </button>
+        </div>
+      </div>
+
+      <!-- Grille des cartes Films de référence -->
+      <div class="cards-grid" id="filmsCardsGrid">
+        <!-- PLEX -->
+        <article class="content-card" data-status="popular">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=85"
+              alt="Films et séries sur Plex"
+              loading="lazy"
+            />
+            <span class="card-badge">
+              Populaire
+            </span>
+          </div>
+
+          <div class="card-body">
+            <h3>Films & Séries sur Plex</h3>
+            <p>
+              Découvre une sélection de films et de séries disponibles en ligne sur Plex.
+            </p>
+
+            <div class="card-footer">
+              <span class="card-tag">
+                Films & Séries
+              </span>
+              <a
+                class="card-link"
+                href="https://watch.plex.tv/fr?utm_source=chatgpt.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Regarder →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPEN CULTURE -->
+        <article class="content-card" data-status="popular">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=85"
+              alt="Films gratuits en ligne"
+              loading="lazy"
+            />
+            <span class="card-badge">
+              Populaire
+            </span>
+          </div>
+
+          <div class="card-body">
+            <h3>Films gratuits en ligne</h3>
+            <p>
+              Une sélection de films accessibles gratuitement depuis Open Culture.
+            </p>
+
+            <div class="card-footer">
+              <span class="card-tag">
+                Films gratuits
+              </span>
+              <a
+                class="card-link"
+                href="https://www.openculture.com/freemoviesonline?utm_source=chatgpt.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Regarder →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARTE NOUVEAUTÉ / ARCHIVE DU CINÉMA -->
+        <article class="content-card" data-status="new">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=85"
+              alt="Classiques et Domaine Public"
+              loading="lazy"
+            />
+            <span class="card-badge">
+              Nouveau
+            </span>
+          </div>
+
+          <div class="card-body">
+            <h3>Classiques & Domaine Public</h3>
+            <p>
+              Trésors du cinéma classique et chefs-d'œuvre restaurés en libre accès.
+            </p>
+
+            <div class="card-footer">
+              <span class="card-tag">
+                Classiques
+              </span>
+              <a
+                class="card-link"
+                href="https://archive.org/details/movies"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Regarder →
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Collection Telegram -->
+      <section class="telegram-films-section" aria-labelledby="telegramFilmsTitle">
+        <div class="telegram-films-header">
+          <p class="eyebrow">
+            🎬 COLLECTION TELEGRAM
+          </p>
+          <h2 id="telegramFilmsTitle">
+            Communautés & Ciné-Clubs
+          </h2>
+          <p>
+            Rejoins des cercles de passionnés et des canaux dédiés au 7e art.
+          </p>
+        </div>
+
+        <div class="telegram-films-grid">
+          <div class="telegram-film-card">
+            <div class="tg-icon">✈️</div>
+            <h4>Ciné-Club Z</h4>
+            <p>Analyses, débats et recommandations hebdomadaires.</p>
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="tg-join-btn">Rejoindre</a>
+          </div>
+          <div class="telegram-film-card">
+            <div class="tg-icon">🍿</div>
+            <h4>Bandes-Annonces 4K</h4>
+            <p>Toutes les sorties cinéma et trailers officiels en haute fidélité.</p>
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="tg-join-btn">Rejoindre</a>
+          </div>
+          <div class="telegram-film-card">
+            <div class="tg-icon">🎞️</div>
+            <h4>Archives & Courts-Métrages</h4>
+            <p>Sélection de pépites indépendantes et festivals internationaux.</p>
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="tg-join-btn">Rejoindre</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="film.js"></script>
+</body>
+</html>

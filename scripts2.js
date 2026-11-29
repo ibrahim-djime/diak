@@ -20,7 +20,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             } else {
                 navigator.clipboard.writeText(siteURL).then(() => {
-                    alert("Le lien du site a été copié dans le presse-papier !");
+                    alert(window.LumesysI18n
+                        ? window.LumesysI18n.t("dynamic.share.copied", {}, "Le lien du site a été copié dans le presse-papier !")
+                        : "Le lien du site a été copié dans le presse-papier !");
                 }).catch((error) => {
                     console.error("Erreur lors de la copie : ", error);
                 });
@@ -42,12 +44,16 @@ document.querySelectorAll('.share-section').forEach(button => {
           title: title,
           url: url
         });
-        alert('Section partagée avec succès !');
+        alert(window.LumesysI18n
+          ? window.LumesysI18n.t("dynamic.share.success", {}, "Section partagée avec succès !")
+          : 'Section partagée avec succès !');
       } catch (error) {
         console.error('Partage échoué :', error);
       }
     } else {
-      alert('Le partage n’est pas supporté sur ce navigateur.');
+      alert(window.LumesysI18n
+        ? window.LumesysI18n.t("dynamic.share.unsupported", {}, "Le partage n’est pas supporté sur ce navigateur.")
+        : 'Le partage n’est pas supporté sur ce navigateur.');
     }
   });
 });
@@ -255,14 +261,18 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log("API Web Share indisponible. Copie dans le presse-papier.");
             navigator.clipboard.writeText(siteURL)
                 .then(() => {
-                    alert("Le lien du site a été copié dans le presse-papier !");
+                    alert(window.LumesysI18n
+                        ? window.LumesysI18n.t("dynamic.share.copied", {}, "Le lien du site a été copié dans le presse-papier !")
+                        : "Le lien du site a été copié dans le presse-papier !");
                 })
                 .catch((error) => {
                     console.error("Erreur lors de la copie : ", error);
                 });
         } else {
             console.log("Aucune API de partage disponible.");
-            alert("Votre navigateur ne prend pas en charge le partage automatique.");
+            alert(window.LumesysI18n
+                ? window.LumesysI18n.t("dynamic.share.autoUnsupported", {}, "Votre navigateur ne prend pas en charge le partage automatique.")
+                : "Votre navigateur ne prend pas en charge le partage automatique.");
         }
     });
 });
