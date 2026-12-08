@@ -1,5 +1,6 @@
 const FEED_URL = "https://ibrahim-djime.github.io/lumesys-feed/feed.json";
 const HOME_FEED_URL = "https://ibrahim-djime.github.io/lumesys-feed/home-feed.json";
+const FEED_INDEX_URL = "https://ibrahim-djime.github.io/lumesys-feed/feed-index.json";
 const LOCAL_FEED_URL = new URL("../firebase/functions/publication/feed.json", import.meta.url).href;
 const LOCAL_HOME_FEED_URL = new URL("../firebase/functions/publication/home-feed.json", import.meta.url).href;
 const MAX_FEED_AGE_MS = 24 * 60 * 60 * 1000;
@@ -16,6 +17,8 @@ let updateTimer = null;
 let lastObservedGeneratedAt = "";
 let conditionalETag = "";
 let conditionalLastModified = "";
+const pageCache = new Map();
+const LOCAL_FEED_INDEX_URL = new URL("../firebase/functions/publication/feed-index.json", import.meta.url).href;
 
 function ensureNewFeedButton() {
   if (document.getElementById("lumesys-new-feed")) return;
@@ -35,7 +38,7 @@ function ensureNewFeedButton() {
 }
 
 async function checkForNewFeed() {
-  const url = new URL(HOME_FEED_URL, window.location.href);
+  const url = new URL(FEED_INDEX_URL, window.location.href);
   const headers = { Accept: "application/json" };
   if (conditionalETag) headers["If-None-Match"] = conditionalETag;
   if (conditionalLastModified) headers["If-Modified-Since"] = conditionalLastModified;
@@ -84,6 +87,70 @@ function safeWebUrl(value, required) {
   }
 }
 
+function youtubeVideoId(value) {
+  try {
+    const url = new URL(value);
+    if (!["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname.toLowerCase())) return "";
+    const queryId = url.searchParams.get("v");
+    const pathId = url.pathname.match(/^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})\/?$/);
+    const id = queryId || pathId && pathId[1] || "";
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+  } catch {
+    return "";
+  }
+}
+
+function normalizeVideoMetadata(raw, originalUrl) {
+  if (String(raw && raw.contentType || "").toLowerCase() !== "video") {
+    return { contentType: "article" };
+  }
+
+  const platform = String(raw.platform || "").toLowerCase();
+  const sourceId = String(raw.sourceId || "").trim();
+  const publisherId = String(raw.publisherId || "").trim();
+  if (!sourceId || !publisherId) return null;
+
+  if (platform === "youtube") {
+    const videoId = String(raw.videoId || "").trim();
+    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId) || youtubeVideoId(originalUrl) !== videoId) return null;
+    return {
+      contentType: "video",
+      platform,
+      sourceId,
+      publisherId,
+      sourceIds: Array.isArray(raw.sourceIds) ? raw.sourceIds.map(String).filter(Boolean) : [sourceId],
+      publisherIds: Array.isArray(raw.publisherIds) ? raw.publisherIds.map(String).filter(Boolean) : [publisherId],
+      channelId: String(raw.channelId || ""),
+      channelTitle: String(raw.channelTitle || ""),
+      videoId,
+      embedUrl: `https://www.youtube.com/embed/${videoId}`,
+      mediaUrl: "",
+      thumbnailUrl: safeWebUrl(raw.thumbnailUrl || raw.image, false)
+    };
+  }
+
+  if (platform === "direct") {
+    const mediaUrl = safeWebUrl(raw.mediaUrl, false);
+    if (!mediaUrl || !/\.mp4$|\.webm$/i.test(new URL(mediaUrl).pathname)) return null;
+    return {
+      contentType: "video",
+      platform,
+      sourceId,
+      publisherId,
+      sourceIds: Array.isArray(raw.sourceIds) ? raw.sourceIds.map(String).filter(Boolean) : [sourceId],
+      publisherIds: Array.isArray(raw.publisherIds) ? raw.publisherIds.map(String).filter(Boolean) : [publisherId],
+      channelId: "",
+      channelTitle: "",
+      videoId: "",
+      embedUrl: "",
+      mediaUrl,
+      thumbnailUrl: safeWebUrl(raw.thumbnailUrl || raw.image, false)
+    };
+  }
+
+  return null;
+}
+
 function setStatus(status) {
   lastStatus = status;
   window.dispatchEvent(new CustomEvent("lumesys-feed-updated", { detail: { ...status } }));
@@ -123,6 +190,8 @@ function normalizeFeed(payload, source, now) {
     const collectedAtMs = parseDate(raw && raw.collectedAt);
     if (!title || !sourceName || !sourceUrl || !originalUrl || !publishedAtMs || !collectedAtMs) return [];
     if (publishedAtMs > now || now - publishedAtMs > MAX_FEED_AGE_MS) return [];
+    const video = normalizeVideoMetadata(raw, originalUrl);
+    if (!video) return [];
 
     const key = originalUrl.toLowerCase();
     if (seen.has(key)) return [];
@@ -133,7 +202,10 @@ function normalizeFeed(payload, source, now) {
       title,
       source: sourceName,
       sourceName,
-      sourceId: String(raw.sourceId || ""),
+      sourceId: video.sourceId || String(raw.sourceId || ""),
+      publisherId: video.publisherId || String(raw.publisherId || ""),
+      sourceIds: video.sourceIds || (raw.sourceId ? [String(raw.sourceId)] : []),
+      publisherIds: video.publisherIds || (raw.publisherId ? [String(raw.publisherId)] : []),
       sourceUrl,
       language: String(raw.language || ""),
       category: String(raw.category || "Actualités"),
@@ -151,6 +223,14 @@ function normalizeFeed(payload, source, now) {
       pubDate: new Date(publishedAtMs).toISOString(),
       collectedAt: new Date(collectedAtMs).toISOString(),
       image: safeWebUrl(raw.image, false),
+      thumbnailUrl: video.thumbnailUrl || safeWebUrl(raw.image, false),
+      contentType: video.contentType,
+      platform: video.platform || "",
+      channelId: video.channelId || "",
+      channelTitle: video.channelTitle || "",
+      videoId: video.videoId || "",
+      embedUrl: video.embedUrl || "",
+      mediaUrl: video.mediaUrl || "",
       alt: title,
       originalUrl,
       link: originalUrl,
@@ -189,52 +269,25 @@ async function fetchFeed(url, source) {
       throw new Error(`Réponse JSON illisible depuis ${requestUrl.origin}: ${error.message}`);
     }
 
-    async function fetchFeedWithFallback(primaryUrl, primarySource, localUrl) {
-      const primaryController = new AbortController();
-      const primaryRequestUrl = new URL(primaryUrl, window.location.href);
-      primaryRequestUrl.searchParams.set("v", String(Date.now()));
-      const primaryTimeout = window.setTimeout(() => primaryController.abort(), 8000);
-      const primaryPromise = fetch(primaryRequestUrl.href, {
-        mode: "cors",
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-        signal: primaryController.signal
-      }).then(async (response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status} depuis ${primaryRequestUrl.origin}.`);
-        return normalizeFeed(await response.json(), primarySource, Date.now());
-      }).finally(() => {
-        window.clearTimeout(primaryTimeout);
-      });
-
-      const localPromise = new Promise((resolve, reject) => {
-        window.setTimeout(async () => {
-          try {
-            resolve(await fetchFeed(localUrl, "local"));
-          } catch (error) {
-            reject(error);
-          }
-        }, 250);
-      });
-
-      try {
-        const result = await Promise.race([
-          primaryPromise,
-          localPromise
-        ]);
-        if (result.source !== "published") primaryController.abort();
-        return result;
-      } catch (error) {
-        try {
-          return await fetchFeed(localUrl, "local");
-        } catch (localError) {
-          throw error.code === "STALE_FEED" ? error : localError;
-        }
-      }
-    }
     return normalizeFeed(payload, source, Date.now());
   } finally {
     window.clearTimeout(timeout);
   }
+}
+
+async function fetchJsonWithFallback(primaryUrl, localUrl) {
+  for (const candidate of [primaryUrl, localUrl]) {
+    try {
+      const url = new URL(candidate, window.location.href);
+      url.searchParams.set("v", String(Date.now()));
+      const response = await fetch(url.href, { mode: "cors", cache: "no-store", headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error(`HTTP ${response.status} depuis ${url.origin}.`);
+      return await response.json();
+    } catch (error) {
+      if (candidate === localUrl) throw error;
+    }
+  }
+  throw new Error("Flux paginé indisponible.");
 }
 
 function describeError(error) {
@@ -245,6 +298,59 @@ function describeError(error) {
     return "Flux publié inaccessible (réseau ou CORS).";
   }
   return message;
+}
+
+async function fetchFeedWithFallback(primaryUrl, primarySource, localUrl) {
+  try {
+    return await fetchFeed(primaryUrl, primarySource);
+  } catch (primaryError) {
+    try {
+      return await fetchFeed(localUrl, "local");
+    } catch (localError) {
+      throw primaryError.code === "STALE_FEED" ? primaryError : localError;
+    }
+  }
+}
+
+export async function loadFeedIndex() {
+  return fetchJsonWithFallback(FEED_INDEX_URL, LOCAL_FEED_INDEX_URL);
+}
+
+export async function loadFeedPage(page) {
+  const pageFile = String(page && page.file || "").trim();
+  if (!/^feed-p\d+\.json$/.test(pageFile)) throw new Error("Nom de page de flux invalide.");
+  if (pageCache.has(pageFile)) return pageCache.get(pageFile);
+  const publishedUrl = `https://ibrahim-djime.github.io/lumesys-feed/${pageFile}`;
+  const localUrl = new URL(`../firebase/functions/publication/${pageFile}`, import.meta.url).href;
+  const response = await fetchJsonWithFallback(publishedUrl, localUrl);
+  if (!Array.isArray(response.articles)) throw new Error("Page de flux invalide.");
+  pageCache.set(pageFile, response);
+  return response;
+}
+
+export async function loadHomeFeed() {
+  const now = Date.now();
+  try {
+    const result = await fetchFeedWithFallback(HOME_FEED_URL, "published", LOCAL_HOME_FEED_URL);
+    setStatus({
+      state: "fresh",
+      generatedAt: result.generatedAt,
+      source: result.source,
+      message: freshnessMessage(result.generatedAt, now),
+      articleCount: result.articleCount
+    });
+    startFeedUpdateChecks(result.generatedAt);
+    return result.articles;
+  } catch (error) {
+    setStatus({
+      state: error.code === "STALE_FEED" ? "stale" : "unavailable",
+      generatedAt: error.generatedAt || "",
+      source: "",
+      message: describeError(error),
+      articleCount: 0
+    });
+    throw error;
+  }
 }
 
 export async function loadInformationFeed() {
@@ -264,31 +370,6 @@ export async function loadInformationFeed() {
     return result.articles;
   } catch (error) {
     remoteError = error;
-  }
-
-  export async function loadHomeFeed() {
-    const now = Date.now();
-    try {
-      const result = await fetchFeedWithFallback(HOME_FEED_URL, "published", LOCAL_HOME_FEED_URL);
-      setStatus({
-        state: "fresh",
-        generatedAt: result.generatedAt,
-        source: result.source,
-        message: freshnessMessage(result.generatedAt, now),
-        articleCount: result.articleCount
-      });
-      startFeedUpdateChecks(result.generatedAt);
-      return result.articles;
-    } catch (error) {
-      setStatus({
-        state: error.code === "STALE_FEED" ? "stale" : "unavailable",
-        generatedAt: error.generatedAt || "",
-        source: "",
-        message: describeError(error),
-        articleCount: 0
-      });
-      throw error;
-    }
   }
 
   try {
@@ -326,6 +407,8 @@ if (typeof window !== "undefined") {
   window.LumesysFeed = {
     loadInformationFeed,
     loadHomeFeed,
+    loadFeedIndex,
+    loadFeedPage,
     getStatus: getInformationFeedStatus
   };
 }
