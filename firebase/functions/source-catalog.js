@@ -18,10 +18,10 @@ function loadSources(catalogPath = path.join(__dirname, "info_sources_seed.json"
         return false;
       }
     };
-    if (!name || !isHttpurl(website)) {
+    if (!name || !isHttpUrl(website)) {
       throw new Error(`Nom ou URL de site invalide pour la source ${source.name || "(sans nom)"}`);
     }
-    const feedUrl = isHttpurl(declaredFeedUrl) ? declaredFeedUrl : "";
+    const feedUrl = isHttpUrl(declaredFeedUrl) ? declaredFeedUrl : "";
     const url = feedUrl || website;
     const categories = Array.isArray(source.categories) ? source.categories : [];
     const isEducationSource = categories.some((category) =>

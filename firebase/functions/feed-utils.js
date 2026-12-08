@@ -8,7 +8,16 @@ function stableId(value) {
   return crypto.createHash("sha256").update(value).digest("hex");
 }
 
-function normalizeurl(value) {
+function stablePublisherId(value) {
+  const name = String(value || "")
+    .normalize("NFKC")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+  return name ? `pub_${stableId(name).slice(0, 20)}` : "";
+}
+
+function normalizeUrl(value) {
   const parsed = new URL(String(value));
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error("URL d'article non prise en charge.");
@@ -47,7 +56,7 @@ function articleRejectionReason(item, now = Date.now(), futureToleranceMs = FUTU
   if (date.getTime() > now + futureToleranceMs) return "future_publication_date";
 
   try {
-    normalizeurl(originalUrl);
+    normalizeUrl(originalUrl);
   } catch {
     return "invalid_article_url";
   }
@@ -130,7 +139,23 @@ function normalizePlaceText(value) {
 
 function extractEventLocation(item) {
   const explicit = articleEventLocation(item);
-  if (explicit) return { eventLocation: explicit, country: "", region: "", city: "", countryCode: "", confidence: "explicit" };
+  const explicitCountry = String(item.eventCountry || "").trim();
+  const explicitRegion = String(item.eventRegion || "").trim();
+  const explicitCity = String(item.eventCity || "").trim();
+  const explicitCountryCode = String(item.eventCountryCode || "").trim().toUpperCase();
+  if (explicitCountry || explicitRegion || explicitCity || explicitCountryCode) {
+    return {
+      eventLocation: explicitCity || explicitRegion || explicitCountry || explicit,
+      country: explicitCountry,
+      region: explicitRegion,
+      city: explicitCity,
+      countryCode: explicitCountryCode,
+      confidence: explicit ? "explicit" : "structured"
+    };
+  }
+  if (explicit) {
+    return { eventLocation: explicit, country: "", region: "", city: "", countryCode: "", confidence: "explicit_unresolved" };
+  }
   const text = normalizePlaceText([
     item.title,
     item.contentSnippet,
@@ -141,6 +166,17 @@ function extractEventLocation(item) {
   ].join(" "));
   if (!text) return null;
   for (const alias of EVENT_PLACE_ALIASES) {
+    const countryName = normalizePlaceText(alias[0]);
+    if (new RegExp(`(?:^|[^a-z])${countryName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[^a-z])`, "i").test(text)) {
+      return {
+        eventLocation: alias[0],
+        country: alias[0],
+        region: "",
+        city: "",
+        countryCode: alias[1],
+        confidence: "title-summary-category"
+      };
+    }
     for (let index = 2; index < alias.length; index += 1) {
       const place = normalizePlaceText(alias[index]);
       const escaped = place.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -172,8 +208,8 @@ function articleImage(item) {
   const contentImage = content.match(/<img\b[^>]*\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
   const candidates = [
     item.enclosure && item.enclosure.url,
-    mediaurl(item.mediaContent),
-    mediaurl(item.mediaThumbnail),
+    mediaUrl(item.mediaContent),
+    mediaUrl(item.mediaThumbnail),
     contentImage && (contentImage[1] || contentImage[2] || contentImage[3])
   ];
 
@@ -197,5 +233,6 @@ module.exports = {
   FUTURE_DATE_TOLERANCE_MS,
   normalizeUrl,
   parsePublicationDate,
+  stablePublisherId,
   stableId
 };

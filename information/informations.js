@@ -45,6 +45,7 @@
   let carouselPointerStart = null;
   let carouselDragged = false;
   let carouselLastUpdatedAt = 0;
+  let youtubeIframeApiPromise = null;
   let visibleArticleCount = INFORMATION_INITIAL_CARD_COUNT;
   let hasMoreArticles = false;
   let previousDisplayedIds = readDisplayedArticleIds();
@@ -717,19 +718,23 @@
       card.className = "information-card";
       card.dataset.articleId = String(article.id || "");
       card.dataset.locality = informationArticleLocality(article);
-      const imageUrl = safeUrl(article.image);
-      if (imageUrl) {
-        const image = document.createElement("img");
-        image.src = imageUrl;
-        image.alt = localized.alt || localized.title || "";
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.addEventListener("error", () => {
-          if (image.isConnected) image.replaceWith(createImageFallback("information-card-image-fallback"));
-        }, { once: true });
-        card.appendChild(image);
+      if (article.contentType === "video") {
+        card.appendChild(createInlineVideo(article, localized.title || ""));
       } else {
-        card.appendChild(createImageFallback("information-card-image-fallback"));
+        const imageUrl = safeUrl(article.image);
+        if (imageUrl) {
+          const image = document.createElement("img");
+          image.src = imageUrl;
+          image.alt = localized.alt || localized.title || "";
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.addEventListener("error", () => {
+            if (image.isConnected) image.replaceWith(createImageFallback("information-card-image-fallback"));
+          }, { once: true });
+          card.appendChild(image);
+        } else {
+          card.appendChild(createImageFallback("information-card-image-fallback"));
+        }
       }
       const body = document.createElement("div");
       body.className = "information-card-body";
@@ -863,6 +868,174 @@
     return fallback;
   }
 
+  function loadYouTubeIframeApi() {
+    if (window.YT && typeof window.YT.Player === "function") return Promise.resolve(window.YT);
+    if (youtubeIframeApiPromise) return youtubeIframeApiPromise;
+
+    youtubeIframeApiPromise = new Promise((resolve, reject) => {
+      const previousCallback = window.onYouTubeIframeAPIReady;
+      const readyCallback = function () {
+        window.onYouTubeIframeAPIReady = previousCallback;
+        try {
+          if (typeof previousCallback === "function") previousCallback.call(window);
+        } finally {
+          if (window.YT && typeof window.YT.Player === "function") resolve(window.YT);
+          else reject(new Error("Le lecteur YouTube officiel n’est pas disponible."));
+        }
+      };
+      window.onYouTubeIframeAPIReady = readyCallback;
+
+      const existingScript = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+      if (existingScript) return;
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      script.addEventListener("error", () => {
+        if (window.onYouTubeIframeAPIReady === readyCallback) {
+          window.onYouTubeIframeAPIReady = previousCallback;
+        }
+        youtubeIframeApiPromise = null;
+        reject(new Error("Impossible de charger le lecteur YouTube officiel."));
+      }, { once: true });
+      document.head.appendChild(script);
+    });
+
+    return youtubeIframeApiPromise;
+  }
+
+  function setStrictReferrerPolicy() {
+    let meta = document.querySelector('meta[name="referrer"]');
+    const created = !meta;
+    const previousContent = meta && meta.content;
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "referrer";
+      document.head.appendChild(meta);
+    }
+    meta.content = "strict-origin-when-cross-origin";
+    return () => {
+      if (created) meta.remove();
+      else meta.content = previousContent;
+    };
+  }
+
+  function createInlineVideo(article, title) {
+    const media = document.createElement("div");
+    media.className = "information-card-video";
+    media.setAttribute("role", "group");
+    media.setAttribute("aria-label", title || "Vidéo");
+
+    const originalUrl = safeUrl(article.originalUrl || article.link);
+    const showFallback = () => {
+      media.replaceChildren();
+      const link = document.createElement("a");
+      link.className = "information-card-video-fallback";
+      link.href = originalUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = t("informationPage.videoUnavailable", "Lecture indisponible — ouvrir la vidéo");
+      media.appendChild(link);
+    };
+
+    if (article.platform === "direct") {
+      const videoUrl = safeUrl(article.mediaUrl);
+      if (!videoUrl || !/\.mp4$|\.webm$/i.test(new URL(videoUrl).pathname)) {
+        showFallback();
+        return media;
+      }
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.src = videoUrl;
+      video.title = title || "Vidéo";
+      const poster = safeUrl(article.thumbnailUrl || article.image);
+      if (poster) video.poster = poster;
+      video.addEventListener("error", showFallback, { once: true });
+      media.appendChild(video);
+      return media;
+    }
+
+    const videoId = String(article.videoId || "");
+    if (article.platform !== "youtube" || !/^[A-Za-z0-9_-]{11}$/.test(videoId) || !originalUrl) {
+      showFallback();
+      return media;
+    }
+
+    const thumbnailUrl = safeUrl(article.thumbnailUrl || article.image);
+    if (thumbnailUrl) {
+      const thumbnail = document.createElement("img");
+      thumbnail.className = "information-card-video-thumbnail";
+      thumbnail.src = thumbnailUrl;
+      thumbnail.alt = title || "Aperçu de la vidéo";
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+      media.appendChild(thumbnail);
+      thumbnail.addEventListener("error", () => {
+        if (thumbnail.isConnected) thumbnail.remove();
+      }, { once: true });
+    }
+
+    const play = document.createElement("button");
+    play.className = "information-card-video-play";
+    play.type = "button";
+    play.textContent = t("informationPage.playVideo", "Lire la vidéo");
+    play.setAttribute("aria-label", t("informationPage.playVideoTitle", { title }, "Lire la vidéo : {title}"));
+    play.addEventListener("click", () => {
+      const playerTarget = document.createElement("div");
+      playerTarget.className = "information-card-video-player";
+      media.replaceChildren(playerTarget);
+      let player = null;
+      let readyTimer = null;
+      let restoreReferrer = setStrictReferrerPolicy();
+      let failed = false;
+      const restorePolicy = () => {
+        if (!restoreReferrer) return;
+        restoreReferrer();
+        restoreReferrer = null;
+      };
+      const fail = () => {
+        if (failed) return;
+        failed = true;
+        if (readyTimer) window.clearTimeout(readyTimer);
+        restorePolicy();
+        if (player) {
+          player.destroy();
+          player = null;
+        }
+        showFallback();
+      };
+
+      readyTimer = window.setTimeout(fail, 20000);
+      loadYouTubeIframeApi().then((api) => {
+        if (!playerTarget.isConnected || failed) return;
+        player = new api.Player(playerTarget, {
+          videoId,
+          playerVars: {
+            origin: location.origin,
+            playsinline: 1,
+            rel: 0
+          },
+          events: {
+            onReady(event) {
+              if (readyTimer) window.clearTimeout(readyTimer);
+              const iframe = event.target.getIframe();
+              iframe.title = title || "Lecteur vidéo YouTube";
+              iframe.loading = "lazy";
+              iframe.referrerPolicy = "strict-origin-when-cross-origin";
+              iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+              iframe.allowFullscreen = true;
+              restorePolicy();
+            },
+            onError: fail
+          }
+        });
+      }).catch(fail);
+    }, { once: true });
+    media.appendChild(play);
+    return media;
+  }
+
   function articlePublishedMs(article) {
     const value = Date.parse(article.publishedAt || article.pubDate || "");
     return Number.isFinite(value) ? value : 0;
@@ -879,6 +1052,7 @@
     const now = Date.now();
     const seen = new Set();
     const pool = (source || []).filter((article) => {
+      if (article.contentType === "video") return false;
       const key = articleKey(article);
       if (!key || seen.has(key)) return false;
       seen.add(key);
@@ -1034,7 +1208,9 @@
       link.href = safeUrl(article.originalUrl || article.link);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = t("newsSection.read", "Lire l'article original");
+      link.textContent = article.contentType === "video"
+        ? t("informationPage.openVideo", "Ouvrir la vidéo")
+        : t("newsSection.read", "Lire l'article original");
       link.addEventListener("click", () => {
         if (storage) storage.markAsRead(article.id);
         logArticleEvent("article_open", article);

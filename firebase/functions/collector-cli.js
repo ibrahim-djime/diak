@@ -24,7 +24,8 @@ const {
   loadSources,
   mapSettledWithConcurrency
 } = require("./source-catalog");
-const { buildPublicFeed, buildHomeFeed } = require("./public-feed");
+const { buildPublicFeed, buildHomeFeed, paginateArticles, buildFeedIndex } = require("./public-feed");
+const { collectVideoSources, loadVideoSources } = require("./video-collector");
 
 const EXPECTED_PROJECT_ID = "lumina-analytics";
 const PAGE_SIZE = 30;
@@ -55,6 +56,7 @@ const parser = new Parser({
 });
 
 const SEED_SOURCES = loadSources();
+const VIDEO_SEED_SOURCES = loadVideoSources();
 
 function initFirebase() {
   if (!firebaseServices) {
@@ -101,7 +103,7 @@ function cleanText(value, maxLength) {
 }
 
 function sourceId(source) {
-  return stableId(normalizeurl(source.url)).slice(0, 40);
+  return stableId(normalizeUrl(source.url)).slice(0, 40);
 }
 
 function articleFromItem(source, item, now = Date.now()) {
@@ -113,7 +115,7 @@ function articleFromItem(source, item, now = Date.now()) {
 
   let normalizedUrl;
   try {
-    normalizedUrl = normalizeurl(originalUrl);
+    normalizedUrl = normalizeUrl(originalUrl);
   } catch (error) {
     return null;
   }
@@ -160,15 +162,11 @@ function articleFromItem(source, item, now = Date.now()) {
   };
 }
 
-async function collectSource(source) {
-  const feed = await fetchSourceFeed(source, parser);
-  const items = Array.isArray(feed.items) ? feed.items : [];
-  const processedItems = items.slice(0, 50);
+function collectSourceItems(source, items, now = Date.now()) {
   const articles = [];
   const rejectedByReason = {};
-  const now = Date.now();
 
-  processedItems.forEach((item) => {
+  items.forEach((item) => {
     const reason = articleRejectionReason(item, now);
     if (reason) {
       rejectedByReason[reason] = (rejectedByReason[reason] || 0) + 1;
@@ -185,11 +183,17 @@ async function collectSource(source) {
 
   return {
     itemsAvailable: items.length,
-    itemsProcessed: processedItems.length,
-    itemsSkippedByLimit: Math.max(0, items.length - processedItems.length),
+    itemsProcessed: items.length,
+    itemsSkippedByLimit: 0,
     articles,
     rejectedByReason
   };
+}
+
+async function collectSource(source) {
+  const feed = await fetchSourceFeed(source, parser);
+  const items = Array.isArray(feed.items) ? feed.items : [];
+  return collectSourceItems(source, items);
 }
 
 function summarizeCollection(sources, results) {
@@ -273,9 +277,58 @@ function summarizeCollection(sources, results) {
   };
 }
 
-async function collectCatalogSources(sources) {
+async function collectCatalogSources(sources, options = {}) {
   const results = await mapSettledWithConcurrency(sources, collectSource);
-  return summarizeCollection(sources, results);
+  const collection = summarizeCollection(sources, results);
+  const videoSources = Array.isArray(options.videoSources) ? options.videoSources : [];
+  if (!videoSources.length) return collection;
+
+  const videoCollection = await collectVideoSources(videoSources, options.videoOptions || {});
+  const articleById = new Map(collection.articles.map((article) => [article.id, article]));
+  videoCollection.articles.forEach((article) => articleById.set(article.id, article));
+  const sourceResults = new Map([...collection.sourceResults, ...videoCollection.sourceResults]);
+  const rejectedByReason = { ...collection.rejectedByReason };
+  Object.entries(videoCollection.rejectedByReason).forEach(([reason, count]) => {
+    rejectedByReason[reason] = (rejectedByReason[reason] || 0) + count;
+  });
+  const failures = [...collection.failures, ...videoCollection.failures];
+  const allSources = [...sources, ...videoSources];
+
+  return {
+    ...collection,
+    sourcesPlanned: allSources.length,
+    sourcesAttempted: allSources.length,
+    sourcesSucceeded: collection.sourcesSucceeded + videoCollection.sourcesSucceeded,
+    sourcesWithArticles: collection.sourcesWithArticles + videoCollection.sourcesWithArticles,
+    sourcesWithoutArticles: collection.sourcesWithoutArticles + videoCollection.sourcesWithoutArticles,
+    duplicateSources: (collection.duplicateSources || 0) + videoCollection.duplicateSources,
+    sourcesFailed: collection.sourcesFailed + videoCollection.sourcesFailed,
+    failures,
+    itemsAvailable: collection.itemsAvailable + videoCollection.itemsAvailable,
+    itemsProcessed: collection.itemsProcessed + videoCollection.itemsProcessed,
+    articlesAccepted: collection.articlesAccepted + videoCollection.articlesAccepted,
+    articlesRejected: collection.articlesRejected +
+      Object.values(videoCollection.rejectedByReason).reduce((total, count) => total + count, 0),
+    rejectedByReason,
+    duplicateArticles: collection.duplicateArticles + videoCollection.duplicateVideos,
+    articles: Array.from(articleById.values()),
+    sourceResults,
+    videoCollection: {
+      sourcesPlanned: videoCollection.sourcesPlanned,
+      sourcesSucceeded: videoCollection.sourcesSucceeded,
+      sourcesFailed: videoCollection.sourcesFailed,
+      sourcesWithArticles: videoCollection.sourcesWithArticles,
+      sourcesWithoutArticles: videoCollection.sourcesWithoutArticles,
+      uniqueChannels: videoCollection.uniqueChannels,
+      duplicateSources: videoCollection.duplicateSources,
+      itemsAvailable: videoCollection.itemsAvailable,
+      itemsProcessed: videoCollection.itemsProcessed,
+      articlesAccepted: videoCollection.articlesAccepted,
+      duplicateVideos: videoCollection.duplicateVideos,
+      articlesUnique: videoCollection.articles.length,
+      rejectedByReason: videoCollection.rejectedByReason
+    }
+  };
 }
 
 /**
@@ -535,13 +588,29 @@ async function runFileCollector(outputDirectory) {
   const startTime = Date.now();
   const generatedAt = new Date();
   console.log(`[${generatedAt.toISOString()}] Collecte RSS en mode fichier, sans Firebase Admin...`);
-  const collection = await collectCatalogSources(SEED_SOURCES);
-  const output = buildPublicFeed(collection, SEED_SOURCES, new Date());
+  const sources = [...SEED_SOURCES, ...VIDEO_SEED_SOURCES];
+  const collection = await collectCatalogSources(SEED_SOURCES, { videoSources: VIDEO_SEED_SOURCES });
+  const output = buildPublicFeed(collection, sources, generatedAt);
   const directory = path.resolve(outputDirectory);
   fs.mkdirSync(directory, { recursive: true });
+  const generationId = crypto.createHash("sha256")
+    .update(`${generatedAt.toISOString()}:${output.feed.articleCount}:${collection.articlesAccepted || 0}`)
+    .digest("hex");
+  output.feed.generationId = generationId;
+  output.feedJson = JSON.stringify(output.feed);
+  output.feedBytes = Buffer.byteLength(output.feedJson, "utf8");
+  output.report.feedBytes = output.feedBytes;
   writeGeneratedFile(path.join(directory, "feed.json"), output.feedJson);
-  const homeFeed = buildHomeFeed(output.feed, new Date(), { maxArticles: 80, maxArticlesPerSource: 3 });
+  const homeFeed = buildHomeFeed(output.feed, generatedAt, { maxArticles: 80, maxArticlesPerSource: 3 });
+  homeFeed.payload.generationId = generationId;
+  homeFeed.json = JSON.stringify(homeFeed.payload);
   writeGeneratedFile(path.join(directory, "home-feed.json"), homeFeed.json);
+  const pageRecords = paginateArticles(output.feed.articles, generatedAt.toISOString(), generationId);
+  pageRecords.forEach((page) => {
+    writeGeneratedFile(path.join(directory, page.file), JSON.stringify(page.payload));
+  });
+  const feedIndex = buildFeedIndex(output.feed, homeFeed.payload, pageRecords, generationId);
+  writeGeneratedFile(path.join(directory, "feed-index.json"), JSON.stringify(feedIndex));
   writeGeneratedFile(
     path.join(directory, "sources-status.json"),
     JSON.stringify(output.sourcesStatus, null, 2)
@@ -551,11 +620,12 @@ async function runFileCollector(outputDirectory) {
   const report = {
     mode: "file",
     ...output.report,
+    videoCollection: collection.videoCollection,
     elapsedMs: Date.now() - startTime,
     outputDirectory: directory
   };
   console.log(JSON.stringify(report, null, 2));
-  if (output.sourcesStatus.failed === SEED_SOURCES.length) {
+  if (output.sourcesStatus.failed === sources.length) {
     throw new Error("Toutes les sources ont échoué; les fichiers de diagnostic ont été générés, mais le flux ne doit pas être publié.");
   }
   return report;
@@ -681,6 +751,8 @@ if (require.main === module) {
 module.exports = {
   articleFromItem,
   collectCatalogSources,
+  collectSourceItems,
   runCollector,
-  runFileCollector
+  runFileCollector,
+  sourceId
 };

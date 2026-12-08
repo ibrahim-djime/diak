@@ -34,18 +34,24 @@ function getSignedInUser() {
 }
 
 async function getUserLocation(user) {
-  const userSnapshot = await readFirestore(
-    "getDoc(utilisateurs/current user)",
-    () => getDoc(doc(db, "utilisateurs", String(user.email).toLowerCase()))
-  );
-  const legacyLocation = userSnapshot.exists() && userSnapshot.data().localisation &&
+  const reads = await Promise.allSettled([
+    readFirestore("getDoc(private_profiles/current user)", () => getDoc(doc(db, "private_profiles", user.uid))),
+    readFirestore("getDoc(public_profiles/current user)", () => getDoc(doc(db, "public_profiles", String(user.email).toLowerCase()))),
+    readFirestore("getDoc(utilisateurs/current user)", () => getDoc(doc(db, "utilisateurs", String(user.email).toLowerCase())))
+  ]);
+  const privateSnapshot = reads[0].status === "fulfilled" ? reads[0].value : null;
+  const publicSnapshot = reads[1].status === "fulfilled" ? reads[1].value : null;
+  const userSnapshot = reads[2].status === "fulfilled" ? reads[2].value : null;
+  const privateData = privateSnapshot && privateSnapshot.exists() ? privateSnapshot.data() : {};
+  const publicData = publicSnapshot && publicSnapshot.exists() ? publicSnapshot.data() : {};
+  const legacyLocation = userSnapshot && userSnapshot.exists() && userSnapshot.data().localisation &&
     typeof userSnapshot.data().localisation === "object"
     ? userSnapshot.data().localisation
     : {};
   const location = {
-    city: String(legacyLocation.ville || ""),
-    region: String(legacyLocation.region || ""),
-    country: String(legacyLocation.pays || ""),
+    city: String(privateData.locationCity || publicData.ville || legacyLocation.ville || ""),
+    region: String(privateData.locationRegion || publicData.region || legacyLocation.region || ""),
+    country: String(privateData.locationCountry || publicData.pays || legacyLocation.pays || ""),
     countryCode: String(legacyLocation.countryCode || ""),
     timeZone: String(legacyLocation.timeZone || legacyLocation.timezone || "")
   };

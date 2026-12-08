@@ -1,15 +1,35 @@
 "use strict";
 
 const { classifySourceFailure } = require("./source-catalog");
-const { normalizeUrl } = require("./feed-utils");
+const { normalizeUrl, stableId, stablePublisherId } = require("./feed-utils");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const MAX_ARTICLES = 500;
+const MAX_ARTICLES = 0;
 const MAX_ARTICLES_PER_SOURCE = 4;
 const MAX_FEED_BYTES = 1000000;
 
 function text(value, maxLength) {
   return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLength);
+}
+
+const AFRICA_WEST_CODES = new Set(["BJ","BF","CV","CI","GM","GH","GN","GW","LR","ML","MR","NE","NG","SN","SL","TG"]);
+const AFRICA_CENTRAL_CODES = new Set(["CM","CF","TD","CG","CD","GQ","GA","ST"]);
+const AFRICA_EAST_CODES = new Set(["BI","KM","DJ","ER","ET","KE","MG","MW","MU","MZ","RW","SC","SO","SS","TZ","UG","ZM","ZW"]);
+const AFRICA_NORTH_CODES = new Set(["DZ","EG","LY","MA","SD","TN"]);
+const AFRICA_SOUTH_CODES = new Set(["AO","BW","LS","NA","ZA","SZ"]);
+
+function geographyTaxonomy(article) {
+  const code = String(article.eventCountryCode || article.countryCode || "").trim().toUpperCase();
+  let subregion = "";
+  if (AFRICA_WEST_CODES.has(code)) subregion = "Afrique de l'Ouest";
+  else if (AFRICA_CENTRAL_CODES.has(code)) subregion = "Afrique centrale";
+  else if (AFRICA_EAST_CODES.has(code)) subregion = "Afrique de l'Est";
+  else if (AFRICA_NORTH_CODES.has(code)) subregion = "Afrique du Nord";
+  else if (AFRICA_SOUTH_CODES.has(code)) subregion = "Afrique australe";
+  return {
+    subregion,
+    continent: code ? (subregion ? "Afrique" : "") : ""
+  };
 }
 
 function isoDate(value) {
@@ -27,6 +47,66 @@ function webUrl(value, maxLength) {
   }
 }
 
+function youtubeVideoId(value) {
+  try {
+    const url = new URL(value);
+    if (!["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname.toLowerCase())) return "";
+    const queryId = url.searchParams.get("v");
+    const pathId = url.pathname.match(/^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})\/?$/);
+    const id = queryId || pathId && pathId[1] || "";
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+  } catch {
+    return "";
+  }
+}
+
+function publicVideoMetadata(article, originalUrl, sourceName) {
+  if (String(article.contentType || "").toLowerCase() !== "video") return null;
+
+  const platform = String(article.platform || "").toLowerCase();
+  const sourceId = text(article.sourceId, 80);
+  const publisherId = text(
+    article.publisherId || stablePublisherId(article.publisherName || sourceName),
+    80
+  );
+  if (!sourceId || !publisherId) return null;
+
+  if (platform === "youtube") {
+    const videoId = text(article.videoId, 20) || youtubeVideoId(originalUrl);
+    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId) || youtubeVideoId(originalUrl) !== videoId) return null;
+    return {
+      contentType: "video",
+      platform,
+      sourceId,
+      publisherId,
+      sourceIds: Array.isArray(article.sourceIds) ? article.sourceIds.map((id) => text(id, 80)).filter(Boolean) : [sourceId],
+      publisherIds: Array.isArray(article.publisherIds) ? article.publisherIds.map((id) => text(id, 80)).filter(Boolean) : [publisherId],
+      channelId: text(article.channelId, 40),
+      channelTitle: text(article.channelTitle || sourceName, 120),
+      videoId,
+      embedUrl: `https://www.youtube.com/embed/${videoId}`,
+      thumbnailUrl: webUrl(article.thumbnailUrl || article.image, 1000)
+    };
+  }
+
+  if (platform === "direct") {
+    const mediaUrl = webUrl(article.mediaUrl || article.videoUrl, 2048);
+    if (!mediaUrl || !/\.mp4$|\.webm$/i.test(new URL(mediaUrl).pathname)) return null;
+    return {
+      contentType: "video",
+      platform,
+      sourceId,
+      publisherId,
+      sourceIds: Array.isArray(article.sourceIds) ? article.sourceIds.map((id) => text(id, 80)).filter(Boolean) : [sourceId],
+      publisherIds: Array.isArray(article.publisherIds) ? article.publisherIds.map((id) => text(id, 80)).filter(Boolean) : [publisherId],
+      mediaUrl,
+      thumbnailUrl: webUrl(article.thumbnailUrl || article.image, 1000)
+    };
+  }
+
+  return null;
+}
+
 function toPublicArticle(article) {
   const title = text(article.title, 220);
   const sourceName = text(article.sourceName || article.source, 120);
@@ -38,12 +118,28 @@ function toPublicArticle(article) {
 
   let url;
   try {
-    url = normalizeurl(originalUrl);
+    url = normalizeUrl(originalUrl);
   } catch {
     return null;
   }
 
   const summary = text(article.summary || article.description || article.content, 320);
+  const countryCode = text(article.eventCountryCode || article.countryCode, 8).toUpperCase();
+  const taxonomyBase = {
+    eventCountryCode: countryCode,
+    countryCode,
+    subregion: text(article.eventSubregion || article.subregion, 80),
+    continent: text(article.eventContinent || article.continent, 80)
+  };
+  const taxonomy = geographyTaxonomy(taxonomyBase);
+  const sourceId = text(article.sourceId, 80) ||
+    stableId(normalizeUrl(sourceUrl)).slice(0, 40);
+  const publisherId = text(
+    article.publisherId || stablePublisherId(article.publisherName || sourceName),
+    80
+  );
+  const video = publicVideoMetadata(article, url, sourceName);
+  if (String(article.contentType || "").toLowerCase() === "video" && !video) return null;
   return {
     id: text(article.id, 80),
     title,
@@ -52,18 +148,34 @@ function toPublicArticle(article) {
     url,
     sourceName,
     sourceUrl,
+    sourceId,
+    publisherId,
     publishedAt,
     collectedAt,
     country: text(article.eventCountry || article.country, 100),
     region: text(article.eventRegion || article.region, 100),
     city: text(article.eventCity || article.city, 100),
-    countryCode: text(article.countryCode || article.eventCountryCode, 8),
+    countryCode,
+    subregion: taxonomy.subregion,
+    continent: taxonomy.continent,
     category: text(article.category, 80) || "Actualités",
     language: text(article.language, 8),
     sourceCountry: text(article.publisherCountry || article.sourceCountry, 100),
     sourceRegion: text(article.publisherRegion || article.sourceRegion, 100),
     eventLocation: text(article.eventLocation, 200),
-    topics: Array.isArray(article.topics) ? article.topics.map((topic) => text(topic, 80)).filter(Boolean).slice(0, 12) : []
+    topics: Array.isArray(article.topics) ? article.topics.map((topic) => text(topic, 80)).filter(Boolean).slice(0, 12) : [],
+    contentType: video ? "video" : "article",
+    ...(video ? {
+      platform: video.platform,
+      sourceIds: video.sourceIds,
+      publisherIds: video.publisherIds,
+      channelId: video.channelId || "",
+      channelTitle: video.channelTitle || "",
+      videoId: video.videoId || "",
+      embedUrl: video.embedUrl || "",
+      mediaUrl: video.mediaUrl || "",
+      thumbnailUrl: video.thumbnailUrl || ""
+    } : {})
   };
 }
 
@@ -81,12 +193,13 @@ function selectDiverseArticles(
   maxPerSource = MAX_ARTICLES_PER_SOURCE,
   nowMs = Date.now()
 ) {
+  const limit = maxArticles > 0 ? maxArticles : articles.length;
   const remaining = articles.slice();
   const selected = [];
   const sourceCounts = new Map();
   const geographyCounts = new Map();
 
-  while (remaining.length && selected.length < maxArticles) {
+  while (remaining.length && selected.length < limit) {
     let bestIndex = -1;
     let bestScore = Infinity;
     for (let index = 0; index < remaining.length; index += 1) {
@@ -134,21 +247,38 @@ function buildSourcesStatus(sources, collection, generatedAt) {
       Object.keys(rejectedByReason).some((reason) => /publication_date/.test(reason));
     return {
       name: source.name,
+      publisherName: source.publisherName || source.name,
       website: source.website,
       feedUrl: source.feedUrl || "",
-      country: source.country || "",
-      region: source.region || "",
+      country: source.country || source.publisherCountry || "",
+      region: source.region || source.publisherRegion || "",
+      language: source.language || "",
       status: failure
         ? "failed"
+        : outcome && outcome.duplicateSourceId
+          ? "duplicate_source"
         : outcome && outcome.articles.length
           ? "success_with_articles"
           : "success_without_articles",
       failureCategory: failure
         ? classifySourceFailure(failure)
+        : outcome && outcome.duplicateSourceId
+          ? "duplicate_channel"
         : hadItemsWithoutDates
           ? "no_usable_publication_date"
           : "",
       error: failure ? text(failure.message || failure, 300) : "",
+      sourceId: source.sourceId || "",
+      publisherId: source.publisherId || "",
+      sourceType: source.sourceType || "rss",
+      contentType: Array.isArray(source.contentTypes) && source.contentTypes.includes("video") ? "video" : "article",
+      platform: source.platform || "",
+      candidateStatus: source.status || "",
+      publisherCountryCode: source.publisherCountryCode || "",
+      channelId: outcome && outcome.channelId || source.channelId || "",
+      channelTitle: outcome && outcome.channelTitle || "",
+      duplicateOf: outcome && outcome.duplicateSourceId || "",
+      resolvedFeedUrl: outcome && outcome.feedUrl || source.feedUrl || "",
       itemsAvailable: outcome ? outcome.itemsAvailable : 0,
       itemsProcessed: outcome ? outcome.itemsProcessed : 0,
       articlesAccepted: outcome ? outcome.articles.length : 0,
@@ -156,9 +286,13 @@ function buildSourcesStatus(sources, collection, generatedAt) {
     };
   });
   const counts = records.reduce((result, source) => {
+    if (source.status === "duplicate_source") {
+      result.duplicateSources += 1;
+      return result;
+    }
     result[source.status] += 1;
     return result;
-  }, { success_with_articles: 0, success_without_articles: 0, failed: 0 });
+  }, { success_with_articles: 0, success_without_articles: 0, failed: 0, duplicateSources: 0 });
 
   return {
     version: 1,
@@ -193,46 +327,41 @@ function buildPublicFeed(collection, sources, now = new Date(), options = {}) {
       return;
     }
     if (unique.has(publicArticle.url)) {
+      const existing = unique.get(publicArticle.url);
+      if (existing.contentType === "video" && publicArticle.contentType === "video") {
+        existing.sourceIds = Array.from(new Set([...(existing.sourceIds || [existing.sourceId]), ...publicArticle.sourceIds]));
+        existing.publisherIds = Array.from(new Set([...(existing.publisherIds || [existing.publisherId]), ...publicArticle.publisherIds]));
+      }
       rejectionCounts.duplicate_url = (rejectionCounts.duplicate_url || 0) + 1;
       return;
     }
     unique.set(publicArticle.url, {
       ...publicArticle,
       id: publicArticle.id || publicArticle.url,
-      sourceId: article.sourceId || ""
+      sourceId: publicArticle.sourceId
     });
   });
 
   const recentArticles = Array.from(unique.values())
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-  const selected = selectDiverseArticles(
-    recentArticles,
-    options.maxArticles || MAX_ARTICLES,
-    options.maxArticlesPerSource || MAX_ARTICLES_PER_SOURCE,
-    nowMs
-  );
-  const selectedBeforeSizeLimit = selected.length;
+  const unlimited = !Object.prototype.hasOwnProperty.call(options, "maxArticles") ||
+    options.maxArticles === 0;
+  const selected = unlimited
+    ? recentArticles
+    : selectDiverseArticles(
+      recentArticles,
+      options.maxArticles,
+      options.maxArticlesPerSource || MAX_ARTICLES_PER_SOURCE,
+      nowMs
+    );
   const articleCountsBySource = countBreakdown(selected, "sourceName");
-  let feed = {
+  const feed = {
     version: 1,
     generatedAt,
     articleCount: selected.length,
-    articles: selected.map(({ sourceId, ...article }) => article)
+    articles: selected
   };
-  let feedJson = JSON.stringify(feed);
-  const maxBytes = options.maxBytes || MAX_FEED_BYTES;
-  if (Buffer.byteLength(feedJson, "utf8") > maxBytes) {
-    feed.articles = feed.articles.map((article) => ({
-      ...article,
-      summary: article.summary.slice(0, 160)
-    }));
-    feedJson = JSON.stringify(feed);
-  }
-  while (Buffer.byteLength(feedJson, "utf8") > maxBytes && feed.articles.length) {
-    feed.articles.pop();
-    feed.articleCount = feed.articles.length;
-    feedJson = JSON.stringify(feed);
-  }
+  const feedJson = JSON.stringify(feed);
 
   const sourcesStatus = buildSourcesStatus(sources, collection, generatedAt);
   return {
@@ -246,6 +375,7 @@ function buildPublicFeed(collection, sources, now = new Date(), options = {}) {
       sourcesConsulted: sources.length,
       sourcesSucceededWithArticles: sourcesStatus.success_with_articles,
       sourcesSucceededWithoutArticles: sourcesStatus.success_without_articles,
+      sourcesDuplicateChannel: sourcesStatus.duplicateSources,
       sourcesFailed: sourcesStatus.failed,
       articlesAccepted: collection.articlesAccepted,
       duplicateArticles: collection.duplicateArticles,
@@ -254,10 +384,11 @@ function buildPublicFeed(collection, sources, now = new Date(), options = {}) {
       rejectionCounts,
       recentArticlesAvailable: recentArticles.length,
       articlesRetained: feed.articleCount,
-      droppedBySelection: Math.max(0, recentArticles.length - selectedBeforeSizeLimit),
-      droppedForFileSize: Math.max(0, selectedBeforeSizeLimit - feed.articleCount),
+      droppedBySelection: Math.max(0, recentArticles.length - selected.length),
+      droppedForFileSize: 0,
       articlesBySource: articleCountsBySource,
       articlesByCountry: countBreakdown(selected, "country"),
+      articlesByContentType: countBreakdown(selected, "contentType"),
       feedBytes: Buffer.byteLength(feedJson, "utf8")
     }
   };
@@ -287,6 +418,85 @@ function buildHomeFeed(feedPayload, now = new Date(), options = {}) {
   };
 }
 
+function paginateArticles(articles, generatedAt, generationId, maxBytes = 250 * 1024) {
+  const sorted = (Array.isArray(articles) ? articles : []).slice().sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+  );
+  const pages = [];
+  let pageArticles = [];
+  for (const article of sorted) {
+    const candidate = [...pageArticles, article];
+    const candidatePayload = {
+      version: 1,
+      generationId,
+      generatedAt,
+      page: pages.length + 1,
+      articleCount: candidate.length,
+      articles: candidate
+    };
+    if (pageArticles.length && Buffer.byteLength(JSON.stringify(candidatePayload), "utf8") > maxBytes) {
+      pages.push(pageArticles);
+      pageArticles = [article];
+    } else {
+      pageArticles = candidate;
+    }
+  }
+  if (pageArticles.length) pages.push(pageArticles);
+  return pages.map((items, index) => ({
+    file: `feed-p${index + 1}.json`,
+    page: index + 1,
+    articleCount: items.length,
+    bytes: Buffer.byteLength(JSON.stringify({
+      version: 1,
+      generationId,
+      generatedAt,
+      page: index + 1,
+      articleCount: items.length,
+      articles: items
+    }), "utf8"),
+    payload: {
+      version: 1,
+      generationId,
+      generatedAt,
+      page: index + 1,
+      articleCount: items.length,
+      articles: items
+    }
+  }));
+}
+
+function buildFeedIndex(feedPayload, homePayload, pageRecords, generationId) {
+  const articles = Array.isArray(feedPayload.articles) ? feedPayload.articles : [];
+  const countBy = (key) => countBreakdown(articles, key);
+  return {
+    version: 1,
+    generationId,
+    generatedAt: feedPayload.generatedAt,
+    articleCount: articles.length,
+    homeArticleCount: Array.isArray(homePayload.articles) ? homePayload.articles.length : 0,
+    files: [
+      { file: "feed.json", articleCount: articles.length },
+      { file: "home-feed.json", articleCount: Array.isArray(homePayload.articles) ? homePayload.articles.length : 0 },
+      ...pageRecords.map((page) => ({
+        file: page.file,
+        page: page.page,
+        articleCount: page.articleCount,
+        bytes: page.bytes
+      }))
+    ],
+    pages: pageRecords.map((page) => ({
+      file: page.file,
+      page: page.page,
+      articleCount: page.articleCount,
+      bytes: page.bytes
+    })),
+    countries: countBy("country"),
+    subregions: countBy("subregion"),
+    categories: countBy("category"),
+    contentTypes: countBy("contentType")
+  };
+}
+
 module.exports = {
   MAX_ARTICLES,
   MAX_ARTICLES_PER_SOURCE,
@@ -295,5 +505,8 @@ module.exports = {
   buildHomeFeed,
   buildSourcesStatus,
   selectDiverseArticles,
-  toPublicArticle
+  toPublicArticle,
+  youtubeVideoId,
+  paginateArticles,
+  buildFeedIndex
 };
