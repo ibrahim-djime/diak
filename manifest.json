@@ -2,7 +2,7 @@
   "name": "Lumesys",
   "short_name": "Lumesys",
   "start_url": "./index.html",
-  "scope": "./",
+  "scope": "./.",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#000000",

@@ -8,6 +8,8 @@
   "scripts": {
     "check": "node --check index.js",
     "test": "node --test",
+    "collect:local": "node local-feed-cli.js",
+    "collect:public": "node collector-cli.js --output-dir ./publication",
     "migrate:private-profiles": "node scripts/migrate-private-profiles.js"
   },
   "dependencies": {

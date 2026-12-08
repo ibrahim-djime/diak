@@ -4,6 +4,8 @@ const PLATFORMS = new Set([
   "facebook",
   "snapchat",
   "youtube",
+  "vimeo",
+  "dailymotion",
   "html5",
   "direct"
 ]);

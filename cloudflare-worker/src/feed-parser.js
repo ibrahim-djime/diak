@@ -3,7 +3,7 @@
  * Conçu pour consommer moins de 1 ms de temps CPU.
  */
 
-export function normalizeUrl(value) {
+export function normalizeurl(value) {
   const parsed = new URL(String(value));
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error("URL d'article non prise en charge.");
@@ -41,6 +41,33 @@ export function cleanText(value, maxLength = 5000) {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLength);
+}
+
+function readHtmlAttribute(attributes, name) {
+  const match = attributes.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
+  return match ? match[1] || match[2] || match[3] || "" : "";
+}
+
+export function discoverFeedUrls(html, websiteUrl) {
+  const website = new URL(websiteUrl);
+  const urls = [];
+  for (const match of html.matchAll(/<link\b([^>]*)>/gi)) {
+    const attributes = match[1];
+    const rel = readHtmlAttribute(attributes, "rel").toLowerCase().split(/\s+/);
+    const type = readHtmlAttribute(attributes, "type").toLowerCase();
+    const href = readHtmlAttribute(attributes, "href");
+    if (!rel.includes("alternate") || !/(rss|atom)\+xml/.test(type) || !href) continue;
+
+    try {
+      const candidate = new URL(href, website);
+      if (!["http:", "https:"].includes(candidate.protocol) || candidate.origin !== website.origin) continue;
+      if (!urls.includes(candidate.href)) urls.push(candidate.href);
+    } catch {
+      continue;
+    }
+    if (urls.length === 2) break;
+  }
+  return urls;
 }
 
 function extractTag(xml, tagName) {
@@ -81,7 +108,7 @@ export async function parseRssFeed(xmlText, source) {
 
     let normalizedUrl;
     try {
-      normalizedUrl = normalizeUrl(rawUrl);
+      normalizedUrl = normalizeurl(rawUrl);
     } catch {
       continue;
     }
@@ -89,6 +116,7 @@ export async function parseRssFeed(xmlText, source) {
     const id = await stableId(normalizedUrl);
     const dateObj = pubDateStr ? new Date(pubDateStr) : null;
     const validDate = dateObj && !isNaN(dateObj.getTime()) ? dateObj : null;
+    if (!validDate || validDate.getTime() > Date.now()) continue;
 
     items.push({
       id,
@@ -96,16 +124,13 @@ export async function parseRssFeed(xmlText, source) {
       description,
       content: description,
       image,
-      sourceId: (await stableId(normalizeUrl(source.url))).slice(0, 40),
+      sourceId: (await stableId(normalizeurl(source.url))).slice(0, 40),
       sourceName: source.name,
-      sourceUrl: source.url,
+      sourceUrl: source.website || source.url,
       originalUrl: normalizedUrl,
       link: normalizedUrl,
       sourceArticleId: cleanText(guid || normalizedUrl, 500),
       category: source.category,
-      region: cleanText(source.region, 100),
-      country: cleanText(source.country, 100),
-      city: cleanText(source.city, 100),
       language: source.language,
       topics: [],
       verificationStatus: "pending",
@@ -116,9 +141,13 @@ export async function parseRssFeed(xmlText, source) {
       featuredAt: null,
       featuredCycleId: null,
       featuredRank: null,
-      publishedAt: validDate ? validDate.toISOString() : null,
+      publishedAt: validDate.toISOString(),
       collectedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
+      updatedAt: new Date().toISOString(),
+      ...(source.city ? { publisherCity: source.city } : {}),
+      ...(source.region ? { publisherRegion: source.region } : {}),
+      ...(source.country ? { publisherCountry: source.country } : {}),
+      ...(source.countryCode ? { publisherCountryCode: source.countryCode } : {})
     });
   }
 

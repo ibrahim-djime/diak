@@ -1,43 +1,30 @@
 import {
   collection,
   doc,
-  getDoc,
   getDocs,
+  getDoc,
   limit,
-  orderBy,
   query,
   serverTimestamp,
   setDoc,
-  startAfter
+  where
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { auth, db } from "./client/firebase-init.js";
+import { getInformationFeedStatus, loadInformationFeed } from "../information/info-feed.mjs?v=20261207-public-feed-r2";
 
-const PAGE_SIZE = 70;
-const ARCHIVE_BATCH_SIZE = PAGE_SIZE + 1;
-const FEED_STATE_PATH = ["info_feed_state", "current"];
-let archiveCursor = null;
-let archiveEnded = false;
-let currentFeedCycleId = null;
+const FEED_PAGE_SIZE = 30;
 
 async function readFirestore(operation, read) {
-  let timeout;
   try {
-    return await Promise.race([
-      read(),
-      new Promise((resolve, reject) => {
-        timeout = setTimeout(() => reject(new Error("Timed out after 6000ms")), 6000);
-      })
-    ]);
+    return await read();
   } catch (error) {
     const code = error && error.code ? ` (${error.code})` : "";
     const detail = error && error.message ? error.message : String(error);
     const wrapped = new Error(`${operation} failed${code}: ${detail}`);
     wrapped.name = "InfoFirestoreReadError";
+    if (error && error.code) wrapped.code = error.code;
     console.error(`[InfoFirestore] ${operation} failed`, error);
     throw wrapped;
-  } finally {
-    if (timeout) clearTimeout(timeout);
   }
 }
 
@@ -46,56 +33,244 @@ function getSignedInUser() {
   return user && !user.isAnonymous ? user : null;
 }
 
-function getAuthenticatedUser() {
-  return auth.currentUser || null;
+async function getUserLocation(user) {
+  const userSnapshot = await readFirestore(
+    "getDoc(utilisateurs/current user)",
+    () => getDoc(doc(db, "utilisateurs", String(user.email).toLowerCase()))
+  );
+  const legacyLocation = userSnapshot.exists() && userSnapshot.data().localisation &&
+    typeof userSnapshot.data().localisation === "object"
+    ? userSnapshot.data().localisation
+    : {};
+  const location = {
+    city: String(legacyLocation.ville || ""),
+    region: String(legacyLocation.region || ""),
+    country: String(legacyLocation.pays || ""),
+    countryCode: String(legacyLocation.countryCode || ""),
+    timeZone: String(legacyLocation.timeZone || legacyLocation.timezone || "")
+  };
+  return location.city || location.region || location.country || location.timeZone ? location : null;
 }
 
-function waitForCurrentUser() {
-  const currentUser = getAuthenticatedUser();
-  if (currentUser) return Promise.resolve(currentUser);
-  return new Promise((resolve) => {
-    let unsubscribe = () => {};
-    const timeout = setTimeout(() => {
-      unsubscribe();
-      resolve(getAuthenticatedUser());
-    }, 4000);
-    unsubscribe = onAuthStateChanged(auth, (resolvedUser) => {
-      clearTimeout(timeout);
-      unsubscribe();
-      resolve(resolvedUser || null);
+function categoryList(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item || "").trim()).filter(Boolean);
+  }
+  if (typeof value === "string") {
+    return value.split(",").map((item) => item.trim()).filter(Boolean);
+  }
+  if (value && typeof value === "object") {
+    return Object.keys(value).filter((key) => value[key] === true || Number(value[key]) > 0);
+  }
+  return [];
+}
+
+function mergeSignalCounts(...sources) {
+  const merged = {};
+  sources.forEach((source) => {
+    Object.keys(source || {}).forEach((key) => {
+      merged[key] = Math.max(merged[key] || 0, Number(source[key]) || 0);
     });
   });
+  return merged;
+}
+
+function deriveVisitorInsights(events, sessions) {
+  const categories = {};
+  const ignoredCategories = {};
+  const sources = {};
+  const increment = (target, key, amount) => {
+    const value = String(key || "").trim();
+    if (value) target[value] = Math.min(10000, (target[value] || 0) + amount);
+  };
+  const actionWeights = {
+    article_open: 3,
+    article_read: 4,
+    favorite_add: 5,
+    article_share: 2
+  };
+  let sampleSize = 0;
+
+  events.forEach((event) => {
+    const parameters = event.parameters && typeof event.parameters === "object"
+      ? event.parameters
+      : {};
+    const action = String(event.action || "");
+    const category = parameters.category || event.category;
+    const source = parameters.source || event.source;
+    const duration = Number(parameters.duration_seconds || parameters.durationSeconds || 0);
+    const weight = actionWeights[action] || (action === "article_view" && duration >= 15 ? 1 : 0);
+    if (weight) {
+      increment(categories, category, weight);
+      increment(sources, source, 1);
+    }
+    if (["article_open", "article_read", "favorite_add", "article_share"].includes(action)) {
+      sampleSize += 1;
+    }
+    if (action === "category_ignored") increment(ignoredCategories, category, 1);
+    if (action === "category_interested" && category) {
+      ignoredCategories[category] = Math.max(0, (ignoredCategories[category] || 0) - 1);
+    }
+  });
+
+  sessions.forEach((session) => {
+    categoryList(session.visitedCategories || session.categories)
+      .filter((category) => !["for-you", "top", "all"].includes(category.toLowerCase()))
+      .forEach((category) => increment(categories, category, 1));
+    if (categoryList(session.visitedCategories || session.categories).length) sampleSize += 1;
+  });
+
+  return { categories, ignoredCategories, sources, sampleSize };
+}
+
+async function getProfileLocation() {
+  await auth.authStateReady();
+  const user = getSignedInUser();
+  return user && user.email ? getUserLocation(user) : null;
+}
+
+function getLocalPersonalization(location) {
+  const manualLocation = location || (
+    window.InfoGeo && typeof window.InfoGeo.getManual === "function"
+      ? window.InfoGeo.getManual()
+      : null
+  );
+  const preferences = window.NewsStorage
+    ? new window.NewsStorage().getPreferences()
+    : {};
+  const insights = window.InfoAnalytics && typeof window.InfoAnalytics.getInsights === "function"
+    ? window.InfoAnalytics.getInsights(manualLocation)
+    : { categories: {}, ignoredCategories: {}, sampleSize: 0 };
+  return {
+    location: manualLocation,
+    interests: categoryList(preferences.interests),
+    categories: insights.categories || {},
+    ignoredCategories: insights.ignoredCategories || {},
+    sampleSize: Number(insights.sampleSize) || 0
+  };
+}
+
+async function getVisitorPersonalization() {
+  try {
+    await auth.authStateReady();
+  } catch (error) {
+    console.warn("[InfoFirestore] Authentification indisponible pour la personnalisation.", error);
+    return { authenticated: false, ...getLocalPersonalization(null) };
+  }
+  const user = getSignedInUser();
+  if (!user || !user.email) {
+    return { authenticated: false, ...getLocalPersonalization(null) };
+  }
+
+  const reads = await Promise.allSettled([
+    getUserLocation(user),
+    readFirestore(
+      "getDoc(info_visitor_profiles/current user)",
+      () => getDoc(doc(db, "info_visitor_profiles", user.uid))
+    ),
+    readFirestore(
+      "getDocs(info_visitor_events/current user)",
+      () => getDocs(query(
+        collection(db, "info_visitor_events"),
+        where("visitorId", "==", user.uid),
+        limit(200)
+      ))
+    ),
+    readFirestore(
+      "getDocs(info_visitor_sessions/current user)",
+      () => getDocs(query(
+        collection(db, "info_visitor_sessions"),
+        where("visitorId", "==", user.uid),
+        limit(50)
+      ))
+    )
+  ]);
+  const personalizationErrors = [];
+  const readResult = (result, name, fallback) => {
+    if (result.status === "fulfilled") return result.value;
+    personalizationErrors.push(name);
+    console.warn(`[InfoFirestore] ${name} personalization data unavailable.`, result.reason);
+    return fallback;
+  };
+  const profileLocation = readResult(reads[0], "user location", null);
+  const location = profileLocation || getLocalPersonalization(null).location;
+  const profileSnapshot = readResult(reads[1], "visitor profile", null);
+  const profile = profileSnapshot && profileSnapshot.exists() ? profileSnapshot.data() : {};
+  const eventSnapshot = readResult(reads[2], "visitor events", null);
+  const sessionSnapshot = readResult(reads[3], "visitor sessions", null);
+  const visitorInsights = deriveVisitorInsights(
+    eventSnapshot ? eventSnapshot.docs.map((snapshot) => snapshot.data()) : [],
+    sessionSnapshot ? sessionSnapshot.docs.map((snapshot) => snapshot.data()) : []
+  );
+  const localPersonalization = getLocalPersonalization(location);
+  const interests = new Set([
+    ...categoryList(profile.interests),
+    ...categoryList(profile.preferredCategories),
+    ...categoryList(profile.preferences && profile.preferences.interests),
+    ...categoryList(profile.preferences && profile.preferences.categories),
+    ...localPersonalization.interests
+  ]);
+
+  return {
+    authenticated: true,
+    visitorId: user.uid,
+    location,
+    interests: Array.from(interests),
+    categories: mergeSignalCounts(localPersonalization.categories, visitorInsights.categories),
+    ignoredCategories: mergeSignalCounts(localPersonalization.ignoredCategories, visitorInsights.ignoredCategories),
+    sources: mergeSignalCounts(localPersonalization.sources, visitorInsights.sources),
+    sampleSize: Math.max(localPersonalization.sampleSize, visitorInsights.sampleSize),
+    personalizationErrors
+  };
 }
 
 function toArticle(id, data) {
   const title = String(data.title || "").trim();
   const originalUrl = String(data.originalUrl || data.link || "").trim();
-  if (!title || !originalUrl) return null;
+  const sourceName = String(data.sourceName || data.source || "").trim();
+  if (!title || !originalUrl || !sourceName) return null;
 
-  const rawPublishedAt = data.publishedAt || data.pubDate;
-  const publishedAt = rawPublishedAt && typeof rawPublishedAt.toDate === "function"
-    ? rawPublishedAt.toDate()
-    : rawPublishedAt ? new Date(rawPublishedAt) : null;
-  const hasPublishedAt = publishedAt && !Number.isNaN(publishedAt.getTime());
+  const publishedAt = data.publishedAt && typeof data.publishedAt.toDate === "function"
+    ? data.publishedAt.toDate()
+    : new Date(data.publishedAt || data.pubDate || "");
+  if (Number.isNaN(publishedAt.getTime())) return null;
+  const collectedAt = data.collectedAt && typeof data.collectedAt.toDate === "function"
+    ? data.collectedAt.toDate()
+    : new Date(data.collectedAt || "");
+  const syncedAt = data.syncedAt && typeof data.syncedAt.toDate === "function"
+    ? data.syncedAt.toDate()
+    : new Date(data.syncedAt || "");
+
+  try {
+    if (!["http:", "https:"].includes(new URL(originalUrl).protocol)) return null;
+  } catch {
+    return null;
+  }
 
   return {
     id,
     title,
-    source: String(data.sourceName || data.source || "Actualité"),
-    sourceName: String(data.sourceName || data.source || "Actualité"),
+    source: sourceName,
+    sourceName,
     sourceId: String(data.sourceId || ""),
     sourceUrl: String(data.sourceUrl || ""),
-    category: String(data.category || "Monde"),
-    region: String(data.region || ""),
-    country: String(data.country || ""),
-    city: String(data.city || ""),
     language: String(data.language || ""),
-    topics: Array.isArray(data.topics) ? data.topics.map(String) : [],
-    featuredRank: Number.isFinite(data.featuredRank) ? data.featuredRank : null,
+    category: String(data.category || "Autres"),
+    city: String(data.city || ""),
+    region: String(data.region || ""),
+    country: String(data.country || data.countryCode || ""),
+    countryCode: String(data.countryCode || ""),
+    eventLocation: String(data.eventLocation || ""),
+    publisherRegion: String(data.publisherRegion || data.region || ""),
+    publisherCountry: String(data.publisherCountry || data.country || ""),
+    publisherCity: String(data.publisherCity || ""),
+    publisherCountryCode: String(data.publisherCountryCode || ""),
     description: String(data.description || data.content || ""),
-    publishedAt: hasPublishedAt ? publishedAt.toISOString() : "",
-    pubDate: hasPublishedAt ? publishedAt.toISOString() : "",
-    date: !hasPublishedAt
+    publishedAt: Number.isNaN(publishedAt.getTime()) ? "" : publishedAt.toISOString(),
+    pubDate: Number.isNaN(publishedAt.getTime()) ? "" : publishedAt.toISOString(),
+    collectedAt: Number.isNaN(collectedAt.getTime()) ? "" : collectedAt.toISOString(),
+    syncedAt: Number.isNaN(syncedAt.getTime()) ? "" : syncedAt.toISOString(),
+    date: Number.isNaN(publishedAt.getTime())
       ? ""
       : publishedAt.toLocaleDateString("fr-FR", {
         day: "numeric",
@@ -130,314 +305,129 @@ function articleKey(article) {
   }
 }
 
-let localFeedCache = null;
-let localFeedCursor = 0;
-
-async function loadLocalFeed() {
-  if (localFeedCache) return localFeedCache;
-  const urls = [
-    "./info-local-feed.json",
-    "firebase/info-local-feed.json",
-    "/firebase/info-local-feed.json"
-  ];
-  for (const url of urls) {
-    try {
-      const response = await fetch(url, { cache: "no-store" });
-      if (!response.ok) continue;
-      const payload = await response.json();
-      const articles = Array.isArray(payload?.articles) ? payload.articles : Array.isArray(payload) ? payload : [];
-      localFeedCache = {
-        generatedAt: payload?.generatedAt || null,
-        sourceCount: Number(payload?.sourceCount || 0),
-        articleCount: Number(payload?.articleCount || articles.length || 0),
-        articles: articles
-          .map((article, index) => ({
-            id: String(article?.id || `local-${index}`),
-            title: String(article?.title || "Sans titre"),
-            source: String(article?.sourceName || article?.source || "Source"),
-            sourceName: String(article?.sourceName || article?.source || "Source"),
-            sourceId: String(article?.sourceId || ""),
-            description: String(article?.description || ""),
-            date: String(article?.date || ""),
-            image: String(article?.image || ""),
-            alt: String(article?.alt || article?.title || "Image article"),
-            originalUrl: String(article?.originalUrl || ""),
-            publishedAt: String(article?.publishedAt || ""),
-            category: String(article?.category || "Monde"),
-            region: String(article?.region || ""),
-            country: String(article?.country || ""),
-            city: String(article?.city || ""),
-            language: String(article?.language || ""),
-            topics: Array.isArray(article?.topics) ? article.topics.map(String) : [],
-            isStoredArticle: true
-          }))
-          .filter((article) => article.title && article.originalUrl)
-      };
-      console.warn("[InfoFirestore] Fallback local feed loaded", { articles: localFeedCache.articles.length, url });
-      return localFeedCache;
-    } catch (_) {
-      // try next
-    }
-  }
-  localFeedCache = { generatedAt: null, sourceCount: 0, articleCount: 0, articles: [] };
-  return localFeedCache;
-}
-
-function buildLocalState(localFeed) {
-  return {
-    feedCycleId: "local-fallback",
-    publishedAt: localFeed?.generatedAt || new Date().toISOString(),
-    lastCollector: "Collecte locale (fallback)",
-    sourceCount: Number(localFeed?.sourceCount || 0),
-    featuredArticleIds: []
-  };
-}
-
 async function getFeedState() {
-  try {
-    const snapshot = await readFirestore(
-      "getDoc(info_feed_state/current)",
-      () => getDoc(doc(db, ...FEED_STATE_PATH))
-    );
-    if (!snapshot.exists()) {
-      console.warn(
-        "[InfoFirestore] info_feed_state/current is missing; loading info_articles directly."
-      );
-      return null;
-    }
-    return snapshot.data();
-  } catch (error) {
-    console.warn("[InfoFirestore] getFeedState failed; local fallback will be used if needed", error);
-    return null;
-  }
+  const status = getInformationFeedStatus();
+  return status.generatedAt ? { generatedAt: status.generatedAt } : null;
 }
 
 async function getFeaturedArticles(articleIds) {
-  const snapshots = await Promise.all(
-    (Array.isArray(articleIds) ? articleIds : []).map((id) =>
-      readFirestore(
-        `getDoc(info_articles/${String(id)})`,
-        () => getDoc(doc(db, "info_articles", String(id)))
-      )
-    )
-  );
-  const seen = new Set();
-  return snapshots
-    .filter((snapshot) => snapshot.exists())
-    .map((snapshot) => toArticle(snapshot.id, snapshot.data()))
-    .filter(Boolean)
-    .filter((article) => {
-      const key = articleKey(article);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+  const ids = new Set(Array.isArray(articleIds) ? articleIds.map(String) : []);
+  return (await loadInformationFeed()).filter((article) => ids.has(article.id));
 }
 
 async function beginFeedSession() {
-  archiveCursor = null;
-  archiveEnded = false;
-  localFeedCursor = 0;
-
-  let state = null;
-  let articles = [];
-  try {
-    state = await getFeedState();
-    currentFeedCycleId = String(state && state.feedCycleId || "");
-    articles = (await getFeaturedArticles(state && state.featuredArticleIds)).slice(0, PAGE_SIZE);
-    const displayedIds = new Set(articles.map((article) => article.id));
-    const displayedKeys = new Set(articles.map(articleKey));
-    if (articles.length < PAGE_SIZE) {
-      articles.push(...await loadArchiveArticles(
-        displayedIds,
-        displayedKeys,
-        PAGE_SIZE - articles.length
-      ));
-    }
-  } catch (error) {
-    console.warn("[InfoFirestore] Firestore read failed, using local fallback", error);
-    articles = [];
-  }
-
-  if (!articles.length) {
-    const localFeed = await loadLocalFeed();
-    articles = localFeed.articles.slice(0, PAGE_SIZE);
-    localFeedCursor = articles.length;
-    archiveEnded = localFeedCursor >= localFeed.articles.length;
-    if (!state) state = buildLocalState(localFeed);
-    currentFeedCycleId = String(state?.feedCycleId || "local-fallback");
-  }
-
+  const articles = await getTodayInfoArticles(300);
+  const state = await getFeedState();
   return {
-    feedCycleId: currentFeedCycleId,
+    feedCycleId: String(state && state.generatedAt || ""),
     articles,
     state,
-    hasMore: !archiveEnded
+    hasMore: articles.length > 30
   };
 }
 
 async function loadArchiveArticles(displayedIds, displayedKeys, requestedCount) {
-  const nextArticles = [];
-  while (nextArticles.length < requestedCount && !archiveEnded) {
-    const articlesQuery = archiveCursor
-      ? query(
-        collection(db, "info_articles"),
-        orderBy("publishedAt", "desc"),
-        startAfter(archiveCursor),
-        limit(ARCHIVE_BATCH_SIZE)
-      )
-      : query(
-        collection(db, "info_articles"),
-        orderBy("publishedAt", "desc"),
-        limit(ARCHIVE_BATCH_SIZE)
-      );
-    const snapshot = await readFirestore(
-      "getDocs(info_articles ordered by publishedAt desc)",
-      () => getDocs(articlesQuery)
-    );
+  const articles = await loadInformationFeed();
+  return articles.filter((article) => {
+    if (displayedIds.has(article.id)) return false;
+    const key = articleKey(article);
+    if (displayedKeys.has(key)) return false;
+    displayedIds.add(article.id);
+    displayedKeys.add(key);
+    return true;
+  }).slice(0, requestedCount);
+}
 
-    if (snapshot.empty) {
-      archiveEnded = true;
-      break;
-    }
-
-    let processedCount = 0;
-    for (const articleSnapshot of snapshot.docs) {
-      archiveCursor = articleSnapshot;
-      processedCount += 1;
-      if (displayedIds.has(articleSnapshot.id)) continue;
-      const article = toArticle(articleSnapshot.id, articleSnapshot.data());
-      if (!article) continue;
-      const key = articleKey(article);
-      if (displayedKeys.has(key)) continue;
-      displayedIds.add(articleSnapshot.id);
-      displayedKeys.add(key);
-      nextArticles.push(article);
-      if (nextArticles.length >= requestedCount) break;
-    }
-
-    if (processedCount === snapshot.size && snapshot.size < ARCHIVE_BATCH_SIZE) {
-      archiveEnded = true;
-    }
+function localDayBounds(timeZone) {
+  const now = new Date();
+  const fallbackTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  let selectedTimeZone = timeZone || fallbackTimeZone;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: selectedTimeZone }).format(now);
+  } catch {
+    selectedTimeZone = fallbackTimeZone;
   }
+  const dateParts = (date) => {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: selectedTimeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(date);
+    return Object.fromEntries(parts
+      .filter((part) => part.type !== "literal")
+      .map((part) => [part.type, Number(part.value)]));
+  };
+  const utcMidnightFor = ({ year, month, day }) => {
+    const localDateAsUtc = Date.UTC(year, month - 1, day);
+    let result = localDateAsUtc;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: selectedTimeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(new Date(result));
+      const localAsUtc = Date.UTC(
+        Number(parts.find((part) => part.type === "year").value),
+        Number(parts.find((part) => part.type === "month").value) - 1,
+        Number(parts.find((part) => part.type === "day").value),
+        Number(parts.find((part) => part.type === "hour").value),
+        Number(parts.find((part) => part.type === "minute").value),
+        Number(parts.find((part) => part.type === "second").value)
+      );
+      result += localDateAsUtc - localAsUtc;
+    }
+    return new Date(result);
+  };
+  const today = dateParts(now);
+  const tomorrowDate = new Date(Date.UTC(today.year, today.month - 1, today.day + 1));
+  return {
+    start: utcMidnightFor(today),
+    end: utcMidnightFor({
+      year: tomorrowDate.getUTCFullYear(),
+      month: tomorrowDate.getUTCMonth() + 1,
+      day: tomorrowDate.getUTCDate()
+    })
+  };
+}
 
-  return nextArticles;
+async function getTodayInfoArticles(requestedCount = 300, visitorContext = null) {
+  const targetCount = Number.isInteger(requestedCount) && requestedCount > 0
+    ? Math.min(requestedCount, 500)
+    : 300;
+  void visitorContext;
+  return (await loadInformationFeed()).slice(0, targetCount);
 }
 
 async function loadMoreInfoArticles(displayedArticles = []) {
-  let state = null;
-  let articles = [];
-  let hasMoreFeatured = false;
-  try {
-    state = await getFeedState();
-    currentFeedCycleId = String(state && state.feedCycleId || "");
-
-    const displayedIds = new Set(displayedArticles.map((article) =>
-      typeof article === "string" ? article : String(article.id || "")
-    ));
-    const displayedKeys = new Set(displayedArticles.map((article) =>
-      typeof article === "string" ? article : articleKey(article)
-    ));
-    const currentFeatured = await getFeaturedArticles(state && state.featuredArticleIds);
-    const newFeatured = [];
-    currentFeatured.forEach((article) => {
-      const key = articleKey(article);
-      if (displayedIds.has(article.id) || displayedKeys.has(key)) return;
-      displayedIds.add(article.id);
-      displayedKeys.add(key);
-      newFeatured.push(article);
-    });
-    const featuredPage = newFeatured.slice(0, PAGE_SIZE);
-    hasMoreFeatured = newFeatured.length > featuredPage.length;
-    const archiveArticles = await loadArchiveArticles(
-      displayedIds,
-      displayedKeys,
-      Math.max(0, PAGE_SIZE - featuredPage.length)
-    );
-    articles = [...featuredPage, ...archiveArticles];
-  } catch (error) {
-    console.warn("[InfoFirestore] Firestore loadMore failed, using local fallback", error);
-    articles = [];
-  }
-
-  if (!articles.length) {
-    const localFeed = await loadLocalFeed();
-    const displayedKeys = new Set(displayedArticles.map((article) =>
-      typeof article === "string" ? article : articleKey(article)
-    ));
-    const displayedIds = new Set(displayedArticles.map((article) =>
-      typeof article === "string" ? article : String(article.id || "")
-    ));
-    const next = [];
-    hasMoreFeatured = false;
-    while (localFeedCursor < localFeed.articles.length && next.length < PAGE_SIZE) {
-      const article = localFeed.articles[localFeedCursor++];
-      const key = articleKey(article);
-      if (displayedIds.has(article.id) || displayedKeys.has(key)) continue;
-      displayedIds.add(article.id);
-      displayedKeys.add(key);
-      next.push(article);
-    }
-    archiveEnded = localFeedCursor >= localFeed.articles.length;
-    articles = next;
-    if (!state) state = buildLocalState(localFeed);
-    currentFeedCycleId = String(state?.feedCycleId || "local-fallback");
-  }
+  const displayedIds = new Set(displayedArticles.map((article) =>
+    typeof article === "string" ? article : String(article.id || "")
+  ));
+  const displayedKeys = new Set(displayedArticles.map((article) =>
+    typeof article === "string" ? article : articleKey(article)
+  ));
+  const allArticles = await loadInformationFeed();
+  const remainingArticles = allArticles.filter((article) => {
+    const key = articleKey(article);
+    if (displayedIds.has(article.id) || displayedKeys.has(key)) return false;
+    displayedIds.add(article.id);
+    displayedKeys.add(key);
+    return true;
+  });
+  const articles = remainingArticles.slice(0, FEED_PAGE_SIZE);
+  const state = await getFeedState();
 
   return {
-    feedCycleId: currentFeedCycleId,
+    feedCycleId: String(state && state.generatedAt || ""),
     articles,
     state,
-    hasMore: hasMoreFeatured || !archiveEnded
+    hasMore: remainingArticles.length > articles.length
   };
-}
-
-async function getVisitorProfile() {
-  const user = await waitForCurrentUser();
-  if (!user) return null;
-  const snapshot = await readFirestore(
-    `getDoc(info_visitor_profiles/${user.uid})`,
-    () => getDoc(doc(db, "info_visitor_profiles", user.uid))
-  );
-  return snapshot.exists() ? snapshot.data() : null;
-}
-
-async function getProfileLocation() {
-  const user = await waitForCurrentUser();
-  if (!user || user.isAnonymous || !user.email) return null;
-
-  const privateSnapshot = await readFirestore(
-    "getDoc(private_profiles/current user)",
-    () => getDoc(doc(db, "private_profiles", user.uid))
-  );
-  const privateProfile = privateSnapshot.exists() ? privateSnapshot.data() : {};
-  if (privateProfile.locationSharingEnabled === false) return { disabled: true };
-
-  const privateLocation = {
-    city: String(privateProfile.locationCity || ""),
-    region: String(privateProfile.locationRegion || ""),
-    country: String(privateProfile.locationCountry || ""),
-    countryCode: String(privateProfile.locationCountryCode || "")
-  };
-  if (privateLocation.city || privateLocation.region || privateLocation.country) {
-    return privateLocation;
-  }
-
-  const userSnapshot = await readFirestore(
-    "getDoc(utilisateurs/current user)",
-    () => getDoc(doc(db, "utilisateurs", String(user.email).toLowerCase()))
-  );
-  const legacyLocation = userSnapshot.exists() && userSnapshot.data().localisation &&
-    typeof userSnapshot.data().localisation === "object"
-    ? userSnapshot.data().localisation
-    : {};
-  const location = {
-    city: String(legacyLocation.ville || ""),
-    region: String(legacyLocation.region || ""),
-    country: String(legacyLocation.pays || ""),
-    countryCode: String(legacyLocation.countryCode || "")
-  };
-  return location.city || location.region || location.country ? location : null;
 }
 
 async function saveVisitorProfile(profileId, profile) {
@@ -445,6 +435,7 @@ async function saveVisitorProfile(profileId, profile) {
   if (!user || user.uid !== profileId) {
     throw new Error("Un utilisateur authentifié propriétaire du profil est requis.");
   }
+
   await setDoc(doc(db, "info_visitor_profiles", profileId), {
     ...profile,
     visitorId: user.uid,
@@ -467,7 +458,7 @@ async function saveVisitorSession(sessionId, payload) {
 }
 
 async function logVisitorEvent(eventId, payload) {
-  const user = getAuthenticatedUser();
+  const user = getSignedInUser();
   if (!user || !eventId || !payload) {
     throw new Error("Un utilisateur authentifié et un événement valide sont requis.");
   }
@@ -481,7 +472,7 @@ async function logVisitorEvent(eventId, payload) {
 }
 
 async function InfoFirebaseAnalytics(action, parameters) {
-  const user = getAuthenticatedUser();
+  const user = getSignedInUser();
   if (!user) return null;
 
   const eventId = user.uid + "_" + Date.now().toString(36) + "_" +
@@ -503,10 +494,11 @@ async function InfoFirebaseAnalytics(action, parameters) {
 
 window.InfoFirestore = {
   beginFeedSession,
+  getTodayInfoArticles,
   loadMoreInfoArticles,
   getFeedState,
-  getVisitorProfile,
   getProfileLocation,
+  getVisitorPersonalization,
   saveVisitorProfile,
   saveVisitorSession,
   logVisitorEvent,
@@ -517,6 +509,8 @@ window.InfoFirestore = {
   InfoFirebaseAnalytics
 };
 
-window.InfoFirebaseAnalytics = InfoFirebaseAnalytics;
+if (typeof window.InfoFirebaseAnalytics !== "function") {
+  window.InfoFirebaseAnalytics = InfoFirebaseAnalytics;
+}
 window.InfoFirestoreReady = true;
 window.dispatchEvent(new Event("info:firebase-ready"));

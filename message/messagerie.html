@@ -8,10 +8,7 @@
         <title data-i18n="site.messagingTitle">Lumesys | Messagerie</title>
     <link rel="icon" href="../logo/Lumesys.png" type="image/png">
     <link rel="stylesheet" href="messagerie.css">
-    <link rel="stylesheet" href="../avatar-upload.css">
-
-    <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10">
-    <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
+    <link rel="stylesheet" href="../profile/avatar-upload.css">
 </head>
 <body>
     <!-- Fond atmosphérique -->
@@ -74,7 +71,7 @@
                 <div class="search-input-row">
                     <label class="sr-only" for="searchInput">Rechercher une personne</label>
                     <span class="search-icon" aria-hidden="true">⌕</span>
-                    <input type="search" id="searchInput" placeholder="Rechercher par nom, prénom ou e-mail…" data-i18n-placeholder="messenger.searchByName" autocomplete="off">
+                    <input type="search" id="searchInput" placeholder="Rechercher par nom, prénom ou e-mail…" autocomplete="off">
                 </div>
                 <button type="button" id="phoneSearchButton" hidden>Rechercher</button>
                 <p id="phoneSearchStatus" class="phone-search-status" role="status" aria-live="polite"></p>
@@ -145,7 +142,6 @@
                     <div class="loader" aria-hidden="true"></div>
                     <span>Chargement des messages précédents…</span>
                 </div>
-                <p class="typing-indicator" id="typingIndicator" hidden aria-live="polite">En train d'écrire…</p>
 
                 <div class="reply-preview" id="replyPreview" hidden>
                     <span class="reply-preview-author" id="replyPreviewAuthor">Réponse</span>
@@ -173,7 +169,7 @@
     <div class="modal-overlay" id="forwardModal" hidden role="dialog" aria-modal="true" aria-labelledby="forwardTitle">
         <div class="modal-card">
             <h3 id="forwardTitle">Transférer à…</h3>
-            <input type="search" id="forwardSearch" placeholder="Rechercher un destinataire…" data-i18n-placeholder="messenger.recipient" autocomplete="off">
+            <input type="search" id="forwardSearch" placeholder="Rechercher un destinataire…" autocomplete="off">
             <div class="modal-list" id="forwardList"></div>
             <button type="button" class="modal-confirm" id="forwardConfirm" disabled>Transférer</button>
             <button type="button" class="modal-cancel" id="forwardCancel">Annuler</button>

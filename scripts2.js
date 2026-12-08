@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (shareButton) {
         shareButton.addEventListener("click", async function () {
-            const siteURL = "https://ibrahim-djime.github.io/diak/Ibra.html";
+            const siteURL = "https://ibrahim-djime.github.io/diak/download/Ibra.html";
 
             if (navigator.share) {
                 try {

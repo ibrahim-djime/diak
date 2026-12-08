@@ -6,7 +6,7 @@
 - `messagerie.html` : Interface responsive avec navigation à trois volets (Tous les utilisateurs, Conversations récentes, Demandes de messages), modale pour le premier message et retours visuels.
 - `messagerie.css` : Thème fidèle à l'identité Lumesys (ciel/nature), badges non lus et compteurs dynamiques, boutons d'action d'état et modale fluide.
 - `messagerie.js` : Logique client Firebase Auth & Firestore v12.3.0, gestion d'état réactive, synchronisation des profils, écoute temps réel des demandes envoyées/reçues, envoi et pagination des messages.
-- `../firebase-init.js` : Façade de compatibilité vers l'initialisation client rangée dans `../firebase/client/firebase-init.js`.
+- `../profile/firebase-init.js` : Façade de compatibilité vers l'initialisation client rangée dans `../firebase/client/firebase-init.js`.
 - `../firebase/firestore.rules` : Règles de sécurité Firestore pour les opérations de messagerie et les autres collections.
 
 ---
@@ -79,20 +79,19 @@ Causes identifiées :
 
 ---
 
-### 5. Limites de facturation et services externes
+### 5. Maintien strict du forfait gratuit Firebase Spark (0 € / sans Blaze)
 
-- Le client de messagerie utilise Firebase Auth et Firestore. Les quotas gratuits Firestore s'appliquent, mais le forfait et l'utilisation réels du projet ne sont pas vérifiables depuis ce dépôt. Sur Spark, les opérations peuvent être bloquées au-delà des quotas; sur Blaze, les dépassements peuvent être facturés.
-- Le module d'avatar existant utilise Firebase Storage. Depuis le 3 février 2026, Cloud Storage for Firebase nécessite le forfait Blaze, y compris pour les buckets existants concernés par le changement annoncé par Firebase. La configuration d'un bucket dans le code ne prouve pas que le projet dispose de ce forfait. Voir la [FAQ officielle Firebase](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024).
-- Aucun fichier audio ou média de conversation n'est actuellement téléversé dans Storage par ce module. Les messages vocaux et pièces jointes restent différés tant que leur stockage ne peut pas être utilisé sans facturation.
-- Les appels audio/vidéo WebRTC ne sont pas inclus : un relais TURN est nécessaire pour une connectivité Internet fiable dans certains réseaux. Aucun fournisseur payant ni identifiant TURN n'est configuré.
-- Le statut « Lu » réutilise le champ `lastReadAt` déjà présent. Les règles locales autorisent maintenant uniquement chaque utilisateur à mettre à jour son propre marqueur de lecture, sans exiger une modification de `updatedAt`. Les UID des profils doivent correspondre à l'utilisateur authentifié; la création d'un chat vérifie que les deux UID correspondent aux profils participants, puis `participantUids` ne peut plus être modifié. Ces changements n'ont pas été déployés et les règles actives du projet restent à vérifier.
-
-### 6. Realtime Database — présence, saisie et signalisation
-
-- `firebase/client/firebase-init.js` initialise également RTDB à l'URL `lumina-analytics-default-rtdb.firebaseio.com`; `firebase/database.rules.json` est référencé localement par `firebase/firebase.json`.
-- Les règles refusent tout accès par défaut. Chaque utilisateur ne peut écrire que sa propre présence et son propre état de saisie. La lecture de présence est accordée par l'utilisateur concerné uniquement aux UID de ses conversations Firestore; les indicateurs de saisie sont adressés à un seul UID destinataire.
-- Les clés de conversation Firestore (qui comprennent des e-mails) sont encodées en base64url avant de former un chemin RTDB.
-- Les appels sont préparés sous `calls/{calleeUid}/{callId}`. La réception est limitée aux UID que le destinataire autorise dans `callAccess`; les offres et signaux sont limités aux deux participants et à des champs/taille bornés. Le client enregistre un nettoyage `onDisconnect`.
-- Cette préparation n'ajoute pas encore d'interface d'appel, de capture micro/caméra ou de transport WebRTC. Aucun relais TURN n'est configuré; les appels réels ne sont donc pas activés.
-- La console Firebase confirme que les règles RTDB publiées sont toujours verrouillées (`.read` et `.write` à `false`). Elles n'ont pas été modifiées.
-- Les nouvelles règles et le client RTDB restent locaux. Aucun déploiement n'a été exécuté. L'émulateur RTDB n'a pas pu démarrer dans l'environnement de développement, car Java est absent; les nouvelles règles doivent encore être validées dans l'émulateur ou l'espace de test de la console avant tout déploiement autorisé.
+- **Cause du message Blaze** : Firebase CLI déclenche une demande de passage à Blaze dès qu'on tente de déployer des Cloud Functions (`functions/index.js`), car Google Cloud Build exige un compte de facturation pour compiler les conteneurs de fonctions.
+- **Le frontend n'utilise AUCUNE Cloud Function** : L'authentification, Firestore, la messagerie, la gestion des contacts et Firebase Storage fonctionnent 100 % côté client avec le SDK Firebase officiel.
+- **Ressources 100 % gratuites sur Spark** :
+  - Authentification : jusqu'à 50 000 utilisateurs actifs par mois gratuits.
+  - Firestore : 1 Go de données, 50 000 lectures/jour, 20 000 écritures/jour gratuites.
+  - Storage : 5 Go de stockage, 1 Go/jour de téléchargement gratuits.
+- **Déploiement sans Functions** :
+  Depuis la racine du dépôt, ne déployer que les règles et index si le forfait
+  ne permet pas Cloud Functions :
+  ```powershell
+  firebase --config firebase/firebase.json --project lumina-analytics deploy --only firestore:rules,firestore:indexes,storage:rules
+  ```
+  Les besoins de facturation dépendent du projet Firebase et des services
+  sélectionnés; vérifier le plan avant tout déploiement de Functions.

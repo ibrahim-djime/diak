@@ -1,0 +1,1913 @@
+/* polisecu.css - style Lumesys */
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+   box-sizing:border-box;
+   margin:0;
+   padding:0;
+}
+
+
+
+/* ==========================================
+   BODY - AMBIANCE LUMESYS
+========================================== */
+
+body {
+
+   font-family:'Roboto', Arial, sans-serif;
+
+   background:
+   linear-gradient(
+      120deg,
+      #f4fbff,
+      #ffffff,
+      #f2fff7
+   );
+
+   background-size:300% 300%;
+
+   animation:lumiereFond 18s ease infinite;
+
+   color:#111;
+
+   line-height:1.6;
+
+   padding:0;
+
+}
+
+
+
+@keyframes lumiereFond {
+
+   0% {
+      background-position:0% 50%;
+   }
+
+
+   50% {
+      background-position:100% 50%;
+   }
+
+
+   100% {
+      background-position:0% 50%;
+   }
+
+}
+
+
+
+
+
+/* ==========================================
+   STRUCTURE PRINCIPALE
+========================================== */
+
+
+.layout {
+
+   display:flex;
+
+   min-height:100vh;
+
+}
+
+
+
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+
+.sidebar {
+
+   width:260px;
+
+   background:
+   linear-gradient(
+      180deg,
+      #ffffff,
+      #f1fbff
+   );
+
+   border-right:1px solid #dbeafe;
+
+   padding:30px 20px;
+
+   position:sticky;
+
+   top:0;
+
+   align-self:flex-start;
+
+   height:100vh;
+
+   overflow:auto;
+
+}
+
+
+
+
+
+.brand {
+
+   font-weight:800;
+
+   font-size:28px;
+
+   margin-bottom:25px;
+
+
+   background:
+   linear-gradient(
+      90deg,
+      #0077cc,
+      #00b86b
+   );
+
+
+   color:transparent;
+
+   background-clip:text;
+
+   -webkit-background-clip:text;
+
+}
+
+
+
+
+
+.toc ul {
+
+   list-style:none;
+
+}
+
+
+
+.toc li {
+
+   margin:8px 0;
+
+}
+
+
+
+.toc a {
+
+   color:#1c2b36;
+
+   text-decoration:none;
+
+   padding:9px 12px;
+
+   display:block;
+
+   border-radius:8px;
+
+   font-size:15px;
+
+
+   transition:
+
+      background .3s,
+
+      color .3s,
+
+      transform .3s;
+
+}
+
+
+
+.toc a:hover,
+
+.toc a:focus {
+
+
+   background:
+
+   linear-gradient(
+      90deg,
+      #0077cc,
+      #00b86b
+   );
+
+
+   color:white;
+
+   transform:translateX(6px);
+
+}
+
+
+
+
+
+/* ==========================================
+   CONTENU PRINCIPAL
+========================================== */
+
+
+.content {
+
+   flex:1;
+
+   padding:40px 30px;
+
+   max-width:none;
+
+   margin:0;
+
+   background:rgba(255,255,255,0.75);
+
+}
+
+
+
+
+
+.content-header {
+
+   margin-bottom:30px;
+
+}
+
+
+
+
+
+.content-header h1 {
+
+
+   text-align:center;
+
+
+   font-size:46px;
+
+
+   font-weight:800;
+
+
+   background:
+
+   linear-gradient(
+      90deg,
+      #0077cc,
+      #00a86b,
+      #0077cc
+   );
+
+
+   background-size:200% auto;
+
+
+   color:transparent;
+
+
+   background-clip:text;
+
+
+   -webkit-background-clip:text;
+
+
+   animation:
+
+   titreLumiere 8s linear infinite;
+
+
+}
+
+
+
+
+@keyframes titreLumiere {
+
+
+   from {
+
+      background-position:0% center;
+
+   }
+
+
+   to {
+
+      background-position:200% center;
+
+   }
+
+}
+
+
+
+
+
+.last-updated {
+
+
+   color:#64748b;
+
+
+   text-align:center;
+
+
+   font-style:italic;
+
+
+   margin-bottom:35px;
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   ARTICLES
+========================================== */
+
+
+article {
+
+
+   margin-bottom:45px;
+
+
+   padding:0;
+
+
+   background:transparent;
+
+
+   animation:
+
+   apparition .7s ease both;
+
+
+}
+
+
+
+
+
+@keyframes apparition {
+
+
+   from {
+
+      opacity:0;
+
+      transform:translateY(25px);
+
+   }
+
+
+
+   to {
+
+      opacity:1;
+
+      transform:translateY(0);
+
+   }
+
+
+}
+
+
+
+
+
+article h2 {
+
+
+   font-size:24px;
+
+
+   color:#0077cc;
+
+
+   margin-bottom:15px;
+
+
+   position:relative;
+
+
+   padding-bottom:10px;
+
+
+}
+
+
+
+
+
+article h2::after {
+
+
+   content:"";
+
+
+   position:absolute;
+
+
+   bottom:0;
+
+
+   left:0;
+
+
+   width:70px;
+
+
+   height:3px;
+
+
+   border-radius:20px;
+
+
+   background:
+
+   linear-gradient(
+      90deg,
+      #0077cc,
+      #00b86b
+   );
+
+
+   transition:.4s;
+
+
+}
+
+
+
+
+
+article h2:hover::after {
+
+
+   width:160px;
+
+
+}
+
+
+
+
+
+
+article p {
+
+
+   font-size:16px;
+
+
+   color:#263746;
+
+
+   line-height:1.8;
+
+
+   margin-bottom:14px;
+
+
+}
+
+
+
+
+
+article strong {
+
+
+   color:#0077cc;
+
+
+}
+
+
+
+
+
+/* ==========================================
+   LISTES MODERNES
+========================================== */
+
+
+article ul {
+
+
+   list-style:none;
+
+
+   margin-left:5px;
+
+
+   margin-top:15px;
+
+
+}
+
+
+
+
+
+article ul li {
+
+
+   position:relative;
+
+
+   padding-left:30px;
+
+
+   margin-bottom:12px;
+
+
+   transition:.3s;
+
+
+}
+
+
+
+
+
+article ul li::before {
+
+
+   content:"✓";
+
+
+   position:absolute;
+
+
+   left:0;
+
+
+   top:2px;
+
+
+   width:20px;
+
+
+   height:20px;
+
+
+   display:flex;
+
+
+   align-items:center;
+
+
+   justify-content:center;
+
+
+   border-radius:50%;
+
+
+   background:#00a86b;
+
+
+   color:white;
+
+
+   font-size:12px;
+
+
+   font-weight:bold;
+
+
+}
+
+
+
+
+
+article ul li:hover {
+
+
+   transform:translateX(8px);
+
+
+   color:#0077cc;
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   BLOCS SPECIAUX
+========================================== */
+
+
+.loi {
+
+
+   font-family:'Roboto',Arial,sans-serif;
+
+
+   font-size:16px;
+
+
+   color:#b30000;
+
+
+   background:#fff6f6;
+
+
+   border-left:4px solid #ffb3b3;
+
+
+   padding:12px;
+
+
+   border-radius:6px;
+
+
+   margin-bottom:12px;
+
+
+}
+
+
+
+
+
+/* ==========================================
+   LIENS
+========================================== */
+
+
+article a {
+
+
+   color:#0077cc;
+
+
+   font-weight:600;
+
+
+   text-decoration:none;
+
+
+   border-bottom:1px dotted #0077cc;
+
+
+}
+
+
+
+article a:hover {
+
+
+   color:#00a86b;
+
+
+}
+
+
+
+
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+
+.page-footer {
+
+
+   text-align:center;
+
+
+   color:#64748b;
+
+
+   padding:25px 0;
+
+
+   margin-top:40px;
+
+
+   border-top:1px solid #dbeafe;
+
+
+   font-size:14px;
+
+
+}
+/* ==========================================
+   AUTH / LOGIN / REGISTER / BLOCAGE
+========================================== */
+
+
+/* Overlay fond plein écran */
+
+#auth-overlay {
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background-color:rgba(0,0,0,0.85);
+
+    backdrop-filter:blur(8px);
+
+    z-index:2147483647;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow-y:auto;
+
+}
+
+
+
+
+
+/* Boîte centrale */
+
+#auth-box {
+
+
+    background:#fff;
+
+
+    padding:35px;
+
+
+    border-radius:15px;
+
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.3);
+
+
+    width:90%;
+
+
+    max-width:420px;
+
+
+    position:relative;
+
+
+    border:1px solid #e0e0e0;
+
+
+    max-height:90vh;
+
+
+    overflow-y:auto;
+
+
+}
+
+
+
+
+
+/* Bouton fermeture */
+
+
+#btn-close-overlay {
+
+
+    position:absolute;
+
+
+    top:15px;
+
+
+    right:15px;
+
+
+    background:none;
+
+
+    border:none;
+
+
+    font-size:24px;
+
+
+    line-height:1;
+
+
+    cursor:pointer;
+
+
+    color:#888;
+
+
+    transition:.3s;
+
+
+    z-index:10;
+
+
+}
+
+
+
+#btn-close-overlay:hover {
+
+
+    color:#d32f2f;
+
+
+}
+
+
+
+
+
+/* Titres Auth */
+
+
+#auth-box h2 {
+
+
+    text-align:center;
+
+
+    margin-bottom:25px;
+
+
+    font-size:24px;
+
+
+    color:#222;
+
+
+    font-weight:700;
+
+
+}
+
+
+
+
+
+/* Conteneur formulaire */
+
+
+.form-content {
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:15px 4%;
+
+
+}
+
+
+
+
+
+/* Champs */
+
+
+#auth-box input:not([type="checkbox"]),
+
+
+#auth-box select {
+
+
+    width:100%;
+
+
+    padding:14px;
+
+
+    border-radius:8px;
+
+
+    border:1px solid #ddd;
+
+
+    font-size:16px;
+
+
+    background:#f9f9f9;
+
+
+    transition:border-color .3s;
+
+
+}
+
+
+
+
+
+#login-form input,
+
+#login-form select {
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+
+
+#auth-box input:focus,
+
+#auth-box select:focus {
+
+
+    border-color:#007bff;
+
+
+    outline:none;
+
+
+    background:#fff;
+
+
+}
+
+
+
+
+
+
+/* Boutons principaux */
+
+
+#auth-box button.action-btn,
+
+#btn-login,
+
+#btn-register,
+
+#btn-reconnect,
+
+#btn-reinitialiser {
+
+
+    width:100%;
+
+
+    padding:14px;
+
+
+    border:none;
+
+
+    border-radius:8px;
+
+
+    background:#007bff;
+
+
+    color:white;
+
+
+    font-size:16px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+    margin-bottom:12px;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+
+#auth-box button:hover {
+
+
+    background:#0056b3;
+
+
+}
+
+
+
+
+
+
+/* Bouton quitter */
+
+
+#btn-quit {
+
+
+    width:100%;
+
+
+    padding:14px;
+
+
+    border:none;
+
+
+    border-radius:8px;
+
+
+    background:#dc3545;
+
+
+    color:white;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+#btn-quit:hover {
+
+
+    background:#b02a37;
+
+
+}
+
+
+
+
+
+
+/* Liens Auth */
+
+
+#auth-box p {
+
+
+    text-align:center;
+
+
+    margin-top:18px;
+
+
+    font-size:15px;
+
+
+    color:#555;
+
+
+    line-height:1.8;
+
+
+}
+
+
+
+
+.link-btn {
+
+
+    color:#007bff;
+
+
+    cursor:pointer;
+
+
+    text-decoration:underline;
+
+
+    font-weight:600;
+
+
+}
+
+
+
+
+
+
+/* Message blocage */
+
+
+#block-message p {
+
+
+    color:#c62828;
+
+
+    font-weight:700;
+
+
+    text-align:center;
+
+
+    font-size:19px;
+
+
+    margin-bottom:25px;
+
+
+    background:#ffebee;
+
+
+    padding:20px;
+
+
+    border-radius:8px;
+
+
+    border:1px solid #ef9a9a;
+
+
+}
+
+
+
+
+
+
+/* Utilitaire */
+
+
+.hidden {
+
+
+    display:none!important;
+
+
+}
+
+
+
+
+
+
+/* Header actions */
+
+
+#header-actions button {
+
+
+    font-size:14px;
+
+
+    transition:opacity .3s;
+
+
+}
+
+
+
+
+#header-actions button:hover {
+
+
+    opacity:.8;
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   FORMULAIRE GRAND ECRAN
+========================================== */
+
+
+@media (min-width:768px){
+
+
+
+#auth-box {
+
+
+    max-width:700px;
+
+
+}
+
+
+
+
+#register-form .form-content,
+
+#reset-password-box .form-content {
+
+
+    flex-direction:row;
+
+
+    flex-wrap:wrap;
+
+
+    justify-content:space-between;
+
+
+}
+
+
+
+
+#register-form .form-content > *,
+
+#reset-password-box .form-content > * {
+
+
+    width:48%;
+
+
+    margin-bottom:0;
+
+
+}
+
+
+
+
+#register-form button,
+
+#register-form p,
+
+#reset-password-box button,
+
+#reset-password-box p {
+
+
+    width:100%;
+
+
+}
+
+
+
+}
+/* ==========================================
+   CHAT
+========================================== */
+
+
+/* Conteneur principal */
+
+.chat-container {
+
+
+    padding:20px;
+
+
+    max-width:800px;
+
+
+    margin:20px auto;
+
+
+    border:1px solid #ccc;
+
+
+    border-radius:8px;
+
+
+    background:#fff;
+
+
+}
+
+
+
+
+
+
+/* Liste discussions */
+
+
+.discussion-list {
+
+
+    border-right:1px solid #eee;
+
+
+    width:30%;
+
+
+    float:left;
+
+
+    padding-right:10px;
+
+
+    box-sizing:border-box;
+
+
+}
+
+
+
+
+
+
+/* Fenêtre chat */
+
+
+.chat-window {
+
+
+    width:65%;
+
+
+    float:right;
+
+
+    padding-left:10px;
+
+
+    display:none;
+
+
+    flex-direction:column;
+
+
+    box-sizing:border-box;
+
+
+}
+
+
+
+
+
+
+/* Messages */
+
+
+.messages-display {
+
+
+    height:300px;
+
+
+    overflow-y:auto;
+
+
+    border:1px solid #ddd;
+
+
+    padding:10px;
+
+
+    margin-bottom:10px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+}
+
+
+
+
+
+
+/* Zone écriture */
+
+
+.message-input-area {
+
+
+    display:flex;
+
+
+}
+
+
+
+
+.message-text-input {
+
+
+    flex-grow:1;
+
+
+    padding:10px;
+
+
+    border:1px solid #ccc;
+
+
+    border-radius:5px 0 0 5px;
+
+
+}
+
+
+
+
+
+
+.btn-send-message {
+
+
+    padding:10px 15px;
+
+
+    background:#007bff;
+
+
+    color:white;
+
+
+    border:none;
+
+
+    border-radius:0 5px 5px 0;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+
+/* Bouton ouverture chat */
+
+
+.btn-open-chat {
+
+
+    position:fixed;
+
+
+    bottom:20px;
+
+
+    right:20px;
+
+
+    padding:15px;
+
+
+    background:#28a745;
+
+
+    color:white;
+
+
+    border:none;
+
+
+    border-radius:50%;
+
+
+    cursor:pointer;
+
+
+    font-size:1.2em;
+
+
+    z-index:1000;
+
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+
+    transition:.3s;
+
+
+}
+
+
+
+.btn-open-chat:hover {
+
+
+    transform:scale(1.1);
+
+
+}
+
+
+
+
+
+
+/* Messages utilisateur */
+
+
+.my-message {
+
+
+    background:#007bff;
+
+
+    color:white;
+
+
+    align-self:flex-end;
+
+
+    padding:8px 12px;
+
+
+    border-radius:15px;
+
+
+    max-width:70%;
+
+
+    margin:5px 0;
+
+
+    word-wrap:break-word;
+
+
+}
+
+
+
+
+
+
+/* Messages reçus */
+
+
+.partner-message {
+
+
+    background:#e9ecef;
+
+
+    color:#333;
+
+
+    align-self:flex-start;
+
+
+    padding:8px 12px;
+
+
+    border-radius:15px;
+
+
+    max-width:70%;
+
+
+    margin:5px 0;
+
+
+    word-wrap:break-word;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   MENU MOBILE
+========================================== */
+
+
+#menu-toggle {
+
+
+    display:none;
+
+
+    position:fixed;
+
+
+    top:20px;
+
+
+    left:20px;
+
+
+    z-index:3000;
+
+
+    width:50px;
+
+
+    height:50px;
+
+
+    border:none;
+
+
+    border-radius:10px;
+
+
+    background:#0f172a;
+
+
+    color:white;
+
+
+    font-size:28px;
+
+
+    cursor:pointer;
+
+
+    box-shadow:
+    0 6px 20px rgba(0,0,0,.25);
+
+
+    transition:.3s;
+
+
+}
+
+
+
+#menu-toggle:hover {
+
+
+    transform:rotate(5deg);
+
+
+}
+
+
+
+
+
+
+
+
+/* Fond derrière menu */
+
+
+#sidebar-overlay {
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+    background:rgba(0,0,0,.45);
+
+
+    opacity:0;
+
+
+    visibility:hidden;
+
+
+    transition:.3s;
+
+
+    z-index:1900;
+
+
+}
+
+
+
+#sidebar-overlay.show {
+
+
+    opacity:1;
+
+
+    visibility:visible;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+
+@media all and (max-width:1024px){
+
+
+
+#menu-toggle {
+
+
+    display:block;
+
+
+}
+
+
+
+
+
+
+.sidebar {
+
+
+    position:fixed;
+
+
+    top:0;
+
+
+    left:-280px;
+
+
+    width:280px;
+
+
+    height:100vh;
+
+
+    z-index:2000;
+
+
+    transition:left .35s ease;
+
+
+    box-shadow:
+    0 0 25px rgba(0,0,0,.25);
+
+
+}
+
+
+
+
+
+.sidebar.open {
+
+
+    left:0;
+
+
+}
+
+
+
+
+
+
+.content {
+
+
+    width:100%;
+
+
+    max-width:none;
+
+
+    padding:90px 20px 40px;
+
+
+}
+
+
+
+
+
+
+.content-header h1 {
+
+
+    font-size:32px;
+
+
+}
+
+
+
+
+
+
+}
+
+
+
+
+
+/* ==========================================
+   PETITES ECRANS
+========================================== */
+
+
+@media(max-width:600px){
+
+
+
+.content {
+
+
+    padding:85px 15px 30px;
+
+
+}
+
+
+
+
+.content-header h1 {
+
+
+    font-size:28px;
+
+
+}
+
+
+
+article p,
+
+article ul {
+
+
+    font-size:15px;
+
+
+}
+
+
+
+.sidebar {
+
+
+    width:260px;
+
+
+}
+
+
+
+}

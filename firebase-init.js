@@ -1,1 +1,0 @@
-export { app, auth, db, provider, rtdb } from "./firebase/client/firebase-init.js";

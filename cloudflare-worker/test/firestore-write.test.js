@@ -9,11 +9,13 @@ import {
 import { normalizeArticleForStorage } from "../src/index.js";
 
 test("RSS parsing preserves article fields without inventing a country", async () => {
+  const publishedAt = new Date(Date.now() - 60 * 1000);
+  const expectedPublishedAt = new Date(Math.floor(publishedAt.getTime() / 1000) * 1000);
   const xml = `<?xml version="1.0"?><rss><channel><item>
     <title>Actualité locale</title>
     <link>https://news.example/story?id=1</link>
     <description>Résumé de l'article</description>
-    <pubDate>Wed, 11 Nov 2026 10:00:00 GMT</pubDate>
+    <pubDate>${publishedAt.toUTCString()}</pubDate>
     <enclosure url="https://news.example/image.jpg" type="image/jpeg" />
   </item></channel></rss>`;
   const articles = await parseRssFeed(xml, {
@@ -27,14 +29,15 @@ test("RSS parsing preserves article fields without inventing a country", async (
   assert.equal(articles[0].title, "Actualité locale");
   assert.equal(articles[0].description, "Résumé de l'article");
   assert.equal(articles[0].image, "https://news.example/image.jpg");
-  assert.equal(articles[0].publishedAt, "2026-11-11T10:00:00.000Z");
+  assert.equal(articles[0].publishedAt, expectedPublishedAt.toISOString());
   assert.equal("countryCode" in articles[0], false);
 });
 
-test("RSS parsing carries available source geography into article records", async () => {
+test("RSS parsing does not mistake the publisher location for the article location", async () => {
   const xml = `<?xml version="1.0"?><rss><channel><item>
     <title>Actualité régionale</title>
     <link>https://news.example/regional-story</link>
+    <pubDate>${new Date(Date.now() - 60 * 1000).toUTCString()}</pubDate>
   </item></channel></rss>`;
   const articles = await parseRssFeed(xml, {
     name: "Flux régional",
@@ -46,11 +49,13 @@ test("RSS parsing carries available source geography into article records", asyn
   });
 
   assert.equal(articles.length, 1);
-  assert.equal(articles[0].region, "Afrique de l'Ouest");
-  assert.equal(articles[0].country, "MLI");
+  assert.equal("region" in articles[0], false);
+  assert.equal("country" in articles[0], false);
+  assert.equal(articles[0].publisherRegion, "Afrique de l'Ouest");
+  assert.equal(articles[0].publisherCountry, "MLI");
 });
 
-test("RSS parsing leaves the publication date empty when the feed omits it", async () => {
+test("RSS parsing rejects articles without a publication date", async () => {
   const xml = `<?xml version="1.0"?><rss><channel><item>
     <title>Article sans date</title>
     <link>https://news.example/undated-story</link>
@@ -62,8 +67,23 @@ test("RSS parsing leaves the publication date empty when the feed omits it", asy
     language: "fr"
   });
 
-  assert.equal(articles.length, 1);
-  assert.equal(articles[0].publishedAt, null);
+  assert.equal(articles.length, 0);
+});
+
+test("RSS parsing rejects future publication dates", async () => {
+  const xml = `<?xml version="1.0"?><rss><channel><item>
+    <title>Article futur</title>
+    <link>https://news.example/future-story</link>
+    <pubDate>${new Date(Date.now() + 60 * 1000).toUTCString()}</pubDate>
+  </item></channel></rss>`;
+  const articles = await parseRssFeed(xml, {
+    name: "Flux de test",
+    url: "https://news.example/feed.xml",
+    category: "Actualités",
+    language: "fr"
+  });
+
+  assert.equal(articles.length, 0);
 });
 
 test("Firestore article normalization keeps a missing publication date empty", () => {

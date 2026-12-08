@@ -7,12 +7,12 @@ const siteUrl = "https://ibrahim-djime.github.io/diak/";
 // Keep this allowlist deliberate so private interfaces never enter the sitemap.
 const publicPages = [
   "index.html",
-  "Ibra.html",
-  "bourses.html",
-  "page5.html",
-  "Page7.html",
-  "privacy-policy.html",
-  "terms-of-service.html",
+  "download/Ibra.html",
+  "bourses/bourses.html",
+  "about/page5.html",
+  "art/Page7.html",
+  "legal/privacy-policy.html",
+  "legal/terms-of-service.html",
 ];
 
 function getAttribute(tag, name) {
@@ -43,7 +43,7 @@ function getLastModified(file) {
   return new Date(committedAt).toISOString();
 }
 
-function getPageUrl(file) {
+function getPageurl(file) {
   return file === "index.html" ? siteUrl : new URL(file, siteUrl).href;
 }
 
@@ -68,13 +68,13 @@ for (const file of publicPages) {
   }
 
   const canonicalTag = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i) || [])[0];
-  if (!canonicalTag || getAttribute(canonicalTag, "href") !== getPageUrl(file)) {
+  if (!canonicalTag || getAttribute(canonicalTag, "href") !== getPageurl(file)) {
     throw new Error(`Canonical URL must match sitemap URL: ${file}`);
   }
 
   const lastModified = getLastModified(file);
   entries.push(
-    `  <url>\n    <loc>${getPageUrl(file)}</loc>\n${lastModified ? `    <lastmod>${lastModified}</lastmod>\n` : ""}  </url>`,
+    `  <url>\n    <loc>${getPageurl(file)}</loc>\n${lastModified ? `    <lastmod>${lastModified}</lastmod>\n` : ""}  </url>`,
   );
 }
 

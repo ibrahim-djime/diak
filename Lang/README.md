@@ -1,6 +1,6 @@
 # Lumesys language system
 
-All pages load the shared engine and locale dictionaries from this directory. `fr.json` and `fr-pages.json` contain the French reference; each other locale has a matching pair. The engine loads only the active language and French, then caches them locally. Use a relative script path for the page depth (`Lang/language.js` at the project root, `../Lang/language.js` one directory down). The engine stores the locale in the same-origin `localStorage` key `lumesys_language_v1`. A supported `?lang=xx` query parameter takes precedence over saved and account preferences for the initial load, is saved locally, then removed from the visible URL. The legacy `index_en.html` route uses this to open the shared home page in English.
+All pages load the shared engine and locale dictionaries from this directory. `fr.json` and `fr-pages.json` contain the French reference; each other locale has a matching pair. The engine loads only the active language and French, then caches them locally. Use a relative script path for the page depth (`Lang/language.js` at the project root, `../Lang/language.js` one directory down). The engine stores the locale in the same-origin `localStorage` key `lumesys_language_v1`. A supported `?lang=xx` query parameter takes precedence over saved and account preferences for the initial load, is saved locally, then removed from the visible URL. The legacy `language/index_en.html` route uses this to open the shared home page in English.
 
 ## Marking interface text
 

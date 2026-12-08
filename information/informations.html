@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Suivez les actualités du Mali, d’Afrique et du monde avec Lumesys Informations.">
+  <link rel="canonical" href="https://ibrahim-djime.github.io/diak/information/informations.html">
+  <meta property="og:title" content="Informations — Lumesys">
+  <meta property="og:description" content="Les actualités du Mali, d’Afrique et du monde, réunies par Lumesys.">
+  <meta property="og:url" content="https://ibrahim-djime.github.io/diak/information/informations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ibrahim-djime.github.io/diak/images/icon-512x512.png">
+  <meta property="og:site_name" content="Lumesys">
+  <title data-i18n="informationPage.title">Informations — Lumesys</title>
+  <link rel="stylesheet" href="informations.css">
+  <link rel="stylesheet" href="../Lang/language.css?v=20261128-information-i18n-r11">
+  <script defer src="../Lang/language.js?v=20261129-information-i18n-r12"></script>
+  <script src="news-storage.js" defer></script>
+  <script src="info-geo.js" defer></script>
+  <script src="info-analytics.js" defer></script>
+  <script src="info-article-translation.js" defer></script>
+  <script type="module" src="info-feed.mjs?v=20261207-public-feed-r2"></script>
+  <script type="module" src="../firebase/info-firestore.mjs?v=home-today-feed-r4"></script>
+  <script src="informations.js" defer></script>
+</head>
+<body>
+  <header class="information-header">
+    <a href="../index.html" class="information-brand">Lumesys</a>
+    <a href="../index.html" data-i18n="informationPage.home">Accueil</a>
+  </header>
+  <main class="information-main">
+    <section class="info-carousel" id="info-carousel" aria-label="Actualités essentielles" data-i18n-aria-label="informationPage.carouselTitle">
+      <div class="info-carousel-header">
+        <div>
+          <h2 data-i18n="informationPage.carouselTitle">Actualités essentielles</h2>
+          <p class="info-carousel-updated" id="info-carousel-updated" aria-live="polite"></p>
+        </div>
+        <button type="button" class="info-carousel-pause" id="info-carousel-pause" aria-pressed="false" data-i18n="informationPage.carouselPause" hidden>Pause</button>
+      </div>
+      <div class="info-carousel-viewport">
+        <button type="button" class="info-carousel-nav info-carousel-prev" id="info-carousel-prev" aria-label="Actualité précédente" data-i18n-aria-label="informationPage.carouselPrevious" hidden>&#10094;</button>
+        <div class="info-carousel-track" id="info-carousel-track" aria-live="polite"></div>
+        <button type="button" class="info-carousel-nav info-carousel-next" id="info-carousel-next" aria-label="Actualité suivante" data-i18n-aria-label="informationPage.carouselNext" hidden>&#10095;</button>
+      </div>
+      <div class="info-carousel-indicators" id="info-carousel-indicators" aria-hidden="true"></div>
+    </section>
+    <nav class="information-tabs" role="tablist" aria-label="Rubriques d’actualité" data-i18n-aria-label="informationPage.sections">
+      <button role="tab" data-category="for-you" aria-selected="true" data-i18n="informationPage.forYou">Pour vous</button>
+      <button role="tab" data-category="top" aria-selected="false" data-i18n="informationPage.top">À la une</button>
+      <button role="tab" data-category="mali" aria-selected="false" data-i18n="informationPage.mali">Mali</button>
+      <button role="tab" data-category="africa" aria-selected="false" data-i18n="informationPage.africa">Afrique</button>
+      <button role="tab" data-category="world" aria-selected="false" data-i18n="informationPage.world">International</button>
+      <button role="tab" data-category="education" aria-selected="false" data-i18n="informationPage.education">Éducation</button>
+      <button role="tab" data-category="economy" aria-selected="false" data-i18n="informationPage.economy">Économie</button>
+      <button role="tab" data-category="technology" aria-selected="false" data-i18n="informationPage.technology">Technologie</button>
+    </nav>
+    <details class="information-preferences">
+      <summary data-i18n="informationPage.preferences">Personnaliser mon fil</summary>
+      <label><input type="checkbox" value="education"> <span data-i18n="informationPage.education">Éducation</span></label>
+      <label><input type="checkbox" value="economy"> <span data-i18n="informationPage.economy">Économie</span></label>
+      <label><input type="checkbox" value="technology"> <span data-i18n="informationPage.technology">Technologie</span></label>
+      <button id="reset-preferences" type="button" data-i18n="informationPage.reset">Réinitialiser</button>
+    </details>
+    <div class="information-filters">
+      <label for="information-search" data-i18n="informationPage.searchLabel">Rechercher</label>
+      <input id="information-search" type="search" data-i18n-placeholder="informationPage.search" placeholder="Titre, résumé ou média">
+      <label for="information-date" data-i18n="informationPage.dateLabel">Période</label>
+      <select id="information-date">
+        <option value="all" data-i18n="informationPage.anyDate">Toutes les dates</option>
+        <option value="7" data-i18n="informationPage.lastWeek">7 derniers jours</option>
+        <option value="30" data-i18n="informationPage.lastMonth">30 derniers jours</option>
+      </select>
+    </div>
+    <p id="information-status" role="status" aria-live="polite"></p>
+    <section id="information-cards" class="information-cards" aria-live="polite"></section>
+    <button id="information-more" class="information-more" type="button" data-i18n="informationPage.more" hidden>Voir plus</button>
+  </main>
+</body>
+</html>
+

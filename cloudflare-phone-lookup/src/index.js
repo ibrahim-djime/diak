@@ -32,7 +32,7 @@ function allowedOrigin(request, env) {
   return configured.includes(origin) ? origin : null;
 }
 
-function decodeBase64Url(value) {
+function decodeBase64url(value) {
   const padded = value.replace(/-/g, "+").replace(/_/g, "/")
     .padEnd(Math.ceil(value.length / 4) * 4, "=");
   const binary = atob(padded);
@@ -61,8 +61,8 @@ async function verifyFirebaseToken(request, env) {
   if (parts.length !== 3) return null;
 
   try {
-    const header = JSON.parse(new TextDecoder().decode(decodeBase64Url(parts[0])));
-    const claims = JSON.parse(new TextDecoder().decode(decodeBase64Url(parts[1])));
+    const header = JSON.parse(new TextDecoder().decode(decodeBase64url(parts[0])));
+    const claims = JSON.parse(new TextDecoder().decode(decodeBase64url(parts[1])));
     if (header.alg !== "RS256" || typeof header.kid !== "string") return null;
 
     const projectId = String(env.FIREBASE_PROJECT_ID || "");
@@ -92,7 +92,7 @@ async function verifyFirebaseToken(request, env) {
     const signatureIsValid = await crypto.subtle.verify(
       "RSASSA-PKCS1-v1_5",
       publicKey,
-      decodeBase64Url(parts[2]),
+      decodeBase64url(parts[2]),
       new TextEncoder().encode(`${parts[0]}.${parts[1]}`)
     );
     return signatureIsValid ? { uid: claims.sub } : null;

@@ -30,7 +30,6 @@ service cloud.firestore {
     match /public_profiles/{userKey} {
       allow read: if isSignedIn();
       allow create, update: if isUserDocumentOwner(userKey)
-        && (!request.resource.data.keys().hasAny(['uid']) || request.resource.data.uid == request.auth.uid)
         && !request.resource.data.keys().hasAny([
         'telephone', 'numero', 'sexe', 'latitude', 'longitude', 'localisation', 'ip'
         ])
@@ -86,33 +85,6 @@ service cloud.firestore {
           && request.resource.data.longitude >= -180
           && request.resource.data.longitude <= 180));
       allow delete: if false;
-
-      match /marketplace/{documentId} {
-        allow get: if isSignedIn()
-          && request.auth.uid == userId
-          && documentId in ['cart', 'favorites', 'view_history'];
-        allow create, update: if isSignedIn()
-          && request.auth.uid == userId
-          && (
-            (
-              documentId in ['cart', 'favorites']
-              && request.resource.data.keys().hasOnly(['items', 'updatedAt'])
-              && request.resource.data.keys().hasAll(['items', 'updatedAt'])
-              && request.resource.data.items is list
-              && request.resource.data.items.size() <= 200
-              && request.resource.data.updatedAt == request.time
-            )
-            || (
-              documentId == 'view_history'
-              && request.resource.data.keys().hasOnly(['products', 'updatedAt'])
-              && request.resource.data.keys().hasAll(['products', 'updatedAt'])
-              && request.resource.data.products is list
-              && request.resource.data.products.size() <= 500
-              && request.resource.data.updatedAt == request.time
-            )
-          );
-        allow delete: if false;
-      }
     }
 
     match /users/{userId} {
@@ -229,45 +201,6 @@ service cloud.firestore {
           );
       }
 
-      function hasMatchingParticipantUids(data) {
-        return request.auth.token.email != null
-          && data.participantUids is list
-          && data.participantUids.size() == 2
-          && exists(/databases/$(database)/documents/public_profiles/$(data.participants[0].lower()))
-          && exists(/databases/$(database)/documents/public_profiles/$(data.participants[1].lower()))
-          && get(/databases/$(database)/documents/public_profiles/$(data.participants[0].lower())).data.uid is string
-          && get(/databases/$(database)/documents/public_profiles/$(data.participants[1].lower())).data.uid is string
-          && get(/databases/$(database)/documents/public_profiles/$(data.participants[0].lower())).data.uid
-            != get(/databases/$(database)/documents/public_profiles/$(data.participants[1].lower())).data.uid
-          && get(/databases/$(database)/documents/public_profiles/$(data.participants[0].lower())).data.uid in data.participantUids
-          && get(/databases/$(database)/documents/public_profiles/$(data.participants[1].lower())).data.uid in data.participantUids
-          && (
-            request.auth.token.email.lower() == data.participants[0].lower()
-              ? get(/databases/$(database)/documents/public_profiles/$(data.participants[0].lower())).data.uid == request.auth.uid
-              : get(/databases/$(database)/documents/public_profiles/$(data.participants[1].lower())).data.uid == request.auth.uid
-          );
-      }
-
-      function isValidOwnReadStateChange() {
-        let changed = request.resource.data.diff(resource.data).affectedKeys();
-        let oldReadAt = resource.data.get('lastReadAt', {});
-        let newReadAt = request.resource.data.get('lastReadAt', {});
-        let oldUnreadCount = resource.data.get('unreadCount', {});
-        let newUnreadCount = request.resource.data.get('unreadCount', {});
-        return request.auth.token.email != null
-          && changed.hasOnly(['unreadCount', 'lastReadAt'])
-          && changed.hasAny(['lastReadAt'])
-          && oldReadAt is map
-          && newReadAt is map
-          && newReadAt.diff(oldReadAt).affectedKeys().hasOnly([request.auth.token.email.lower()])
-          && newReadAt.diff(oldReadAt).affectedKeys().hasAll([request.auth.token.email.lower()])
-          && newReadAt.get(request.auth.token.email.lower(), null) == request.time
-          && oldUnreadCount is map
-          && newUnreadCount is map
-          && newUnreadCount.diff(oldUnreadCount).affectedKeys().hasOnly([request.auth.token.email.lower()])
-          && newUnreadCount.get(request.auth.token.email.lower(), 0) == 0;
-      }
-
         function isValidPinnedMessageChange() {
           let changed = request.resource.data.diff(resource.data).affectedKeys();
           return !changed.hasAny(['pinnedMessageId', 'pinnedBy', 'pinnedAt'])
@@ -289,7 +222,6 @@ service cloud.firestore {
         if isSignedIn()
         && isChatParticipantForRequest()
         && participantEmails(request.resource.data)
-        && hasMatchingParticipantUids(request.resource.data)
         && request.resource.data.dernierMessage is string
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
@@ -298,21 +230,13 @@ service cloud.firestore {
         if isSignedIn()
         && isChatParticipant(resource.data)
         && request.resource.data.participants == resource.data.participants
-        && (
-          (
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unreadCount', 'lastReadAt'])
-            && isValidOwnReadStateChange()
-          )
-          || (
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'dernierMessage', 'updatedAt', 'unreadCount',
-              'pinnedMessageId', 'pinnedBy', 'pinnedAt'
-            ])
-            && request.resource.data.updatedAt == request.time
-            && request.resource.data.dernierMessage is string
-            && isValidPinnedMessageChange()
-          )
-        );
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'dernierMessage', 'updatedAt', 'unreadCount', 'lastReadAt', 'participantUids',
+          'pinnedMessageId', 'pinnedBy', 'pinnedAt'
+        ])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.dernierMessage is string
+        && isValidPinnedMessageChange();
 
       allow delete: if false;
 
@@ -480,35 +404,6 @@ service cloud.firestore {
         if isSignedIn() && request.resource.data.visitorId == request.auth.uid;
 
       allow update, delete:
-        if false;
-    }
-
-    match /z_video_events/{eventId} {
-      allow get, list:
-        if isSignedIn() && request.auth.uid == resource.data.visitorId;
-
-      allow create:
-        if isSignedIn()
-        && request.resource.data.visitorId == request.auth.uid
-        && request.resource.data.action is string
-        && request.resource.data.action.size() <= 40
-        && request.resource.data.keys().hasAny(['videoId', 'platform', 'anonymousSessionId', 'videoCount']);
-
-      allow update, delete:
-        if false;
-    }
-
-    match /z_video_sessions/{sessionId} {
-      allow get, list:
-        if isSignedIn() && request.auth.uid == resource.data.visitorId;
-
-      allow create, update:
-        if isSignedIn()
-        && request.resource.data.visitorId == request.auth.uid
-        && request.resource.data.sessionId is string
-        && request.resource.data.sessionId.size() <= 100;
-
-      allow delete:
         if false;
     }
 

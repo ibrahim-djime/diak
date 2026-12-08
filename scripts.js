@@ -15,7 +15,7 @@ console.log("✅ JavaScript chargé avec succès");
     return name.split(/\s+/)[0].replace(/[,.]+$/, "");
   }
 
-  function safePhotoUrl(value) {
+  function safePhotourl(value) {
     try {
       const url = new URL(String(value || ""), document.baseURI);
       return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
@@ -41,8 +41,8 @@ console.log("✅ JavaScript chargé avec succès");
       || shortName(profile.firstName)
       || shortName(profile.nom);
 
-    const photoUrl = safePhotoUrl(profile.photo)
-      || safePhotoUrl(profile.photoURL)
+    const photoUrl = safePhotourl(profile.photo)
+      || safePhotourl(profile.photoURL)
       || safePhotoUrl(user && user.photoURL);
 
     const message = welcome.querySelector(".accueil-bienvenue-message");
@@ -330,7 +330,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     while (numero <= MAX_FILES) {
 
       const file =
-        "suggestions" + numero + ".html";
+        "suggestion/suggestions" + numero + ".html";
 
 
       try {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Z — L'espace fun : flux vidéo immersif et continu. Découvre des contenus courts, créatifs et insolites." />
+  <meta name="description" content="Z — L'espace fun : flux vidéo immersif et continu. Découvre des contenus courts, créatifs et insolites. Collecte, recherche et lecture de vidéos depuis de nombreuses plateformes." />
   <title data-i18n="site.zTitle">Z — L'espace fun</title>
   <link rel="stylesheet" href="z.css" />
 
@@ -52,6 +52,15 @@
       </div>
     </section>
 
+    <!-- Barre de recherche & filtres -->
+    <section class="z-feed-toolbar">
+      <div class="z-search-wrap">
+        <span class="z-search-icon">🔍</span>
+        <input type="search" id="zSearchInput" class="z-search-input" placeholder="Rechercher une vidéo, une source, une plateforme..." />
+      </div>
+      <div class="z-category-chips" id="zCategoryChips"></div>
+    </section>
+
     <section class="z-feed-stream" id="videoFeedStream" aria-label="Flux vidéo continu"></section>
 
     <div id="feedLoader" class="feed-loader" aria-live="polite">
@@ -67,10 +76,39 @@
       <p>Vous avez exploré toutes les découvertes vidéo disponibles pour le moment.</p>
       <button id="backToTopBtn" class="back-top-btn" type="button">↑ Revenir en haut</button>
     </div>
+
+    <!-- Catalogue des sources (50 sites) -->
+    <section class="z-sources-section" id="zSourcesSection">
+      <div class="z-section-header">
+        <h2>📂 Catalogue des sources vidéo</h2>
+        <p>Découvre et collecte des vidéos depuis 50 plateformes et outils de téléchargement vérifiés.</p>
+      </div>
+      <div class="z-sources-stats" id="zSourcesStats">
+        <span id="zStatTotal">0</span> sources •
+        <span id="zStatVerified">0</span> vérifiées •
+        <span id="zStatAccessible">0</span> accessibles
+      </div>
+      <div class="z-sources-grid" id="zSourcesGrid"></div>
+    </section>
   </main>
 
   <div id="zToast" class="z-toast" role="status" aria-live="polite"></div>
 
+  <!-- Modale de lecture vidéo en plein écran -->
+  <div id="zVideoModal" class="z-modal-backdrop" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+    <div class="z-modal">
+      <button id="zModalClose" class="z-modal-close-btn" aria-label="Fermer le lecteur">&times;</button>
+      <div class="z-modal-header">
+        <h2 id="zModalTitle">Lecture vidéo</h2>
+        <span id="zModalPlatform" class="z-modal-platform-badge"></span>
+      </div>
+      <div class="z-modal-player" id="zModalPlayer"></div>
+      <div class="z-modal-info" id="zModalInfo"></div>
+      <div class="z-modal-actions" id="zModalActions"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./sources-catalog.js"></script>
   <script type="module" src="z.js"></script>
 </body>
 </html>

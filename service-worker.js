@@ -1,12 +1,16 @@
-const CACHE_NAME = "lumesys-cache-v20";
+const CACHE_NAME = "lumesys-cache-v27";
 
 // ============================================================
 // RESSOURCES À PRÉCHARGER
 // ============================================================
 
 const urlsToCache = [
-  "./",
+  "./.",
   "./index.html",
+  "./assets/css/index.css",
+  "./information/informations.html",
+  "./information/informations.css",
+  "./information/informations.js",
   "./Lang/language.js",
   "./Lang/language.js?v=20261124-shared-i18n-r10",
   "./Lang/language.css",
@@ -39,16 +43,16 @@ const urlsToCache = [
   "./Lang/es-pages.json?v=20261124-shared-i18n-r10",
   "./Lang/pt-pages.json?v=20261124-shared-i18n-r10",
   "./Lang/ar-pages.json?v=20261124-shared-i18n-r10",
-  "./messagerie.html",
-  "./page5.html",
+  "./messagerie/messagerie.html",
+  "./about/page5.html",
 
   "./style4.css",
-  "./messagerie.css",
-  "./polisecu.css",
+  "./messagerie/messagerie.css",
+  "./legal/polisecu.css",
 
   "./scripts.js",
   "./scripts2.js",
-  "./messagerie.js",
+  "./messagerie/messagerie.js",
 
   "./images/icon-192x192.png",
   "./images/icon-512x512.png",
@@ -195,6 +199,43 @@ self.addEventListener("fetch", function (event) {
   }
 
   const requestURL = new URL(request.url);
+
+  if (/\/(?:feed|home-feed|sources-status)\.json$/i.test(requestURL.pathname)) {
+    event.respondWith(
+      fetch(request, { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Flux HTTP " + response.status);
+          return response.clone().json().then(function (payload) {
+            const generatedAt = Date.parse(payload.generatedAt || "");
+            if (!Number.isFinite(generatedAt) ||
+                Date.now() - generatedAt > 24 * 60 * 60 * 1000 ||
+                generatedAt > Date.now() + 5 * 60 * 1000) {
+              throw new Error("Flux périmé");
+            }
+            const cache = caches.open(CACHE_NAME);
+            return cache.then(function (store) {
+              store.put(request, response.clone());
+              return response;
+            });
+          });
+        })
+        .catch(function (error) {
+          return caches.match(request).then(function (cachedResponse) {
+            if (!cachedResponse) return Response.error();
+            return cachedResponse.clone().json().then(function (payload) {
+              const generatedAt = Date.parse(payload.generatedAt || "");
+              if (!Number.isFinite(generatedAt) ||
+                  Date.now() - generatedAt > 24 * 60 * 60 * 1000 ||
+                  generatedAt > Date.now() + 5 * 60 * 1000) {
+                return Response.error();
+              }
+              return cachedResponse;
+            });
+          });
+        })
+    );
+    return;
+  }
 
   if (requestURL.origin !== self.location.origin) {
     return;

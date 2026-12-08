@@ -1,4 +1,14 @@
 import { createVideoCatalog } from "./video-catalog.js";
+import {
+  SOURCES_CATALOG,
+  CATEGORIES,
+  PRICING_LABELS,
+  STATUS_LABELS,
+  STATUS_BADGE_CLASS,
+  filterSources,
+  getVerifiedCount,
+  getAccessibleCount
+} from "./sources-catalog.js";
 
 const INITIAL_BATCH = 20;
 const TRIGGER_EVERY = 10;
@@ -10,6 +20,13 @@ let renderedItems = [];
 let renderedCount = 0;
 let viewedIds = new Set();
 let isFetching = false;
+
+let currentFilter = "all";
+let currentSearch = "";
+
+let modalVideoData = null;
+let modalIframe = null;
+let modalVideoElement = null;
 
 let videoVisibilityObserver = null;
 let lazyEmbedObserver = null;
@@ -120,11 +137,22 @@ function embedUrlFor(data) {
   if (platform === "instagram" && id) return `https://www.instagram.com/p/${encodeURIComponent(id)}/embed`;
   if (platform === "facebook" && url) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=560`;
   if (platform === "snapchat" && url) return url;
+  if (platform === "vimeo" && id) return `https://player.vimeo.com/video/${encodeURIComponent(id)}`;
+  if (platform === "dailymotion" && id) return `https://www.dailymotion.com/embed/video/${encodeURIComponent(id)}`;
   return null;
 }
 
 function isPlayable(data) {
   return data.status === "active" && !!data.url;
+}
+
+function canEmbed(data) {
+  const platform = data.platform;
+  return ["youtube", "tiktok", "instagram", "facebook", "snapchat", "vimeo", "dailymotion", "html5", "direct"].includes(platform);
+}
+
+function playableEmbeddable(data) {
+  return isPlayable(data) && canEmbed(data);
 }
 
 function setLoaderVisible(visible) {
@@ -145,6 +173,266 @@ function showFeedMessage(message) {
   }
   status.textContent = message;
 }
+
+function openVideoModal(data) {
+  const backdrop = document.getElementById("zVideoModal");
+  const titleEl = document.getElementById("zModalTitle");
+  const playerEl = document.getElementById("zModalPlayer");
+  const infoEl = document.getElementById("zModalInfo");
+  const actionsEl = document.getElementById("zModalActions");
+  const platformBadge = document.getElementById("zModalPlatform");
+
+  if (!backdrop || !titleEl || !playerEl || !infoEl || !actionsEl) return;
+
+  modalVideoData = data;
+  modalIframe = null;
+  modalVideoElement = null;
+
+  titleEl.textContent = data.title;
+  platformBadge.textContent = escapeHtml(data.platform.toUpperCase());
+  platformBadge.className = "z-modal-platform-badge";
+
+  playerEl.innerHTML = "";
+  infoEl.innerHTML = `
+    <h3>${escapeHtml(data.title)}</h3>
+    <p><strong>Source :</strong> ${escapeHtml(data.source || data.platform)}</p>
+    <p><strong>Plateforme :</strong> ${escapeHtml(data.platform)}</p>
+    <p>${escapeHtml(data.description)}</p>
+    ${data.url ? `<p><strong>Lien original :</strong> <a href="${escapeHtml(data.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.url)}</a></p>` : ""}
+  `;
+
+  actionsEl.innerHTML = "";
+
+  if (playableEmbeddable(data)) {
+    const embedUrl = embedUrlFor(data);
+    if (data.platform === "html5" || data.platform === "direct") {
+      const video = document.createElement("video");
+      video.className = "feed-video";
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.src = data.url;
+      video.style.width = "100%";
+      video.style.height = "auto";
+      video.style.borderRadius = "8px";
+      playerEl.appendChild(video);
+      modalVideoElement = video;
+      video.addEventListener("play", () => logZEvent("play", { videoId: data.id, platform: data.platform }));
+      video.addEventListener("ended", () => logZEvent("complete", { videoId: data.id, platform: data.platform }));
+      video.addEventListener("error", () => {
+        showToast("Lecture impossible directement. Ouvrez sur la plateforme source.");
+        playerEl.innerHTML = `<p style="color:#fff; text-align:center; padding:40px;">Cette vidéo ne peut pas être lue directement depuis ici.</p>`;
+      });
+      video.play().catch(() => {});
+    } else if (embedUrl) {
+      const iframe = document.createElement("iframe");
+      iframe.src = embedUrl;
+      iframe.loading = "lazy";
+      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.style.border = "0";
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
+      playerEl.appendChild(iframe);
+      modalIframe = iframe;
+    }
+    const btnExternal = document.createElement("button");
+    btnExternal.className = "btn-modal btn-modal-outline";
+    btnExternal.textContent = "Ouvrir sur la source";
+    btnExternal.addEventListener("click", () => {
+      if (data.url) window.open(data.url, "_blank");
+    });
+    actionsEl.appendChild(btnExternal);
+  } else {
+    playerEl.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:200px; color:var(--muted); font-size:16px;">Cette vidéo ne peut pas être intégrée directement.</div>`;
+    const btnExternal = document.createElement("button");
+    btnExternal.className = "btn-modal btn-modal-primary";
+    btnExternal.textContent = data.url ? "Ouvrir sur la plateforme source" : "Aucun lien disponible";
+    btnExternal.addEventListener("click", () => {
+      if (data.url) window.open(data.url, "_blank");
+    });
+    actionsEl.appendChild(btnExternal);
+  }
+
+  backdrop.classList.add("active");
+  logZEvent("modal_open", { videoId: data.id, platform: data.platform });
+}
+
+function closeVideoModal() {
+  const backdrop = document.getElementById("zVideoModal");
+  const playerEl = document.getElementById("zModalPlayer");
+  if (!backdrop) return;
+  backdrop.classList.remove("active");
+  if (playerEl) playerEl.innerHTML = "";
+  if (modalVideoElement) {
+    modalVideoElement.pause();
+    modalVideoElement.remove();
+    modalVideoElement = null;
+  }
+  if (modalIframe) {
+    modalIframe.remove();
+    modalIframe = null;
+  }
+  modalVideoData = null;
+  logZEvent("modal_close", {});
+}
+
+function setupSearchAndFilters() {
+  const searchInput = document.getElementById("zSearchInput");
+  const chipsContainer = document.getElementById("zCategoryChips");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      currentSearch = e.target.value.toLowerCase();
+      renderFilteredVideos();
+    });
+  }
+
+  if (chipsContainer) {
+    CATEGORIES.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.className = `chip-btn${cat.key === currentFilter ? " active" : ""}`;
+      btn.textContent = cat.label;
+      btn.dataset.category = cat.key;
+      btn.addEventListener("click", () => {
+        currentFilter = cat.key;
+        chipsContainer.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFilteredVideos();
+      });
+      chipsContainer.appendChild(btn);
+    });
+  }
+}
+
+function renderFilteredVideos() {
+  const stream = document.getElementById("videoFeedStream");
+  if (!stream) return;
+
+  let filtered = allVideos.filter((v) => {
+    const matchFilter = currentFilter === "all" || v.platform === currentFilter || (v.category && v.category === currentFilter);
+    const matchSearch = !currentSearch ||
+      v.title.toLowerCase().includes(currentSearch) ||
+      v.creator.toLowerCase().includes(currentSearch) ||
+      v.platform.toLowerCase().includes(currentSearch) ||
+      (v.tags || []).some((t) => t.toLowerCase().includes(currentSearch));
+    return matchFilter && matchSearch;
+  });
+
+  stream.innerHTML = "";
+  renderedItems = [];
+  renderedCount = 0;
+
+  if (filtered.length === 0) {
+    showFeedMessage("Aucune vidéo ne correspond à votre recherche ou filtre.");
+    setLoaderVisible(false);
+    return;
+  }
+
+  const firstBatch = filtered.slice(0, INITIAL_BATCH);
+  renderBatch(firstBatch, filtered);
+}
+
+function renderBatch(items, fullList = null) {
+  const stream = document.getElementById("videoFeedStream");
+  if (!stream) return;
+  items.forEach((data) => {
+    const card = buildCard(data);
+    stream.appendChild(card);
+    renderedItems.push({ data, card });
+    renderedCount++;
+    videoVisibilityObserver?.observe(card);
+    lazyEmbedObserver?.observe(card);
+  });
+  if (fullList) {
+    window._zFullList = fullList;
+  }
+}
+
+function loadNextBatchIfNeeded() {
+  if (isFetching) return;
+  const stream = document.getElementById("videoFeedStream");
+  if (!stream) return;
+
+  let filtered = allVideos.filter((v) => {
+    const matchFilter = currentFilter === "all" || v.platform === currentFilter || (v.category && v.category === currentFilter);
+    const matchSearch = !currentSearch ||
+      v.title.toLowerCase().includes(currentSearch) ||
+      v.creator.toLowerCase().includes(currentSearch) ||
+      v.platform.toLowerCase().includes(currentSearch) ||
+      (v.tags || []).some((t) => t.toLowerCase().includes(currentSearch));
+    return matchFilter && matchSearch;
+  });
+
+  if (renderedCount >= filtered.length) {
+    const end = document.getElementById("feedEndMessage");
+    if (end) end.style.display = "block";
+    setLoaderVisible(false);
+    return;
+  }
+  isFetching = true;
+  setLoaderVisible(true);
+  const next = filtered.slice(renderedCount, renderedCount + INITIAL_BATCH);
+  setTimeout(() => {
+    renderBatch(next);
+    isFetching = false;
+    setLoaderVisible(false);
+    persistState();
+  }, 200);
+}
+
+function renderSourcesCatalog() {
+  const grid = document.getElementById("zSourcesGrid");
+  const totalEl = document.getElementById("zStatTotal");
+  const verifiedEl = document.getElementById("zStatVerified");
+  const accessibleEl = document.getElementById("zStatAccessible");
+
+  if (!grid) return;
+
+  totalEl.textContent = SOURCES_CATALOG.length;
+  verifiedEl.textContent = getVerifiedCount(SOURCES_CATALOG);
+  accessibleEl.textContent = getAccessibleCount(SOURCES_CATALOG);
+
+  grid.innerHTML = SOURCES_CATALOG.map((src) => {
+    const pricingClass = `pricing-${src.pricing}`;
+    const statusClass = STATUS_BADGE_CLASS[src.status] || "status-indisponible";
+    return `
+      <article class="z-source-card">
+        <div class="z-source-header">
+          <span class="z-source-name">${escapeHtml(src.name)}</span>
+        </div>
+        <div class="z-source-url">${escapeHtml(src.url)}</div>
+        <div class="z-source-desc">${escapeHtml(src.description)}</div>
+        <div class="z-source-meta">
+          ${src.platforms.map((p) => `<span class="z-source-tag">${escapeHtml(p)}</span>`).join("")}
+        </div>
+        <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="status-badge ${statusClass}">${STATUS_LABELS[src.status] || src.status}</span>
+          <span class="pricing-badge ${pricingClass}">${PRICING_LABELS[src.pricing] || src.pricing}</span>
+        </div>
+        <div class="z-source-actions">
+          <button class="btn-open" onclick="window.open('${escapeHtml(src.url)}', '_blank')">Ouvrir</button>
+          <button class="btn-outline" title="Détails" onclick="showSourceDetails('${escapeHtml(src.name)}', ${JSON.stringify(src).replace(/'/g, "\\'")})">?</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function showSourceDetails(name, src) {
+  const details = `
+    ${src.name}
+    URL: ${src.url}
+    Catégorie: ${src.category}
+    Plateformes: ${src.platforms.join(", ")}
+    Tarification: ${PRICING_LABELS[src.pricing] || src.pricing}
+    Statut: ${STATUS_LABELS[src.status] || src.status}
+    Vérifié: ${src.verified ? "Oui" : "Non"}
+    Notes: ${src.notes || "Aucune"}
+  `;
+  showToast(details.substring(0, 200) + (details.length > 200 ? "..." : ""));
+}
 function buildCard(data) {
   const card = document.createElement("article");
   card.className = "z-feed-card";
@@ -154,6 +442,7 @@ function buildCard(data) {
 
   const tagsHtml = (data.tags || []).map((t) => `<span class="tag-item">${escapeHtml(t)}</span>`).join(" ");
   const playable = isPlayable(data);
+  const embeddable = canEmbed(data);
 
   card.innerHTML = `
     <div class="feed-card-header">
@@ -169,7 +458,7 @@ function buildCard(data) {
       </div>
     </div>
 
-    <div class="video-player-container paused${playable ? "" : " media-unavailable"}">
+    <div class="video-player-container paused${playable ? "" : " media-unavailable"}${embeddable ? "" : " media-unavailable"}">
       <div class="video-embed-slot" data-platform="${escapeHtml(data.platform)}"></div>
       <div class="video-poster-placeholder">
         ${data.thumbnail ? `<img src="${escapeHtml(data.thumbnail)}" alt="" loading="lazy" />` : ""}
@@ -193,6 +482,7 @@ function buildCard(data) {
             <span>Partager</span>
           </button>
         </div>
+        ${!playable && data.url ? `<a href="${escapeHtml(data.url)}" target="_blank" rel="noopener noreferrer" class="action-btn external-btn" style="color:#c084fc;">Ouvrir sur la source →</a>` : ""}
       </div>
     </div>
   `;
@@ -202,7 +492,7 @@ function buildCard(data) {
 
   const playBtn = card.querySelector(".video-play-toggle");
   if (playBtn) {
-    playBtn.addEventListener("click", () => activateCard(card, data));
+    playBtn.addEventListener("click", () => openVideoModal(data));
   }
 
   const likeBtn = card.querySelector(".like-btn");
@@ -300,19 +590,6 @@ function deactivateCard(card) {
   }
 }
 
-function renderBatch(items) {
-  const stream = document.getElementById("videoFeedStream");
-  if (!stream) return;
-  items.forEach((data) => {
-    const card = buildCard(data);
-    stream.appendChild(card);
-    renderedItems.push({ data, card });
-    renderedCount++;
-    videoVisibilityObserver?.observe(card);
-    lazyEmbedObserver?.observe(card);
-  });
-}
-
 function setupObservers() {
   if ("IntersectionObserver" in window) {
     videoVisibilityObserver = new IntersectionObserver((entries) => {
@@ -325,9 +602,6 @@ function setupObservers() {
           if (!viewedIds.has(id)) {
             viewedIds.add(id);
             logZEvent("view", { videoId: id, platform: data.platform });
-            if (viewedIds.size % TRIGGER_EVERY === 0) {
-              scheduleNextBatch();
-            }
           }
         }
       });
@@ -352,30 +626,6 @@ function setupObservers() {
       sentinelObserver.observe(sentinel);
     }
   }
-}
-
-function scheduleNextBatch() {
-  if (isFetching) return;
-  setTimeout(() => loadNextBatchIfNeeded(), 500);
-}
-
-function loadNextBatchIfNeeded() {
-  if (isFetching) return;
-  if (renderedCount >= allVideos.length) {
-    const end = document.getElementById("feedEndMessage");
-    if (end) end.style.display = "block";
-    setLoaderVisible(false);
-    return;
-  }
-  isFetching = true;
-  setLoaderVisible(true);
-  const next = allVideos.slice(renderedCount, renderedCount + INITIAL_BATCH);
-  setTimeout(() => {
-    renderBatch(next);
-    isFetching = false;
-    setLoaderVisible(false);
-    persistState();
-  }, 200);
 }
 
 function persistState() {
@@ -433,8 +683,19 @@ async function applyBackendRecommendations() {
 async function init() {
   setupObservers();
   await initAnalytics();
+  setupSearchAndFilters();
+
   const backTopBtn = document.getElementById("backToTopBtn");
   backTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Modal close
+  document.getElementById("zModalClose")?.addEventListener("click", closeVideoModal);
+  document.getElementById("zVideoModal")?.addEventListener("click", (e) => {
+    if (e.target === document.getElementById("zVideoModal")) closeVideoModal();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeVideoModal();
+  });
 
   try {
     catalog = await createVideoCatalog({ baseUrl: document.baseURI });
@@ -442,16 +703,10 @@ async function init() {
     if (catalog.errors?.length) console.warn("Anomalies catalogue:", catalog.errors);
     await applyBackendRecommendations();
 
+    renderSourcesCatalog();
+
     const state = restoreState();
-    let startCount = INITIAL_BATCH;
-    if (state && state.renderedCount > 0) {
-      startCount = Math.min(state.renderedCount, allVideos.length);
-    }
-    const firstBatch = allVideos.slice(0, startCount || INITIAL_BATCH);
-    renderBatch(firstBatch);
-    if (firstBatch.length === 0 && allVideos.length === 0) {
-      showFeedMessage("Aucune vidéo disponible dans le catalogue.");
-    }
+    renderFilteredVideos();
     setLoaderVisible(false);
 
     if (state && state.scrollY) {

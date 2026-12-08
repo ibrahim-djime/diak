@@ -147,7 +147,7 @@ async function main() {
     throw new Error(`IndexNow returned HTTP ${response.status}: ${details}`);
   }
 
-  console.log(`IndexNow received ${urlList.length} URL(s) (HTTP ${response.status}).`);
+  console.log(`IndexNow received ${urlList.length} url(s) (HTTP ${response.status}).`);
 }
 
 main().catch((error) => {

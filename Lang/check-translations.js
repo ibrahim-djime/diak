@@ -10,7 +10,7 @@ const ignoredFiles = new Set([
     "googlef3c159762bae25e5.html",
     "yandex_983e7a3b50a4c1c3.html",
     "y/index.html",
-    "index_en.html"
+    "language/index_en.html"
 ]);
 
 function walk(directory) {

@@ -1,4 +1,4 @@
-import { auth, rtdb } from "../firebase-init.js";
+import { auth, rtdb } from "../profile/firebase-init.js";
 import {
     onChildAdded,
     onDisconnect,

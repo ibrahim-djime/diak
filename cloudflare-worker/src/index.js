@@ -1,4 +1,5 @@
-import { normalizeUrl, stableId, cleanText, parseRssFeed } from "./feed-parser.js";
+import { discoverFeedUrls, normalizeUrl, stableId, cleanText, parseRssFeed } from "./feed-parser.js";
+import SOURCES from "./sources.js";
 import {
   assertBatchWriteSuccess,
   createFirestoreDocumentWrite,
@@ -10,17 +11,6 @@ const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_
 const COLLECTOR_NAME = "Cloudflare Workers";
 const COLLECTOR_SOURCE = "cloudflare";
 const LOCK_TTL_MS = 6 * 60 * 1000;
-const SOURCES = [
-  { name: "Africanews", url: "https://www.africanews.com/feed/", category: "Afrique", language: "fr" },
-  { name: "BBC Afrique", url: "https://feeds.bbci.co.uk/afrique/rss.xml", category: "Afrique", language: "fr" },
-  { name: "DW Afrique", url: "https://rss.dw.com/feeds/rss-afrique/all", category: "Afrique", language: "fr" },
-  { name: "Al Jazeera", url: "https://www.aljazeera.com/rss", category: "Monde", language: "en" },
-  { name: "Jeune Afrique", url: "https://www.jeuneafrique.com/feed/", category: "Afrique", language: "fr" },
-  { name: "The Africa Report", url: "https://www.theafricareport.com/feed/", category: "Afrique", language: "en" },
-  { name: "Reuters", url: "https://feeds.reuters.com/Reuters/worldNews", category: "Monde", language: "en" },
-  { name: "AP News", url: "https://feeds.apnews.com/feeds/news/topstories", category: "Monde", language: "en" },
-  { name: "AFP", url: "https://www.afp.com/fr/rss", category: "Monde", language: "fr" }
-];
 
 function base64UrlEncode(obj) {
   const json = typeof obj === "string" ? obj : JSON.stringify(obj);
@@ -99,8 +89,12 @@ async function readDoc(path, accessToken) {
   }
 }
 
+function getCatalogSources() {
+  return SOURCES;
+}
+
 async function acquireLock(accessToken) {
-  const lockPath = `info_scheduler_locks/collector`;
+  const lockPath = `info_feed_state/collector_lock`;
   const token = `cf-${crypto.randomUUID()}`;
   const now = Date.now();
   const existing = await readDoc(lockPath, accessToken);
@@ -125,13 +119,15 @@ async function acquireLock(accessToken) {
 }
 
 async function releaseLock(token, accessToken) {
-  const lockPath = `info_scheduler_locks/collector`;
+  const lockPath = `info_feed_state/collector_lock`;
   try {
     const existing = await readDoc(lockPath, accessToken);
     if (existing && existing.fields?.token?.stringValue === token) {
       await firestoreRequest("DELETE", lockPath, null, accessToken);
     }
-  } catch {}
+  } catch (error) {
+    console.warn("Échec de la libération du verrou de collecte:", error);
+  }
 }
 
 async function batchGetDocs(docPaths, accessToken) {
@@ -173,6 +169,7 @@ async function writeArticles(articles, accessToken) {
       link: { stringValue: article.link },
       sourceArticleId: { stringValue: article.sourceArticleId },
       category: { stringValue: article.category },
+      countryCode: { stringValue: article.countryCode || "" },
       language: { stringValue: article.language },
       verificationStatus: { stringValue: article.verificationStatus },
       isActive: { booleanValue: article.isActive },
@@ -187,6 +184,10 @@ async function writeArticles(articles, accessToken) {
     if (article.region) fields.region = { stringValue: article.region };
     if (article.country) fields.country = { stringValue: article.country };
     if (article.city) fields.city = { stringValue: article.city };
+    if (article.publisherRegion) fields.publisherRegion = { stringValue: article.publisherRegion };
+    if (article.publisherCountry) fields.publisherCountry = { stringValue: article.publisherCountry };
+    if (article.publisherCity) fields.publisherCity = { stringValue: article.publisherCity };
+    if (article.publisherCountryCode) fields.publisherCountryCode = { stringValue: article.publisherCountryCode };
     if (existing.has(docName)) {
       writes.push(createFirestoreDocumentWrite(docName, fields, true));
     } else {
@@ -207,24 +208,29 @@ async function writeArticles(articles, accessToken) {
   return articles.length;
 }
 
-async function upsertSources(sourceResults, accessToken) {
+async function upsertSources(sourceResults, accessToken, sources) {
   const now = new Date().toISOString();
-  const sourceDocIds = await Promise.all(SOURCES.map(async (source) =>
-    (await stableId(normalizeUrl(source.url))).slice(0, 40)
+  const sourceDocIds = await Promise.all(sources.map(async (source) =>
+    (await stableId(normalizeurl(source.url))).slice(0, 40)
   ));
   const docPaths = sourceDocIds.map((id) => `info_sources/${id}`);
   const existing = await batchGetDocs(docPaths, accessToken);
   const writes = [];
-  for (const [index, source] of SOURCES.entries()) {
-    const result = sourceResults.get(source.name);
+  for (const [index, source] of sources.entries()) {
+    const result = sourceResults.get(source.url);
     const sourceDocId = sourceDocIds[index];
     const docName = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/info_sources/${sourceDocId}`;
     const fields = {
       id: { stringValue: sourceDocId },
       name: { stringValue: source.name },
       url: { stringValue: source.url },
+      website: { stringValue: source.website || source.url },
+      feedUrl: { stringValue: source.feedUrl || "" },
       category: { stringValue: source.category },
       language: { stringValue: source.language },
+      country: { stringValue: source.country || "" },
+      region: { stringValue: source.region || "" },
+      countryCode: { stringValue: source.countryCode || "" },
       isActive: { booleanValue: true },
       lastFetchStatus: { stringValue: result && result.status === "fulfilled" ? "ok" : "error" },
       lastFetchedAt: { timestampValue: now },
@@ -279,6 +285,89 @@ export function normalizeArticleForStorage(article, now = new Date()) {
   };
 }
 
+function isFeedDocument(text) {
+  return /<(?:[a-zA-Z0-9_-]+:)?(?:rss|feed|RDF)\b/i.test(text);
+}
+
+async function fetchSourceFeed(source) {
+  const websiteUrl = source.website || source.url;
+  const attempted = new Set();
+  const errors = [];
+
+  async function fetchurl(url) {
+    if (attempted.has(url)) return null;
+    attempted.add(url);
+    const response = await fetch(url, {
+      headers: {
+        "User-Agent": "Lumesys-NewsCollector/1.0",
+        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html"
+      },
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const text = await response.text();
+    return isFeedDocument(text) ? { articles: await parseRssFeed(text, source) } : { html: text };
+  }
+
+  const declaredFeedUrl = source.feedUrl || (source.url !== websiteUrl ? source.url : "");
+  if (declaredFeedUrl) {
+    try {
+      const result = await fetchurl(declaredFeedUrl);
+      if (result && !result.html) return result.articles;
+    } catch (error) {
+      errors.push(`${declaredFeedUrl}: ${error.message}`);
+    }
+  }
+
+  let homepage = null;
+  try {
+    homepage = await fetchurl(websiteUrl);
+    if (homepage && !homepage.html) return homepage.articles;
+  } catch (error) {
+    errors.push(`${websiteUrl}: ${error.message}`);
+  }
+
+  const discovered = homepage && homepage.html
+    ? discoverFeedUrls(homepage.html, websiteUrl)
+    : [];
+  const website = new URL(websiteUrl);
+  const candidates = (discovered.length
+    ? discovered
+    : [new URL("/feed/", website).href, new URL("/rss.xml", website).href]
+  ).slice(0, 2);
+
+  for (const candidate of candidates) {
+    try {
+      const result = await fetchurl(candidate);
+      if (result && !result.html) return result.articles;
+      errors.push(`${candidate}: réponse HTML, pas un flux RSS/Atom`);
+    } catch (error) {
+      errors.push(`${candidate}: ${error.message}`);
+    }
+  }
+
+  throw new Error(`Aucun flux RSS/Atom trouvé pour ${source.name}. ${errors.join("; ")}`);
+}
+
+async function mapSettledWithConcurrency(items, mapper, concurrency = 30) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.min(items.length, concurrency);
+
+  await Promise.all(Array.from({ length: workerCount }, async () => {
+    while (true) {
+      const index = nextIndex++;
+      if (index >= items.length) return;
+      try {
+        results[index] = { status: "fulfilled", value: await mapper(items[index], index) };
+      } catch (reason) {
+        results[index] = { status: "rejected", reason };
+      }
+    }
+  }));
+  return results;
+}
+
 export default {
   async scheduled(event, env, ctx) {
     const startTime = Date.now();
@@ -306,26 +395,16 @@ export default {
     }
 
     try {
-      const results = await Promise.allSettled(SOURCES.map(async (source) => {
-        const response = await fetch(source.url, {
-          headers: { "User-Agent": "Lumesys-NewsCollector/1.0", "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml" },
-          signal: AbortSignal.timeout(20000)
-        });
-        if (!response.ok) throw new Error(`Flux RSS ${source.name}: HTTP ${response.status}`);
-        const xml = await response.text();
-        if (!/<(?:[a-zA-Z0-9_-]+:)?(?:rss|feed|RDF)\b/i.test(xml)) {
-          throw new Error(`Réponse non reconnue comme flux RSS/Atom pour ${source.name}`);
-        }
-        return parseRssFeed(xml, source);
-      }));
+      const sources = getCatalogSources();
+      const results = await mapSettledWithConcurrency(sources, fetchSourceFeed);
       const failures = results.filter((r) => r.status === "rejected");
       results.forEach((result, index) => {
         if (result.status === "rejected") {
-          console.warn(`⚠️ Source en échec : ${SOURCES[index].name} -> ${result.reason?.message || result.reason}`);
+          console.warn(`⚠️ Source en échec : ${sources[index].name} -> ${result.reason?.message || result.reason}`);
         }
       });
 
-      if (failures.length === SOURCES.length) {
+      if (failures.length === sources.length) {
         throw new Error("Toutes les sources RSS ont échoué.");
       }
 
@@ -334,10 +413,10 @@ export default {
       incoming.forEach((a) => unique.set(a.id, a));
       const articles = Array.from(unique.values());
 
-      const sourceResults = new Map(SOURCES.map((source, index) => [source.name, results[index]]));
-      const sourceCount = SOURCES.length - failures.length;
+      const sourceResults = new Map(sources.map((source, index) => [source.url, results[index]]));
+      const sourceCount = sources.length - failures.length;
 
-      await upsertSources(sourceResults, accessToken);
+      await upsertSources(sourceResults, accessToken, sources);
       const fieldsArticles = articles.map((article) => normalizeArticleForStorage(article));
       const storedCount = await writeArticles(fieldsArticles, accessToken);
 

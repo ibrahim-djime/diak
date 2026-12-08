@@ -9,72 +9,68 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const Parser = require("rss-parser");
-const { initializeApp, cert, getApps } = require("firebase-admin/app");
-const { FieldPath, FieldValue, Timestamp, getFirestore } = require("firebase-admin/firestore");
-const { normalizeUrl, stableId } = require("./feed-utils");
+const {
+  articleCategory,
+  articleEventLocation,
+  articleImage,
+  extractEventLocation,
+  articleRejectionReason,
+  normalizeUrl,
+  parsePublicationDate,
+  stableId
+} = require("./feed-utils");
+const {
+  fetchSourceFeed,
+  loadSources,
+  mapSettledWithConcurrency
+} = require("./source-catalog");
+const { buildPublicFeed, buildHomeFeed } = require("./public-feed");
 
 const EXPECTED_PROJECT_ID = "lumina-analytics";
 const PAGE_SIZE = 30;
 const COLLECTOR_NAME = "GitHub Actions";
 const COLLECTOR_SOURCE = "github-actions";
+let firebaseServices = null;
+let db = null;
+let FieldValue = null;
+let Timestamp = null;
 
 const parser = new Parser({
   timeout: 15000,
   headers: { "User-Agent": "Lumesys-NewsCollector-GitHubActions/1.0" },
   customFields: {
-    item: [["media:content", "mediaContent", { keepArray: false }]]
+    item: [
+      ["media:content", "mediaContent", { keepArray: false }],
+      ["media:thumbnail", "mediaThumbnail", { keepArray: false }],
+      ["content:encoded", "contentEncoded", { keepArray: false }],
+      ["dc:coverage", "dcCoverage"],
+      ["georss:featureName", "geoFeatureName"],
+      ["georss:point", "geoPoint"],
+      ["eventCountry", "eventCountry"],
+      ["eventRegion", "eventRegion"],
+      ["eventCity", "eventCity"],
+      ["eventCountryCode", "eventCountryCode"]
+    ]
   }
 });
 
-const DEFAULT_SOURCES = [
-  { name: "Africanews", url: "https://www.africanews.com/feed/", category: "Afrique", language: "fr" },
-  { name: "BBC Afrique", url: "https://feeds.bbci.co.uk/afrique/rss.xml", category: "Afrique", language: "fr" },
-  { name: "DW Afrique", url: "https://rss.dw.com/feeds/rss-afrique/all", category: "Afrique", language: "fr" },
-  { name: "Al Jazeera", url: "https://www.aljazeera.com/rss", category: "Monde", language: "en" },
-  { name: "Jeune Afrique", url: "https://www.jeuneafrique.com/feed/", category: "Afrique", language: "fr" },
-  { name: "The Africa Report", url: "https://www.theafricareport.com/feed/", category: "Afrique", language: "en" },
-  { name: "Reuters", url: "https://feeds.reuters.com/Reuters/worldNews", category: "Monde", language: "en" },
-  { name: "AP News", url: "https://feeds.apnews.com/feeds/news/topstories", category: "Monde", language: "en" },
-  { name: "AFP", url: "https://www.afp.com/fr/rss", category: "Monde", language: "fr" }
-];
-
-function loadSeedSources() {
-  const seedPath = process.env.INFO_SOURCES_SEED || path.resolve(__dirname, "..", "..", "info_sources_seed.json");
-  if (!fs.existsSync(seedPath)) return [];
-  try {
-    const raw = JSON.parse(fs.readFileSync(seedPath, "utf-8"));
-    const entries = Array.isArray(raw) ? raw : Array.isArray(raw.sources) ? raw.sources : [];
-    return entries
-      .map((entry) => {
-        const url = String(entry.rssUrl || entry.atomUrl || entry.apiUrl || "").trim();
-        if (!url) return null;
-        const status = String(entry.status || "").toLowerCase();
-        if (status && ["inactive", "disabled", "blocked", "duplicate", "invalid"].includes(status)) return null;
-        const categories = Array.isArray(entry.categories) ? entry.categories : [];
-        return {
-          id: String(entry.id || ""),
-          name: String(entry.name || entry.website || url).trim(),
-          url,
-          category: String(entry.category || categories[0] || "Monde").trim(),
-          language: String(entry.languageCode || entry.language || "fr").trim().slice(0, 5),
-          website: String(entry.website || "").trim(),
-          region: String(entry.region || "").trim(),
-          country: String(entry.country || "").trim()
-        };
-      })
-      .filter(Boolean);
-  } catch (error) {
-    console.warn("Impossible de charger info_sources_seed.json:", error.message);
-    return [];
-  }
-}
-
-const SEED_SOURCES = loadSeedSources();
-const SOURCES = SEED_SOURCES.length ? SEED_SOURCES : DEFAULT_SOURCES;
-console.log(`[collector-cli] Sources chargées: ${SOURCES.length} (${SEED_SOURCES.length ? "seed" : "défaut"})`);
+const SEED_SOURCES = loadSources();
 
 function initFirebase() {
-  if (getApps().length > 0) return getFirestore();
+  if (!firebaseServices) {
+    firebaseServices = {
+      app: require("firebase-admin/app"),
+      firestore: require("firebase-admin/firestore")
+    };
+  }
+  const { initializeApp, cert, getApps } = firebaseServices.app;
+  const { FieldValue: firestoreFieldValue, Timestamp: firestoreTimestamp, getFirestore } = firebaseServices.firestore;
+  FieldValue = firestoreFieldValue;
+  Timestamp = firestoreTimestamp;
+  if (getApps().length > 0) {
+    db = getFirestore();
+    return db;
+  }
 
   let credential = null;
   const rawSecret = process.env.FIREBASE_SERVICE_ACCOUNT || process.env.GOOGLE_SERVICE_ACCOUNT;
@@ -92,10 +88,9 @@ function initFirebase() {
   }
 
   initializeApp(credential ? { credential, projectId: EXPECTED_PROJECT_ID } : { projectId: EXPECTED_PROJECT_ID });
-  return getFirestore();
+  db = getFirestore();
+  return db;
 }
-
-const db = initFirebase();
 
 function cleanText(value, maxLength) {
   return String(value || "")
@@ -105,47 +100,47 @@ function cleanText(value, maxLength) {
     .slice(0, maxLength);
 }
 
-function dateValue(value) {
-  if (!value) return null;
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
-}
-
 function sourceId(source) {
-  return stableId(normalizeUrl(source.url)).slice(0, 40);
+  return stableId(normalizeurl(source.url)).slice(0, 40);
 }
 
-function articleFromItem(source, item) {
+function articleFromItem(source, item, now = Date.now()) {
+  if (articleRejectionReason(item, now)) return null;
   const originalUrl = item.link || item.guid;
-  if (!item.title || !originalUrl) return null;
+  const title = cleanText(item.title, 220);
+  const publishedAt = parsePublicationDate(item.isoDate || item.pubDate, now);
+  if (!title || !originalUrl || !publishedAt) return null;
 
   let normalizedUrl;
   try {
-    normalizedUrl = normalizeUrl(originalUrl);
+    normalizedUrl = normalizeurl(originalUrl);
   } catch (error) {
     return null;
   }
 
   const description = cleanText(item.contentSnippet || item.content || item.description, 5000);
-  const enclosureUrl = item.enclosure && item.enclosure.url;
-  const mediaUrl = item.mediaContent && (item.mediaContent.$ && item.mediaContent.$.url);
-  const publishedAt = dateValue(item.isoDate || item.pubDate);
-
-  const article = {
+  const extractedLocation = extractEventLocation(item);
+  return {
     id: stableId(normalizedUrl),
-    title: cleanText(item.title, 220),
+    title,
     description,
     content: description,
-    image: String(enclosureUrl || mediaUrl || ""),
+    image: articleImage(item),
     sourceId: sourceId(source),
     sourceName: source.name,
-    sourceUrl: source.url,
+    sourceUrl: source.website || source.url,
     originalUrl: normalizedUrl,
     link: normalizedUrl,
     sourceArticleId: cleanText(item.guid || item.id || normalizedUrl, 500),
-    category: source.category,
+    category: articleCategory(item, source.category),
     language: source.language,
     topics: Array.isArray(item.categories) ? item.categories.map((topic) => cleanText(topic, 100)) : [],
+    ...(articleEventLocation(item) ? { eventLocation: articleEventLocation(item) } : {}),
+    eventCountry: extractedLocation ? extractedLocation.country : cleanText(item.eventCountry || "", 100),
+    eventRegion: extractedLocation ? extractedLocation.region : cleanText(item.eventRegion || "", 100),
+    eventCity: extractedLocation ? extractedLocation.city : cleanText(item.eventCity || "", 100),
+    eventCountryCode: extractedLocation ? extractedLocation.countryCode : cleanText(item.eventCountryCode || "", 8),
+    eventLocationConfidence: extractedLocation ? extractedLocation.confidence : "unknown",
     verificationStatus: "pending",
     isActive: true,
     promotionCount: 0,
@@ -154,22 +149,133 @@ function articleFromItem(source, item) {
     featuredAt: null,
     featuredCycleId: null,
     featuredRank: null,
-    publishedAt: publishedAt ? Timestamp.fromDate(publishedAt) : null,
-    collectedAt: FieldValue.serverTimestamp(),
-    updatedAt: FieldValue.serverTimestamp()
+    publishedAt: publishedAt.toISOString(),
+    collectedAt: new Date(now).toISOString(),
+    ...(source.city ? { publisherCity: source.city } : {}),
+    ...(source.region ? { publisherRegion: source.region } : {}),
+    ...(source.country ? { publisherCountry: source.country } : {}),
+    ...(source.countryCode ? { publisherCountryCode: source.countryCode } : {}),
+    ...(source.country ? { sourceCountry: source.country } : {}),
+    ...(source.region ? { sourceRegion: source.region } : {})
   };
-  if (source.region) article.region = String(source.region);
-  if (source.country) article.country = String(source.country);
-  if (source.city) article.city = String(source.city);
-  return article;
 }
 
 async function collectSource(source) {
-  const feed = await parser.parseURL(source.url);
-  return (feed.items || [])
-    .slice(0, 50)
-    .map((item) => articleFromItem(source, item))
-    .filter(Boolean);
+  const feed = await fetchSourceFeed(source, parser);
+  const items = Array.isArray(feed.items) ? feed.items : [];
+  const processedItems = items.slice(0, 50);
+  const articles = [];
+  const rejectedByReason = {};
+  const now = Date.now();
+
+  processedItems.forEach((item) => {
+    const reason = articleRejectionReason(item, now);
+    if (reason) {
+      rejectedByReason[reason] = (rejectedByReason[reason] || 0) + 1;
+      return;
+    }
+
+    const article = articleFromItem(source, item, now);
+    if (article) {
+      articles.push(article);
+      return;
+    }
+    rejectedByReason.invalid_article = (rejectedByReason.invalid_article || 0) + 1;
+  });
+
+  return {
+    itemsAvailable: items.length,
+    itemsProcessed: processedItems.length,
+    itemsSkippedByLimit: Math.max(0, items.length - processedItems.length),
+    articles,
+    rejectedByReason
+  };
+}
+
+function summarizeCollection(sources, results) {
+  const sourceResults = new Map();
+  const failures = [];
+  const rejectedByReason = {};
+  const incomingArticles = [];
+  let sourcesSucceeded = 0;
+  let sourcesWithArticles = 0;
+  let itemsAvailable = 0;
+  let itemsProcessed = 0;
+  let itemsSkippedByLimit = 0;
+
+  results.forEach((result, index) => {
+    const source = sources[index];
+    sourceResults.set(source.url, result);
+    if (result.status === "rejected") {
+      failures.push({
+        name: source.name,
+        error: String(result.reason && result.reason.message || result.reason).slice(0, 240)
+      });
+      return;
+    }
+
+    const outcome = result.value;
+    sourcesSucceeded += 1;
+    if (outcome.articles.length) sourcesWithArticles += 1;
+    itemsAvailable += outcome.itemsAvailable;
+    itemsProcessed += outcome.itemsProcessed;
+    itemsSkippedByLimit += outcome.itemsSkippedByLimit;
+    incomingArticles.push(...outcome.articles);
+    Object.entries(outcome.rejectedByReason).forEach(([reason, count]) => {
+      rejectedByReason[reason] = (rejectedByReason[reason] || 0) + count;
+    });
+  });
+
+  const articlesById = new Map();
+  incomingArticles.forEach((article) => articlesById.set(article.id, article));
+  const uniqueArticles = Array.from(articlesById.values());
+  const now = new Date();
+  const todayStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const tomorrowStart = todayStart + 24 * 60 * 60 * 1000;
+  const freshness = {
+    articlesPublishedLast15Minutes: 0,
+    articlesPublishedLastHour: 0,
+    articlesPublishedLast6Hours: 0,
+    articlesPublishedLast24Hours: 0,
+    articlesPublishedToday: 0
+  };
+  uniqueArticles.forEach((article) => {
+    const publishedAt = Date.parse(article.publishedAt);
+    if (!Number.isFinite(publishedAt)) return;
+    const age = now.getTime() - publishedAt;
+    if (publishedAt >= todayStart && publishedAt < tomorrowStart) freshness.articlesPublishedToday += 1;
+    if (age <= 24 * 60 * 60 * 1000) freshness.articlesPublishedLast24Hours += 1;
+    if (age <= 6 * 60 * 60 * 1000) freshness.articlesPublishedLast6Hours += 1;
+    if (age <= 60 * 60 * 1000) freshness.articlesPublishedLastHour += 1;
+    if (age <= 15 * 60 * 1000) freshness.articlesPublishedLast15Minutes += 1;
+  });
+
+  return {
+    sourcesPlanned: sources.length,
+    sourcesAttempted: sources.length,
+    sourcesSucceeded,
+    sourcesWithArticles,
+    sourcesWithoutArticles: sourcesSucceeded - sourcesWithArticles,
+    sourcesFailed: failures.length,
+    failures,
+    itemsAvailable,
+    itemsProcessed,
+    itemsSkippedByLimit,
+    articlesAccepted: incomingArticles.length,
+    articlesRejected: Object.values(rejectedByReason).reduce((total, count) => total + count, 0),
+    ...freshness,
+    articlesWithImages: uniqueArticles.filter((article) => Boolean(article.image)).length,
+    articlesWithoutImages: uniqueArticles.filter((article) => !article.image).length,
+    rejectedByReason,
+    duplicateArticles: incomingArticles.length - articlesById.size,
+    articles: uniqueArticles,
+    sourceResults
+  };
+}
+
+async function collectCatalogSources(sources) {
+  const results = await mapSettledWithConcurrency(sources, collectSource);
+  return summarizeCollection(sources, results);
 }
 
 /**
@@ -177,7 +283,7 @@ async function collectSource(source) {
  * Empêche tout chevauchement avec Cloudflare Workers ou un run concurrent.
  */
 async function withCollectionLock(callback) {
-  const lockRef = db.collection("info_scheduler_locks").doc("collector");
+  const lockRef = db.collection("info_feed_state").doc("collector_lock");
   const token = `github-${crypto.randomUUID()}`;
   const now = Date.now();
 
@@ -219,37 +325,65 @@ async function withCollectionLock(callback) {
   }
 }
 
-async function upsertSources(sourceResults) {
-  const batch = db.batch();
+async function upsertSources(sourceResults, sources) {
   const now = FieldValue.serverTimestamp();
 
-  for (const source of SOURCES) {
-    const result = sourceResults.get(source.name);
-    const ref = db.collection("info_sources").doc(sourceId(source));
-    const snapshot = await ref.get();
-    batch.set(ref, {
-      id: ref.id,
-      name: source.name,
-      url: source.url,
-      category: source.category,
-      language: source.language,
-      isActive: true,
-      ...(snapshot.exists ? {} : { createdAt: now }),
-      lastFetchStatus: result && result.status === "fulfilled" ? "ok" : "error",
-      lastFetchedAt: now,
-      lastCollector: COLLECTOR_NAME,
-      updatedAt: now
-    }, { merge: true });
+  for (let offset = 0; offset < sources.length; offset += 400) {
+    const chunk = sources.slice(offset, offset + 400);
+    const refs = chunk.map((source) => db.collection("info_sources").doc(sourceId(source)));
+    const snapshots = await db.getAll(...refs);
+    const batch = db.batch();
+    snapshots.forEach((snapshot, index) => {
+      const source = chunk[index];
+      const result = sourceResults.get(source.url);
+      const outcome = result && result.status === "fulfilled" ? result.value : null;
+      const lastFetchStatus = result && result.status === "rejected"
+        ? "error"
+        : outcome && outcome.articles.length
+          ? "ok"
+          : outcome && outcome.itemsAvailable
+            ? "no_valid_articles"
+            : "empty";
+      batch.set(snapshot.ref, {
+        id: snapshot.id,
+        name: source.name,
+        url: source.url,
+        website: source.website || source.url,
+        feedUrl: source.feedUrl || "",
+        category: source.category,
+        language: source.language,
+        country: source.country || "",
+        region: source.region || "",
+        countryCode: source.countryCode || "",
+        isActive: true,
+        ...(snapshot.exists ? {} : { createdAt: now }),
+        lastFetchStatus,
+        lastItemsAvailable: outcome ? outcome.itemsAvailable : 0,
+        lastItemsProcessed: outcome ? outcome.itemsProcessed : 0,
+        lastArticleCount: outcome ? outcome.articles.length : 0,
+        lastRejectedArticleCount: outcome
+          ? Object.values(outcome.rejectedByReason).reduce((total, count) => total + count, 0)
+          : 0,
+        lastFetchError: result && result.status === "rejected"
+          ? String(result.reason && result.reason.message || result.reason).slice(0, 500)
+          : FieldValue.delete(),
+        lastFetchedAt: now,
+        lastCollector: COLLECTOR_NAME,
+        updatedAt: now
+      }, { merge: true });
+    });
+    await batch.commit();
   }
-
-  await batch.commit();
 }
 
 async function upsertArticles(incoming) {
   const unique = new Map();
   incoming.forEach((article) => unique.set(article.id, article));
   const articles = Array.from(unique.values());
-  if (!articles.length) return 0;
+  if (!articles.length) return { storedCount: 0, createdCount: 0, updatedCount: 0 };
+
+  let createdCount = 0;
+  let updatedCount = 0;
 
   // Traiter par blocs de 400 documents max par batch Firestore
   for (let offset = 0; offset < articles.length; offset += 400) {
@@ -261,8 +395,14 @@ async function upsertArticles(incoming) {
     snapshots.forEach((snapshot, index) => {
       const article = chunk[index];
       const existing = snapshot.exists ? snapshot.data() : {};
+      if (snapshot.exists) updatedCount += 1;
+      else createdCount += 1;
       batch.set(snapshot.ref, {
         ...article,
+        publishedAt: Timestamp.fromDate(new Date(article.publishedAt)),
+        collectedAt: Timestamp.fromDate(new Date(article.collectedAt)),
+        syncedAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
         promotionCount: Number.isFinite(existing.promotionCount) ? existing.promotionCount : 0,
         lastPromotedAt: existing.lastPromotedAt || null,
         lastPromotedCycle: existing.lastPromotedCycle || null,
@@ -274,8 +414,11 @@ async function upsertArticles(incoming) {
 
     await batch.commit();
   }
-
-  return articles.length;
+  return {
+    storedCount: articles.length,
+    createdCount,
+    updatedCount
+  };
 }
 
 async function selectAndPromote(cycleId) {
@@ -304,56 +447,216 @@ async function selectAndPromote(cycleId) {
   return featuredArticleIds;
 }
 
-async function runCollector() {
+async function writeAggregateStats(cycleId, storedCount, featuredCount, sourceCount) {
+  const total = await db.collection("info_articles").count().get();
+  await db.collection("info_article_stats").doc("global").set({
+    articlesTotal: total.data().count,
+    collectedInCycle: storedCount,
+    featuredInCycle: featuredCount,
+    activeSources: sourceCount,
+    feedCycleId: cycleId,
+    updatedAt: FieldValue.serverTimestamp()
+  }, { merge: true });
+
+  const topicCounts = new Map();
+  const featured = await db.collection("info_articles")
+    .where("featuredCycleId", "==", cycleId)
+    .get();
+  featured.docs.forEach((snapshot) => {
+    const topics = Array.isArray(snapshot.get("topics")) ? snapshot.get("topics") : [];
+    const values = new Set([String(snapshot.get("category") || "Autres"), ...topics.map(String)]);
+    values.forEach((topic) => topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1));
+  });
+
+  const collection = db.collection("info_topic_stats");
+  const existing = await collection.get();
+  const updates = new Map(existing.docs.map((snapshot) => [snapshot.id, {
+    ref: snapshot.ref,
+    data: { featuredCount: 0, feedCycleId: cycleId, updatedAt: FieldValue.serverTimestamp() }
+  }]));
+  topicCounts.forEach((count, topic) => {
+    const id = stableId(topic.toLocaleLowerCase()).slice(0, 40);
+    updates.set(id, {
+      ref: collection.doc(id),
+      data: { topic, featuredCount: count, feedCycleId: cycleId, updatedAt: FieldValue.serverTimestamp() }
+    });
+  });
+  const writes = Array.from(updates.values());
+  for (let offset = 0; offset < writes.length; offset += 450) {
+    const batch = db.batch();
+    writes.slice(offset, offset + 450).forEach(({ ref, data }) => batch.set(ref, data, { merge: true }));
+    await batch.commit();
+  }
+}
+
+function collectionStateMetrics(collection) {
+  return {
+    sourcesPlanned: collection.sourcesPlanned,
+    sourcesAttempted: collection.sourcesAttempted,
+    sourcesSucceeded: collection.sourcesSucceeded,
+    sourcesWithArticles: collection.sourcesWithArticles,
+    sourcesWithoutArticles: collection.sourcesWithoutArticles,
+    sourcesFailed: collection.sourcesFailed,
+    sourceFailures: collection.failures.slice(0, 20),
+    sourceFailureDetailsOmitted: Math.max(0, collection.failures.length - 20),
+    rssItemsAvailable: collection.itemsAvailable,
+    rssItemsProcessed: collection.itemsProcessed,
+    rssItemsSkippedByLimit: collection.itemsSkippedByLimit,
+    articlesAccepted: collection.articlesAccepted,
+    articlesRejected: collection.articlesRejected,
+    articlesPublishedLast15Minutes: collection.articlesPublishedLast15Minutes,
+    articlesPublishedLastHour: collection.articlesPublishedLastHour,
+    articlesPublishedLast6Hours: collection.articlesPublishedLast6Hours,
+    articlesPublishedLast24Hours: collection.articlesPublishedLast24Hours,
+    articlesPublishedToday: collection.articlesPublishedToday,
+    articlesWithImages: collection.articlesWithImages,
+    articlesWithoutImages: collection.articlesWithoutImages,
+    articlesRejectedByReason: collection.rejectedByReason,
+    duplicateArticles: collection.duplicateArticles
+  };
+}
+
+function getArgumentValue(name, args = process.argv) {
+  const index = args.indexOf(name);
+  if (index >= 0) return args[index + 1] || "";
+  const prefix = `${name}=`;
+  const inline = args.find((argument) => argument.startsWith(prefix));
+  return inline ? inline.slice(prefix.length) : "";
+}
+
+function writeGeneratedFile(filePath, contents) {
+  const temporaryPath = `${filePath}.tmp`;
+  fs.writeFileSync(temporaryPath, contents, "utf8");
+  if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  fs.renameSync(temporaryPath, filePath);
+}
+
+async function runFileCollector(outputDirectory) {
   const startTime = Date.now();
+  const generatedAt = new Date();
+  console.log(`[${generatedAt.toISOString()}] Collecte RSS en mode fichier, sans Firebase Admin...`);
+  const collection = await collectCatalogSources(SEED_SOURCES);
+  const output = buildPublicFeed(collection, SEED_SOURCES, new Date());
+  const directory = path.resolve(outputDirectory);
+  fs.mkdirSync(directory, { recursive: true });
+  writeGeneratedFile(path.join(directory, "feed.json"), output.feedJson);
+  const homeFeed = buildHomeFeed(output.feed, new Date(), { maxArticles: 80, maxArticlesPerSource: 3 });
+  writeGeneratedFile(path.join(directory, "home-feed.json"), homeFeed.json);
+  writeGeneratedFile(
+    path.join(directory, "sources-status.json"),
+    JSON.stringify(output.sourcesStatus, null, 2)
+  );
+  writeGeneratedFile(path.join(directory, ".nojekyll"), "");
+
+  const report = {
+    mode: "file",
+    ...output.report,
+    elapsedMs: Date.now() - startTime,
+    outputDirectory: directory
+  };
+  console.log(JSON.stringify(report, null, 2));
+  if (output.sourcesStatus.failed === SEED_SOURCES.length) {
+    throw new Error("Toutes les sources ont échoué; les fichiers de diagnostic ont été générés, mais le flux ne doit pas être publié.");
+  }
+  return report;
+}
+
+async function runCollector(options = {}) {
+  const startTime = Date.now();
+  const outputDirectory = options.outputDirectory || getArgumentValue("--output-dir");
+  const dryRun = options.dryRun === true || process.argv.includes("--dry-run");
+  if (outputDirectory) return runFileCollector(outputDirectory);
+
+  if (dryRun) {
+    console.log(`[${new Date().toISOString()}] Démarrage de la collecte RSS en mode simulation, sans écriture Firestore...`);
+    const collection = await collectCatalogSources(SEED_SOURCES);
+    const report = {
+      mode: "dry-run",
+      ...collectionStateMetrics(collection),
+      articlesUnique: collection.articles.length,
+      articlesStoredInFirestore: 0,
+      elapsedMs: Date.now() - startTime
+    };
+    console.log(JSON.stringify(report, null, 2));
+    return report;
+  }
+
+  initFirebase();
   console.log(`[${new Date().toISOString()}] Démarrage de la collecte RSS via ${COLLECTOR_NAME}...`);
 
   const outcome = await withCollectionLock(async () => {
-    const results = await Promise.allSettled(SOURCES.map(collectSource));
-    const failures = results.filter((r) => r.status === "rejected");
-    failures.forEach((r, idx) => {
-      console.warn(`⚠️ Source en échec : ${SOURCES[idx].name} -> ${r.reason?.message || r.reason}`);
-    });
-
-    if (failures.length === SOURCES.length) {
-      throw new Error("Toutes les sources RSS ont échoué.");
-    }
-
-    const incoming = results
-      .filter((r) => r.status === "fulfilled")
-      .flatMap((r) => r.value);
-
-    const sourceResults = new Map(SOURCES.map((source, index) => [source.name, results[index]]));
-    const sourceCount = SOURCES.length - failures.length;
-
-    await upsertSources(sourceResults);
-    const storedCount = await upsertArticles(incoming);
-
-    const cycleId = `${Date.now()}-github-${crypto.randomUUID().slice(0, 8)}`;
-    const featuredArticleIds = await selectAndPromote(cycleId);
-
     const stateRef = db.collection("info_feed_state").doc("current");
     await stateRef.set({
-      feedCycleId: cycleId,
-      featuredArticleIds,
-      featuredCount: featuredArticleIds.length,
-      sourceCount,
-      collectedArticleCount: storedCount,
-      lastCollector: COLLECTOR_NAME,
-      collectorSource: COLLECTOR_SOURCE,
-      nextExpectedCollector: "Cloudflare Workers",
-      nextExpectedMinutes: ":00 et :30 UTC",
-      publishedAt: FieldValue.serverTimestamp(),
+      collectorStatus: "collecting",
+      lastAttemptedAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp()
     }, { merge: true });
 
-    return {
-      success: true,
-      cycleId,
-      storedCount,
-      featuredCount: featuredArticleIds.length,
-      sourceCount
-    };
+    try {
+      const sources = SEED_SOURCES;
+      const collection = await collectCatalogSources(sources);
+      collection.failures.forEach((failure) => {
+        console.warn(`⚠️ Source en échec : ${failure.name} -> ${failure.error}`);
+      });
+
+      await upsertSources(collection.sourceResults, sources);
+      await stateRef.set(collectionStateMetrics(collection), { merge: true });
+      if (collection.sourcesFailed === sources.length) {
+        throw new Error("Toutes les sources RSS ont échoué.");
+      }
+
+      const writeResult = await upsertArticles(collection.articles);
+
+      const cycleId = `${Date.now()}-github-${crypto.randomUUID().slice(0, 8)}`;
+      const featuredArticleIds = await selectAndPromote(cycleId);
+
+      await stateRef.set({
+        feedCycleId: cycleId,
+        featuredArticleIds,
+        featuredCount: featuredArticleIds.length,
+        sourceCount: collection.sourcesSucceeded,
+        collectedArticleCount: writeResult.storedCount,
+        articlesStored: writeResult.storedCount,
+        articlesCreated: writeResult.createdCount,
+        articlesUpdated: writeResult.updatedCount,
+        lastCollector: COLLECTOR_NAME,
+        collectorSource: COLLECTOR_SOURCE,
+        nextExpectedCollector: "Cloudflare Workers",
+        nextExpectedMinutes: ":00 et :30 UTC",
+        publishedAt: FieldValue.serverTimestamp(),
+        lastSyncAt: FieldValue.serverTimestamp(),
+        lastSuccessfulSyncAt: FieldValue.serverTimestamp(),
+        collectorStatus: "success",
+        lastError: FieldValue.delete(),
+        updatedAt: FieldValue.serverTimestamp()
+      }, { merge: true });
+      await writeAggregateStats(
+        cycleId,
+        writeResult.storedCount,
+        featuredArticleIds.length,
+        collection.sourcesSucceeded
+      );
+
+      return {
+        success: true,
+        cycleId,
+        ...collectionStateMetrics(collection),
+        articlesUnique: collection.articles.length,
+        storedCount: writeResult.storedCount,
+        createdCount: writeResult.createdCount,
+        updatedCount: writeResult.updatedCount,
+        featuredCount: featuredArticleIds.length,
+        sourceCount: collection.sourcesSucceeded
+      };
+    } catch (error) {
+      await stateRef.set({
+        collectorStatus: "error",
+        lastError: String(error && error.message || error).slice(0, 500),
+        lastFailedAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp()
+      }, { merge: true });
+      throw error;
+    }
   });
 
   const durationMs = Date.now() - startTime;
@@ -362,12 +665,22 @@ async function runCollector() {
 }
 
 if (require.main === module) {
-  runCollector()
-    .then(() => process.exit(0))
+  runCollector({
+    dryRun: process.argv.includes("--dry-run"),
+    outputDirectory: getArgumentValue("--output-dir")
+  })
+    .then((result) => {
+      process.exitCode = result && result.mode === "dry-run" && result.sourcesSucceeded === 0 ? 1 : 0;
+    })
     .catch((err) => {
       console.error(`❌ Erreur fatale collecteur ${COLLECTOR_NAME}:`, err);
-      process.exit(1);
+      process.exitCode = 1;
     });
 }
 
-module.exports = { runCollector };
+module.exports = {
+  articleFromItem,
+  collectCatalogSources,
+  runCollector,
+  runFileCollector
+};

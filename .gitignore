@@ -7,3 +7,6 @@
 sk-or-v1-*
 firebase-debug.log
 firebase-debug.*.log
+/firebase/functions/publication/# Fichiers locaux à ne pas publier
+node_modules/
+.kilo/

@@ -5,7 +5,10 @@
 ========================================================= */
 
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
-import { auth, db } from "../firebase-init.js";
+import { auth, db } from "../profile/firebase-init.js";
+import "../profile/avatar-upload.js";
+import { ensurePrivateProfile, editPhoneSettings, editLocationSettings, searchPhone } from "../profile/profile-onboarding.js";
+import { listPhoneCountries, parseInternationalPhone } from "../profile/phone-utils.js";
 import {
     observePresence,
     observeTyping,
@@ -14,9 +17,9 @@ import {
     stopPresence,
     syncRealtimeAccess
 } from "./realtime-features.js";
-import "../avatar-upload.js";
-import { ensurePrivateProfile, editPhoneSettings, editLocationSettings, searchPhone } from "../profile-onboarding.js";
-import { listPhoneCountries, parseInternationalPhone } from "../phone-utils.js";
+import "../profile/avatar-upload.js";
+import { ensurePrivateProfile, editPhoneSettings, editLocationSettings, searchPhone } from "../profile/profile-onboarding.js";
+import { listPhoneCountries, parseInternationalPhone } from "../profile/phone-utils.js";
 import {
     collection,
     getDocs,
@@ -45,20 +48,12 @@ let currentUser = null;
 let currentUserUid = null;
 let selectedUser = null;
 let currentChatId = null;
-let markReadTimer = null;
 
 let unsubscribeMessages = null;
 let unsubscribeChats = null;
 let unsubscribeIncomingRequests = null;
 let unsubscribeSentRequests = null;
 let unsubscribeProfils = null;
-let unsubscribePresence = null;
-let unsubscribeTyping = null;
-let realtimeAccessSignature = "";
-let typingTarget = null;
-let typingPublished = false;
-let typingStopTimer = null;
-let typingWriteQueue = Promise.resolve();
 
 let allUsers = [];
 let allChats = [];
@@ -176,8 +171,6 @@ const currentUserEmail = document.getElementById("currentUserEmail");
 const chatUserAvatar = document.getElementById("chatUserAvatar");
 const chatUserName = document.getElementById("chatUserName");
 const chatUserLocation = document.getElementById("chatUserLocation");
-const chatPresence = document.getElementById("chatPresence");
-const typingIndicator = document.getElementById("typingIndicator");
 const pinnedMessageBanner = document.getElementById("pinnedMessageBanner");
 
 const showAllUsersButton = document.getElementById("showAllUsers");
@@ -225,12 +218,6 @@ onAuthStateChanged(auth, async (user) => {
 
     currentUser = user;
     currentUserUid = user.uid || user.email;
-    realtimeAccessSignature = "";
-    if (user.uid) {
-        startPresence(user.uid, (error) => {
-            console.error("Présence en ligne/hors ligne RTDB:", error);
-        });
-    }
     currentUserEmail.textContent = user.email.toLowerCase();
     currentUserName.textContent = user.displayName || user.email.split("@")[0];
     renderAvatar(currentUserAvatar, user.photoURL, currentUserName.textContent);
@@ -362,12 +349,8 @@ function ecouterConversations() {
 
     unsubscribeChats = onSnapshot(chatsQuery, (snapshot) => {
         allChats = snapshot.docs.map((chatDocument) => ({ id: chatDocument.id, ...chatDocument.data() }));
-        synchroniserAccesRealtime();
         const activeChatData = allChats.find((chat) => chat.id === currentChatId);
-        if (activeChatData) {
-            updatePinnedMessageBanner(activeChatData);
-            rafraichirStatutsDeLecture(activeChatData);
-        }
+        if (activeChatData) updatePinnedMessageBanner(activeChatData);
 
         allUsers = allUsers.map((user) => {
             const chat = trouverChatPourUtilisateur(user.email);
@@ -390,27 +373,6 @@ function ecouterConversations() {
         try { ecrireCache(); } catch (error) { /* ignore */ }
     }, (error) => {
         afficherErreurFirebase("Écoute des conversations", error);
-    });
-}
-
-function synchroniserAccesRealtime() {
-    if (!currentUser || !currentUser.uid) return;
-    const peers = new Set();
-    allChats.forEach((chat) => {
-        const participantUids = chat.participantUids;
-        if (!Array.isArray(participantUids) || participantUids.length !== 2 || !participantUids.includes(currentUser.uid)) return;
-        participantUids.forEach((uid) => {
-            if (typeof uid === "string" && uid !== currentUser.uid) peers.add(uid);
-        });
-    });
-
-    const peerUids = Array.from(peers).sort();
-    const signature = `${currentUser.uid}:${peerUids.join(",")}`;
-    if (signature === realtimeAccessSignature) return;
-    realtimeAccessSignature = signature;
-    syncRealtimeAccess(currentUser.uid, peerUids).catch((error) => {
-        if (realtimeAccessSignature === signature) realtimeAccessSignature = "";
-        console.error("Synchronisation des autorisations RTDB des conversations:", error);
     });
 }
 
@@ -1159,17 +1121,13 @@ async function rechercherParTelephone() {
 
     const sequence = ++phoneSearchSequence;
     phoneSearchButton.disabled = true;
-    phoneSearchStatus.textContent = window.LumesysI18n
-        ? window.LumesysI18n.t("dynamic.searchingExact", {}, "Recherche exacte en cours…")
-        : "Recherche exacte en cours…";
+    phoneSearchStatus.textContent = "Recherche exacte en cours…";
     try {
         const uid = await searchPhone(parsed.e164, currentUser);
         if (sequence !== phoneSearchSequence) return;
         if (!uid) {
             phoneSearchResult = null;
-            phoneSearchStatus.textContent = window.LumesysI18n
-                ? window.LumesysI18n.t("dynamic.noPhoneSearch", {}, "Aucun utilisateur n'a activé la recherche pour ce numéro.")
-                : "Aucun utilisateur n'a activé la recherche pour ce numéro.";
+            phoneSearchStatus.textContent = "Aucun utilisateur n'a activé la recherche pour ce numéro.";
             afficherUtilisateurs([]);
             return;
         }
@@ -1474,15 +1432,6 @@ async function marquerCommeLu(chatId) {
     }
 }
 
-function programmerMarquageCommeLu(chatId) {
-    if (markReadTimer !== null) clearTimeout(markReadTimer);
-    markReadTimer = setTimeout(() => {
-        markReadTimer = null;
-        if (currentChatId !== chatId || document.hidden || !activeChat.classList.contains("visible")) return;
-        marquerCommeLu(chatId);
-    }, 300);
-}
-
 /* =========================================================
    MESSAGES EN TEMPS RÉEL ET PAGINATION
 ========================================================= */
@@ -1500,20 +1449,13 @@ function ecouterMessages() {
     realtimeListenerActive = false;
     messagesArea.innerHTML = "";
 
-    const chatId = currentChatId;
     const messagesQuery = query(
-        collection(db, "chats", chatId, "messages"),
+        collection(db, "chats", currentChatId, "messages"),
         orderBy("createdAt", "desc"),
         limit(50)
     );
 
     unsubscribeMessages = onSnapshot(messagesQuery, (snapshot) => {
-        if (currentChatId !== chatId) return;
-        const receivedNewMessage = realtimeListenerActive && snapshot.docChanges().some((change) => {
-            if (change.type !== "added") return false;
-            const message = { id: change.doc.id, ...change.doc.data() };
-            return !message.hiddenFor?.includes(currentUser.uid) && !estMonMessage(message);
-        });
         const docs = snapshot.docs;
         if (docs.length === 0) {
             messageDocs = [];
@@ -1566,7 +1508,6 @@ function ecouterMessages() {
         }
         const activeChatData = allChats.find((chat) => chat.id === currentChatId);
         if (activeChatData) updatePinnedMessageBanner(activeChatData);
-        if (receivedNewMessage) programmerMarquageCommeLu(chatId);
     }, (error) => {
         afficherErreurFirebase("Lecture des messages", error);
     });
@@ -1653,9 +1594,7 @@ function creerElementMessage(message) {
         replyReference.tabIndex = message.replyTo.id ? 0 : -1;
         const replyAuthor = document.createElement("div");
         replyAuthor.className = "reply-author";
-        replyAuthor.textContent = message.replyTo.author || (window.LumesysI18n
-            ? window.LumesysI18n.t("dynamic.reply", {}, "Réponse")
-            : "Réponse");
+        replyAuthor.textContent = message.replyTo.author || "Réponse";
         const replyText = document.createElement("div");
         replyText.className = "reply-text";
         const originalMessage = messageDocs.find((item) => item.id === message.replyTo.id);
@@ -1674,9 +1613,7 @@ function creerElementMessage(message) {
     if (message.forwarded === true || (message.forwardedFrom && message.forwardedFrom.text)) {
         const forwarded = document.createElement("div");
         forwarded.className = "forwarded-label";
-        forwarded.textContent = window.LumesysI18n
-            ? window.LumesysI18n.t("dynamic.forwarded", {}, "Transféré")
-            : "Transféré";
+        forwarded.textContent = "Transféré";
         bubble.appendChild(forwarded);
     }
 
@@ -1689,9 +1626,7 @@ function creerElementMessage(message) {
     if (message.edited && !message.deletedForEveryone) {
         const edited = document.createElement("span");
         edited.className = "edited-label";
-        edited.textContent = window.LumesysI18n
-            ? window.LumesysI18n.t("dynamic.edited", {}, "Modifié")
-            : "Modifié";
+        edited.textContent = "Modifié";
         messageText.appendChild(edited);
     }
 
@@ -1768,32 +1703,6 @@ function creerElementMessage(message) {
     row.appendChild(bubble);
     row.appendChild(menuButton);
     return row;
-}
-
-function statutDeLecture(message, chat) {
-    if (!chat || !Array.isArray(chat.participants) || !currentUser || !currentUser.email) return "Envoyé";
-    const myEmail = String(currentUser.email).toLowerCase();
-    const otherEmail = chat.participants
-        .map((email) => String(email).toLowerCase())
-        .find((email) => email !== myEmail);
-    if (!otherEmail) return "Envoyé";
-
-    const readAtEntry = Object.entries(chat.lastReadAt || {})
-        .find(([email]) => String(email).toLowerCase() === otherEmail);
-    const sentAt = horodatageMillis(message.createdAt);
-    const readAt = readAtEntry ? horodatageMillis(readAtEntry[1]) : 0;
-    return sentAt > 0 && readAt > sentAt ? "Lu" : "Envoyé";
-}
-
-function rafraichirStatutsDeLecture(chat) {
-    messageDocs.forEach((message) => {
-        if (!estMonMessage(message) || message.deletedForEveryone) return;
-        const row = messagesArea.querySelector(`[data-message-id="${CSS.escape(message.id)}"]`);
-        const status = row && row.querySelector(".message-read-status");
-        if (!status) return;
-        status.textContent = statutDeLecture(message, chat);
-        status.setAttribute("aria-label", status.textContent === "Lu" ? "Message lu" : "Message envoyé");
-    });
 }
 
 function initScrollInfini() {
@@ -1943,9 +1852,7 @@ function updateReplyPreview() {
     if (!replyPreview || !replyPreviewAuthor || !replyPreviewText) return;
     if (!currentReply) {
         replyPreview.hidden = true;
-        replyPreviewAuthor.textContent = window.LumesysI18n
-            ? window.LumesysI18n.t("dynamic.reply", {}, "Réponse")
-            : "Réponse";
+        replyPreviewAuthor.textContent = "Réponse";
         replyPreviewText.textContent = "";
         return;
     }
@@ -2445,7 +2352,6 @@ else if (sendButton) sendButton.addEventListener("click", envoyerMessage);
 
 if (mobileBackButton) {
     mobileBackButton.addEventListener("click", () => {
-        nettoyerEcoutesConversationRealtime();
         messengerContainer.classList.remove("chat-open");
         activeChat.classList.remove("visible");
         emptyConversation.style.display = "flex";
@@ -2466,19 +2372,6 @@ if (mobileBackButton) {
         rafraichirListe();
     });
 }
-
-window.addEventListener("pagehide", () => {
-    arreterIndicateurSaisie();
-    stopPresence();
-});
-
-document.addEventListener("visibilitychange", () => {
-    if (document.hidden || !currentChatId || !activeChat.classList.contains("visible")) return;
-    const myEmail = String(currentUser && currentUser.email || "").toLowerCase();
-    const activeChatData = allChats.find((chat) => chat.id === currentChatId);
-    const unreadCount = Number(activeChatData && activeChatData.unreadCount && activeChatData.unreadCount[myEmail]) || 0;
-    if (unreadCount > 0) programmerMarquageCommeLu(currentChatId);
-});
 
 if (cancelReplyButton) {
     cancelReplyButton.addEventListener("click", () => {

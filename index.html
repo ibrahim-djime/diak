@@ -92,25 +92,46 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 
 <!-- Feuilles de styles -->
 <link rel="stylesheet" href="style4.css">
-    <link rel="stylesheet" href="avatar-upload.css">
-<link rel="stylesheet" href="info.css">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="profile/avatar-upload.css">
+<link rel="stylesheet" href="information/info.css">
+<link rel="stylesheet" href="about/about.css">
 <link rel="stylesheet" href="Lang/language.css?v=20261124-shared-i18n-r10">
 <script defer src="Lang/language.js?v=20261129-information-i18n-r12"></script>
+<script type="module" src="information/info-feed.mjs?v=20261207-public-feed-r2"></script>
 
-    <script type="module" src="firebase/info-firestore.mjs"></script>
+<link rel="alternate" hreflang="fr" href="index.html">
+<link rel="alternate" hreflang="en" href="language/index_en.html">
+
+
+
+    <script>
+    (function(window, document) {
+        var SEMRC = window.SEM_REMARKETING_CONFIG || {};
+        SEMRC.runtime = 'async';
+        window.SEM_REMARKETING_CONFIG = SEMRC;
+        var SEMRD = window.SEM_REMARKETING_DATA || {};
+        SEMRD.pageType = 'home';
+        SEMRD.siteName = 'Lumesys';
+        window.SEM_REMARKETING_DATA = SEMRD;
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var script = document.createElement('script');
+                script.type = 'text/javascript';
+                script.src = 'https://your-remarketing-url.js';
+                var s = document.getElementsByTagName('script')[0];
+                s.parentNode.insertBefore(script, s);
+            }, 200);
+        });
+    })(window, document);
+</script>
+    <script type="module" src="firebase/info-firestore.mjs?v=home-today-feed-r4"></script>
     <script src="scripts.js"></script>
 
 </head>
 
                                  <!--Le Corps-->
 <body>
-    <style>
-    html {
-        scroll-behavior: smooth;
-    }
-</style>
-
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MN9542FK"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -143,7 +164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </li>
 
       <li class="nav-item">
-        <a href="concours.html" class="nav-button" aria-label="Concours" title="Concours" data-i18n-aria-label="contestsPage.title" data-i18n-title="contestsPage.title">
+        <a href="concours/concours.html" class="nav-button" aria-label="Concours" title="Concours" data-i18n-aria-label="contestsPage.title" data-i18n-title="contestsPage.title">
           <img src="ico/concours.svg" alt="Concours" class="nav-icon" data-i18n-alt="contestsPage.title">
           <span data-i18n="contestsPage.title">Concours</span>
         </a>
@@ -151,7 +172,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- TÉLÉCHARGEMENTS -->
       <li class="nav-item dropdown">
-        <a href="bourses.html" class="nav-button">
+        <a href="bourses/bourses.html" class="nav-button">
           <img src="ico/chap.svg" alt="Bourses" class="nav-icon">
           <span>Bourses</span>
         </a>
@@ -159,7 +180,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- INFOS -->
       <li class="nav-item dropdown">
-        <a href="#informations">
+        <a href="information/informations.html">
         <div class="nav-button">
           <img src="ico/info.svg" alt="Infos" class="nav-icon">
           <span>Infos</span>
@@ -168,27 +189,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- MARCHÉ -->
       <li class="nav-item dropdown">
-        <div class="nav-button">
+        <a href="https://lumeshop.vercel.app/" class="nav-button" target="_blank" rel="noopener noreferrer">
           <img src="ico/store.svg" alt="Marché" class="nav-icon">
           <span>Marché</span>
-        </div>
-        <ul class="dropdown-content mega-menu">
-          <li><a href="#panton">Pantalons</a></li>
-<li><a href="#Sacdos">Sacs</a></li>
-<li><a href="#Chosse">Chaussures</a></li>
-<li><a href="#cafpr">Presse Café</a></li>
-<li><a href="#ptarfum">Parfums</a></li>
-<li><a href="#ptissu">Tissus</a></li>
-<li><a href="#tapfem">Tappettes</a></li>
-<li><a href="#survetus">Survetemens</a></li>
-<li><a href="#bazin">Bazin</a></li>
-<li><a href="#tisbrod">Tissus Brodés</a></li>
-<li><a href="#chem">Chemise et Lacoste</a></li>
-<li><a href="#lacost">Lacoste</a></li>
-<li><a href="#mailltot">Maillots</a></li>
-<li><a href="#vesth">Vestes</a></li>
-
-        </ul>
+        </a>
       </li>
 
       <!-- CHAT / MESSAGERIE -->
@@ -225,32 +229,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <details class="hamburger-category about">
         <summary><img src="ico/yeux.svg" class="nav-icon-hamb" alt="" aria-hidden="true"> À propos</summary>
         <div class="hamburger-submenu">
-          <a href="page5.html#Presentation" data-i18n="nav.presentationBrand">Présentation de LUMINA</a>
-          <a href="page5.html#vision" data-i18n="nav.ourMission">Notre mission</a>
+          <a href="about/page5.html#%23Presentation">Présentation de LUMINA</a>
+          <a href="about/page5.html#%23vision">Notre mission</a>
           <a href="#contacts">Contact</a>
         </div>
       </details>
 
-      <a class="hamburger-menu-home" href="concours.html">
-        <img src="ico/concours.svg" class="nav-icon-hamb" alt="" aria-hidden="true">
-        <span data-i18n="contestsPage.title">Concours</span>
-      </a>
-
-      <a class="hamburger-menu-home" href="Z/index.html">
-        <img src="ico/z.svg" class="nav-icon-hamb" alt="" aria-hidden="true"> Z
-      </a>
+      <details class="hamburger-category competitions">
+        <summary><img src="ico/concours.svg" class="nav-icon-hamb" alt="" aria-hidden="true"> Concours</summary>
+        <div class="hamburger-submenu">
+          <a href="#concours">Concours disponibles</a>
+          <a href="#resultats">Résultats</a>
+        </div>
+      </details>
 
       <details class="hamburger-category scholarships">
         <summary><img src="ico/chap.svg" class="nav-icon-hamb" alt="" aria-hidden="true"> Bourses</summary>
         <div class="hamburger-submenu">
-          <a href="bourse/bourses.html#bourses">Toutes les bourses</a>
+          <a href="bourses/bourses.html#bourses">Toutes les bourses</a>
         </div>
       </details>
 
       <details class="hamburger-category information">
-        <summary><img src="ico/info.svg" class="nav-icon-hamb" alt="" aria-hidden="true"> <span data-i18n="nav.informationLabel">Informations</span></summary>
+        <summary><img src="ico/info.svg" class="nav-icon-hamb" alt="" aria-hidden="true"> Informations</summary>
         <div class="hamburger-submenu">
-          <a href="#informations">Actualités</a>
+          <a href="information/informations.html">Actualités</a>
         </div>
       </details>
 
@@ -288,14 +291,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </li>
 
     <li class="nav-item">
-      <a href="concours.html" class="nav-button" aria-label="Concours" title="Concours" data-i18n-aria-label="contestsPage.title" data-i18n-title="contestsPage.title">
+      <a href="concours/concours.html" class="nav-button" aria-label="Concours" title="Concours" data-i18n-aria-label="contestsPage.title" data-i18n-title="contestsPage.title">
         <img src="ico/concours.svg" alt="Concours" class="nav-icon-mobile" data-i18n-alt="contestsPage.title">
         <span data-i18n="contestsPage.title">Concours</span>
       </a>
     </li>
 
     <li class="nav-item">
-      <a href="bourses.html" class="nav-button">
+      <a href="bourses/bourses.html" class="nav-button">
         <img src="ico/chap.svg" alt="Bourses" class="nav-icon-mobile">
         <span>Bourses</span>
       </a>
@@ -426,8 +429,8 @@ document.addEventListener("DOMContentLoaded", function () {
     deleteField
   } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 
-  import { app, auth, db, provider } from "./firebase-init.js";
-  import { ensurePrivateProfile } from "./profile-onboarding.js";
+  import { app, auth, db, provider } from "./profile/firebase-init.js";
+  import { ensurePrivateProfile } from "./profile/profile-onboarding.js";
 
   import {
     getAnalytics,
@@ -440,6 +443,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.InfoFirebaseAnalytics = function (eventName, parameters) {
     logEvent(analytics, eventName, parameters);
+    if (window.InfoFirestore &&
+        typeof window.InfoFirestore.InfoFirebaseAnalytics === "function") {
+      return window.InfoFirestore.InfoFirebaseAnalytics(eventName, parameters);
+    }
+    return null;
   };
   window.dispatchEvent(new Event("info:firebase-ready"));
 
@@ -1417,19 +1425,16 @@ document.addEventListener("DOMContentLoaded", function () {
             userData: snap.exists() ? snap.data() : {},
             publicData: profilAccueil
           });
-          const loc = {
-            pays: privateProfile.locationCountry || "",
-            ville: privateProfile.locationCity || "",
-            region: privateProfile.locationRegion || ""
+          const loc = profilAccueil.localisation && typeof profilAccueil.localisation === "object"
+            ? profilAccueil.localisation
+            : {};
+          const profileGeo = {
+            country: String(loc.pays || "").trim(),
+            region: String(loc.region || "").trim(),
+            city: String(loc.ville || "").trim(),
+            countryCode: String(loc.countryCode || "").trim(),
+            source: "profile"
           };
-          const profileGeo = privateProfile.locationSharingEnabled === false
-            ? null
-            : {
-              country: String(loc.pays || "").trim(),
-              region: String(loc.region || "").trim(),
-              city: String(loc.ville || "").trim(),
-              source: "profile"
-            };
           const hasProfileGeo = profileGeo && (profileGeo.country || profileGeo.region || profileGeo.city);
           publierLocalisationProfilInformation(hasProfileGeo ? profileGeo : null, true, true);
 
@@ -2018,7 +2023,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 <script
-    src="carrousel-nouveau.js"
+    src="scripts/carrousel-nouveau.js"
     defer
 ></script>
 
@@ -2034,29 +2039,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <img class="accueil-bienvenue-photo" alt="" hidden>
     <span class="accueil-bienvenue-message">Bonjour</span>
   </div>
-  <h1 class="verbaccueil"><strong data-i18n="nav.home">Accueil</strong></h1>
-
-  <!-- Texte fluide -->
-  <p class="intro-desktop" data-i18n="home.introDesktop">
-    Vous méritez un espace simple pour accéder aux services et aux ressources qui comptent pour vous.  
-    Parce qu’au fond, tout devient plus simple quand l’essentiel est réuni au même endroit et c’est souvent tout ce qu’il faut pour avancer sans effort.  
-    Découvrez comment nous pouvons vous aider à atteindre vos objectifs.
-  </p>
-  <a href="message/messagerie.html" aria-label="Ouvrir la messagerie Lumesys" data-i18n-aria-label="home.messagingLabel">Messagerie</a>
-
-  <p class="intro-mobile" data-i18n="home.introMobile">
-    Vous méritez un espace simple pour accéder aux services et aux ressources qui comptent pour vous.  
-    Découvrez comment nous pouvons vous aider à atteindre vos objectifs.
-  </p>
-
-  <!-- Liste verticale des services -->
-  <ul class="services-list">
-    <li><a href="#Marche" class="btn2"><strong>Achat d'articles et Articles à vendre</strong></a></li>
-    <li><a href="#contacts" class="btn4"><strong>Espace publicitaire</strong></a></li>
-    <li><a href="#dialaservice" class="btn4"><strong>Plan de construction</strong></a></li>
-    <li><a href="#recru" class="btn3"><strong>Recrutement pour diplômés sans emploi</strong></a></li>
-    <li><a href="#contacts" class="btn5"><strong>Contactez-nous</strong></a></li>
-  </ul>
+</div>
 </div>
 
 
@@ -2136,9 +2119,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function shareOnWhatsApp() {
       const url = getPublicShareUrl();
       if (!url) {
-        feedback.textContent = window.LumesysI18n
-          ? window.LumesysI18n.t("dynamic.publicAddressUnavailable", {}, "L’adresse publique de LUMINA est indisponible sur cette page.")
-          : "L’adresse publique de LUMINA est indisponible sur cette page.";
+        feedback.textContent = "L’adresse publique de LUMINA est indisponible sur cette page.";
         return;
       }
 
@@ -2337,13 +2318,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-        <section id="concours" class="container">
+        <section id="concours" class="container home-editorial-section">
             <div class="section">
                 <h2>Concours</h2>
                 <p><strong>Trouvez toutes les informations dont vous avez besoin sur les concours et le recrutement !</strong> 🎓 Nous avons rassemblé pour vous des sujets d'examen gratuits et des conseils pour vous aider à vous préparer efficacement. Que vous soyez en quête d’opportunités ou simplement désireux de vous améliorer, nous avons ce qu'il vous faut. Explorez nos ressources et maximisez vos chances de succès. Bonne chance dans vos préparations ! 🍀</p>
                 <p> Touve tous les sujets de concours du site ici: <br />
-                    <a href="Ibra.html#concours" target="_blank" class="btn5">Sujets de concours</a>
-                    <a href="concours.html" class="btn5">Découvrir l’espace Concours</a>
+                    <a href="download/Ibra.html#concours" target="_blank" class="btn5">Sujets de concours</a>
+                    <a href="concours/concours.html" class="btn5">Découvrir l’espace Concours</a>
                 </p>
             </div>
                       <div class="section">
@@ -2358,179 +2339,30 @@ document.addEventListener("DOMContentLoaded", function () {
             
         
 
-        <section id="informations" class="container">
+        <section id="informations" class="container home-editorial-section home-news-section">
             <div class="section">
                 <h2>Information</h2>
                 <p>Consultez les articles informatifs et analyses sur divers sujets d'actualité.</p>
 
-                <div class="info-news-grid" id="info-news-grid" aria-live="polite"></div>
-                <a class="info-all-news-link" href="informations.html" data-i18n="newsSection.allNews">Voir toutes les informations</a>
+                <div class="info-news-grid" id="info-news-grid" hidden></div>
+                <p class="info-feed-updated" id="home-info-feed-updated" role="status" aria-live="polite"></p>
+                <a class="home-informations-view-all" href="information/informations.html">Voir toutes les informations</a>
             </div>
         </section>
-<style>
-            #informations .info-news-grid {
-                display: grid;
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-                gap: 18px;
-                margin-top: 18px;
-            }
-            #informations .info-load-more { display: none !important; }
-            #informations .info-all-news-link {
-                display: inline-flex;
-                margin-top: 20px;
-                padding: 11px 18px;
-                border-radius: 999px;
-                color: #fff;
-                background: #1457b8;
-                font-weight: 700;
-                text-decoration: none;
-            }
-            @media (max-width: 760px) {
-                #informations .info-news-grid { grid-template-columns: 1fr; }
-            }
-            #informations .info-card {
-                background: #fff;
-                border: 1px solid #e6edf5;
-                border-radius: 14px;
-                overflow: hidden;
-                box-shadow: 0 10px 30px rgba(18, 42, 64, 0.06);
-                transition: transform 0.2s ease, box-shadow 0.2s ease;
-            }
-            #informations .info-card:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 16px 36px rgba(18, 42, 64, 0.12);
-            }
-            #informations .info-card-share-highlight {
-                animation: info-share-highlight 4s ease-out;
-            }
-            @keyframes info-share-highlight {
-                0% { box-shadow: 0 0 0 0 rgba(27, 117, 196, 0.35), 0 0 0 0 rgba(27,117,196,0.2); }
-                25% { box-shadow: 0 0 0 4px rgba(27, 117, 196, 0.22), 0 0 0 10px rgba(27,117,196,0.05); }
-                100% { box-shadow: 0 0 0 0 rgba(27,117,196,0), 0 0 0 0 rgba(27,117,196,0); }
-            }
-            #informations .info-card img {
-                width: 100%;
-                height: 180px;
-                object-fit: cover;
-                display: block;
-            }
-            #informations .info-card-image-fallback {
-                display: block;
-                width: 100%;
-                height: 180px;
-                background: linear-gradient(135deg, #10264a, #1769b4 60%, #52a0d8);
-            }
-            #informations .info-card-body {
-                padding: 16px;
-            }
-            #informations .info-card-header-row {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                margin-bottom: 12px;
-            }
-            #informations .info-card-source {
-                font-size: 11px;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.08em;
-                color: #1a5bb7;
-            }
-            #informations .info-share-controls {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                margin-left: auto;
-            }
-            #informations .info-share-icon {
-                width: 30px;
-                height: 30px;
-                border-radius: 50%;
-                border: 1px solid #dfeaf6;
-                background: #fff;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-                color: #425466;
-                padding: 0;
-                transition: transform 0.15s ease, border-color 0.15s ease;
-            }
-            #informations .info-share-icon:hover,
-            #informations .info-share-icon:focus-visible {
-                transform: translateY(-1px);
-                outline: none;
-            }
-            #informations .info-share-icon svg {
-                width: 16px;
-                height: 16px;
-                fill: currentColor;
-            }
-            #informations .info-share-icon-whatsapp:hover { border-color: #25d366; background: #ebfff4; color: #0d8e49; }
-            #informations .info-share-icon-facebook:hover { border-color: #1877f2; background: #edf5ff; color: #1877f2; }
-            #informations .info-share-icon-tiktok:hover { border-color: #111; background: #f2f2f2; color: #111; }
-            #informations .info-share-icon-copy_link:hover { border-color: #0056b2; background: #edf5ff; color: #0056b2; }
-            #informations .info-share-feedback {
-                margin-top: 12px;
-                padding: 6px 10px;
-                border-radius: 999px;
-                background: #e8f7ee;
-                color: #1d7d4c;
-                font-size: 0.75rem;
-                line-height: 1.4;
-            }
-            #informations .info-share-feedback[hidden] {
-                display: none;
-            }
-            #informations .info-card-title {
-                margin: 0 0 10px;
-                font-size: 1.05rem;
-                line-height: 1.35;
-                color: #17212b;
-            }
-            #informations .info-card-desc {
-                margin: 0 0 14px;
-                color: #536273;
-                line-height: 1.5;
-                font-size: 0.92rem;
-            }
-            #informations .info-card-meta {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-                font-size: 0.78rem;
-                color: #6b7280;
-            }
-            #informations .info-card-link {
-                color: #0d5bd8;
-                text-decoration: none;
-                font-weight: 600;
-            }
-            #informations .info-card-link:hover { text-decoration: underline; }
-            #informations .info-load-complete {
-                margin: 12px 0;
-                color: #6b7280;
-                text-align: center;
-                font-size: 0.85rem;
-            }
-            @media (max-width: 640px) {
-                #informations .info-card-header-row {
-                    align-items: flex-start;
-                    flex-direction: column;
-                }
-                #informations .info-share-controls {
-                    margin-left: 0;
-                }
-            }
-        </style>
+
 
         <script>
             (function () {
-                const LUMESYS_BASE = 'https://ibrahim-djime.github.io/diak/';
+                const LUMESYS_BASE = window.location.origin + window.location.pathname;
+                const homeFeedUpdated = document.getElementById('home-info-feed-updated');
+                window.addEventListener('lumesys-feed-updated', function (event) {
+                    if (homeFeedUpdated && event.detail) homeFeedUpdated.textContent = event.detail.message || '';
+                });
+                window.addEventListener('lumesys-feed-refresh-requested', function () {
+                    renderInfoCards();
+                });
 
-                function buildLumesysArticleUrl(articleId) {
+                function buildLumesysArticleurl(articleId) {
                     const params = new URLSearchParams({
                         section: 'informations',
                         article: articleId
@@ -2568,7 +2400,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     return null;
                 }
 
-                let infoCardsInitialized = false;
                 let isLoadingMoreInfo = false;
                 let homeInfoArticles = null;
                 let homeInfoCandidates = null;
@@ -2618,42 +2449,166 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                 }
 
-                function safeInfoUrl(value) {
+                function safeInfourl(value) {
                     try {
-                        const url = new URL(String(value || ''), window.location.href);
+                        const rawUrl = String(value || '').trim();
+                        if (!rawUrl) return '';
+                        const url = new URL(rawUrl, window.location.href);
                         return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
                     } catch (error) {
                         return '';
                     }
                 }
 
-                function waitForInfoFirestore() {
-                    if (window.InfoFirestore) return Promise.resolve();
-                    return new Promise(function (resolve, reject) {
-                        function handleReady() {
-                            window.clearTimeout(timeout);
-                            if (window.InfoFirestore) {
-                                resolve();
-                            } else {
-                                reject(new Error('Le service Firestore Information est indisponible.'));
-                            }
-                        }
-                        const timeout = window.setTimeout(function () {
-                            window.removeEventListener('info:firebase-ready', handleReady);
-                            reject(new Error('Délai dépassé lors du chargement de Firestore Information.'));
-                        }, 10000);
-                        window.addEventListener('info:firebase-ready', handleReady, { once: true });
+                async function loadTodayHomeInfoArticles() {
+                    const feed = window.LumesysFeed;
+                    if (!feed || typeof feed.loadInformationFeed !== 'function') {
+                        throw new Error('Le chargeur du flux JSON n’est pas disponible.');
+                    }
+                    loadHomeVisitorContext().then(rerankHomeInfoForGeo).catch(function (error) {
+                        console.warn('[Informations] Personnalisation différée indisponible:', error);
                     });
+                    return typeof feed.loadHomeFeed === 'function'
+                        ? feed.loadHomeFeed()
+                        : feed.loadInformationFeed();
                 }
 
                 const HOME_ROTATION_KEY = 'lumesys_info_home_rotation_v1';
-                let homeGeoUsesProfile = window.InfoProfileGeoAuthenticated === true;
-                let homeVisitorGeo = window.InfoGeo && window.InfoGeo.getCached
-                    ? (homeGeoUsesProfile
-                        ? (window.InfoProfileGeoResolved === true ? window.InfoProfileGeo : null)
-                        : window.InfoGeo.getCached())
-                    : (homeGeoUsesProfile && window.InfoProfileGeoResolved === true ? window.InfoProfileGeo : null);
-                let homeGeoResolutionStarted = false;
+                const PAGE_SIZE = 12;
+                const HOME_INFO_REFRESH_MS = 8 * 60 * 1000;
+                let homeInfoLastFetchedAt = 0;
+                let homeGeoUsesProfile = false;
+                let homeVisitorGeo = window.InfoGeo && typeof window.InfoGeo.getManual === 'function'
+                    ? window.InfoGeo.getManual()
+                    : null;
+                let homeVisitorContext = null;
+                let homeVisitorContextPromise = null;
+
+                async function waitForHomeInfoFirestore() {
+                    if (window.InfoFirestore) return window.InfoFirestore;
+                    await new Promise(function (resolve, reject) {
+                        const timeout = window.setTimeout(function () {
+                            window.removeEventListener('info:firebase-ready', handleReady);
+                            reject(new Error('Le service des actualités ne répond pas.'));
+                        }, 10000);
+                        function handleReady() {
+                            if (!window.InfoFirestore) return;
+                            window.clearTimeout(timeout);
+                            window.removeEventListener('info:firebase-ready', handleReady);
+                            resolve();
+                        }
+                        window.addEventListener('info:firebase-ready', handleReady);
+                        handleReady();
+                    });
+                    return window.InfoFirestore;
+                }
+
+                async function loadHomeVisitorContext() {
+                    if (homeVisitorContext) return homeVisitorContext;
+                    if (homeVisitorContextPromise) return homeVisitorContextPromise;
+                    homeVisitorContextPromise = (async function () {
+                        const firestore = await waitForHomeInfoFirestore();
+                        let context;
+                        try {
+                            context = await firestore.getVisitorPersonalization();
+                        } catch (error) {
+                            console.warn('[Informations] Personnalisation indisponible:', error);
+                            context = {
+                                authenticated: false,
+                                location: window.InfoGeo && typeof window.InfoGeo.getManual === 'function'
+                                    ? window.InfoGeo.getManual()
+                                    : null,
+                                interests: [],
+                                categories: {},
+                                ignoredCategories: {},
+                                sampleSize: 0
+                            };
+                            const visitorId = typeof firestore.currentVisitorId === 'function'
+                                ? firestore.currentVisitorId()
+                                : null;
+                            if (visitorId && typeof firestore.getProfileLocation === 'function') {
+                                context.authenticated = true;
+                                context.visitorId = visitorId;
+                                try {
+                                    context.location = await firestore.getProfileLocation();
+                                } catch (locationError) {
+                                    console.warn('[Informations] Localisation du profil indisponible:', locationError);
+                                }
+                            }
+                        }
+                        homeVisitorContext = context;
+                        homeGeoUsesProfile = context.authenticated === true;
+                        homeVisitorGeo = context.location || null;
+                        return context;
+                    })();
+                    try {
+                        return await homeVisitorContextPromise;
+                    } catch (error) {
+                        homeVisitorContextPromise = null;
+                        throw error;
+                    }
+                }
+
+                function getHomeRecommendationSignals() {
+                    const localSignals = window.InfoAnalytics && typeof window.InfoAnalytics.getInsights === 'function'
+                        ? window.InfoAnalytics.getInsights(homeVisitorGeo)
+                        : {};
+                    const profileSignals = homeVisitorContext || {};
+                    const useAnonymousSignals = !homeVisitorContext || !homeVisitorContext.authenticated;
+                    const storedPreferences = useAnonymousSignals && window.NewsStorage
+                        ? new window.NewsStorage().getPreferences()
+                        : {};
+                    const savedPreferences = storedPreferences && storedPreferences.interests;
+                    return Object.assign({}, localSignals, profileSignals, {
+                        interests: Array.from(new Set([
+                            ...(Array.isArray(profileSignals.interests) ? profileSignals.interests : []),
+                            ...(Array.isArray(savedPreferences) ? savedPreferences : [])
+                        ])),
+                        categories: Object.assign({}, localSignals.categories || {}, profileSignals.categories || {}),
+                        ignoredCategories: Object.assign(
+                            {},
+                            localSignals.ignoredCategories || {},
+                            profileSignals.ignoredCategories || {}
+                        ),
+                        sampleSize: Math.max(
+                            Number(localSignals.sampleSize) || 0,
+                            Number(profileSignals.sampleSize) || 0
+                        )
+                    });
+                }
+
+                function homeRotationStorageKey() {
+                    if (!homeVisitorContext) return '';
+                    if (!homeVisitorContext.authenticated) return HOME_ROTATION_KEY + ':anonymous';
+                    const visitorId = String(homeVisitorContext.visitorId || '').trim();
+                    return visitorId ? HOME_ROTATION_KEY + ':user:' + visitorId : '';
+                }
+
+                function homeArticleMatchesInterests(article, interests) {
+                    if (!interests.length) return false;
+                    const normalize = function (value) {
+                        return String(value || '').normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().trim();
+                    };
+                    const text = normalize([
+                        article.title, article.description, article.category,
+                        article.summary, ...(Array.isArray(article.topics) ? article.topics : [])
+                    ].join(' '));
+                    const aliases = {
+                        africa: ['afrique', 'africa'],
+                        world: ['monde', 'international', 'world'],
+                        education: ['education', 'scolaire', 'universite'],
+                        economy: ['economie', 'finance', 'business', 'economy'],
+                        technology: ['technologie', 'numerique', 'technology'],
+                        sport: ['sport', 'football']
+                    };
+                    return interests.some(function (interest) {
+                        const key = normalize(interest);
+                        return [key].concat(aliases[key] || []).some(function (alias) {
+                            return Boolean(alias && text.includes(normalize(alias)));
+                        });
+                    });
+                }
 
                 function homeArticleKey(article) {
                     const rawUrl = String(article.originalUrl || article.link || '').trim();
@@ -2692,70 +2647,210 @@ document.addEventListener("DOMContentLoaded", function () {
                         .trim() || 'unknown';
                 }
 
-                function selectHomeFive(list, advanceRotation) {
+                function homeArticleTopicKeys(article) {
+                    return Array.from(new Set([
+                        article.category,
+                        ...(Array.isArray(article.topics) ? article.topics : [])
+                    ].map(function (topic) {
+                        return String(topic || '').normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .toLocaleLowerCase()
+                            .replace(/[^a-z0-9]+/g, ' ')
+                            .trim();
+                    }).filter(Boolean)));
+                }
+
+                function homePublicationFreshnessTier(article, now) {
+                    const publishedAt = Date.parse(article.publishedAt || article.pubDate || '');
+                    if (!Number.isFinite(publishedAt) || publishedAt <= 0 || publishedAt > now) return 0;
+                    const ageMinutes = Math.max(0, (now - publishedAt) / 60000);
+                    return ageMinutes <= 15 ? 4 : ageMinutes <= 60 ? 3 : ageMinutes <= 360 ? 2 : 1;
+                }
+
+                function homeArticleMatchesLocation(article) {
+                    if (!homeVisitorGeo) return false;
+                    const normalize = function (value) {
+                        return String(value || '')
+                            .normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .toLocaleLowerCase()
+                            .trim();
+                    };
+                    const matches = function (text, value) {
+                        const place = normalize(value);
+                        return Boolean(place && text.includes(place));
+                    };
+                    const geo = homeVisitorGeo;
+                    const articleText = normalize([
+                        article.title,
+                        article.description,
+                        article.summary,
+                        article.city,
+                        article.region,
+                        article.country,
+                        article.eventLocation
+                    ].filter(Boolean).join(' '));
+                    if (geo.countryCode && String(article.countryCode || '').toLocaleLowerCase() ===
+                        String(geo.countryCode).toLocaleLowerCase()) return true;
+                    return [geo.city, geo.region, geo.country]
+                        .some(function (place) { return matches(articleText, place); });
+                }
+
+                function homeArticleLocality(article) {
+                    if (!homeVisitorGeo) return 'unknown';
+                    if (homeArticleMatchesLocation(article)) return 'local';
+                    return homeArticleHasEventCountry(article)
+                        ? 'international'
+                        : 'unknown';
+                }
+
+                function homeArticleHasEventCountry(article) {
+                    return Boolean(String(article.country || article.countryCode || '').trim());
+                }
+
+                function selectHomeFeedByQuotas(list, count, preferences, readArticleIds) {
+                    const targetCount = Math.min(count, list.length);
+                    if (!targetCount) return [];
+                    const hasLocation = Boolean(homeVisitorGeo && [
+                        homeVisitorGeo.city,
+                        homeVisitorGeo.region,
+                        homeVisitorGeo.country,
+                        homeVisitorGeo.countryCode
+                    ].some(Boolean));
+                    const canApplyGeographyQuota = hasLocation && list.every(homeArticleHasEventCountry);
+                    const targetLocal = canApplyGeographyQuota ? Math.round(targetCount * 0.7) : targetCount;
+                    const targetPersonalized = Math.round(targetCount * 0.7);
+                    const groups = {
+                        localPersonalized: [],
+                        localDiscovery: [],
+                        internationalPersonalized: [],
+                        internationalDiscovery: []
+                    };
+                    const sourceCounts = new Map();
+                    const topicCounts = new Map();
+                    const now = Date.now();
+                    list.forEach(function (article) {
+                        const source = homeArticleSourceKey(article);
+                        sourceCounts.set(source, (sourceCounts.get(source) || 0) + 1);
+                        homeArticleTopicKeys(article).forEach(function (topic) {
+                            topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+                        });
+                    });
+                    list.forEach(function (article) {
+                        const local = !canApplyGeographyQuota || homeArticleMatchesLocation(article);
+                        const personalized = homeArticleMatchesInterests(article, preferences);
+                        const source = homeArticleSourceKey(article);
+                        const topicPenalty = homeArticleTopicKeys(article).reduce(function (sum, topic) {
+                            return sum + Math.max(0, (topicCounts.get(topic) || 1) - 1) * 0.1;
+                        }, 0);
+                        const rank = homePublicationFreshnessTier(article, now) * 100 +
+                            (homeArticleMatchesLocation(article) ? 6 : 0) +
+                            (personalized ? 6 : 0) -
+                            (readArticleIds.has(String(article.id)) ? 1 : 0) -
+                            Math.max(0, (sourceCounts.get(source) || 1) - 1) * 0.1 -
+                            topicPenalty +
+                            Math.random() * 0.01;
+                        const item = { article: article, rank: rank };
+                        groups[local
+                            ? (personalized ? 'localPersonalized' : 'localDiscovery')
+                            : (personalized ? 'internationalPersonalized' : 'internationalDiscovery')
+                        ].push(item);
+                    });
+                    Object.keys(groups).forEach(function (key) {
+                        groups[key].sort(function (a, b) { return b.rank - a.rank; });
+                    });
+
+                    let bestPlan = null;
+                    const firstLocalCount = canApplyGeographyQuota ? 0 : targetCount;
+                    for (let localCount = firstLocalCount; localCount <= targetCount; localCount += 1) {
+                        for (let personalizedCount = 0; personalizedCount <= targetCount; personalizedCount += 1) {
+                            for (let localPersonalizedCount = 0;
+                                localPersonalizedCount <= Math.min(localCount, personalizedCount);
+                                localPersonalizedCount += 1) {
+                                const counts = {
+                                    localPersonalized: localPersonalizedCount,
+                                    localDiscovery: localCount - localPersonalizedCount,
+                                    internationalPersonalized: personalizedCount - localPersonalizedCount,
+                                    internationalDiscovery: targetCount - localCount - personalizedCount + localPersonalizedCount
+                                };
+                                const valid = Object.keys(counts).every(function (key) {
+                                    return counts[key] >= 0 && counts[key] <= groups[key].length;
+                                });
+                                if (!valid) continue;
+                                const deviation = (canApplyGeographyQuota ? Math.abs(localCount - targetLocal) : 0) +
+                                    Math.abs(personalizedCount - targetPersonalized);
+                                const rank = Object.keys(counts).reduce(function (sum, key) {
+                                    return sum + groups[key].slice(0, counts[key]).reduce(function (subtotal, item) {
+                                        return subtotal + item.rank;
+                                    }, 0);
+                                }, 0);
+                                if (!bestPlan || deviation < bestPlan.deviation ||
+                                    (deviation === bestPlan.deviation && rank > bestPlan.rank)) {
+                                    bestPlan = { counts: counts, deviation: deviation, rank: rank };
+                                }
+                            }
+                        }
+                    }
+                    if (!bestPlan) return list.slice(0, targetCount);
+                    return Object.keys(bestPlan.counts)
+                        .reduce(function (selected, key) {
+                            return selected.concat(groups[key].slice(0, bestPlan.counts[key]));
+                        }, [])
+                        .sort(function (a, b) { return b.rank - a.rank; })
+                        .map(function (item) { return item.article; });
+                }
+
+                function selectHomeArticles(list, advanceRotation) {
                     const seen = new Set();
                     const items = (list || []).filter(function (article) {
                         const key = homeArticleKey(article);
+                        const publishedAt = Date.parse(article.publishedAt || article.pubDate || '');
                         if (!key || seen.has(key)) return false;
                         seen.add(key);
-                        return Boolean(article.title);
+                        const now = Date.now();
+                        return Boolean(article.title) && Number.isFinite(publishedAt) &&
+                            publishedAt > 0 && publishedAt <= now &&
+                            now - publishedAt <= 24 * 60 * 60 * 1000;
                     });
                     if (!items.length) return [];
 
+                    const rotationStorageKey = homeRotationStorageKey();
                     let state = { ids: [] };
                     try {
-                        const saved = JSON.parse(localStorage.getItem(HOME_ROTATION_KEY) || '{}');
+                        const saved = rotationStorageKey
+                            ? JSON.parse(localStorage.getItem(rotationStorageKey) || '{}')
+                            : {};
                         if (Array.isArray(saved.ids)) state.ids = saved.ids;
                     } catch (error) {
                         console.warn('[Informations] Rotation de l’accueil illisible:', error.message);
                     }
 
+                    const signals = getHomeRecommendationSignals();
+                    const explicitPreferences = Array.isArray(signals.interests) ? signals.interests : [];
+                    const behavioralPreferences = Number(signals.sampleSize || 0) > 0
+                        ? Object.keys(signals.categories || {}).filter(function (key) {
+                            return Number(signals.categories[key]) > 0;
+                        })
+                        : [];
+                    const preferences = Array.from(new Set(explicitPreferences.concat(behavioralPreferences)));
+                    const ignored = Object.keys(signals.ignoredCategories || {}).filter(function (key) {
+                        return Number(signals.ignoredCategories[key]) > 0;
+                    });
+
                     function choose() {
                         const freshItems = items.filter(function (article) {
                             return !state.ids.includes(homeArticleKey(article));
                         });
-                        const candidates = freshItems.length >= Math.min(5, items.length) ? freshItems : items;
-                        const availableSources = new Set(candidates.map(homeArticleSourceKey)).size;
-                        const sourceLimit = Math.ceil(Math.min(5, candidates.length) / Math.max(1, availableSources));
-                        const chosen = [];
-                        const sources = new Map();
-                        const remaining = candidates.slice();
-                        const now = Date.now();
-                        while (chosen.length < 5 && remaining.length) {
-                            const diverseRemaining = remaining.filter(function (article) {
-                                return (sources.get(homeArticleSourceKey(article)) || 0) < sourceLimit;
-                            });
-                            const ranked = (diverseRemaining.length ? diverseRemaining : remaining).map(function (article) {
-                                const publishedAt = Date.parse(article.publishedAt || article.pubDate || '');
-                                const ageHours = Number.isFinite(publishedAt)
-                                    ? Math.max(0, (now - publishedAt) / 3600000)
-                                    : 72;
-                                const freshness = Math.max(0, 72 - ageHours) / 24;
-                                const location = homeVisitorGeo
-                                    ? [article.city, article.region, article.country].filter(Boolean).join(' ').toLocaleLowerCase()
-                                    : '';
-                                const geoAffinity = location && homeVisitorGeo.city &&
-                                    location.includes(String(homeVisitorGeo.city).toLocaleLowerCase()) ? 8
-                                    : location && homeVisitorGeo.region &&
-                                        location.includes(String(homeVisitorGeo.region).toLocaleLowerCase()) ? 5
-                                        : location && homeVisitorGeo.country &&
-                                            location.includes(String(homeVisitorGeo.country).toLocaleLowerCase()) ? 3
-                                            : location && homeVisitorGeo.countryCode &&
-                                                location.includes(String(homeVisitorGeo.countryCode).toLocaleLowerCase()) ? 3 : 0;
-                                const source = homeArticleSourceKey(article);
-                                return {
-                                    article: article,
-                                    score: freshness + geoAffinity + Math.random() * 2.5 -
-                                                (sources.get(source) || 0) * 1.8
-                                };
-                            }).sort(function (a, b) { return b.score - a.score; });
-                            const article = ranked[0].article;
-                            remaining.splice(remaining.indexOf(article), 1);
-                            chosen.push(article);
-                            const source = homeArticleSourceKey(article);
-                            sources.set(source, (sources.get(source) || 0) + 1);
-                        }
-                        return chosen;
+                        const notIgnored = freshItems.filter(function (article) {
+                            return !homeArticleMatchesInterests(article, ignored);
+                        });
+                        const targetCount = Math.min(PAGE_SIZE, items.length);
+                        const candidates = notIgnored.length >= targetCount
+                            ? notIgnored
+                            : freshItems.length >= targetCount
+                                ? freshItems
+                                : items;
+                        return selectHomeFeedByQuotas(candidates, targetCount, preferences, new Set());
                     }
 
                     let chosen = choose();
@@ -2763,21 +2858,12 @@ document.addEventListener("DOMContentLoaded", function () {
                         return articles.length === state.ids.length &&
                             articles.every(function (article) { return state.ids.includes(homeArticleKey(article)); });
                     }
-                    if (advanceRotation) {
+                    if (advanceRotation && rotationStorageKey) {
                         for (let attempt = 0; attempt < 4 && hasSameArticles(chosen); attempt++) {
                             chosen = choose();
                         }
-                        if (hasSameArticles(chosen) && items.length > chosen.length) {
-                            const replacement = items.find(function (article) {
-                                return !state.ids.includes(homeArticleKey(article)) &&
-                                    !chosen.some(function (selected) {
-                                        return homeArticleKey(selected) === homeArticleKey(article);
-                                    });
-                            });
-                            if (replacement) chosen[chosen.length - 1] = replacement;
-                        }
                         try {
-                            localStorage.setItem(HOME_ROTATION_KEY, JSON.stringify({
+                            localStorage.setItem(rotationStorageKey, JSON.stringify({
                                 ids: chosen.map(homeArticleKey)
                             }));
                         } catch (error) {
@@ -2787,47 +2873,25 @@ document.addEventListener("DOMContentLoaded", function () {
                     return chosen;
                 }
 
-                function rerankHomeInfoForGeo(geo) {
-                    homeVisitorGeo = geo;
+                function rerankHomeInfoForGeo(context) {
+                    homeVisitorContext = context;
+                    homeGeoUsesProfile = Boolean(context && context.authenticated);
+                    homeVisitorGeo = context && context.location || null;
                     if (homeInfoCandidates && homeInfoCandidates.length) {
-                        homeInfoArticles = selectHomeFive(homeInfoCandidates, true);
+                        homeInfoArticles = selectHomeArticles(homeInfoCandidates, true);
                         renderInfoCards(false, true);
                     }
                 }
 
-                function resolveApproximateHomeGeo() {
-                    if (homeGeoUsesProfile || homeGeoResolutionStarted ||
-                        !window.InfoGeo || typeof window.InfoGeo.resolveGeo !== 'function') return;
-                    homeGeoResolutionStarted = true;
-                    window.InfoGeo.resolveGeo().then(function (geo) {
-                        if (!geo || homeGeoUsesProfile) return;
-                        rerankHomeInfoForGeo(geo);
-                    }).catch(function (error) {
-                        console.warn('[Informations] Priorité géographique indisponible:', error);
-                    });
-                }
-
-                window.addEventListener('info:profile-location-changed', function (event) {
-                    const detail = event.detail || {};
-                    if (detail.authenticated && !detail.resolved) {
-                        homeGeoUsesProfile = true;
-                        rerankHomeInfoForGeo(null);
-                        return;
+                window.addEventListener('info:profile-location-changed', async function () {
+                    homeVisitorContext = null;
+                    homeVisitorContextPromise = null;
+                    try {
+                        rerankHomeInfoForGeo(await loadHomeVisitorContext());
+                    } catch (error) {
+                        console.warn('[Informations] Actualisation du profil impossible:', error);
                     }
-                    if (detail.authenticated) {
-                        homeGeoUsesProfile = true;
-                        rerankHomeInfoForGeo(detail.geo || null);
-                        return;
-                    }
-                    homeGeoUsesProfile = false;
-                    homeGeoResolutionStarted = false;
-                    const cachedGeo = window.InfoGeo && typeof window.InfoGeo.getCached === 'function'
-                        ? window.InfoGeo.getCached()
-                        : null;
-                    rerankHomeInfoForGeo(detail.geo || cachedGeo);
-                    resolveApproximateHomeGeo();
                 });
-                window.addEventListener('info:geo-ready', resolveApproximateHomeGeo);
 
 async function renderInfoCards(loadMore, rerenderExisting) {
                     if (isLoadingMoreInfo) {
@@ -2837,10 +2901,13 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                     const grid = document.getElementById('info-news-grid');
                     if (!grid) return;
                     const useExistingArticles = Boolean(rerenderExisting && Array.isArray(homeInfoArticles));
+                    if (!useExistingArticles) {
+                        grid.replaceChildren();
+                        grid.hidden = true;
+                    }
 
                     isLoadingMoreInfo = true;
                     let gridHiddenForTranslation = false;
-                    if (!loadMore && !infoCardsInitialized) grid.replaceChildren();
                     const parent = grid.parentElement;
                     let loadMoreButton = parent && parent.querySelector('.info-load-more');
                     if (!loadMoreButton && parent) {
@@ -2861,59 +2928,39 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                         loadMoreButton.style.display = 'none';
                         loadMoreButton.onclick = null;
                     }
-                    if (endMessage) endMessage.hidden = true;
+                    if (endMessage) {
+                        if (grid.children.length === 0) {
+                            if (window.LumesysI18n) {
+                                window.LumesysI18n.setText(endMessage, "informationPage.loading", "Chargement des actualités…");
+                            } else {
+                                endMessage.textContent = "Chargement des actualités…";
+                            }
+                            endMessage.hidden = false;
+                        } else {
+                            endMessage.hidden = true;
+                        }
+                    }
 
                     try {
                         let page;
-                        let selectedHomeArticles;
                         if (useExistingArticles) {
                             page = { articles: homeInfoArticles, hasMore: true };
                         } else {
-                            await waitForInfoFirestore();
-                            if (!window.InfoFirestore) {
-                                throw new Error('Le service Firestore Information est indisponible.');
-                            }
-
-                            const displayedIds = Array.from(grid.querySelectorAll('.info-card'))
-                                .map(function (card) {
-                                    return {
-                                        id: card.dataset.articleId,
-                                        originalUrl: card.dataset.originalUrl
-                                    };
-                                })
-                                .filter(Boolean);
-                            page = loadMore
-                                ? await window.InfoFirestore.loadMoreInfoArticles(displayedIds)
-                                : await window.InfoFirestore.beginFeedSession();
+                            homeInfoCandidates = await loadTodayHomeInfoArticles();
+                            homeInfoLastFetchedAt = Date.now();
+                            homeInfoArticles = selectHomeArticles(homeInfoCandidates, true);
+                            page = { articles: homeInfoArticles, hasMore: false };
                         }
                         if (!page || !Array.isArray(page.articles) || typeof page.hasMore !== 'boolean') {
-                            throw new Error('Réponse de pagination Firestore invalide.');
-                        }
-                        if (useExistingArticles) {
-                            selectedHomeArticles = homeInfoArticles;
-                        } else {
-                            if (!loadMore) homeInfoCandidates = page.articles.slice();
-                            selectedHomeArticles = selectHomeFive(page.articles, !loadMore);
-                        }
-                        if (!useExistingArticles && !loadMore) {
-                            homeInfoArticles = selectedHomeArticles;
+                            throw new Error('Réponse du flux local invalide.');
                         }
 
-                        const nextArticles = selectedHomeArticles;
-                        if (window.LumesysI18n && window.LumesysI18n.ready) {
-                            await window.LumesysI18n.ready;
-                        }
-                        if (!window.InfoArticleTranslations) {
-                            throw new Error('Le service de traduction des actualités est indisponible.');
-                        }
-                        const locale = window.LumesysI18n
+                        const locale = window.LumesysI18n && typeof window.LumesysI18n.getLocale === 'function'
                             ? window.LumesysI18n.getLocale()
-                            : 'fr';
-                        grid.style.visibility = 'hidden';
-                        gridHiddenForTranslation = true;
-                        const localizedArticles = await window.InfoArticleTranslations.translateArticles(nextArticles, locale);
+                            : (document.documentElement.lang || 'fr');
+                        const nextArticles = page.articles;
                     const articleMarkup = document.createElement('div');
-                    articleMarkup.innerHTML = localizedArticles.map(function (article) {
+                    articleMarkup.innerHTML = nextArticles.map(function (article) {
                         const title = escapeInfoHtml(article.title);
                         const source = escapeInfoHtml(article.source);
                         const description = escapeInfoHtml(article.description);
@@ -2922,21 +2969,46 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                             ? new Intl.DateTimeFormat(locale, {
                                 day: 'numeric',
                                 month: 'long',
-                                year: 'numeric'
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
                             }).format(new Date(publishedAt))
                             : article.date;
                         const date = escapeInfoHtml(formattedDate);
-                        const image = escapeInfoHtml(safeInfoUrl(article.image));
+                        const collectedAt = Date.parse(article.collectedAt || '');
+                        const formattedCollectedAt = Number.isFinite(collectedAt)
+                            ? new Intl.DateTimeFormat(locale, {
+                                day: 'numeric',
+                                month: 'long',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            }).format(new Date(collectedAt))
+                            : '';
+                        const publicationLabel = escapeInfoHtml(window.LumesysI18n
+                            ? window.LumesysI18n.t('informationPage.publicationDate', { date: date }, 'Publication : {date}')
+                            : 'Publication : ' + date);
+                        const collectionLabel = escapeInfoHtml(formattedCollectedAt
+                            ? (window.LumesysI18n
+                                ? window.LumesysI18n.t('informationPage.collectionDate', { date: formattedCollectedAt }, 'Collecte : {date}')
+                                : 'Collecte : ' + formattedCollectedAt)
+                            : (window.LumesysI18n
+                                ? window.LumesysI18n.t('informationPage.collectionUnknown', {}, 'Date de collecte inconnue')
+                                : 'Date de collecte inconnue'));
+                        const image = escapeInfoHtml(safeInfourl(article.image));
                         const alt = escapeInfoHtml(article.alt || article.title);
-                        const originalUrl = escapeInfoHtml(safeInfoUrl(article.originalUrl));
+                        const originalUrl = escapeInfoHtml(safeInfourl(article.originalUrl));
                         const readLabel = escapeInfoHtml(window.LumesysI18n
                             ? window.LumesysI18n.t('newsSection.read', {}, "Lire l'article →")
                             : "Lire l'article →");
+                        const expandLabel = escapeInfoHtml(window.LumesysI18n
+                            ? window.LumesysI18n.t('informationPage.more', {}, 'Voir plus')
+                            : 'Voir plus');
                         const articleUrl = article.isStoredArticle
                             ? originalUrl
-                            : escapeInfoHtml(buildLumesysArticleUrl(article.id));
+                            : escapeInfoHtml(buildLumesysArticleurl(article.id));
                         return `
-                            <article class="info-card" data-article-id="${escapeInfoHtml(article.id)}" data-original-url="${originalUrl}" data-title="${title}" data-category="${escapeInfoHtml(article.category)}" data-source="${escapeInfoHtml(article.sourceId || article.sourceName || article.source)}" data-region="${escapeInfoHtml(article.region)}" data-country="${escapeInfoHtml(article.country)}">
+                            <article class="info-card" data-article-id="${escapeInfoHtml(article.id)}" data-original-url="${originalUrl}" data-title="${title}" data-category="${escapeInfoHtml(article.category)}" data-source="${escapeInfoHtml(article.sourceId || article.sourceName || article.source)}" data-region="${escapeInfoHtml(article.region)}" data-country="${escapeInfoHtml(article.country)}" data-locality="${homeArticleLocality(article)}">
                                 ${image
                                     ? `<img src="${image}" alt="${alt}" loading="lazy" decoding="async" />`
                                     : '<div class="info-card-image-fallback" aria-hidden="true"></div>'}
@@ -2960,8 +3032,14 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                                     </div>
                                     <h3 class="info-card-title">${title}</h3>
                                     <p class="info-card-desc">${description}</p>
+                                    <button type="button" class="info-card-expand" aria-label="${expandLabel}" aria-expanded="false" hidden>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+                                    </button>
                                     <div class="info-card-meta">
-                                        <span>${date}</span>
+                                        <div class="info-card-dates">
+                                            <span>${publicationLabel}</span>
+                                            <small class="info-card-collected">${collectionLabel}</small>
+                                        </div>
                                         <a href="${articleUrl}" class="info-card-link" ${article.isStoredArticle ? 'target="_blank" rel="noopener noreferrer"' : ''}>${readLabel}</a>
                                     </div>
                                 </div>
@@ -2970,8 +3048,21 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                     }).join('');
                     const newCards = Array.from(articleMarkup.querySelectorAll('.info-card'));
                     grid.replaceChildren();
-                    infoCardsInitialized = true;
                     newCards.forEach(function (card) {
+                        const expandButton = card.querySelector('.info-card-expand');
+                        if (expandButton) {
+                            expandButton.addEventListener('click', function () {
+                                const expanded = card.classList.toggle('is-expanded');
+                                expandButton.setAttribute('aria-expanded', String(expanded));
+                                expandButton.setAttribute('aria-label', window.LumesysI18n
+                                    ? window.LumesysI18n.t(
+                                        expanded ? 'informationPage.less' : 'informationPage.more',
+                                        {},
+                                        expanded ? 'Voir moins' : 'Voir plus'
+                                    )
+                                    : expanded ? 'Voir moins' : 'Voir plus');
+                            });
+                        }
                         const image = card.querySelector('img');
                         if (image) {
                             image.addEventListener('error', function () {
@@ -3017,17 +3108,22 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                         }
                         observeHomeArticle(card);
                         grid.appendChild(card);
+                        if (expandButton) {
+                            window.requestAnimationFrame(function () {
+                                if (!card.isConnected) return;
+                                const collapsedHeights = Array.from(card.querySelectorAll('.info-card-title, .info-card-desc'))
+                                    .map(function (element) { return element.getBoundingClientRect().height; });
+                                card.classList.add('is-expanded');
+                                const expandedHeights = Array.from(card.querySelectorAll('.info-card-title, .info-card-desc'))
+                                    .map(function (element) { return element.getBoundingClientRect().height; });
+                                card.classList.remove('is-expanded');
+                                expandButton.hidden = !expandedHeights.some(function (height, index) {
+                                    return height > collapsedHeights[index] + 1;
+                                });
+                            });
+                        }
                     });
-
-                    if (!useExistingArticles && !loadMore && window.NewsStorage) {
-                        const cachedArticles = new window.NewsStorage().getArticles();
-                        const saved = new Map();
-                        page.articles.concat(cachedArticles).forEach(function (article) {
-                            const key = String(article.id || article.originalUrl || article.link || '');
-                            if (key && !saved.has(key)) saved.set(key, article);
-                        });
-                        new window.NewsStorage().saveArticles(Array.from(saved.values()).slice(0, 300));
-                    }
+                    grid.hidden = newCards.length === 0;
 
                     if (loadMoreButton) {
                         loadMoreButton.disabled = false;
@@ -3035,28 +3131,35 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                     }
 
                     bindShareButtons(newCards);
-                    if (endMessage) {
-                        if (newCards.length === 0) {
-                            if (window.LumesysI18n) {
-                                window.LumesysI18n.setText(endMessage, "newsSection.noNews", "Aucune actualit? n’est actuellement disponible dans Firestore.");
-                            } else {
-                                endMessage.textContent = "Aucune actualit? n’est actuellement disponible dans Firestore.";
-                            }
-                            endMessage.hidden = false;
+                    if (newCards.length === 0 && endMessage) {
+                        const feedStatus = window.LumesysFeed && window.LumesysFeed.getStatus();
+                        const emptyMessage = feedStatus &&
+                            (feedStatus.state === 'stale' || feedStatus.state === 'unavailable')
+                            ? feedStatus.message
+                            : 'Aucune publication des dernières 24 heures n’est disponible.';
+                        endMessage.textContent = emptyMessage;
+                        endMessage.hidden = false;
+                    } else if (newCards.length < PAGE_SIZE && endMessage) {
+                        const message = 'Pas assez d’actualités récentes pour remplir les 12 premières cartes ; seuls les articles disponibles sont affichés.';
+                        if (window.LumesysI18n) {
+                            window.LumesysI18n.setText(endMessage, "informationPage.insufficientRecent", message);
                         } else {
-                            endMessage.hidden = true;
+                            endMessage.textContent = message;
                         }
+                        endMessage.hidden = false;
+                    } else if (endMessage) {
+                        endMessage.hidden = true;
                     }
                     highlightRequestedCard();
                     } catch (error) {
-                        console.error('[Informations] Erreur de chargement Firestore:', error);
-                        if (useExistingArticles) grid.replaceChildren();
+                        console.error('[Informations] Erreur de chargement du flux JSON:', error);
+                        grid.replaceChildren();
+                        grid.hidden = true;
                         if (endMessage) {
-                            if (window.LumesysI18n) {
-                                window.LumesysI18n.setText(endMessage, "newsSection.error", "Impossible de charger les actualités depuis Firestore. Réessayez.");
-                            } else {
-                                endMessage.textContent = 'Impossible de charger les actualités depuis Firestore. Réessayez.';
-                            }
+                            const feedStatus = window.LumesysFeed && window.LumesysFeed.getStatus();
+                            endMessage.textContent = feedStatus && feedStatus.message ||
+                                error.message ||
+                                'Impossible de charger le flux d’actualités.';
                             endMessage.hidden = false;
                         }
                     } finally {
@@ -3083,7 +3186,7 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                         const articleId = card.dataset.articleId;
                         const articleTitle = card.dataset.title || card.querySelector('.info-card-title')?.textContent || 'Article';
                         const originalUrl = card.dataset.originalUrl || '';
-                        const lumeUrl = buildLumesysArticleUrl(articleId);
+                        const lumeUrl = buildLumesysArticleurl(articleId);
                         const buttons = card.querySelectorAll('.info-share-icon');
                         const readLink = card.querySelector('.info-card-link');
                         if (readLink) {
@@ -3207,17 +3310,18 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                 }
 
                 document.addEventListener('DOMContentLoaded', function () {
-                    const cachedArticles = window.NewsStorage ? new window.NewsStorage().getArticles() : [];
-                    if (cachedArticles.length) {
-                        homeInfoCandidates = cachedArticles.slice();
-                        homeInfoArticles = selectHomeFive(cachedArticles, true);
-                        renderInfoCards(false, true).then(function () {
-                            return renderInfoCards(false, false);
-                        });
-                    } else {
+                    renderInfoCards();
+                    highlightRequestedCard();
+                });
+                window.setInterval(function () {
+                    if (!document.hidden && Date.now() - homeInfoLastFetchedAt >= HOME_INFO_REFRESH_MS) {
                         renderInfoCards();
                     }
-                    highlightRequestedCard();
+                }, HOME_INFO_REFRESH_MS);
+                document.addEventListener('visibilitychange', function () {
+                    if (!document.hidden && Date.now() - homeInfoLastFetchedAt >= HOME_INFO_REFRESH_MS) {
+                        renderInfoCards();
+                    }
                 });
                 document.addEventListener('lumesys-language-changed', function () {
                     if (isLoadingMoreInfo) {
@@ -3226,7 +3330,6 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                         renderInfoCards(false, true);
                     }
                 });
-                resolveApproximateHomeGeo();
             })();
         </script>
 
@@ -3290,7 +3393,7 @@ async function renderInfoCards(loadMore, rerenderExisting) {
   
 </div>
 
-        <section id="downloads" class="container">
+        <section id="downloads" class="container home-editorial-section home-library-section">
     <div class="section">
         <h2 id="telecharmo">Téléchargements</h2>
         <p><strong>Téléchargez des documents PDF utiles sur différents sujets, directement depuis notre site !</strong> 📚 Que vous soyez étudiant, professionnel, ou simplement curieux, nous avons une vaste collection de ressources pour vous. Explorez nos catégories ci-dessous pour trouver exactement ce dont vous avez besoin.</p>
@@ -3301,26 +3404,26 @@ async function renderInfoCards(loadMore, rerenderExisting) {
             <div class="card">
                 <h3 id="documents-educatifs">Documents Éducatifs</h3>
                 <p>Accédez à des manuels scolaires, guides et cours pour l'enseignement fondamental, secondaire, technique, et supérieur.</p>
-                <a href="Ibra.html" target="_blank" class="btn1">Télécharger les Documents Éducatifs</a>
+                <a href="download/Ibra.html" target="_blank" class="btn1">Télécharger les Documents Éducatifs</a>
             </div>
             <!-- Carte Documents Administratifs -->
             <div class="card">
                 <h3 id="documents-administratifs">Documents Administratifs</h3>
                 <p>Trouvez des arretes, decisions, avancements et transposition pour l'enseignement fondamental, secondaire et toutes vos démarches administratives.</p>
-                <a href="Ibra.html#documents-administratifs" target="_blank" class="btn2">Télécharger les Documents Administratifs</a>
+                <a href="download/Ibra.html#documents-administratifs" target="_blank" class="btn2">Télécharger les Documents Administratifs</a>
             </div>
             
             <!-- Carte Ressources Diverses -->
             <div class="card">
                 <h3 id="documents-divers">Documents Divers</h3>
                 <p>Explorez des astuces de gestion de projet, articles d'actualité, et outils pour votre développement personnel.</p>
-                <a href="Ibra.html#documents-divers" target="_blank" class="btn3">Découvrir les Ressources Diverses</a>
+                <a href="download/Ibra.html#documents-divers" target="_blank" class="btn3">Découvrir les Ressources Diverses</a>
             </div>
         </div>
     </div>
 </section>
 
-             <section id="Marche" class="container">
+             <section id="Marche" class="container home-editorial-section home-market-section">
             <div class="section">
                 <h2>Marché</h2>
             <p>
@@ -4099,7 +4202,7 @@ async function renderInfoCards(loadMore, rerenderExisting) {
 
             </div>
         </section>
-        <section id="contacts" class="container">
+        <section id="contacts" class="container home-editorial-section home-contact-section">
             <div class="section">
                 <h2>Contacts</h2>
                 <p><strong>Votre Voix Compte, Partageons Ensemble !</strong> 💬</p>
@@ -4237,7 +4340,7 @@ async function renderInfoCards(loadMore, rerenderExisting) {
 
 </div>
 
-<script src="script003.js"></script>
+<script src="scripts/script003.js"></script>
 
     </main>
 
@@ -4374,13 +4477,13 @@ initializeAllCookies();
           <span data-i18n="homeAbout.study">Études</span>
           <span data-i18n="homeAbout.services">Services</span>
         </div>
-        <a class="lumesys-about-preview__button" href="page5.html" data-i18n="homeAbout.button">Découvrir Lumesys</a>
+        <a class="lumesys-about-preview__button" href="about/page5.html" data-i18n="homeAbout.button">Découvrir Lumesys</a>
       </div>
     </section>
 
     <footer>
-        <a href="privacy-policy.html" class="polisecu" title="Politique de confidentialité du site">Politique de confidentialité</a> |
-        <a href="terms-of-service.html" class="polisecu" title="Conditions de securites">Conditions de sécurité</a>
+        <a href="legal/privacy-policy.html" class="polisecu" title="Politique de confidentialité du site">Politique de confidentialité</a> |
+        <a href="legal/terms-of-service.html" class="polisecu" title="Conditions de securites">Conditions de sécurité</a>
         <div class="social-icons">
          <!-- Bouton WhatsApp -->
 <a href="https://wa.me/22362002473?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20site%20web."
@@ -4426,11 +4529,11 @@ initializeAllCookies();
     </footer>
     
 
-<script src="news-storage.js" defer></script>
-<script src="info-article-translation.js" defer></script>
-<script src="info-geo.js" defer></script>
-<script src="info-analytics.js" defer></script>
-<script type="module" src="avatar-upload.js"></script>
+<script src="information/news-storage.js" defer></script>
+<script src="information/info-article-translation.js" defer></script>
+<script src="information/info-geo.js" defer></script>
+<script src="information/info-analytics.js" defer></script>
+<script type="module" src="profile/avatar-upload.js"></script>
 </body>
 </html>
 
