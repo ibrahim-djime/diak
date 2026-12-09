@@ -1,10 +1,15 @@
 # Information feed
 
-The public news feed is collected from the 300 code-owned entries in
-`info_sources_seed.json` using `source-catalog.js`. It is independent of
-Firestore and requires no Firebase Admin credentials in file-output mode.
-Article reads in the browser use the public JSON feed; Firestore remains for
-authorized visitor personalization only.
+The public news feed combines the 300 written-news entries in
+`info_sources_seed.json` with the video-channel links in
+`info_video_sources_seed.json`. The video collector resolves YouTube channel
+links to the official Atom feed and preserves each video's published metadata
+and thumbnail. Both content types are generated in the same JSON feed;
+per-source video failures are reported in `sources-status.json` and do not
+discard collected written articles. File-output collection is independent of
+Firestore and requires no Firebase Admin credentials. Article reads in the
+browser use the public JSON feed; Firestore remains for authorized visitor
+personalization only.
 
 ## Local collection
 
@@ -14,15 +19,22 @@ From the repository root, run:
 npm --prefix .\firebase\functions run collect:public
 ```
 
-This performs the real RSS requests and writes ignored build output to
+This performs the real written RSS and YouTube Atom requests and writes
+ignored build output to
 `firebase/functions/publication/feed.json`,
 `firebase/functions/publication/sources-status.json`, and `.nojekyll`.
 `--dry-run` still reports collection statistics without writing output.
 
-The public feed contains only articles published in the rolling 24 hours,
-rejects undated and invalid articles, limits the feed to 500 articles and four
-articles per source, balances source geography where catalog metadata permits,
-and measures `feed.json` against a 1,000,000-byte maximum. Each article keeps
+Video records are deduplicated by canonical video URL, include an explicit
+`contentType: "video"` discriminator, and use the official YouTube player only
+after a visitor activates the play control. A channel URL is never emitted as
+a video item; a channel that cannot be resolved or whose public feed is
+unavailable is reported as a failed source.
+
+The public feed contains only items published in the rolling 24 hours and
+rejects undated or invalid records. The complete feed is not capped; its
+`feed-p*.json` pages keep each page under 250 KiB, while `home-feed.json`
+selects at most 80 items and three items per source. Each record keeps
 `publishedAt` separate from `collectedAt`; `generatedAt` is the feed creation
 time. `sources-status.json` records the outcome and categorized cause for each
 source without visitor data or credentials.

@@ -979,7 +979,7 @@
     const play = document.createElement("button");
     play.className = "information-card-video-play";
     play.type = "button";
-    play.textContent = t("informationPage.playVideo", "Lire la vidéo");
+    play.textContent = "▶";
     play.setAttribute("aria-label", t("informationPage.playVideoTitle", { title }, "Lire la vidéo : {title}"));
     play.addEventListener("click", () => {
       const playerTarget = document.createElement("div");
@@ -1012,6 +1012,7 @@
         player = new api.Player(playerTarget, {
           videoId,
           playerVars: {
+            autoplay: 1,
             origin: location.origin,
             playsinline: 1,
             rel: 0

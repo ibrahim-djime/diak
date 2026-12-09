@@ -25,7 +25,6 @@ const {
   mapSettledWithConcurrency
 } = require("./source-catalog");
 const { buildPublicFeed, buildHomeFeed, paginateArticles, buildFeedIndex } = require("./public-feed");
-const { collectVideoSources, loadVideoSources } = require("./video-collector");
 
 const EXPECTED_PROJECT_ID = "lumina-analytics";
 const PAGE_SIZE = 30;
@@ -56,7 +55,6 @@ const parser = new Parser({
 });
 
 const SEED_SOURCES = loadSources();
-const VIDEO_SEED_SOURCES = loadVideoSources();
 
 function initFirebase() {
   if (!firebaseServices) {
@@ -278,12 +276,66 @@ function summarizeCollection(sources, results) {
 }
 
 async function collectCatalogSources(sources, options = {}) {
-  const results = await mapSettledWithConcurrency(sources, collectSource);
+  const collectOneSource = options.collectSource || collectSource;
+  const results = await mapSettledWithConcurrency(sources, collectOneSource);
   const collection = summarizeCollection(sources, results);
   const videoSources = Array.isArray(options.videoSources) ? options.videoSources : [];
-  if (!videoSources.length) return collection;
+  const videoSourceLoadError = options.videoSourceLoadError;
+  if (!videoSources.length && !videoSourceLoadError) return collection;
 
-  const videoCollection = await collectVideoSources(videoSources, options.videoOptions || {});
+  let videoCollection;
+  if (videoSourceLoadError) {
+    videoCollection = {
+      articles: [],
+      sourceResults: new Map(),
+      failures: [],
+      sourcesPlanned: 0,
+      sourcesSucceeded: 0,
+      sourcesFailed: 0,
+      sourcesWithArticles: 0,
+      sourcesWithoutArticles: 0,
+      duplicateSources: 0,
+      itemsAvailable: 0,
+      itemsProcessed: 0,
+      articlesAccepted: 0,
+      duplicateVideos: 0,
+      rejectedByReason: {},
+      catalogError: String(videoSourceLoadError && videoSourceLoadError.message || videoSourceLoadError).slice(0, 500)
+    };
+  } else {
+    try {
+      const collectVideos = options.collectVideoSources ||
+        require("./video-collector").collectVideoSources;
+      videoCollection = await collectVideos(videoSources, options.videoOptions || {});
+    } catch (error) {
+      const message = String(error && error.message || error).slice(0, 300);
+      const failure = new Error(message);
+      const sourceResults = new Map(videoSources.map((source) => [source.url, {
+        status: "rejected",
+        reason: failure
+      }]));
+      videoCollection = {
+        articles: [],
+        sourceResults,
+        failures: videoSources.map((source) => ({
+          sourceId: source.sourceId,
+          name: source.name,
+          error: message
+        })),
+        sourcesPlanned: videoSources.length,
+        sourcesSucceeded: 0,
+        sourcesFailed: videoSources.length,
+        sourcesWithArticles: 0,
+        sourcesWithoutArticles: 0,
+        duplicateSources: 0,
+        itemsAvailable: 0,
+        itemsProcessed: 0,
+        articlesAccepted: 0,
+        duplicateVideos: 0,
+        rejectedByReason: { collector_error: videoSources.length }
+      };
+    }
+  }
   const articleById = new Map(collection.articles.map((article) => [article.id, article]));
   videoCollection.articles.forEach((article) => articleById.set(article.id, article));
   const sourceResults = new Map([...collection.sourceResults, ...videoCollection.sourceResults]);
@@ -326,7 +378,8 @@ async function collectCatalogSources(sources, options = {}) {
       articlesAccepted: videoCollection.articlesAccepted,
       duplicateVideos: videoCollection.duplicateVideos,
       articlesUnique: videoCollection.articles.length,
-      rejectedByReason: videoCollection.rejectedByReason
+      rejectedByReason: videoCollection.rejectedByReason,
+      ...(videoCollection.catalogError ? { catalogError: videoCollection.catalogError } : {})
     }
   };
 }
@@ -588,9 +641,24 @@ async function runFileCollector(outputDirectory) {
   const startTime = Date.now();
   const generatedAt = new Date();
   console.log(`[${generatedAt.toISOString()}] Collecte RSS en mode fichier, sans Firebase Admin...`);
-  const sources = [...SEED_SOURCES, ...VIDEO_SEED_SOURCES];
-  const collection = await collectCatalogSources(SEED_SOURCES, { videoSources: VIDEO_SEED_SOURCES });
+  let videoSources = [];
+  let videoSourceLoadError = null;
+  try {
+    videoSources = require("./video-collector").loadVideoSources();
+  } catch (error) {
+    videoSourceLoadError = error;
+    console.error("Chargement du catalogue vidéo impossible; les articles écrits restent collectés.", error);
+  }
+  const sources = [...SEED_SOURCES, ...videoSources];
+  const collection = await collectCatalogSources(SEED_SOURCES, { videoSources, videoSourceLoadError });
   const output = buildPublicFeed(collection, sources, generatedAt);
+  output.sourcesStatus.videoCollection = collection.videoCollection || {
+    sourcesPlanned: 0,
+    sourcesSucceeded: 0,
+    sourcesFailed: 0,
+    articlesUnique: 0,
+    rejectedByReason: {}
+  };
   const directory = path.resolve(outputDirectory);
   fs.mkdirSync(directory, { recursive: true });
   const generationId = crypto.createHash("sha256")

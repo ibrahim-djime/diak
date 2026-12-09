@@ -11,9 +11,17 @@ const {
   extractEventLocation,
   normalizeUrl,
   parsePublicationDate,
-  stableId
+  stableId,
+  stablePublisherId
 } = require("./feed-utils");
-const { buildPublicFeed, buildHomeFeed } = require("./public-feed");
+const { buildPublicFeed, buildHomeFeed, paginateArticles, buildFeedIndex, toPublicArticle } = require("./public-feed");
+const {
+  articleFromItem,
+  collectCatalogSources,
+  collectSourceItems,
+  sourceId
+} = require("./collector-cli");
+const { collectYouTubeSource, loadVideoSources, parseYouTubeSourceUrl } = require("./video-collector");
 const {
   classifySourceFailure,
   discoverFeedUrls,
@@ -26,16 +34,163 @@ const {
 
 test("normalizeUrl removes tracking parameters and fragments", () => {
   assert.equal(
-    normalizeurl("https://example.com/story/?utm_source=feed&id=7#top"),
+    normalizeUrl("https://example.com/story/?utm_source=feed&id=7#top"),
     "https://example.com/story?id=7"
   );
 });
 
 test("stableId is deterministic for canonical article URLs", () => {
-  const first = stableId(normalizeurl("https://example.com/story?utm_medium=rss"));
-  const second = stableId(normalizeurl("https://example.com/story"));
+  const first = stableId(normalizeUrl("https://example.com/story?utm_medium=rss"));
+  const second = stableId(normalizeUrl("https://example.com/story"));
   assert.equal(first, second);
   assert.equal(first.length, 64);
+});
+
+test("stablePublisherId is deterministic after normalizing publisher names", () => {
+  assert.equal(stablePublisherId("  Éditeur   Exemple "), stablePublisherId("éditeur exemple"));
+  assert.match(stablePublisherId("Éditeur Exemple"), /^pub_[a-f0-9]{20}$/);
+});
+
+test("articleFromItem converts a recent RSS item and normalizes its URL", () => {
+  const source = {
+    name: "Test Publisher",
+    url: "https://publisher.example/rss/",
+    website: "https://publisher.example/",
+    category: "Actualités",
+    language: "fr"
+  };
+  const item = {
+    title: "Actualité récente",
+    link: "https://publisher.example/article/?utm_source=rss&id=7#story",
+    isoDate: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
+    pubDate: new Date(Date.now() - 60 * 60 * 1000).toUTCString(),
+    contentSnippet: "Résumé de l’article"
+  };
+  const article = articleFromItem(source, item);
+  const expectedUrl = "https://publisher.example/article?id=7";
+
+  assert.ok(article);
+  assert.equal(article.originalUrl, expectedUrl);
+  assert.equal(article.link, expectedUrl);
+  assert.equal(article.id, stableId(expectedUrl));
+  assert.equal(article.sourceId, sourceId(source));
+  assert.equal(article.title, "Actualité récente");
+  assert.equal(article.sourceName, source.name);
+  assert.ok(Number.isFinite(Date.parse(article.publishedAt)));
+  assert.equal(article.publishedAt, item.isoDate);
+});
+
+test("sourceId is stable for equivalent canonical source URLs", () => {
+  const first = sourceId({ url: "https://publisher.example/rss/?utm_medium=feed#latest" });
+  const second = sourceId({ url: "https://publisher.example/rss" });
+  assert.equal(first, second);
+  assert.equal(first.length, 40);
+});
+
+test("YouTube channel feed entries become stable, recent video articles", async () => {
+  const channelId = "UCI3RT5PGmdi1KVp9FG_CneA";
+  const videoId = "abcdefghijk";
+  const publishedAt = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
+      <title>Éditeur Exemple</title>
+      <link rel="alternate" href="https://www.youtube.com/channel/${channelId}"/>
+      <entry>
+        <id>yt:video:${videoId}</id>
+        <yt:videoId>${videoId}</yt:videoId>
+        <yt:channelId>${channelId}</yt:channelId>
+        <title>Une université ouvre un campus</title>
+        <link rel="alternate" href="https://www.youtube.com/watch?v=${videoId}"/>
+        <published>${publishedAt}</published>
+        <media:group>
+          <media:thumbnail url="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg"/>
+          <media:description>Résumé vidéo</media:description>
+        </media:group>
+      </entry>
+    </feed>`;
+  const source = {
+    sourceId: "vidsrc_test",
+    publisherId: stablePublisherId("Éditeur Exemple"),
+    publisherName: "Éditeur Exemple",
+    name: "Éditeur Exemple",
+    url: `https://www.youtube.com/channel/${channelId}`
+  };
+  const fetchImpl = async () => new Response(xml, {
+    status: 200,
+    headers: { "content-type": "application/atom+xml" }
+  });
+
+  assert.deepEqual(parseYouTubeSourceUrl(source.url), { type: "channel_id", value: channelId });
+  const result = await collectYouTubeSource(source, fetchImpl);
+  assert.equal(result.articlesAccepted, 1);
+  const article = result.articles[0];
+  assert.equal(article.contentType, "video");
+  assert.equal(article.platform, "youtube");
+  assert.equal(article.videoId, videoId);
+  assert.equal(article.publisherId, source.publisherId);
+  assert.equal(article.url, `https://www.youtube.com/watch?v=${videoId}`);
+  assert.equal(article.id, stableId(`youtube:${videoId}`));
+  assert.equal(article.thumbnailUrl, `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`);
+  assert.equal(article.publishedAt, publishedAt);
+  assert.equal(article.category, "Éducation");
+});
+
+test("YouTube legacy channel redirects resolve through page metadata", async () => {
+  const channelId = "UCI3RT5PGmdi1KVp9FG_CneA";
+  const source = {
+    sourceId: "vidsrc_legacy",
+    publisherId: stablePublisherId("CBC Egypt"),
+    publisherName: "CBC Egypt",
+    name: "CBC Egypt",
+    url: "https://www.youtube.com/@CBCEgypt"
+  };
+  const responses = [
+    {
+      ok: true,
+      url: "https://www.youtube.com/cbcegypt",
+      text: async () => `{"channelId":"${channelId}"}`
+    },
+    {
+      ok: true,
+      url: "",
+      text: async () => `<feed xmlns="http://www.w3.org/2005/Atom"><title>CBC Egypt</title><link rel="alternate" href="https://www.youtube.com/channel/${channelId}"/></feed>`
+    }
+  ];
+  const result = await collectYouTubeSource(source, async () => responses.shift());
+
+  assert.equal(result.channelId, channelId);
+  assert.equal(result.feedUrl, `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
+  assert.equal(result.itemsAvailable, 0);
+});
+
+test("video candidate catalogue loads stable source and publisher identifiers", () => {
+  const sources = loadVideoSources();
+  assert.equal(sources.length, 300);
+  assert.equal(new Set(sources.map((source) => source.sourceId)).size, 300);
+  assert.equal(new Set(sources.map((source) => source.publisherId)).size, 300);
+  assert.equal(sources[0].publisherId, stablePublisherId(sources[0].publisherName));
+});
+
+test("collectSourceItems processes every RSS item beyond the former per-source limit", () => {
+  const now = Date.parse("2026-12-08T20:00:00.000Z");
+  const source = {
+    name: "Test Publisher",
+    url: "https://publisher.example/rss",
+    website: "https://publisher.example/",
+    category: "Actualités",
+    language: "fr"
+  };
+  const items = Array.from({ length: 60 }, (_, index) => ({
+    title: `Article ${index}`,
+    link: `https://publisher.example/article/${index}`,
+    isoDate: new Date(now - index * 1000).toISOString()
+  }));
+  const result = collectSourceItems(source, items, now);
+
+  assert.equal(result.itemsAvailable, 60);
+  assert.equal(result.itemsProcessed, 60);
+  assert.equal(result.itemsSkippedByLimit, 0);
+  assert.equal(result.articles.length, 60);
 });
 
 test("article image extraction supports RSS media and embedded images safely", () => {
@@ -306,6 +461,199 @@ test("public feed filters to the rolling 24-hour window and keeps publisher geog
   assert.ok(result.feedBytes < 1000000);
 });
 
+test("public video articles retain playback metadata and paginate as part of the mixed feed", () => {
+  const now = new Date("2026-12-08T12:00:00.000Z");
+  const raw = {
+    id: stableId("youtube:abcdefghijk"),
+    title: "Actualité en vidéo",
+    summary: "Résumé",
+    image: "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
+    originalUrl: "https://www.youtube.com/watch?v=abcdefghijk",
+    sourceName: "Éditeur Exemple",
+    publisherName: "Éditeur officiel",
+    sourceUrl: "https://www.youtube.com/channel/UCI3RT5PGmdi1KVp9FG_CneA",
+    sourceId: "vidsrc_test",
+    publisherId: stablePublisherId("Éditeur Exemple"),
+    publishedAt: new Date(now.getTime() - 60 * 60 * 1000).toISOString(),
+    collectedAt: now.toISOString(),
+    contentType: "video",
+    platform: "youtube",
+    channelId: "UCI3RT5PGmdi1KVp9FG_CneA",
+    channelTitle: "Éditeur Exemple",
+    videoId: "abcdefghijk",
+    embedUrl: "https://www.youtube.com/embed/abcdefghijk",
+    thumbnailUrl: "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg"
+  };
+  const published = toPublicArticle(raw);
+  assert.ok(published);
+  assert.equal(published.contentType, "video");
+  assert.equal(published.videoId, raw.videoId);
+  assert.equal(published.publisherId, raw.publisherId);
+  assert.equal(published.publisherName, raw.publisherName);
+  assert.equal(published.embedUrl, raw.embedUrl);
+
+  const directVideo = toPublicArticle({
+    ...raw,
+    originalUrl: "https://publisher.example/video-story",
+    sourceUrl: "https://publisher.example/",
+    platform: "direct",
+    videoId: "",
+    channelId: "",
+    embedUrl: "",
+    mediaUrl: "https://cdn.publisher.example/video.webm?quality=hd"
+  });
+  assert.equal(directVideo.platform, "direct");
+  assert.equal(directVideo.mediaUrl, "https://cdn.publisher.example/video.webm?quality=hd");
+
+  const result = buildPublicFeed({
+    articles: [raw],
+    articlesAccepted: 1,
+    articlesRejected: 0,
+    duplicateArticles: 0,
+    sourceResults: new Map()
+  }, [{
+    name: raw.sourceName,
+    sourceId: raw.sourceId,
+    publisherId: raw.publisherId,
+    sourceType: "youtube",
+    contentTypes: ["video"],
+    url: raw.sourceUrl,
+    website: raw.sourceUrl
+  }], now);
+  const pages = paginateArticles(result.feed.articles, result.feed.generatedAt, "video-generation");
+  const index = buildFeedIndex(result.feed, { articles: result.feed.articles }, pages, "video-generation");
+  assert.equal(result.feed.articles.length, 1);
+  assert.equal(pages.flatMap((page) => page.payload.articles)[0].videoId, raw.videoId);
+  assert.deepEqual(index.contentTypes, { video: 1 });
+
+  const mixed = buildPublicFeed({
+    articles: [{
+      ...raw,
+      id: "written-story",
+      title: "Article écrit",
+      originalUrl: "https://publisher.example/written-story",
+      contentType: "article",
+      platform: ""
+    }, raw],
+    articlesAccepted: 2,
+    articlesRejected: 0,
+    duplicateArticles: 0,
+    sourceResults: new Map()
+  }, [], now);
+  const mixedPages = paginateArticles(mixed.feed.articles, mixed.feed.generatedAt, "mixed-generation");
+  assert.deepEqual(new Set(mixedPages.flatMap((page) => page.payload.articles.map((article) => article.contentType))),
+    new Set(["article", "video"]));
+});
+
+test("video collector failure does not discard collected written articles", async () => {
+  const source = {
+    name: "Written Publisher",
+    url: "https://publisher.example/rss.xml"
+  };
+  const publishedAt = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const writtenArticle = {
+    id: stableId("https://publisher.example/story"),
+    title: "Written story",
+    description: "Written summary",
+    sourceId: "source_written",
+    sourceName: source.name,
+    sourceUrl: "https://publisher.example/",
+    originalUrl: "https://publisher.example/story",
+    publishedAt,
+    collectedAt: new Date().toISOString(),
+    category: "Actualités",
+    language: "fr"
+  };
+  const result = await collectCatalogSources([source], {
+    collectSource: async () => ({
+      itemsAvailable: 1,
+      itemsProcessed: 1,
+      itemsSkippedByLimit: 0,
+      articles: [writtenArticle],
+      rejectedByReason: {}
+    }),
+    videoSources: [{
+      name: "Video Publisher",
+      url: "https://www.youtube.com/@publisher",
+      sourceId: "source_video"
+    }],
+    collectVideoSources: async () => {
+      throw new Error("YouTube collector unavailable");
+    }
+  });
+
+  assert.deepEqual(result.articles, [writtenArticle]);
+  assert.equal(result.videoCollection.sourcesFailed, 1);
+  assert.equal(result.failures.at(-1).error, "YouTube collector unavailable");
+
+  const catalogFailure = await collectCatalogSources([source], {
+    collectSource: async () => ({
+      itemsAvailable: 1,
+      itemsProcessed: 1,
+      itemsSkippedByLimit: 0,
+      articles: [writtenArticle],
+      rejectedByReason: {}
+    }),
+    videoSourceLoadError: new Error("Video source catalogue unavailable")
+  });
+  assert.deepEqual(catalogFailure.articles, [writtenArticle]);
+  assert.equal(catalogFailure.videoCollection.catalogError, "Video source catalogue unavailable");
+});
+
+test("a written story takes precedence over a video with the same publisher and title", () => {
+  const now = new Date("2026-12-08T12:00:00.000Z");
+  const publisherId = stablePublisherId("Éditeur Exemple");
+  const common = {
+    title: "Même titre d’actualité",
+    sourceName: "Éditeur Exemple",
+    sourceUrl: "https://publisher.example/",
+    sourceId: "source_test",
+    publisherId,
+    publishedAt: new Date(now.getTime() - 60 * 60 * 1000).toISOString(),
+    collectedAt: now.toISOString()
+  };
+  const written = {
+    ...common,
+    id: "written-story",
+    originalUrl: "https://publisher.example/story",
+    description: "Article écrit"
+  };
+  const video = {
+    ...common,
+    id: "video-story",
+    originalUrl: "https://www.youtube.com/watch?v=abcdefghijk",
+    image: "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
+    contentType: "video",
+    platform: "youtube",
+    videoId: "abcdefghijk",
+    channelId: "UCI3RT5PGmdi1KVp9FG_CneA",
+    embedUrl: "https://www.youtube.com/embed/abcdefghijk",
+    thumbnailUrl: "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg"
+  };
+
+  const result = buildPublicFeed({
+    articles: [written, video],
+    articlesAccepted: 2,
+    articlesRejected: 0,
+    duplicateArticles: 0,
+    sourceResults: new Map()
+  }, [], now);
+
+  assert.equal(result.feed.articleCount, 1);
+  assert.equal(result.feed.articles[0].contentType, "article");
+  assert.equal(result.report.rejectionCounts.duplicate_written_video_title, 1);
+
+  const sameUrl = buildPublicFeed({
+    articles: [video, { ...written, originalUrl: video.originalUrl }],
+    articlesAccepted: 2,
+    articlesRejected: 0,
+    duplicateArticles: 0,
+    sourceResults: new Map()
+  }, [], now);
+  assert.equal(sameUrl.feed.articles.length, 1);
+  assert.equal(sameUrl.feed.articles[0].contentType, "article");
+});
+
 test("loading the collector module does not initialize Firebase Admin", () => {
   require("./collector-cli");
   assert.equal(
@@ -340,4 +688,42 @@ test("home feed stays within 24 hours and has a bounded candidate list", () => {
   assert.ok(result.payload.articles.every((article) =>
     now.getTime() - Date.parse(article.publishedAt) <= 24 * 60 * 60 * 1000
   ));
+});
+
+test("complete feeds are not capped and pagination retains every article", () => {
+  const now = new Date("2026-12-08T12:00:00.000Z");
+  const source = {
+    name: "Publisher",
+    url: "https://publisher.example/rss.xml",
+    website: "https://publisher.example/",
+    country: "ML",
+    region: "Mali"
+  };
+  const collection = {
+    articles: Array.from({ length: 600 }, (_, index) => ({
+      id: `article-${index}`,
+      title: `Article ${index}`,
+      summary: "Résumé",
+      sourceId: "publisher",
+      sourceName: "Publisher",
+      sourceUrl: "https://publisher.example/",
+      originalUrl: `https://publisher.example/${index}`,
+      publishedAt: new Date(now.getTime() - index * 60 * 1000).toISOString(),
+      collectedAt: now.toISOString(),
+      category: "Actualités",
+      language: "fr"
+    })),
+    articlesAccepted: 600,
+    articlesRejected: 0,
+    duplicateArticles: 0,
+    sourceResults: new Map()
+  };
+  const result = buildPublicFeed(collection, [source], now);
+  assert.equal(result.feed.articleCount, 600);
+  const pages = paginateArticles(result.feed.articles, result.feed.generatedAt, "test-generation");
+  assert.ok(pages.length >= 1);
+  assert.equal(pages.reduce((total, page) => total + page.articleCount, 0), 600);
+  const index = buildFeedIndex(result.feed, { articles: result.feed.articles.slice(0, 80) }, pages, "test-generation");
+  assert.equal(index.articleCount, 600);
+  assert.equal(index.generationId, "test-generation");
 });

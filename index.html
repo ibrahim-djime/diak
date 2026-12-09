@@ -2998,9 +2998,29 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                         const image = escapeInfoHtml(safeInfourl(article.image));
                         const alt = escapeInfoHtml(article.alt || article.title);
                         const originalUrl = escapeInfoHtml(safeInfourl(article.originalUrl));
-                        const readLabel = escapeInfoHtml(window.LumesysI18n
-                            ? window.LumesysI18n.t('newsSection.read', {}, "Lire l'article →")
-                            : "Lire l'article →");
+                        const readLabel = escapeInfoHtml(article.contentType === 'video'
+                            ? (window.LumesysI18n
+                                ? window.LumesysI18n.t('informationPage.openVideo', {}, 'Regarder la vidéo →')
+                                : 'Regarder la vidéo →')
+                            : (window.LumesysI18n
+                                ? window.LumesysI18n.t('newsSection.read', {}, "Lire l'article →")
+                                : "Lire l'article →"));
+                        const videoId = article.contentType === 'video' &&
+                            /^[A-Za-z0-9_-]{11}$/.test(String(article.videoId || ''))
+                            ? String(article.videoId)
+                            : '';
+                        const mediaMarkup = videoId
+                            ? `<div class="info-card-video-preview" data-video-id="${escapeInfoHtml(videoId)}">
+                                ${image
+                                    ? `<img src="${image}" alt="${alt}" loading="lazy" decoding="async" />`
+                                    : '<div class="info-card-image-fallback" aria-hidden="true"></div>'}
+                                <button type="button" class="info-card-video-play" aria-label="${escapeInfoHtml(window.LumesysI18n
+                                    ? window.LumesysI18n.t('informationPage.playVideoTitle', { title: article.title }, 'Lire la vidéo : {title}')
+                                    : 'Lire la vidéo : ' + article.title)}">▶</button>
+                            </div>`
+                            : image
+                                ? `<img src="${image}" alt="${alt}" loading="lazy" decoding="async" />`
+                                : '<div class="info-card-image-fallback" aria-hidden="true"></div>';
                         const expandLabel = escapeInfoHtml(window.LumesysI18n
                             ? window.LumesysI18n.t('informationPage.more', {}, 'Voir plus')
                             : 'Voir plus');
@@ -3009,9 +3029,7 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                             : escapeInfoHtml(buildLumesysArticleurl(article.id));
                         return `
                             <article class="info-card" data-article-id="${escapeInfoHtml(article.id)}" data-original-url="${originalUrl}" data-title="${title}" data-category="${escapeInfoHtml(article.category)}" data-source="${escapeInfoHtml(article.sourceId || article.sourceName || article.source)}" data-region="${escapeInfoHtml(article.region)}" data-country="${escapeInfoHtml(article.country)}" data-locality="${homeArticleLocality(article)}">
-                                ${image
-                                    ? `<img src="${image}" alt="${alt}" loading="lazy" decoding="async" />`
-                                    : '<div class="info-card-image-fallback" aria-hidden="true"></div>'}
+                                ${mediaMarkup}
                                 <div class="info-card-body">
                                     <div class="info-card-header-row">
                                         <span class="info-card-source">${source}</span>
@@ -3049,6 +3067,24 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                     const newCards = Array.from(articleMarkup.querySelectorAll('.info-card'));
                     grid.replaceChildren();
                     newCards.forEach(function (card) {
+                        const videoPlay = card.querySelector('.info-card-video-play');
+                        if (videoPlay) {
+                            videoPlay.addEventListener('click', function (event) {
+                                event.stopPropagation();
+                                const preview = videoPlay.closest('.info-card-video-preview');
+                                const videoId = preview && preview.dataset.videoId;
+                                if (!preview || !/^[A-Za-z0-9_-]{11}$/.test(videoId || '')) return;
+                                const player = document.createElement('iframe');
+                                player.src = 'https://www.youtube.com/embed/' +
+                                    encodeURIComponent(videoId) + '?autoplay=1&playsinline=1&rel=0';
+                                player.title = card.dataset.title || 'Lecteur vidéo YouTube';
+                                player.loading = 'lazy';
+                                player.referrerPolicy = 'strict-origin-when-cross-origin';
+                                player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                                player.allowFullscreen = true;
+                                preview.replaceChildren(player);
+                            });
+                        }
                         const expandButton = card.querySelector('.info-card-expand');
                         if (expandButton) {
                             expandButton.addEventListener('click', function () {

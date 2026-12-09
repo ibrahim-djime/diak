@@ -25,6 +25,12 @@ body { margin: 0; color: var(--ink); background: #f4f8fc; font-family: Arial, sa
 .information-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .information-card { display: flex; min-height: 480px; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 8px 25px #17396412; }
 .information-card img, .information-card-image-fallback { display: block; width: 100%; height: 190px; flex: 0 0 190px; object-fit: cover; background: #e7eef5; }
+.information-card-video { position: relative; display: flex; width: 100%; height: 190px; flex: 0 0 190px; align-items: center; justify-content: center; overflow: hidden; background: #101827; }
+.information-card-video iframe, .information-card-video video { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; background: #101827; }
+.information-card-video-player { width: 100%; height: 100%; }
+.information-card-video-thumbnail { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.information-card .information-card-video-play { position: relative; z-index: 1; display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; margin: 0; padding: 0 0 0 2px; border: 1px solid #ffffffa6; border-radius: 50%; color: #fff; background: #0b172bcc; font: inherit; font-size: .9rem; cursor: pointer; }
+.information-card-video-fallback { display: grid; width: 100%; height: 100%; place-items: center; padding: 16px; color: #fff; text-align: center; text-decoration: none; background: #17243a; }
 .information-card-image-fallback, .info-hero-image-fallback { background: linear-gradient(135deg, #10264a, #1769b4 60%, #52a0d8); }
 .information-card-body { display: flex; flex: 1; flex-direction: column; padding: clamp(16px, 2vw, 20px); }
 .information-card-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; color: var(--muted); font-size: .85rem; }

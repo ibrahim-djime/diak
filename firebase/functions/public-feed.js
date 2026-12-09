@@ -69,6 +69,7 @@ function publicVideoMetadata(article, originalUrl, sourceName) {
     article.publisherId || stablePublisherId(article.publisherName || sourceName),
     80
   );
+  const publisherName = text(article.publisherName || sourceName, 120);
   if (!sourceId || !publisherId) return null;
 
   if (platform === "youtube") {
@@ -79,6 +80,7 @@ function publicVideoMetadata(article, originalUrl, sourceName) {
       platform,
       sourceId,
       publisherId,
+      publisherName,
       sourceIds: Array.isArray(article.sourceIds) ? article.sourceIds.map((id) => text(id, 80)).filter(Boolean) : [sourceId],
       publisherIds: Array.isArray(article.publisherIds) ? article.publisherIds.map((id) => text(id, 80)).filter(Boolean) : [publisherId],
       channelId: text(article.channelId, 40),
@@ -97,6 +99,7 @@ function publicVideoMetadata(article, originalUrl, sourceName) {
       platform,
       sourceId,
       publisherId,
+      publisherName,
       sourceIds: Array.isArray(article.sourceIds) ? article.sourceIds.map((id) => text(id, 80)).filter(Boolean) : [sourceId],
       publisherIds: Array.isArray(article.publisherIds) ? article.publisherIds.map((id) => text(id, 80)).filter(Boolean) : [publisherId],
       mediaUrl,
@@ -166,6 +169,7 @@ function toPublicArticle(article) {
     topics: Array.isArray(article.topics) ? article.topics.map((topic) => text(topic, 80)).filter(Boolean).slice(0, 12) : [],
     contentType: video ? "video" : "article",
     ...(video ? {
+      publisherName: video.publisherName,
       platform: video.platform,
       sourceIds: video.sourceIds,
       publisherIds: video.publisherIds,
@@ -185,6 +189,16 @@ function sourceKey(article) {
 
 function geographyKey(article) {
   return text(article.country || article.region || article.sourceCountry, 100).toLowerCase() || "unknown";
+}
+
+function storyTitleKey(article) {
+  const title = text(article.title, 220)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  return title && article.publisherId ? `${article.publisherId}:${title}` : "";
 }
 
 function selectDiverseArticles(
@@ -310,6 +324,8 @@ function buildPublicFeed(collection, sources, now = new Date(), options = {}) {
   const cutoff = nowMs - DAY_MS;
   const rejectionCounts = {};
   const unique = new Map();
+  const writtenStories = new Set();
+  const videosByStory = new Map();
 
   collection.articles.forEach((article) => {
     const publicArticle = toPublicArticle(article);
@@ -331,10 +347,39 @@ function buildPublicFeed(collection, sources, now = new Date(), options = {}) {
       if (existing.contentType === "video" && publicArticle.contentType === "video") {
         existing.sourceIds = Array.from(new Set([...(existing.sourceIds || [existing.sourceId]), ...publicArticle.sourceIds]));
         existing.publisherIds = Array.from(new Set([...(existing.publisherIds || [existing.publisherId]), ...publicArticle.publisherIds]));
+      } else if (existing.contentType === "video" && publicArticle.contentType === "article") {
+        unique.set(publicArticle.url, {
+          ...publicArticle,
+          id: publicArticle.id || publicArticle.url,
+          sourceId: publicArticle.sourceId
+        });
+        const storyKey = storyTitleKey(publicArticle);
+        if (storyKey) {
+          writtenStories.add(storyKey);
+          videosByStory.delete(storyKey);
+        }
       }
       rejectionCounts.duplicate_url = (rejectionCounts.duplicate_url || 0) + 1;
       return;
     }
+
+    const storyKey = storyTitleKey(publicArticle);
+    if (publicArticle.contentType === "video" && storyKey && writtenStories.has(storyKey)) {
+      rejectionCounts.duplicate_written_video_title = (rejectionCounts.duplicate_written_video_title || 0) + 1;
+      return;
+    }
+    if (publicArticle.contentType === "article" && storyKey) {
+      const duplicateVideoUrl = videosByStory.get(storyKey);
+      if (duplicateVideoUrl) {
+        unique.delete(duplicateVideoUrl);
+        videosByStory.delete(storyKey);
+        rejectionCounts.duplicate_written_video_title = (rejectionCounts.duplicate_written_video_title || 0) + 1;
+      }
+      writtenStories.add(storyKey);
+    } else if (publicArticle.contentType === "video" && storyKey) {
+      videosByStory.set(storyKey, publicArticle.url);
+    }
+
     unique.set(publicArticle.url, {
       ...publicArticle,
       id: publicArticle.id || publicArticle.url,
