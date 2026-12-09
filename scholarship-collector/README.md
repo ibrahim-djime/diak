@@ -18,6 +18,9 @@ Le mode `--dry-run` n'écrit jamais dans Firestore. Un verrou indépendant dans
 `LUMESYS_ALLOW_FIRESTORE_WRITES` n'est pas explicitement autorisée. Aucune
 valeur d'activation n'est fournie dans ce dépôt.
 
+Les offres qui passent la validation et la déduplication sont publiées
+automatiquement dans Firestore (`published: true`).
+
 Les rapports horodatés sont écrits dans `dry-run/` (ignoré par Git).
 
 L'ancien dossier `Test\bourse\scholarship-collector` est conservé comme référence

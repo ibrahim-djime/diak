@@ -27,14 +27,13 @@ WRITE_UNLOCK_ENV = "LUMESYS_ALLOW_FIRESTORE_WRITES"
 WRITE_UNLOCK_VALUE = "ENABLE_LUMESYS_FIRESTORE_WRITES"
 
 # Champs que le collecteur est autorisé à actualiser.
-# Tout le reste (detected_at, published, champs manuels/administratifs) est préservé.
 COLLECTOR_FIELDS = frozenset({
     "title", "organization", "source_id", "source_url", "application_url",
     "description", "level", "level_origin", "funding", "country",
     "country_origin", "eligible_countries", "domain", "eligibility",
     "benefits", "deadline", "deadline_context", "opened_at", "published_at",
     "semantic_key", "related_urls", "status", "content_hash", "confidence",
-    "page_type", "is_opportunity", "last_checked",
+    "page_type", "is_opportunity", "last_checked", "published",
 })
 
 
@@ -184,6 +183,7 @@ class FirestoreService:
         document_id, existing, match_type = self.find_existing(scholarship)
         data = self._clean(scholarship.to_dict())
         data["last_checked"] = self._now()
+        data["published"] = True
         if existing and existing.get("detected_at"):
             data["detected_at"] = existing["detected_at"]
         else:
@@ -192,9 +192,6 @@ class FirestoreService:
             final_data = self.merge_preserving(existing, data)
         else:
             final_data = self._clean(data)
-            # Une opportunité nouvellement détectée reste à vérifier :
-            # jamais publiée automatiquement.
-            final_data["published"] = False
             final_data["status"] = final_data.get("status") or "to_verify"
         return {
             "document_id": document_id,
