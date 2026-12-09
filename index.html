@@ -2578,10 +2578,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 function homeRotationStorageKey() {
-                    if (!homeVisitorContext) return '';
+                    if (!homeVisitorContext) return HOME_ROTATION_KEY + ':anonymous';
                     if (!homeVisitorContext.authenticated) return HOME_ROTATION_KEY + ':anonymous';
                     const visitorId = String(homeVisitorContext.visitorId || '').trim();
-                    return visitorId ? HOME_ROTATION_KEY + ':user:' + visitorId : '';
+                    return visitorId
+                        ? HOME_ROTATION_KEY + ':user:' + visitorId
+                        : HOME_ROTATION_KEY + ':anonymous';
                 }
 
                 function homeArticleMatchesInterests(article, interests) {
@@ -2708,7 +2710,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     return Boolean(String(article.country || article.countryCode || '').trim());
                 }
 
-                function selectHomeFeedByQuotas(list, count, preferences, readArticleIds) {
+                function selectHomeFeedByQuotas(list, count, preferences, readArticleIds, freshArticleIds) {
                     const targetCount = Math.min(count, list.length);
                     if (!targetCount) return [];
                     const hasLocation = Boolean(homeVisitorGeo && [
@@ -2747,6 +2749,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             (homeArticleMatchesLocation(article) ? 6 : 0) +
                             (personalized ? 6 : 0) -
                             (readArticleIds.has(String(article.id)) ? 1 : 0) -
+                            (freshArticleIds && freshArticleIds.has(homeArticleKey(article)) ? 0 : 1000) -
                             Math.max(0, (sourceCounts.get(source) || 1) - 1) * 0.1 -
                             topicPenalty +
                             Math.random() * 0.01;
@@ -2877,11 +2880,18 @@ document.addEventListener("DOMContentLoaded", function () {
                             : freshItems.length >= targetCount
                                 ? freshItems
                                 : items;
-                        return ensureHomeVideo(
-                            selectHomeFeedByQuotas(candidates, targetCount, preferences, new Set()),
+                        const freshIds = new Set(freshItems.map(homeArticleKey));
+                        const selected = selectHomeFeedByQuotas(
                             candidates,
-                            preferences
+                            targetCount,
+                            preferences,
+                            new Set(),
+                            freshIds
                         );
+                        const videoCandidates = freshItems.some(isPlayableHomeVideo)
+                            ? freshItems
+                            : candidates;
+                        return ensureHomeVideo(selected, videoCandidates, preferences);
                     }
 
                     let chosen = choose();
@@ -2990,8 +3000,33 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                             ? window.LumesysI18n.getLocale()
                             : (document.documentElement.lang || 'fr');
                         const nextArticles = page.articles;
+                        let displayArticles = nextArticles;
+                        if (window.InfoArticleTranslations &&
+                            typeof window.InfoArticleTranslations.translateArticles === 'function') {
+                            try {
+                                const localizedArticles = await window.InfoArticleTranslations.translateArticles(
+                                    nextArticles,
+                                    locale
+                                );
+                                displayArticles = nextArticles.map(function (article, index) {
+                                    const localized = localizedArticles[index] || article;
+                                    const title = localized.title || article.title;
+                                    return Object.assign({}, article, {
+                                        title: title,
+                                        description: localized.description || article.description,
+                                        alt: !article.alt || article.alt === article.title
+                                            ? title
+                                            : article.alt
+                                    });
+                                });
+                            } catch (error) {
+                                console.error('[Informations] Traduction des titres et résumés impossible:', error);
+                            }
+                        } else {
+                            console.error('[Informations] Service de traduction des actualités indisponible.');
+                        }
                     const articleMarkup = document.createElement('div');
-                    articleMarkup.innerHTML = nextArticles.map(function (article) {
+                    articleMarkup.innerHTML = displayArticles.map(function (article) {
                         const title = escapeInfoHtml(article.title);
                         const source = escapeInfoHtml(article.source);
                         const description = escapeInfoHtml(article.description);

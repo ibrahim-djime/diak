@@ -30,6 +30,7 @@
   const INFORMATION_MORE_CARD_COUNT = INFORMATION_LOT_SIZE;
   const CAROUSEL_REFRESH_MS = 8 * 60 * 1000;
   const DISPLAYED_ARTICLES_KEY = "lumesys_information_displayed_v1";
+  const CAROUSEL_IMAGE_HISTORY_KEY = "lumesys_information_carousel_images_v1";
   let category = params.get("category") || "for-you";
   let articles = [];
   let currentLotArticles = [];
@@ -183,6 +184,40 @@
     } catch (error) {
       console.warn("Historique des actualités affichées non enregistré:", error.message);
     }
+  }
+
+  function readRecentCarouselImageUrls() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CAROUSEL_IMAGE_HISTORY_KEY) || "[]");
+      return new Set(Array.isArray(saved)
+        ? saved.map((url) => safeUrl(url).toLowerCase()).filter(Boolean)
+        : []);
+    } catch (error) {
+      console.warn("Historique des images du carrousel illisible:", error.message);
+      return new Set();
+    }
+  }
+
+  function saveRecentCarouselImageUrls(items) {
+    const imageUrls = items
+      .map((article) => safeUrl(article.image).toLowerCase())
+      .filter(Boolean);
+    if (!imageUrls.length) return;
+    try {
+      localStorage.setItem(
+        CAROUSEL_IMAGE_HISTORY_KEY,
+        JSON.stringify(imageUrls.slice(-CAROUSEL_COUNT))
+      );
+    } catch (error) {
+      console.warn("Historique des images du carrousel non enregistré:", error.message);
+    }
+  }
+
+  function readPreviousCarouselArticleIds() {
+    const history = Array.from(previousDisplayedIds);
+    const visibleStart = Math.max(0, history.length - INFORMATION_LOT_SIZE);
+    const carouselStart = Math.max(0, visibleStart - CAROUSEL_COUNT);
+    return new Set(history.slice(carouselStart, visibleStart));
   }
 
   function publishPreferences(recordChanges) {
@@ -648,7 +683,7 @@
       .map((item) => item.article);
   }
 
-  function selectInformationLot(source, respectHistory) {
+  function selectInformationLot(source) {
     const seen = new Set();
     const now = Date.now();
     const alreadySelected = new Set([
@@ -662,9 +697,7 @@
       return Boolean(key && article.title && publishedAt > 0 && publishedAt <= now &&
         safeUrl(article.originalUrl || article.link) && !seen.has(key) && seen.add(key));
     });
-    const freshPool = respectHistory === false
-      ? pool
-        : pool.filter((article) => !alreadySelected.has(articleKey(article)));
+    const freshPool = pool.filter((article) => !alreadySelected.has(articleKey(article)));
     const signals = getRecommendationSignals();
     const ignored = Object.keys(signals.ignoredCategories || {}).filter((key) => signals.ignoredCategories[key] > 0);
     const candidatesPool = freshPool.length ? freshPool : pool;
@@ -723,10 +756,14 @@
 
   function selectFeaturedArticles(source, excludedArticles, count) {
     const excluded = new Set(excludedArticles.map(articleKey));
-    const previousSlides = new Set(featuredArticles.map(articleKey));
-    const previousImages = new Set(featuredArticles.map((article) =>
-      safeUrl(article.image).toLowerCase()
-    ).filter(Boolean));
+    const previousSlides = new Set([
+      ...featuredArticles.map(articleKey),
+      ...readPreviousCarouselArticleIds()
+    ]);
+    const previousImages = new Set([
+      ...featuredArticles.map((article) => safeUrl(article.image).toLowerCase()).filter(Boolean),
+      ...readRecentCarouselImageUrls()
+    ]);
     const freshSelection = pickCarouselArticles(
       (source || []).filter((article) =>
         !excluded.has(articleKey(article)) &&
@@ -1194,6 +1231,7 @@
   function renderCarousel() {
     if (!carousel || !carouselTrack || translatedLocale !== currentLocale()) return;
     const selection = featuredArticles;
+    if (selection.length) saveRecentCarouselImageUrls(selection);
     carousel.classList.toggle("is-empty", selection.length === 0);
     carouselItems = selection;
     carouselIndex = 0;
@@ -1627,7 +1665,7 @@
       if (initial) {
         loadVisitorContext().then((context) => {
           if (!articles.length) return;
-          currentLotArticles = selectInformationLot(articles, false);
+          currentLotArticles = selectInformationLot(articles);
           featuredArticles = selectFeaturedArticles(articles, currentLotArticles, CAROUSEL_COUNT);
           visibleArticleCount = INFORMATION_INITIAL_CARD_COUNT;
           hasMoreArticles = hasUnselectedInformationArticles();
@@ -1711,7 +1749,7 @@
     if (!articles.length) return;
     try {
       await loadVisitorContext();
-      currentLotArticles = selectInformationLot(articles, false);
+      currentLotArticles = selectInformationLot(articles);
       featuredArticles = selectFeaturedArticles(articles, currentLotArticles, CAROUSEL_COUNT);
       visibleArticleCount = INFORMATION_INITIAL_CARD_COUNT;
       hasMoreArticles = hasUnselectedInformationArticles();
