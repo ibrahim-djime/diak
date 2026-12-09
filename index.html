@@ -2483,6 +2483,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     : null;
                 let homeVisitorContext = null;
                 let homeVisitorContextPromise = null;
+                const homeInfoRecentlySelectedIds = new Set();
 
                 async function waitForHomeInfoFirestore() {
                     if (window.InfoFirestore) return window.InfoFirestore;
@@ -2868,8 +2869,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
 
                     function choose() {
+                        const rotationIds = new Set([
+                            ...state.ids.map(String),
+                            ...homeInfoRecentlySelectedIds
+                        ]);
                         const freshItems = items.filter(function (article) {
-                            return !state.ids.includes(homeArticleKey(article));
+                            return !rotationIds.has(homeArticleKey(article));
                         });
                         const notIgnored = freshItems.filter(function (article) {
                             return !homeArticleMatchesInterests(article, ignored);
@@ -2910,6 +2915,12 @@ document.addEventListener("DOMContentLoaded", function () {
                         } catch (error) {
                             console.warn('[Informations] Rotation de l’accueil non mémorisée:', error.message);
                         }
+                    }
+                    chosen.forEach(function (article) {
+                        homeInfoRecentlySelectedIds.add(homeArticleKey(article));
+                    });
+                    while (homeInfoRecentlySelectedIds.size > PAGE_SIZE * 3) {
+                        homeInfoRecentlySelectedIds.delete(homeInfoRecentlySelectedIds.values().next().value);
                     }
                     return chosen;
                 }
