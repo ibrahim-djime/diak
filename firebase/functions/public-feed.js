@@ -242,6 +242,21 @@ function selectDiverseArticles(
   return selected;
 }
 
+function isPlayableHomeVideo(article) {
+  if (!article || String(article.contentType || "").toLowerCase() !== "video") return false;
+  const metadata = publicVideoMetadata(
+    article,
+    article.url || article.originalUrl || article.link,
+    article.sourceName || article.source
+  );
+  return Boolean(
+    metadata &&
+    metadata.platform === "youtube" &&
+    metadata.videoId === String(article.videoId || "") &&
+    metadata.thumbnailUrl
+  );
+}
+
 function countBreakdown(articles, key) {
   const counts = {};
   articles.forEach((article) => {
@@ -445,12 +460,22 @@ function buildHomeFeed(feedPayload, now = new Date(), options = {}) {
     const publishedAt = Date.parse(article.publishedAt);
     return Number.isFinite(publishedAt) && publishedAt >= cutoff && publishedAt <= now.getTime();
   }) : [];
+  const maxPerSource = options.maxArticlesPerSource || 3;
   const selected = selectDiverseArticles(
     articles,
     options.maxArticles || 80,
-    options.maxArticlesPerSource || 3,
+    maxPerSource,
     now.getTime()
   );
+  if (!selected.some(isPlayableHomeVideo)) {
+    const videos = articles.filter(isPlayableHomeVideo);
+    const [video] = selectDiverseArticles(videos, 1, maxPerSource, now.getTime());
+    if (video && selected.length) {
+      const videoSource = sourceKey(video);
+      const sameSourceIndex = selected.findIndex((article) => sourceKey(article) === videoSource);
+      selected[sameSourceIndex >= 0 ? sameSourceIndex : selected.length - 1] = video;
+    }
+  }
   const payload = {
     version: 1,
     generatedAt: now.toISOString(),

@@ -690,6 +690,45 @@ test("home feed stays within 24 hours and has a bounded candidate list", () => {
   ));
 });
 
+test("home feed reserves a fresh playable video when normal ranking would omit it", () => {
+  const now = new Date("2026-12-08T12:00:00.000Z");
+  const articles = Array.from({ length: 81 }, (_, index) => ({
+    id: `article-${index}`,
+    title: `Article ${index}`,
+    sourceName: `Source ${index}`,
+    sourceId: `source-${index}`,
+    publisherId: `publisher-${index}`,
+    publishedAt: new Date(now.getTime() - index * 60 * 1000).toISOString(),
+    url: `https://example.com/${index}`,
+    contentType: "article"
+  }));
+  articles[80] = {
+    ...articles[80],
+    contentType: "video",
+    platform: "youtube",
+    videoId: "abcdefghijk",
+    url: "https://www.youtube.com/watch?v=abcdefghijk",
+    image: "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
+    thumbnailUrl: "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg"
+  };
+
+  const result = buildHomeFeed({ articles }, now, { maxArticles: 80, maxArticlesPerSource: 3 });
+  assert.equal(result.payload.articleCount, 80);
+  assert.equal(result.payload.articles.filter((article) => article.contentType === "video").length, 1);
+  assert.equal(result.payload.articles.at(-1).videoId, "abcdefghijk");
+
+  const invalidVideoArticles = articles.map((article) => ({ ...article }));
+  invalidVideoArticles[80].videoId = "";
+  invalidVideoArticles[80].thumbnailUrl = "";
+  invalidVideoArticles[80].image = "";
+  const invalidVideoFeed = buildHomeFeed(
+    { articles: invalidVideoArticles },
+    now,
+    { maxArticles: 80, maxArticlesPerSource: 3 }
+  );
+  assert.equal(invalidVideoFeed.payload.articles.some((article) => article.contentType === "video"), false);
+});
+
 test("complete feeds are not capped and pagination retains every article", () => {
   const now = new Date("2026-12-08T12:00:00.000Z");
   const source = {

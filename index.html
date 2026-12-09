@@ -2800,6 +2800,33 @@ document.addEventListener("DOMContentLoaded", function () {
                         .map(function (item) { return item.article; });
                 }
 
+                function isPlayableHomeVideo(article) {
+                    if (!article || article.contentType !== 'video' || article.platform !== 'youtube') return false;
+                    const videoId = String(article.videoId || '');
+                    const videoUrl = safeInfourl(article.originalUrl || article.link);
+                    return /^[A-Za-z0-9_-]{11}$/.test(videoId) &&
+                        Boolean(videoUrl && safeInfourl(article.thumbnailUrl || article.image));
+                }
+
+                function ensureHomeVideo(selected, candidates, preferences) {
+                    if (selected.some(isPlayableHomeVideo)) return selected;
+                    const videos = candidates.filter(isPlayableHomeVideo);
+                    const video = selectHomeFeedByQuotas(videos, 1, preferences, new Set())[0];
+                    if (!video) return selected;
+
+                    const next = selected.slice();
+                    if (next.length >= PAGE_SIZE) {
+                        const videoSource = homeArticleSourceKey(video);
+                        const sameSourceIndex = next.findIndex(function (article) {
+                            return homeArticleSourceKey(article) === videoSource;
+                        });
+                        next[sameSourceIndex >= 0 ? sameSourceIndex : next.length - 1] = video;
+                    } else {
+                        next.push(video);
+                    }
+                    return next;
+                }
+
                 function selectHomeArticles(list, advanceRotation) {
                     const seen = new Set();
                     const items = (list || []).filter(function (article) {
@@ -2850,7 +2877,11 @@ document.addEventListener("DOMContentLoaded", function () {
                             : freshItems.length >= targetCount
                                 ? freshItems
                                 : items;
-                        return selectHomeFeedByQuotas(candidates, targetCount, preferences, new Set());
+                        return ensureHomeVideo(
+                            selectHomeFeedByQuotas(candidates, targetCount, preferences, new Set()),
+                            candidates,
+                            preferences
+                        );
                     }
 
                     let chosen = choose();
@@ -2995,7 +3026,11 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                             : (window.LumesysI18n
                                 ? window.LumesysI18n.t('informationPage.collectionUnknown', {}, 'Date de collecte inconnue')
                                 : 'Date de collecte inconnue'));
-                        const image = escapeInfoHtml(safeInfourl(article.image));
+                        const image = escapeInfoHtml(safeInfourl(
+                            article.contentType === 'video'
+                                ? article.thumbnailUrl || article.image
+                                : article.image
+                        ));
                         const alt = escapeInfoHtml(article.alt || article.title);
                         const originalUrl = escapeInfoHtml(safeInfourl(article.originalUrl));
                         const readLabel = escapeInfoHtml(article.contentType === 'video'

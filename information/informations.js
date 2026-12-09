@@ -24,7 +24,7 @@
     nga: "nigeria", ner: "niger", rwa: "rwanda", sen: "sénégal", sle: "sierra leone",
     tcd: "tchad", tgo: "togo", tza: "tanzanie", uga: "ouganda", zaf: "afrique du sud"
   };
-  const CAROUSEL_COUNT = 4;
+  const CAROUSEL_COUNT = 14;
   const INFORMATION_LOT_SIZE = 12;
   const INFORMATION_INITIAL_CARD_COUNT = INFORMATION_LOT_SIZE;
   const INFORMATION_MORE_CARD_COUNT = INFORMATION_LOT_SIZE;
@@ -651,6 +651,11 @@
   function selectInformationLot(source, respectHistory) {
     const seen = new Set();
     const now = Date.now();
+    const alreadySelected = new Set([
+      ...previousDisplayedIds,
+      ...currentLotArticles.map(articleKey),
+      ...featuredArticles.map(articleKey)
+    ]);
     const pool = (source || []).filter((article) => {
       const key = articleKey(article);
       const publishedAt = articlePublishedMs(article);
@@ -659,7 +664,7 @@
     });
     const freshPool = respectHistory === false
       ? pool
-      : pool.filter((article) => !previousDisplayedIds.has(articleKey(article)));
+        : pool.filter((article) => !alreadySelected.has(articleKey(article)));
     const signals = getRecommendationSignals();
     const ignored = Object.keys(signals.ignoredCategories || {}).filter((key) => signals.ignoredCategories[key] > 0);
     const candidatesPool = freshPool.length ? freshPool : pool;
@@ -683,20 +688,68 @@
     const targetCount = Math.min(INFORMATION_LOT_SIZE, candidates.length);
     const locallyRead = storage ? storage.getReadArticles() : [];
     const locallyReadIds = new Set(Array.isArray(locallyRead) ? locallyRead.map(String) : []);
-    return selectFeedByQuotas(
+    const selected = selectFeedByQuotas(
       candidates,
       targetCount,
       preferences,
       (article) => locallyReadIds.has(String(article.id)) ? -4 : 0
     ).slice(0, INFORMATION_LOT_SIZE);
+    if (!selected.some(isPlayableInformationVideo)) {
+      const videos = candidates.filter((article) =>
+        isPlayableInformationVideo(article) && !alreadySelected.has(articleKey(article))
+      );
+      const [video] = selectFeedByQuotas(
+        videos,
+        1,
+        preferences,
+        (article) => locallyReadIds.has(String(article.id)) ? -4 : 0
+      );
+      if (video && selected.length) {
+        const videoSource = articleSourceKey(video);
+        const sameSourceIndex = selected.findIndex((article) => articleSourceKey(article) === videoSource);
+        selected[sameSourceIndex >= 0 ? sameSourceIndex : selected.length - 1] = video;
+      }
+    }
+    return selected;
+  }
+
+  function isPlayableInformationVideo(article) {
+    if (!article || article.contentType !== "video" || article.platform !== "youtube") return false;
+    const videoId = String(article.videoId || "");
+    const originalUrl = safeUrl(article.originalUrl || article.link);
+    return /^[A-Za-z0-9_-]{11}$/.test(videoId) &&
+      Boolean(originalUrl && safeUrl(article.thumbnailUrl || article.image));
   }
 
   function selectFeaturedArticles(source, excludedArticles, count) {
     const excluded = new Set(excludedArticles.map(articleKey));
-    return pickCarouselArticles(
-      (source || []).filter((article) => !excluded.has(articleKey(article))),
+    const previousSlides = new Set(featuredArticles.map(articleKey));
+    const previousImages = new Set(featuredArticles.map((article) =>
+      safeUrl(article.image).toLowerCase()
+    ).filter(Boolean));
+    const freshSelection = pickCarouselArticles(
+      (source || []).filter((article) =>
+        !excluded.has(articleKey(article)) &&
+        !previousSlides.has(articleKey(article)) &&
+        !previousImages.has(safeUrl(article.image).toLowerCase())
+      ),
       count
     ).slice(0, count);
+    if (freshSelection.length >= count) return freshSelection;
+
+    const alreadySelected = new Set(freshSelection.map(articleKey));
+    const alreadySelectedImages = new Set(freshSelection.map((article) =>
+      safeUrl(article.image).toLowerCase()
+    ));
+    const fallbackSelection = pickCarouselArticles(
+      (source || []).filter((article) =>
+        !excluded.has(articleKey(article)) &&
+        !alreadySelected.has(articleKey(article)) &&
+        !alreadySelectedImages.has(safeUrl(article.image).toLowerCase())
+      ),
+      count - freshSelection.length
+    ).slice(0, count - freshSelection.length);
+    return [...freshSelection, ...fallbackSelection];
   }
 
   function hasUnselectedInformationArticles() {
@@ -1052,14 +1105,19 @@
   function pickCarouselArticles(source, minCount) {
     const now = Date.now();
     const seen = new Set();
+    const seenImages = new Set();
     const pool = (source || []).filter((article) => {
       if (article.contentType === "video") return false;
       const key = articleKey(article);
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
+      const imageUrl = safeUrl(article.image);
+      const imageKey = imageUrl.toLowerCase();
+      if (!key || seen.has(key) || !imageUrl || seenImages.has(imageKey)) return false;
       const publishedAt = articlePublishedMs(article);
-      return Boolean(article.title) && publishedAt > 0 && publishedAt <= now &&
-        Boolean(safeUrl(article.originalUrl || article.link));
+      if (!article.title || publishedAt <= 0 || publishedAt > now ||
+          !safeUrl(article.originalUrl || article.link)) return false;
+      seen.add(key);
+      seenImages.add(imageKey);
+      return true;
     }).map((article) => {
       const text = articleText(article);
       const ageHours = Math.max(0, (now - articlePublishedMs(article)) / 3600000);
