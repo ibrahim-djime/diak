@@ -1,3 +1,6 @@
+import { db } from "../firebase/client/firebase-init.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
 const buttons = document.querySelectorAll('.tab-btn');
 const contents = document.querySelectorAll('.tab-content');
 const heroButtons = document.querySelectorAll('[data-tab]');
@@ -127,10 +130,10 @@ filterButtons.forEach(btn => {
 });
 
 function applyFilter() {
-    cards.forEach(card => {
+    document.querySelectorAll(".card").forEach(card => {
 
-        const level = card.dataset.level;
-        const funding = card.dataset.funding;
+        const level = card.dataset.level || "";
+        const funding = card.dataset.funding || "";
 
         const levelMatch =
             currentLevel === "all" || level.includes(currentLevel);
@@ -145,3 +148,134 @@ function applyFilter() {
         }
     });
 }
+
+// =========================================================
+// OPPORTUNITES DYNAMIQUES (FIRESTORE, LECTURE SEULE)
+// =========================================================
+
+function normaliserUrl(value) {
+    try {
+        const url = new URL(String(value), window.location.href);
+        if (!["http:", "https:"].includes(url.protocol)) return "";
+        url.hash = "";
+        [...url.searchParams.keys()].forEach(key => {
+            if (/^utm_|^gclid$|^fbclid$|^msclkid$/i.test(key)) {
+                url.searchParams.delete(key);
+            }
+        });
+        const path = url.pathname.length > 1
+            ? url.pathname.replace(/\/+$/, "")
+            : url.pathname;
+        return url.origin.toLowerCase() + path + url.search;
+    } catch (_error) {
+        return "";
+    }
+}
+
+function texteSansRisque(value, max = 240) {
+    return String(value == null ? "" : value).slice(0, max);
+}
+
+function construireCarte(offre, url) {
+    const carte = document.createElement("article");
+    carte.className = "card";
+
+    const niveaux = Array.isArray(offre.level) ? offre.level : [];
+    carte.dataset.level = niveaux.length ? niveaux.join(" ") : "master doctorat licence";
+    carte.dataset.funding = offre.funding === "partiel" ? "partiel"
+        : (offre.funding === "total" ? "total" : "total");
+
+    const titre = document.createElement("h3");
+    titre.textContent = texteSansRisque(offre.title || "Bourse d'études", 120);
+    carte.appendChild(titre);
+
+    const description = document.createElement("p");
+    description.textContent = texteSansRisque(offre.description, 300);
+    carte.appendChild(description);
+
+    const organisation = document.createElement("p");
+    organisation.textContent = texteSansRisque(
+        offre.organization || "Organisme non précisé", 120
+    );
+    carte.appendChild(organisation);
+
+    const limite = offre.deadline
+        ? " — Limite : " + texteSansRisque(offre.deadline, 20)
+        : "";
+    const pays = offre.country
+        ? " — " + texteSansRisque(offre.country, 60)
+        : "";
+    const detail = document.createElement("p");
+    detail.textContent = texteSansRisque(
+        offre.organization || "",
+        80
+    ) + pays + limite;
+    carte.appendChild(detail);
+
+    const lien = document.createElement("a");
+    lien.href = url;
+    lien.target = "_blank";
+    lien.rel = "noopener noreferrer";
+    lien.textContent = "Voir l'offre officielle";
+    carte.appendChild(lien);
+    return carte;
+}
+
+async function chargerBoursesDynamiques() {
+    const statiques = document.getElementById("boursesStatiques");
+    const dynamiques = document.getElementById("boursesDynamiques");
+    const statut = document.getElementById("boursesDynamicStatus");
+    if (!statiques || !dynamiques || !statut) return;
+
+    try {
+        const snapshot = await getDocs(collection(db, "bourses_auto"));
+        const opportunites = [];
+        snapshot.forEach(document => {
+            const donnees = document.data();
+            if (donnees.is_opportunity !== true) return;
+            if (donnees.published !== true) return;
+            if (donnees.page_type === "info_page") return;
+            if (donnees.status === "closed") return;
+            if (!donnees.title) return;
+            opportunites.push(donnees);
+        });
+
+        const urlsStatiques = new Set(
+            [...statiques.querySelectorAll("a[href]")]
+                .map(ancrage => normaliserUrl(ancrage.href))
+                .filter(Boolean)
+        );
+        const vues = new Set();
+        const retenues = [];
+        opportunites.forEach(offre => {
+            const brut = offre.application_url || offre.source_url || offre.lien;
+            const url = normaliserUrl(brut);
+            if (!url || vues.has(url) || urlsStatiques.has(url)) return;
+            vues.add(url);
+            retenues.push({ offre, url });
+        });
+
+        if (retenues.length) {
+            dynamiques.replaceChildren();
+            retenues.forEach(({ offre, url }) => {
+                dynamiques.appendChild(construireCarte(offre, url));
+            });
+            statiques.hidden = true;
+            dynamiques.hidden = false;
+            statut.hidden = true;
+            applyFilter();
+        } else {
+            dynamiques.hidden = true;
+            statiques.hidden = false;
+            statut.hidden = true;
+        }
+    } catch (error) {
+        console.warn("Bourses dynamiques indisponibles :", error);
+        dynamiques.hidden = true;
+        statiques.hidden = false;
+        statut.textContent = "Données dynamiques indisponibles — cartes statiques affichées.";
+        statut.hidden = false;
+    }
+}
+
+chargerBoursesDynamiques();

@@ -1,0 +1,8 @@
+.venv/
+.env
+firebase-service-account.json
+firestore_dump*.json
+dry-run/
+__pycache__/
+*.pyc
+*.log
