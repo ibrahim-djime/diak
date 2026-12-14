@@ -3,6 +3,7 @@
 firebase-service-account.json
 firestore_dump*.json
 dry-run/
+reports/
 __pycache__/
 *.pyc
 *.log

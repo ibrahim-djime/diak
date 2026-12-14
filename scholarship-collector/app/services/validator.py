@@ -1,6 +1,4 @@
-from datetime import date
-
-import dateparser
+from app.services.normalizer import deadline_has_passed
 
 
 EXCLUDED_TITLES = [
@@ -37,27 +35,26 @@ class Validator:
         if not scholarship.application_url:
             errors.append("Lien de candidature manquant")
 
-        if scholarship.status not in (
-            "open",
-            "closed",
-            "upcoming",
+        allowed_statuses = {
+            "open", "upcoming", "expired", "closed", "date_not_published",
+            "permanent_confirmed", "partially_verified", "unconfirmed",
             "to_verify",
-        ):
+        }
+        if scholarship.status not in allowed_statuses:
             errors.append("Statut invalide")
 
         if scholarship.deadline:
 
             try:
+                if deadline_has_passed(
+                    scholarship.deadline,
+                    scholarship.deadline_time,
+                    scholarship.deadline_timezone,
+                ):
+                    scholarship.status = "expired"
+                    errors.append("Date limite dépassée")
 
-                deadline = dateparser.parse(
-                    scholarship.deadline
-                ).date()
-
-                if deadline < date.today():
-
-                    scholarship.status = "closed"
-
-            except Exception:
+            except (TypeError, ValueError, OverflowError):
 
                 errors.append(
                     "Date limite invalide"

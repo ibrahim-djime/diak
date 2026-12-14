@@ -19,6 +19,7 @@ from app.services.identity import (
     legacy_document_id,
     make_opportunity_id,
 )
+from app.services.normalizer import deadline_has_passed
 from app.utils.logging import setup_logging
 
 logger = setup_logging()
@@ -30,10 +31,18 @@ WRITE_UNLOCK_VALUE = "ENABLE_LUMESYS_FIRESTORE_WRITES"
 COLLECTOR_FIELDS = frozenset({
     "title", "organization", "source_id", "source_url", "application_url",
     "description", "level", "level_origin", "funding", "country",
-    "country_origin", "eligible_countries", "domain", "eligibility",
-    "benefits", "deadline", "deadline_context", "opened_at", "published_at",
-    "semantic_key", "related_urls", "status", "content_hash", "confidence",
-    "page_type", "is_opportunity", "last_checked", "published",
+    "country_origin", "source_country", "host_country", "funding_country",
+    "target_country", "source_name", "eligible_countries", "mali_eligible",
+    "application_windows", "domain",
+    "eligibility", "benefits", "funding_coverage", "duration",
+    "academic_year", "age_limit", "academic_requirements",
+    "experience_required", "language_requirements", "required_documents",
+    "application_route", "deadline", "deadline_time", "deadline_timezone",
+    "deadline_context", "opened_at", "application_open_date",
+    "published_at", "official_source_url", "source_document_url",
+    "source_conflicts", "semantic_key", "related_urls", "related_sources",
+    "status", "content_hash", "confidence", "page_type", "is_opportunity",
+    "last_checked", "last_verified_at", "published",
 })
 
 
@@ -199,6 +208,66 @@ class FirestoreService:
             "existing_document": existing is not None,
             "fields": final_data,
         }
+
+    def reclassify_expired_existing(self, apply=False):
+        """Find past-deadline records and optionally remove them from publication."""
+        if self._offline_docs is not None:
+            documents = self._offline_docs.items()
+        elif self.collection is not None:
+            documents = (
+                (snapshot.id, snapshot.to_dict() or {})
+                for snapshot in self.collection.stream()
+            )
+        else:
+            raise RuntimeError("Firestore non initialisé.")
+
+        candidates = []
+        for document_id, data in documents:
+            if data.get("status") in ("expired", "closed"):
+                continue
+            deadline = data.get("deadline")
+            if not deadline:
+                continue
+            try:
+                expired = deadline_has_passed(
+                    deadline,
+                    data.get("deadline_time"),
+                    data.get("deadline_timezone"),
+                )
+            except (TypeError, ValueError, OverflowError):
+                logger.warning(
+                    "Échéance historique illisible; document non modifié: %s",
+                    document_id,
+                )
+                continue
+            if not expired:
+                continue
+            candidate = {
+                "document_id": document_id,
+                "title": data.get("title"),
+                "deadline": str(deadline),
+                "status": data.get("status"),
+            }
+            candidates.append(candidate)
+        if apply and candidates:
+            if not writes_allowed():
+                raise FirestoreWriteBlocked(
+                    "Reclassification Firestore refusée : "
+                    "LUMESYS_ALLOW_FIRESTORE_WRITES n'autorise pas les écritures."
+                )
+            if self.collection is None:
+                raise RuntimeError(
+                    "Reclassification impossible depuis un instantané hors ligne."
+                )
+            for candidate in candidates:
+                document_id = candidate["document_id"]
+                self.collection.document(document_id).set({
+                    "status": "expired",
+                    "published": False,
+                    "last_checked": self._now(),
+                    "last_verified_at": self._now(),
+                }, merge=True)
+        return candidates
 
     def save(self, scholarship):
         """Écrit une opportunité.
