@@ -65,7 +65,7 @@ function articleFromItem(source, item, today, now) {
 
   let canonicalUrl;
   try {
-    canonicalUrl = normalizeurl(originalUrl);
+    canonicalUrl = normalizeUrl(originalUrl);
   } catch {
     return null;
   }

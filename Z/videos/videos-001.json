@@ -1,0 +1,115 @@
+[
+  {
+    "id": "yt-bigbuckbunny",
+    "url": "https://www.youtube.com/watch?v=XjG5eYT8Tq8",
+    "platform": "youtube",
+    "type": "page",
+    "title": "Big Buck Bunny",
+    "availability": "disponible"
+  },
+  {
+    "id": "yt-meatthezoo",
+    "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    "platform": "youtube",
+    "type": "page",
+    "title": "Me at the zoo",
+    "availability": "disponible"
+  },
+  {
+    "id": "yt-elephantsdream",
+    "url": "https://www.youtube.com/watch?v=nT2FcXoJ2zw",
+    "platform": "youtube",
+    "type": "page",
+    "title": "Elephants Dream",
+    "availability": "disponible"
+  },
+  {
+    "id": "vimeo-buckbunny",
+    "url": "https://vimeo.com/76979871",
+    "platform": "vimeo",
+    "type": "page",
+    "title": "Big Buck Bunny (Vimeo)",
+    "availability": "disponible"
+  },
+  {
+    "id": "dailymotion-sintel",
+    "url": "https://www.dailymotion.com/video/x2l3k5d",
+    "platform": "dailymotion",
+    "type": "page",
+    "title": "Sintel",
+    "availability": "inaccessible"
+  },
+  {
+    "id": "html5-bigbuckbunny",
+    "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "platform": "direct",
+    "type": "direct",
+    "title": "Big Buck Bunny (MP4 direct)",
+    "availability": "non vérifié"
+  },
+  {
+    "id": "html5-forbiggerfun",
+    "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    "platform": "direct",
+    "type": "direct",
+    "title": "For Bigger Fun (MP4 direct)",
+    "availability": "non vérifié"
+  },
+  {
+    "id": "html5-bbb-webm",
+    "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.webm",
+    "platform": "direct",
+    "type": "direct",
+    "title": "Big Buck Bunny (WebM)",
+    "availability": "non vérifié"
+  },
+  {
+    "id": "tiktok-demo",
+    "url": "https://www.tiktok.com/@tiktok/video/6821650803123611397",
+    "platform": "tiktok",
+    "type": "page",
+    "availability": "disponible"
+  },
+  {
+    "id": "instagram-demo",
+    "url": "https://www.instagram.com/reel/CxkuJx2JxkL/",
+    "platform": "instagram",
+    "type": "page",
+    "availability": "disponible"
+  },
+  {
+    "id": "yt-tutorial-word-open-type",
+    "url": "https://www.youtube.com/watch?v=wnZViHZzOIE",
+    "platform": "youtube",
+    "type": "page",
+    "availability": "disponible"
+  },
+  {
+    "id": "yt-tutorial-illustrator-open-type",
+    "url": "https://www.youtube.com/watch?v=pfDzGpv50dQ",
+    "platform": "youtube",
+    "type": "page",
+    "availability": "disponible"
+  },
+  {
+    "id": "yt-tutorial-illustrator-open-type-2",
+    "url": "https://www.youtube.com/watch?v=-ZM-1-_L73w",
+    "platform": "youtube",
+    "type": "page",
+    "availability": "disponible"
+  },
+  {
+    "id": "yt-info-feed-jyygb6ukfl8",
+    "url": "https://www.youtube.com/watch?v=jYYgb6UKFl8",
+    "platform": "youtube",
+    "type": "page",
+    "availability": "disponible"
+  },
+  {
+    "id": "yt-publication-sfzeia5b4e",
+    "url": "https://www.youtube.com/embed/SFZEiA5B4-E",
+    "platform": "youtube",
+    "type": "embed",
+    "availability": "disponible"
+  }
+]

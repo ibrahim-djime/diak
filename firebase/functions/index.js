@@ -52,7 +52,7 @@ function cleanText(value, maxLength) {
 }
 
 function sourceId(source) {
-  return stableId(normalizeurl(source.url)).slice(0, 40);
+  return stableId(normalizeUrl(source.url)).slice(0, 40);
 }
 
 function articleFromItem(source, item) {
@@ -63,7 +63,7 @@ function articleFromItem(source, item) {
 
   let normalizedUrl;
   try {
-    normalizedUrl = normalizeurl(originalUrl);
+    normalizedUrl = normalizeUrl(originalUrl);
   } catch (error) {
     logger.warn("URL d'article ignorée", { source: source.name, message: error.message });
     return null;

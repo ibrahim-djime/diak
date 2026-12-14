@@ -1,270 +1,376 @@
-const PLATFORMS = new Set([
-  "tiktok",
-  "instagram",
-  "facebook",
-  "snapchat",
-  "youtube",
-  "vimeo",
-  "dailymotion",
-  "html5",
-  "direct"
-]);
+export const VIDEO_BATCH_SIZE = 12;
 
-function safeHttpUrl(value, baseUrl) {
-  if (typeof value !== "string" || value.trim() === "") return null;
+const PLATFORM_LABELS = {
+  youtube: "YouTube",
+  vimeo: "Vimeo",
+  dailymotion: "Dailymotion",
+  tiktok: "TikTok",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  x: "X",
+  reddit: "Reddit",
+  pinterest: "Pinterest",
+  direct: "Fichier vidéo direct",
+  other: "Autre plateforme"
+};
+
+function isVideoFilePath(pathname) {
+  return /\.(mp4|webm|mov|ogv|ogg|m3u8)$/i.test(pathname);
+}
+
+function youtubeVideoId(url) {
+  if (url.hostname === "youtu.be") return url.pathname.split("/").filter(Boolean)[0] || "";
+  const parts = url.pathname.split("/").filter(Boolean);
+  return url.searchParams.get("v") ||
+    (["embed", "shorts", "live", "v"].includes(parts[0]) ? parts[1] : "");
+}
+
+function canonicalPageUrl(url) {
+  const copy = new URL(url.href);
+  copy.hostname = copy.hostname.toLowerCase().replace(/^www\./, "");
+  copy.hash = "";
+  for (const key of [...copy.searchParams.keys()]) {
+    if (/^(utm_.+|fbclid|gclid|ref|source)$/i.test(key)) copy.searchParams.delete(key);
+  }
+  if (copy.pathname.length > 1) copy.pathname = copy.pathname.replace(/\/+$/, "");
+  copy.searchParams.sort();
+  return copy.href;
+}
+
+export function detectVideoLink(value) {
+  let url;
   try {
-    const url = new URL(value, baseUrl);
-    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+    url = new URL(value);
+  } catch {
+    return { platform: "other", type: "unknown", canonicalKey: "", recognized: false };
+  }
+  if (!["http:", "https:"].includes(url.protocol)) {
+    return { platform: "other", type: "unknown", canonicalKey: "", recognized: false };
+  }
+
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  let platform = "other";
+  if (host === "youtube.com" || host === "youtube-nocookie.com" || host === "youtu.be" || host.endsWith(".youtube.com")) {
+    platform = "youtube";
+  } else if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
+    platform = "vimeo";
+  } else if (host === "dailymotion.com" || host === "dai.ly" || host.endsWith(".dailymotion.com")) {
+    platform = "dailymotion";
+  } else if (host === "tiktok.com" || host.endsWith(".tiktok.com")) {
+    platform = "tiktok";
+  } else if (host === "instagram.com" || host.endsWith(".instagram.com")) {
+    platform = "instagram";
+  } else if (host === "facebook.com" || host === "fb.watch" || host.endsWith(".facebook.com")) {
+    platform = "facebook";
+  } else if (host === "x.com" || host === "twitter.com" || host.endsWith(".x.com")) {
+    platform = "x";
+  } else if (host === "reddit.com" || host.endsWith(".reddit.com")) {
+    platform = "reddit";
+  } else if (host === "pinterest.com" || host === "pin.it" || host.endsWith(".pinterest.com")) {
+    platform = "pinterest";
+  }
+
+  const type = isVideoFilePath(url.pathname)
+    ? "direct"
+    : /\/(embed|player)\//i.test(url.pathname)
+      ? "embed"
+      : "page";
+
+  let canonicalKey;
+  if (platform === "youtube") {
+    const id = youtubeVideoId(url);
+    canonicalKey = id ? `youtube:${id}` : canonicalPageUrl(url);
+  } else if (platform === "vimeo") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const id = parts.includes("video") ? parts[parts.indexOf("video") + 1] : parts[parts.length - 1];
+    canonicalKey = id && /^\d+$/.test(id) ? `vimeo:${id}` : canonicalPageUrl(url);
+  } else if (platform === "dailymotion") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const id = parts[0] === "video" ? parts[1]?.split("_")[0] :
+      parts[0] === "embed" && parts[1] === "video" ? parts[2] : parts[0];
+    canonicalKey = id ? `dailymotion:${id}` : canonicalPageUrl(url);
+  } else if (platform === "tiktok") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const id = parts[parts.indexOf("video") + 1];
+    canonicalKey = id && id !== "undefined" ? `tiktok:${id}` : canonicalPageUrl(url);
+  } else if (platform === "instagram") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const code = ["p", "reel", "reels", "tv"].includes(parts[0]) ? parts[1] : "";
+    canonicalKey = code ? `instagram:${code}` : canonicalPageUrl(url);
+  } else if (platform === "x") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const statusIndex = parts.indexOf("status");
+    canonicalKey = statusIndex >= 0 && parts[statusIndex + 1]
+      ? `x:${parts[statusIndex + 1]}`
+      : canonicalPageUrl(url);
+  } else {
+    canonicalKey = canonicalPageUrl(url);
+  }
+
+  return {
+    platform: type === "direct" ? "direct" : platform,
+    type,
+    canonicalKey,
+    recognized: platform !== "other" || type === "direct"
+  };
+}
+
+export function canonicalVideoKey(value) {
+  return detectVideoLink(value).canonicalKey;
+}
+
+export function getOfficialEmbedUrl(record, options = {}) {
+  const auto = options.autoplay === true;
+  let url;
+  try {
+    url = new URL(record.url);
   } catch {
     return null;
   }
-}
-
-function positiveNumberOrNull(value) {
-  const number = Number(value);
-  return Number.isFinite(number) && number > 0 ? number : null;
-}
-
-function normalizePlatform(value) {
-  const platform = String(value || "").trim().toLowerCase();
-  if (platform === "youtube_shorts" || platform === "youtube-shorts") return "youtube";
-  if (platform === "reels" || platform === "instagram_reels") return "instagram";
-  if (platform === "spotlight" || platform === "snap") return "snapchat";
-  if (platform === "mp4" || platform === "webm" || platform === "ogg") return "html5";
-  if (PLATFORMS.has(platform)) return platform;
-  return "html5";
-}
-
-function extractVideoId(platform, url, record) {
-  if (typeof record.videoId === "string" && record.videoId.trim()) return record.videoId.trim();
-  if (typeof record.id === "string" && record.id.trim() && !url) return record.id.trim();
-  if (!url) return "";
-  try {
-    const parsed = new URL(url);
-    if (platform === "youtube") {
-      if (parsed.hostname.includes("youtu.be")) return parsed.pathname.replace("/", "").trim();
-      const v = parsed.searchParams.get("v");
-      if (v) return v;
-      const parts = parsed.pathname.split("/").filter(Boolean);
-      const embedIdx = parts.indexOf("embed");
-      if (embedIdx >= 0 && parts[embedIdx + 1]) return parts[embedIdx + 1];
-      if (parts.length) return parts[parts.length - 1];
-    }
-    if (platform === "tiktok") {
-      const parts = parsed.pathname.split("/").filter(Boolean);
-      const videoIdx = parts.indexOf("video");
-      if (videoIdx >= 0 && parts[videoIdx + 1]) return parts[videoIdx + 1];
-      if (parts.length) return parts[parts.length - 1];
-    }
-    if (platform === "instagram") {
-      const parts = parsed.pathname.split("/").filter(Boolean);
-      if (parts.length >= 2) return parts[1];
-    }
-    if (platform === "facebook") {
-      return parsed.searchParams.get("v") || parsed.searchParams.get("video_id") || "";
-    }
-  } catch {
-    // ignore
+  const platform = record.platform || detectVideoLink(url.href).platform;
+  if (platform === "youtube") {
+    const id = youtubeVideoId(url);
+    if (!id) return null;
+    // enablejsapi=1 requis pour pause/son via postMessage
+    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?playsinline=1&rel=0&enablejsapi=1${auto ? "&autoplay=1&mute=1" : ""}`;
   }
-  return "";
+  if (platform === "vimeo") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const id = parts.includes("video") ? parts[parts.indexOf("video") + 1] : parts[parts.length - 1];
+    if (!(id && /^\d+$/.test(id))) return null;
+    return `https://player.vimeo.com/video/${encodeURIComponent(id)}?playsinline=1${auto ? "&autoplay=1&muted=1" : ""}`;
+  }
+  if (platform === "dailymotion") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const id = parts[0] === "video" ? parts[1]?.split("_")[0] :
+      parts[0] === "embed" && parts[1] === "video" ? parts[2] : parts[0];
+    if (!id) return null;
+    return `https://www.dailymotion.com/embed/video/${encodeURIComponent(id)}${auto ? "?autoplay=1&mute=1" : ""}`;
+  }
+  if (platform === "facebook") {
+    // Plugin vidéo existant ; autoplay/muted seulement si demandé
+    const embed = new URL("https://www.facebook.com/plugins/video.php");
+    embed.searchParams.set("href", url.href);
+    embed.searchParams.set("show_text", "false");
+    if (auto) { embed.searchParams.set("autoplay", "true"); embed.searchParams.set("muted", "true"); }
+    return embed.href;
+  }
+  if (platform === "tiktok") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const id = parts[parts.indexOf("video") + 1];
+    return id && id !== "undefined" ? `https://www.tiktok.com/embed/v2/${encodeURIComponent(id)}` : null; // pas d'autoplay forcé
+  }
+  if (platform === "instagram") {
+    const parts = url.pathname.split("/").filter(Boolean);
+    const code = ["p", "reel", "reels", "tv"].includes(parts[0]) ? parts[1] : "";
+    const pathType = parts[0] === "reels" ? "reel" : parts[0];
+    return code ? `https://www.instagram.com/${pathType}/${encodeURIComponent(code)}/embed` : null; // pas d'autoplay forcé
+  }
+  return null;
 }
 
 export function normalizeVideoRecord(record, baseUrl) {
   if (!record || typeof record !== "object" || Array.isArray(record)) {
     throw new TypeError("Chaque entrée vidéo doit être un objet.");
   }
-
   const id = typeof record.id === "string" ? record.id.trim() : "";
-  const title = typeof record.title === "string" ? record.title.trim() : "";
-  if (!id || !title) {
-    throw new TypeError("Chaque vidéo doit avoir un identifiant et un titre.");
-  }
+  if (!id) throw new TypeError("Chaque vidéo doit avoir un identifiant.");
 
-  const urlCandidate =
-    typeof record.url === "string" ? record.url.trim() :
-    typeof record.src === "string" ? record.src.trim() :
-    typeof record.link === "string" ? record.link.trim() : "";
-
-  const platform = normalizePlatform(record.platform || record.source);
-  const normalizedUrl = safeHttpUrl(urlCandidate, baseUrl);
-
-  const tags = Array.isArray(record.tags)
-    ? record.tags.filter((tag) => typeof tag === "string").map((tag) => tag.trim()).filter(Boolean)
-    : [];
-
-  const thumbnail = safeHttpUrl(record.thumbnail, baseUrl) ||
-    safeHttpUrl(record.poster, baseUrl) ||
-    safeHttpUrl(record.cover, baseUrl);
-
-  const creator = typeof record.creator === "string" && record.creator.trim()
-    ? record.creator.trim()
-    : (typeof record.author === "string" && record.author.trim() ? record.author.trim() : "Créateur inconnu");
-
-  const creatorHandle = typeof record.creatorHandle === "string"
-    ? record.creatorHandle
-    : typeof record.handle === "string"
-      ? record.handle
-      : "";
-
-  const status = typeof record.status === "string" && record.status.trim()
-    ? record.status.trim().toLowerCase()
-    : (normalizedUrl ? "active" : "inactive");
-
-  const isActive = status === "active" || status === "ready" || status === "available";
-
-  const videoId = extractVideoId(platform, normalizedUrl, record);
-
-  const likes = Number(record.likes);
-  const duration = positiveNumberOrNull(record.duration);
-
-  return {
-    id,
-    title,
-    description: typeof record.description === "string" ? record.description : "",
-    creator,
-    creatorHandle,
-    avatar: safeHttpUrl(record.avatar, baseUrl),
-    thumbnail,
-    duration,
-    language: typeof record.language === "string" && record.language.trim() ? record.language.trim() : "fr",
-    tags,
-    platform,
-    url: normalizedUrl,
-    videoId,
-    source: typeof record.source === "string" && record.source.trim() ? record.source.trim() : platform,
-    status: isActive ? "active" : "inactive",
-    rawStatus: status,
-    likes: Number.isFinite(likes) && likes >= 0 ? likes : 0,
-    commentsCount: Number.isFinite(Number(record.commentsCount)) ? Number(record.commentsCount) : 0,
-    shares: Number.isFinite(Number(record.shares)) ? Number(record.shares) : 0,
-    media: {
-      status: isActive ? "ready" : "failed",
-      original: normalizedUrl,
-      preview: null,
-      poster: thumbnail,
-      sourcePage: normalizedUrl,
-      source: platform,
-      hostingProvider: platform,
-      license: "À vérifier",
-      auditStatus: record.auditStatus || "unverified",
-      availabilityStatus: record.availabilityStatus || "unchecked",
-      availabilityCheckedAt: record.availabilityCheckedAt || null,
-      format: "embed",
-      mimeType: null
-    }
-  };
-}
-
-async function fileExistsAndLoad(url, fetcher) {
+  const candidate = typeof record.url === "string" ? record.url.trim() : "";
+  let url;
   try {
-    const response = await fetcher(url, { cache: "no-cache" });
-    if (!response || !response.ok) return null;
-    const text = await response.text();
-    let data;
+    url = new URL(candidate, baseUrl);
+  } catch {
+    throw new TypeError("URL vidéo invalide.");
+  }
+  if (!["http:", "https:"].includes(url.protocol)) throw new TypeError("Seules les URL HTTP(S) sont acceptées.");
+
+  const link = detectVideoLink(url.href);
+  const title = typeof record.title === "string" && record.title.trim() ? record.title.trim() : "";
+  const availability = ["disponible", "inaccessible", "non vérifié"].includes(record.availability)
+    ? record.availability
+    : "non vérifié";
+  const playbackMode = link.type === "direct"
+    ? "direct"
+    : getOfficialEmbedUrl({ url: url.href, platform: link.platform })
+      ? "official-embed"
+      : "external";
+  const normalized = {
+    id,
+    url: url.href,
+    platform: link.platform,
+    type: link.type,
+    playbackMode,
+    availability,
+    canonicalKey: link.canonicalKey,
+    platformLabel: PLATFORM_LABELS[link.platform] || PLATFORM_LABELS.other
+  };
+  if (title) normalized.title = title;
+  if (typeof record.thumbnail === "string") {
     try {
-      data = JSON.parse(text);
+      const thumbnail = new URL(record.thumbnail, baseUrl);
+      if (["http:", "https:"].includes(thumbnail.protocol)) normalized.thumbnail = thumbnail.href;
     } catch {
-      return { error: `JSON mal formé: ${url}` };
+      throw new TypeError(`Miniature invalide pour ${id}.`);
     }
-    return { data, url };
-  } catch (error) {
-    return null;
+  }
+  if (typeof record.description === "string" && record.description.trim()) normalized.description = record.description.trim();
+  if (Array.isArray(record.tags)) {
+    normalized.tags = record.tags.filter((tag) => typeof tag === "string").map((tag) => tag.trim()).filter(Boolean);
+  }
+  return normalized;
+}
+
+async function fetchJson(url, fetcher) {
+  const response = await fetcher(url);
+  if (!response?.ok) throw new Error(`Chargement impossible (${response?.status || "réseau"}): ${url}`);
+  try {
+    return await response.json();
+  } catch {
+    throw new Error(`JSON invalide : ${url}`);
   }
 }
 
-export async function discoverCatalogFiles(baseUrl, fetcher = globalThis.fetch) {
-  const base = new URL(baseUrl);
-  const files = [];
+function validateIndex(index, indexUrl) {
+  if (!index || !Array.isArray(index.files)) throw new Error("videos-index.json ne contient pas de liste de fichiers.");
+  const baseDirectory = new URL("./", indexUrl);
+  const seenPaths = new Set();
+  const files = index.files.map((file, indexInList) => {
+    if (!file || typeof file.path !== "string" || !Number.isInteger(file.count) || file.count < 0 || file.count > 500) {
+      throw new Error(`Entrée invalide dans videos-index.json (position ${indexInList + 1}).`);
+    }
+    const url = new URL(file.path, baseDirectory);
+    if (url.origin !== baseDirectory.origin || !url.pathname.startsWith(baseDirectory.pathname) || seenPaths.has(url.href)) {
+      throw new Error(`Chemin de données invalide ou dupliqué : ${file.path}`);
+    }
+    seenPaths.add(url.href);
+    return {
+      path: file.path,
+      count: file.count,
+      order: Number.isInteger(file.order) ? file.order : indexInList + 1,
+      url: url.href
+    };
+  }).sort((a, b) => a.order - b.order);
+  if (files.some((file, indexInList) => file.order !== indexInList + 1)) {
+    throw new Error("L'ordre des fichiers de videos-index.json doit être continu à partir de 1.");
+  }
+  const total = files.reduce((sum, file) => sum + file.count, 0);
+  if (Number.isInteger(index.total) && index.total !== total) {
+    throw new Error(`Le total de videos-index.json (${index.total}) ne correspond pas au nombre de liens (${total}).`);
+  }
+  return { ...index, files, total };
+}
+
+export async function createVideoCatalog({ baseUrl, indexUrl, fetcher = globalThis.fetch } = {}) {
+  const fallbackBase = new URL("./", import.meta.url).href;
+  const directoryUrl = new URL("./", baseUrl || fallbackBase);
+  const resolvedIndexUrl = new URL(indexUrl || "videos-index.json", directoryUrl).href;
+  const index = validateIndex(await fetchJson(resolvedIndexUrl, fetcher), resolvedIndexUrl);
+  const cache = new Map();
   const errors = [];
-  let series = 1;
-  let stopped = false;
+  const errorSet = new Set();
+  let fileCursor = 0;
+  let entryCursor = 0;
+  const seenIds = new Set();
+  const seenUrls = new Set();
 
-  while (!stopped && series <= 100) {
-    let index = 1;
-    let foundInSeries = false;
-
-    while (index <= 1000) {
-      const name = `video${series}_${index}.json`;
-      const url = new URL(name, base).href;
-      const result = await fileExistsAndLoad(url, fetcher);
-      if (result === null) break;
-      if (result.error) {
-        errors.push(result.error);
-        break;
-      }
-      files.push({ name, url, data: result.data });
-      foundInSeries = true;
-      index++;
+  function addError(message) {
+    if (!errorSet.has(message)) {
+      errorSet.add(message);
+      errors.push(message);
     }
-
-    if (!foundInSeries) {
-      if (series === 1) {
-        stopped = true;
-        break;
-      }
-      const nextName = `video${series + 1}_1.json`;
-      const nextUrl = new URL(nextName, base).href;
-      const nextResult = await fileExistsAndLoad(nextUrl, fetcher);
-      if (nextResult === null || nextResult.error || nextResult.data === undefined) {
-        stopped = true;
-        break;
-      }
-      files.push({ name: nextName, url: nextUrl, data: nextResult.data });
-      series++;
-      let idx = 2;
-      while (idx <= 1000) {
-        const name = `video${series}_${idx}.json`;
-        const url = new URL(name, base).href;
-        const result = await fileExistsAndLoad(url, fetcher);
-        if (result === null || result.error || result.data === undefined) break;
-        files.push({ name, url, data: result.data });
-        idx++;
-      }
-      series++;
-      continue;
-    }
-
-    series++;
   }
 
-  return { files, errors };
-}
-
-export async function createVideoCatalog({ baseUrl, fetcher = globalThis.fetch }) {
-  const base = new URL(baseUrl);
-  const { files, errors } = await discoverCatalogFiles(base.href, fetcher);
-
-  const seenIds = new Set();
-  const videos = [];
-  const allErrors = [...errors];
-
-  for (const file of files) {
-    const rows = Array.isArray(file.data)
-      ? file.data
-      : (Array.isArray(file.data?.videos) ? file.data.videos : null);
-    if (!rows) {
-      allErrors.push(`${file.name}: contenu non tableau.`);
-      continue;
+  function loadFile(file) {
+    if (!cache.has(file.url)) {
+      const request = fetchJson(file.url, fetcher)
+        .then((data) => {
+          if (data == null || (Array.isArray(data) && data.length === 0)) return []; // fichier vide: ignoré proprement
+          if (!Array.isArray(data)) throw new Error(`${file.path} doit contenir un tableau JSON.`);
+          if (data.length !== file.count) {
+            addError(`${file.path} annonce ${file.count} liens, mais en contient ${data.length}.`);
+          }
+          const rows = [];
+          for (let rowIndex = 0; rowIndex < data.length; rowIndex += 1) {
+            try { rows.push(normalizeVideoRecord(data[rowIndex], directoryUrl.href)); }
+            catch (error) { addError(`${file.path}, entrée ${rowIndex + 1}: ${error.message}`); }
+          }
+          return rows;
+        })
+        .catch((error) => {
+          cache.delete(file.url);
+          throw error;
+        });
+      cache.set(file.url, request);
     }
-    rows.forEach((row, index) => {
-      try {
-        const item = normalizeVideoRecord(row, base.href);
-        if (seenIds.has(item.id)) {
-          allErrors.push(`${file.name}: identifiant dupliqué « ${item.id} » ignoré.`);
-          return;
+    return cache.get(file.url);
+  }
+
+  function uniqueRecords(rows, filePath) {
+    const unique = [];
+    for (const item of rows) {
+      // Déduplication par URL normalisée (minuscule, sans # ni params de suivi utm_*)
+      const normalizedUrlKey = item.url.toLowerCase().split("#")[0].replace(/[?&](utm_[^=&]+|fbclid|gclid|ref|source)=[^&]*/g, "").replace(/[?&]$/, "");
+      if (seenIds.has(item.id)) {
+        addError(`${filePath}: identifiant dupliqué « ${item.id} » ignoré.`);
+        continue;
+      }
+      if (seenUrls.has(item.canonicalKey) || seenUrls.has(normalizedUrlKey)) {
+        addError(`${filePath}: URL vidéo dupliquée ignorée (${item.url}).`);
+        continue;
+      }
+      seenIds.add(item.id);
+      seenUrls.add(item.canonicalKey);
+      seenUrls.add(normalizedUrlKey);
+      unique.push(item);
+    }
+    return unique;
+  }
+
+  async function loadNextBatch() {
+    const batch = [];
+    while (batch.length < VIDEO_BATCH_SIZE && fileCursor < index.files.length) {
+      const file = index.files[fileCursor];
+      const rows = await loadFile(file);
+      while (entryCursor < rows.length && batch.length < VIDEO_BATCH_SIZE) {
+        const [item] = uniqueRecords([rows[entryCursor]], file.path);
+        entryCursor += 1;
+        if (item) batch.push(item);
+      }
+      if (entryCursor >= rows.length) {
+        fileCursor += 1;
+        entryCursor = 0;
+      }
+    }
+    return { videos: batch, hasMore: fileCursor < index.files.length, errors: [...errors] };
+  }
+
+  async function loadAllVideos() {
+    const allRows = await Promise.all(index.files.map((file) => loadFile(file)));
+    const localIds = new Set();
+    const localUrls = new Set();
+    const videos = [];
+    allRows.forEach((rows, fileIndex) => {
+      for (const item of rows) {
+        if (localIds.has(item.id)) {
+          addError(`${index.files[fileIndex].path}: identifiant dupliqué « ${item.id} » ignoré.`);
+        } else if (localUrls.has(item.canonicalKey)) {
+          addError(`${index.files[fileIndex].path}: URL vidéo dupliquée ignorée (${item.url}).`);
+        } else {
+          localIds.add(item.id);
+          localUrls.add(item.canonicalKey);
+          videos.push(item);
         }
-        seenIds.add(item.id);
-        videos.push(item);
-      } catch (error) {
-        allErrors.push(`${file.name}, entrée ${index + 1}: ${error.message}`);
       }
     });
+    return { videos, errors: [...errors] };
   }
 
   return {
-    files: files.map((f) => f.name),
-    errors: allErrors,
-    videos,
-    hasMore: false
+    index,
+    loadNextBatch,
+    loadAllVideos,
+    getLoadedFileCount: () => cache.size,
+    get hasMore() { return fileCursor < index.files.length; }
   };
 }

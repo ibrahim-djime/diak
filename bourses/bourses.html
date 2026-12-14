@@ -77,56 +77,18 @@
 
         <section class="tab-content active" id="accueil">
 
-            <!-- HERO -->
-
-            <section class="heroa">
-
-                <div class="slider">
-
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600"
-                    class="slide active">
-
-                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600"
-                    class="slide">
-
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600"
-                    class="slide">
-
-                    <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1600"
-                    class="slide">
-
+            <section class="scholarship-carousel" data-scholarship-carousel
+                aria-label="Offres de bourses disponibles">
+                <div class="scholarship-carousel__track" aria-live="polite">
+                    <p class="scholarship-carousel__status">Chargement des offres disponibles…</p>
                 </div>
-
-
-                <div class="hero-content">
-
-                    <p class="hero-badge">
-                        Opportunités internationales • Licence • Master • Doctorat
-                    </p>
-
-                    <h1>
-                        Trouvez des bourses d’études internationales facilement
-                    </h1>
-
-                    <p>
-                        Accédez aux meilleures opportunités académiques,
-                        développez votre avenir et découvrez les programmes
-                        entièrement financés les plus recherchés au monde.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                         <a href="#" class="hero-btn-primary" data-tab="bourses">
-                          Explorer les bourses
-                        </a>
-
-                        <a href="#" class="hero-btn-secondary" data-tab="documents">
-                          Préparer mon dossier
-                        </a>
-                    </div>
-
+                <div class="scholarship-carousel__controls" hidden>
+                    <button type="button" class="scholarship-carousel__previous"
+                        aria-label="Offre précédente">‹</button>
+                    <span class="scholarship-carousel__position" aria-hidden="true"></span>
+                    <button type="button" class="scholarship-carousel__next"
+                        aria-label="Offre suivante">›</button>
                 </div>
-
             </section>
 
 
@@ -642,6 +604,20 @@
 
        <!-- POSTULER -->
 <section class="tab-content postuler-section" id="postuler">
+
+    <section class="scholarship-carousel" data-scholarship-carousel
+        aria-label="Offres de bourses disponibles">
+        <div class="scholarship-carousel__track" aria-live="polite">
+            <p class="scholarship-carousel__status">Chargement des offres disponibles…</p>
+        </div>
+        <div class="scholarship-carousel__controls" hidden>
+            <button type="button" class="scholarship-carousel__previous"
+                aria-label="Offre précédente">‹</button>
+            <span class="scholarship-carousel__position" aria-hidden="true"></span>
+            <button type="button" class="scholarship-carousel__next"
+                aria-label="Offre suivante">›</button>
+        </div>
+    </section>
 
     <div class="postuler-header">
         <h2>Votre chemin vers une bourse internationale</h2>

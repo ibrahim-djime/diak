@@ -2,113 +2,99 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Z — L'espace fun : flux vidéo immersif et continu. Découvre des contenus courts, créatifs et insolites. Collecte, recherche et lecture de vidéos depuis de nombreuses plateformes." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Z — Un fil vidéo vertical avec recherche, filtres et favoris." />
   <title data-i18n="site.zTitle">Z — L'espace fun</title>
   <link rel="stylesheet" href="z.css" />
-
-    <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10">
-    <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
+  <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10" />
+  <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="ambient ambient-three"></div>
-
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Z accueil">
       <span>Z</span>
       <small>FUN</small>
     </a>
-
-    <nav class="tabs" id="mainTabs" aria-label="Navigation principale">
-      <a class="tab tab-z active" href="index.html" aria-current="page">
-        🏠 <span>Z</span>
-      </a>
-      <a class="tab tab-films" href="film.html">
-        🎬 <span>Films & Séries</span>
-      </a>
-      <a class="tab tab-jeux" href="jeux.html">
-        🎮 <span>Jeux</span>
-      </a>
-      <a class="tab tab-musique nav-desktop-only" href="musique.html">
-        🎵 <span>Musique</span>
-      </a>
-      <a class="tab tab-videos nav-desktop-only" href="videos.html">
-        📺 <span>Vidéos</span>
-      </a>
-      <a class="tab tab-fun" href="fun.html">
-        😂 <span>Memes & Fun</span>
-      </a>
+    <nav class="tabs" aria-label="Navigation principale">
+      <a class="tab active" href="index.html" aria-current="page">🏠 <span>Z</span></a>
+      <a class="tab" href="film.html">🎬 <span>Films &amp; Séries</span></a>
+      <a class="tab" href="jeux.html">🎮 <span>Jeux</span></a>
+      <a class="tab nav-desktop-only" href="musique.html">🎵 <span>Musique</span></a>
+      <a class="tab nav-desktop-only" href="index.html" aria-current="page">📺 <span>Vidéos</span></a>
+      <a class="tab" href="fun.html">😂 <span>Memes &amp; Fun</span></a>
     </nav>
+    <div class="header-actions">
+      <button id="toggleSearchBtn" class="header-button" type="button" aria-expanded="false" aria-controls="zFeedToolbar" aria-label="Recherche et filtres">
+        <span class="button-long">Recherche et filtres</span><span class="button-short" aria-hidden="true">⌕</span>
+      </button>
+      <a class="header-button" href="#zSourcesSection" aria-label="Catalogue des sources">
+        <span class="button-long">Catalogue des sources</span><span class="button-short" aria-hidden="true">📂</span>
+      </a>
+    </div>
   </header>
 
-  <main class="page-container z-feed-page">
-    <section class="z-feed-header-section">
-      <div class="z-feed-intro">
-        <p class="eyebrow">⚡ FLUX VIDÉO CONTINU</p>
-        <h1>Découverte Z</h1>
-        <p>Fais défiler la page pour explorer de nouveaux contenus en lecture continue.</p>
-      </div>
+  <main class="z-feed-page">
+    <section id="zFeedToolbar" class="z-feed-toolbar" aria-label="Recherche et filtres" hidden>
+      <label class="z-search-wrap">
+        <span>Rechercher</span>
+        <input type="search" id="zSearchInput" placeholder="Titre, URL ou plateforme" autocomplete="off" />
+      </label>
+      <label class="z-filter-wrap">
+        <span>Plateforme</span>
+        <select id="zPlatformFilter">
+          <option value="all">Toutes les vidéos</option>
+          <option value="youtube">YouTube</option>
+          <option value="vimeo">Vimeo</option>
+          <option value="dailymotion">Dailymotion</option>
+          <option value="tiktok">TikTok</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="x">X</option>
+          <option value="reddit">Reddit</option>
+          <option value="pinterest">Pinterest</option>
+          <option value="other">Autres plateformes</option>
+          <option value="direct">Fichiers vidéo directs</option>
+          <option value="favorites">Favoris</option>
+        </select>
+      </label>
+      <button id="closeSearchBtn" class="header-button" type="button">Fermer</button>
     </section>
 
-    <!-- Barre de recherche & filtres -->
-    <section class="z-feed-toolbar">
-      <div class="z-search-wrap">
-        <span class="z-search-icon">🔍</span>
-        <input type="search" id="zSearchInput" class="z-search-input" placeholder="Rechercher une vidéo, une source, une plateforme..." />
-      </div>
-      <div class="z-category-chips" id="zCategoryChips"></div>
+    <section id="videoFeedStream" class="z-feed-stream" aria-label="Fil vidéo vertical" tabindex="0">
+      <div id="feedTopSpacer" class="feed-spacer" aria-hidden="true"></div>
+      <p id="feedPlaceholder" class="feed-placeholder" role="status">Chargement du catalogue vidéo…</p>
+      <div id="feedSentinel" class="feed-sentinel" aria-hidden="true"></div>
+      <section id="feedEndMessage" class="feed-end-message" aria-live="polite" hidden>
+        <h2>Fin du catalogue</h2>
+        <p id="feedEndSummary"></p>
+        <button id="backToTopBtn" class="header-button" type="button">Revenir au début</button>
+      </section>
     </section>
 
-    <section class="z-feed-stream" id="videoFeedStream" aria-label="Flux vidéo continu"></section>
-
-    <div id="feedLoader" class="feed-loader" aria-live="polite">
-      <div class="loader-spinner"></div>
-      <span>Chargement de nouveaux contenus vidéo...</span>
+    <div id="feedLoader" class="feed-loader" role="status" aria-live="polite" hidden>
+      <span class="loader-spinner" aria-hidden="true"></span>
+      <span id="feedLoaderText">Chargement des vidéos…</span>
     </div>
-
-    <div id="feedSentinel" class="feed-sentinel"></div>
-
-    <div id="feedEndMessage" class="feed-end-message" style="display: none;">
-      <div class="end-icon">🎉</div>
-      <h3>Vous êtes à jour !</h3>
-      <p>Vous avez exploré toutes les découvertes vidéo disponibles pour le moment.</p>
-      <button id="backToTopBtn" class="back-top-btn" type="button">↑ Revenir en haut</button>
+    <div id="feedError" class="feed-error" role="alert" hidden>
+      <p id="feedErrorMessage"></p>
+      <button id="retryFeedBtn" class="header-button" type="button">Réessayer</button>
     </div>
-
-    <!-- Catalogue des sources (50 sites) -->
-    <section class="z-sources-section" id="zSourcesSection">
-      <div class="z-section-header">
-        <h2>📂 Catalogue des sources vidéo</h2>
-        <p>Découvre et collecte des vidéos depuis 50 plateformes et outils de téléchargement vérifiés.</p>
-      </div>
-      <div class="z-sources-stats" id="zSourcesStats">
-        <span id="zStatTotal">0</span> sources •
-        <span id="zStatVerified">0</span> vérifiées •
-        <span id="zStatAccessible">0</span> accessibles
-      </div>
-      <div class="z-sources-grid" id="zSourcesGrid"></div>
-    </section>
+    <div id="zToast" class="z-toast" role="status" aria-live="polite"></div>
   </main>
 
-  <div id="zToast" class="z-toast" role="status" aria-live="polite"></div>
-
-  <!-- Modale de lecture vidéo en plein écran -->
-  <div id="zVideoModal" class="z-modal-backdrop" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
-    <div class="z-modal">
-      <button id="zModalClose" class="z-modal-close-btn" aria-label="Fermer le lecteur">&times;</button>
-      <div class="z-modal-header">
-        <h2 id="zModalTitle">Lecture vidéo</h2>
-        <span id="zModalPlatform" class="z-modal-platform-badge"></span>
-      </div>
-      <div class="z-modal-player" id="zModalPlayer"></div>
-      <div class="z-modal-info" id="zModalInfo"></div>
-      <div class="z-modal-actions" id="zModalActions"></div>
+  <section class="z-sources-section" id="zSourcesSection">
+    <div class="z-section-header">
+      <h2>Catalogue des outils de téléchargement</h2>
+      <p>Cette liste reste distincte du fil vidéo.</p>
     </div>
-  </div>
+    <div class="z-sources-stats" aria-live="polite">
+      <span id="zStatTotal">0</span> sources ·
+      <span id="zStatVerified">0</span> vérifiées ·
+      <span id="zStatAccessible">0</span> accessibles
+    </div>
+    <div class="z-sources-grid" id="zSourcesGrid"></div>
+  </section>
 
-  <script type="module" src="./sources-catalog.js"></script>
   <script type="module" src="z.js"></script>
 </body>
 </html>

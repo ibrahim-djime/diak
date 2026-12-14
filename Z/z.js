@@ -1,65 +1,680 @@
-import { createVideoCatalog } from "./video-catalog.js";
+import { getOfficialEmbedUrl, createVideoCatalog, VIDEO_BATCH_SIZE } from "./video-catalog.js";
 import {
   SOURCES_CATALOG,
-  CATEGORIES,
   PRICING_LABELS,
   STATUS_LABELS,
   STATUS_BADGE_CLASS,
-  filterSources,
   getVerifiedCount,
   getAccessibleCount
 } from "./sources-catalog.js";
 
-const INITIAL_BATCH = 20;
-const TRIGGER_EVERY = 10;
-const STATE_KEY = "z_feed_state_v2";
+const FAVORITES_KEY = "z_video_favorites_v1";
+const MAX_DOM_CARDS = 36;
+const VIRTUALIZE_AT = 48;
 
 let catalog = null;
-let allVideos = [];
-let renderedItems = [];
-let renderedCount = 0;
-let viewedIds = new Set();
-let isFetching = false;
-
+let catalogVideos = [];
+let catalogFullyLoaded = false;
+let allVideosPromise = null;
+let feedItems = catalogVideos;
 let currentFilter = "all";
 let currentSearch = "";
-
-let modalVideoData = null;
-let modalIframe = null;
-let modalVideoElement = null;
-
-let videoVisibilityObserver = null;
-let lazyEmbedObserver = null;
-let sentinelObserver = null;
-
+let renderedCount = 0;
+let firstRenderedIndex = 0;
+let activeIndex = 0;
+let streamGeneration = 0;
+let isLoadingBatch = false;
+let loadError = null;
+let activePlayerCard = null;
+let favorites = new Set();
+let viewedIds = new Set();
+let searchTimer = null;
+let batchObserver = null;
+let cardObserver = null;
+let eventQueue = [];
+let eventFlushTimer = null;
 let analyticsDb = null;
 let analyticsAuth = null;
 let analyticsUser = null;
 let analyticsReady = false;
-let zEventQueue = [];
-let zEventFlushTimer = null;
+
+const feed = document.getElementById("videoFeedStream");
+const topSpacer = document.getElementById("feedTopSpacer");
+const placeholder = document.getElementById("feedPlaceholder");
+const sentinel = document.getElementById("feedSentinel");
+const endMessage = document.getElementById("feedEndMessage");
+const loader = document.getElementById("feedLoader");
+const errorPanel = document.getElementById("feedError");
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
 
 function showToast(message) {
   const toast = document.getElementById("zToast");
   if (!toast) return;
   toast.textContent = message;
   toast.classList.add("active");
-  window.setTimeout(() => toast.classList.remove("active"), 2400);
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => toast.classList.remove("active"), 2600);
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+function setLoading(visible, message = "Chargement des vidéos…") {
+  if (!loader) return;
+  loader.hidden = !visible;
+  const text = document.getElementById("feedLoaderText");
+  if (text) text.textContent = message;
 }
 
-function formatTime(seconds) {
-  if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
-  const w = Math.floor(seconds);
-  const h = Math.floor(w / 3600);
-  const m = Math.floor((w % 3600) / 60);
-  const s = w % 60;
-  const mm = String(m).padStart(2, "0");
-  const ss = String(s).padStart(2, "0");
-  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+function showError(error) {
+  loadError = error;
+  const message = document.getElementById("feedErrorMessage");
+  if (message) message.textContent = error.message || "Une erreur réseau a empêché le chargement.";
+  if (errorPanel) errorPanel.hidden = false;
+  console.error("Chargement du fil vidéo impossible.", error);
+}
+
+function clearError() {
+  loadError = null;
+  if (errorPanel) errorPanel.hidden = true;
+}
+
+function readFavorites() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+    if (!Array.isArray(stored) || stored.some((id) => typeof id !== "string")) {
+      throw new TypeError("Le stockage local des favoris est invalide.");
+    }
+    return new Set(stored);
+  } catch (error) {
+    console.error("Impossible de lire les favoris locaux.", error);
+    showToast("Les favoris enregistrés n'ont pas pu être lus.");
+    return new Set();
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+  } catch (error) {
+    console.error("Impossible d'enregistrer les favoris.", error);
+    showToast("Impossible d'enregistrer les favoris dans ce navigateur.");
+  }
+}
+
+function setFavorite(video, button) {
+  if (favorites.has(video.id)) {
+    favorites.delete(video.id);
+  } else {
+    favorites.add(video.id);
+  }
+  saveFavorites();
+  const saved = favorites.has(video.id);
+  button.setAttribute("aria-pressed", String(saved));
+  button.querySelector(".action-icon").textContent = saved ? "★" : "☆";
+  button.querySelector(".action-label").textContent = saved ? "Favori" : "Ajouter";
+  showToast(saved ? "Vidéo ajoutée aux favoris." : "Vidéo retirée des favoris.");
+  logZEvent(saved ? "favorite" : "unfavorite", { videoId: video.id, platform: video.platform });
+  if (currentFilter === "favorites") applySelection();
+}
+
+async function copyText(value) {
+  if (!navigator.clipboard?.writeText) throw new Error("La copie n'est pas prise en charge par ce navigateur.");
+  await navigator.clipboard.writeText(value);
+}
+
+async function shareVideo(video) {
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: video.title || video.platformLabel,
+        url: video.url
+      });
+      logZEvent("share", { videoId: video.id, platform: video.platform });
+      return;
+    }
+    await copyText(video.url);
+    showToast("Lien vidéo copié pour le partager.");
+  } catch (error) {
+    if (error.name === "AbortError") {
+      showToast("Partage annulé.");
+      return;
+    }
+    console.error("Impossible de partager cette vidéo.", error);
+    showToast(error.message || "Le partage a échoué.");
+  }
+}
+
+function addToCatalogCache(videos) {
+  const known = new Set(catalogVideos.map((video) => video.id));
+  for (const video of videos) {
+    if (!known.has(video.id)) {
+      catalogVideos.push(video);
+      known.add(video.id);
+    }
+  }
+}
+
+async function ensureAllVideosLoaded() {
+  if (catalogFullyLoaded) return catalogVideos;
+  if (!allVideosPromise) {
+    allVideosPromise = catalog.loadAllVideos()
+      .then(({ videos, errors }) => {
+        catalogVideos = videos;
+        catalogFullyLoaded = true;
+        if (errors.length) console.warn("Anomalies du catalogue vidéo :", errors);
+        return catalogVideos;
+      })
+      .catch((error) => {
+        allVideosPromise = null;
+        throw error;
+      });
+  }
+  return allVideosPromise;
+}
+
+function filteredVideos(videos) {
+  const query = currentSearch.trim().toLocaleLowerCase();
+  return videos.filter((video) => {
+    const matchesPlatform = currentFilter === "all" ||
+      (currentFilter === "favorites" ? favorites.has(video.id) : video.platform === currentFilter);
+    if (!matchesPlatform) return false;
+    if (!query) return true;
+    const searchable = [
+      video.title || "",
+      video.description || "",
+      video.url,
+      video.platformLabel,
+      ...(video.tags || [])
+    ].join(" ").toLocaleLowerCase();
+    return searchable.includes(query);
+  });
+}
+
+function currentListIsComplete() {
+  return catalogFullyLoaded || currentFilter !== "all" || Boolean(currentSearch.trim());
+}
+
+function formatAvailability(status) {
+  if (status === "disponible") return "Disponibilité : disponible";
+  if (status === "inaccessible") return "Disponibilité : inaccessible";
+  return "Disponibilité : non vérifiée";
+}
+
+function formatPlaybackMode(video) {
+  if (video.playbackMode === "direct") return "Fichier vidéo direct";
+  if (video.type === "embed") return "URL d'intégration officielle";
+  if (video.playbackMode === "official-embed") return "Page vidéo · lecteur officiel disponible";
+  return "Lien non intégrable · ouverture de la source";
+}
+
+function createCard(video, index) {
+  const card = document.createElement("article");
+  card.className = "z-feed-card";
+  card.dataset.feedIndex = String(index);
+  card.dataset.videoId = video.id;
+  card.dataset.hasThumbnail = String(Boolean(video.thumbnail));
+  card.dataset.platform = video.platform;
+
+  const embedUrl = video.type === "direct" ? null : getOfficialEmbedUrl(video);
+  card.dataset.playerSupported = String(Boolean(embedUrl || video.type === "direct"));
+  const availability = formatAvailability(video.availability);
+  const titleMarkup = video.title ? `<h2 class="feed-card-title">${escapeHtml(video.title)}</h2>` : "";
+  const thumbnailMarkup = video.thumbnail
+    ? `<img class="video-thumbnail" src="${escapeHtml(video.thumbnail)}" alt="" loading="lazy" />`
+    : "";
+  const playerLabel = video.type === "direct" ? "Charger le fichier vidéo" : "Charger le lecteur officiel";
+  const noEmbedMarkup = !embedUrl && video.type !== "direct"
+    ? '<p class="embed-note">Aucun lecteur officiel disponible pour ce lien. Ouvrez la vidéo originale.</p>'
+    : "";
+
+  card.innerHTML = `
+    <div class="video-canvas">
+      <div class="video-player-host" aria-live="polite"></div>
+      ${thumbnailMarkup}
+      <button class="load-player-button" type="button" ${embedUrl || video.type === "direct" ? "" : "hidden"}>${playerLabel}</button>
+      ${noEmbedMarkup}
+      <span class="video-platform-badge">${escapeHtml(video.platformLabel)}</span>
+    </div>
+    <div class="video-actions" aria-label="Actions vidéo">
+      <button class="video-action favorite-action" type="button" aria-label="Ajouter aux favoris" aria-pressed="${favorites.has(video.id)}">
+        <span class="action-icon">${favorites.has(video.id) ? "★" : "☆"}</span><span class="action-label">${favorites.has(video.id) ? "Favori" : "Ajouter"}</span>
+      </button>
+      <button class="video-action share-action" type="button" aria-label="Partager cette vidéo"><span class="action-icon">↗</span><span class="action-label">Partager</span></button>
+      <button class="video-action copy-action" type="button" aria-label="Copier le lien vidéo"><span class="action-icon">⧉</span><span class="action-label">Copier</span></button>
+      <a class="video-action original-action" href="${escapeHtml(video.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la vidéo originale"><span class="action-icon">↗</span><span class="action-label">Original</span></a>
+      <button class="video-action previous-action" type="button" aria-label="Vidéo précédente"><span class="action-icon">↑</span><span class="action-label">Précédent</span></button>
+      <button class="video-action next-action" type="button" aria-label="Vidéo suivante"><span class="action-icon">↓</span><span class="action-label">Suivant</span></button>
+    </div>
+    <div class="feed-card-caption">
+      ${titleMarkup}
+      <p class="feed-card-platform">${escapeHtml(video.platformLabel)}</p>
+      <p class="feed-card-type">${escapeHtml(formatPlaybackMode(video))}</p>
+      <p class="feed-card-availability">${availability}</p>
+    </div>
+  `;
+
+  card.querySelector(".load-player-button")?.addEventListener("click", () => {
+    if (activePlayerCard === card) return;
+    if (activePlayerCard) deactivatePlayer(activePlayerCard);
+    activateCard(card, video, { autoplay: false });
+    const player = card.querySelector("video");
+    if (player) { player.muted = false; player.play().catch(() => {}); }
+  });
+  card.querySelector(".favorite-action").addEventListener("click", (event) => setFavorite(video, event.currentTarget));
+  card.querySelector(".share-action").addEventListener("click", () => shareVideo(video));
+  card.querySelector(".copy-action").addEventListener("click", async () => {
+    try {
+      await copyText(video.url);
+      showToast("Lien vidéo copié.");
+    } catch (error) {
+      console.error("Impossible de copier le lien vidéo.", error);
+      showToast(error.message || "La copie du lien a échoué.");
+    }
+  });
+  card.querySelector(".previous-action").addEventListener("click", () => goToIndex(index - 1));
+  card.querySelector(".next-action").addEventListener("click", () => goToIndex(index + 1));
+  cardObserver?.observe(card);
+  return card;
+}
+
+function deactivatePlayer(card) {
+  if (!card) return;
+  const host = card.querySelector(".video-player-host");
+  const video = host?.querySelector("video");
+  if (video) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+  host?.replaceChildren();
+  card.classList.remove("is-playing");
+  const button = card.querySelector(".load-player-button");
+  if (button) {
+    button.disabled = false;
+    button.hidden = card.dataset.playerSupported !== "true";
+  }
+  const thumbnail = card.querySelector(".video-thumbnail");
+  if (thumbnail) thumbnail.hidden = false;
+  if (activePlayerCard === card) activePlayerCard = null;
+}
+
+function activateCard(card, video, options = {}) {
+  if (activePlayerCard === card) return;
+  if (activePlayerCard) deactivatePlayer(activePlayerCard);
+  const host = card.querySelector(".video-player-host");
+  const thumbnail = card.querySelector(".video-thumbnail");
+  const button = card.querySelector(".load-player-button");
+  if (!host) return;
+  const auto = options.autoplay !== false;
+
+  if (video.type === "direct") {
+    const player = document.createElement("video");
+    player.className = "feed-video";
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "metadata";
+    player.muted = auto;
+    player.autoplay = auto;
+    player.src = video.url;
+    player.addEventListener("play", () => logZEvent("play", { videoId: video.id, platform: video.platform }));
+    player.addEventListener("ended", () => logZEvent("complete", { videoId: video.id, platform: video.platform }));
+    player.addEventListener("error", () => {
+      showToast("Lecture directe impossible. Ouvrez la vidéo originale.");
+      logZEvent("playback_error", { videoId: video.id, platform: video.platform, reason: "media-error" });
+      const note = card.querySelector(".embed-note") || document.createElement("p");
+      note.className = "embed-note";
+      note.textContent = "Impossible de lire ce fichier vidéo directement. Utilisez le lien original.";
+      if (!note.isConnected) card.querySelector(".video-player-shell")?.appendChild(note);
+    });
+    host.appendChild(player);
+    if (auto) player.play().catch(() => { /* autoplay bloqué: contrôles visibles */ });
+  } else {
+    const src = getOfficialEmbedUrl(video, { autoplay: auto });
+    if (!src) {
+      showToast("Aucun lecteur officiel disponible pour cette source.");
+      if (button) { button.disabled = false; button.hidden = false; }
+      return;
+    }
+    const iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.title = video.title || "Lecteur vidéo";
+    iframe.loading = "eager";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen; web-share";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    host.appendChild(iframe);
+  }
+  if (thumbnail) thumbnail.hidden = true;
+  if (button) button.hidden = true;
+  card.classList.add("is-playing");
+  activePlayerCard = card;
+  logZEvent("start", { videoId: video.id, platform: video.platform, mode: auto ? "autoplay" : "manual" });
+}
+
+function cardHeight() {
+  return Math.max(1, feed.clientHeight);
+}
+
+function updateTopSpacer() {
+  topSpacer.style.height = `${firstRenderedIndex * cardHeight()}px`;
+}
+
+function appendPage(videos, startIndex) {
+  placeholder.hidden = true;
+  endMessage.hidden = true;
+  const fragment = document.createDocumentFragment();
+  videos.forEach((video, offset) => fragment.appendChild(createCard(video, startIndex + offset)));
+  feed.insertBefore(fragment, sentinel);
+  renderedCount = Math.max(renderedCount, startIndex + videos.length);
+  if (firstRenderedIndex === 0 && startIndex > 0) firstRenderedIndex = startIndex;
+  virtualizeCards();
+  logZEvent("batch_loaded", { count: videos.length });
+}
+
+function removeCards(cards) {
+  for (const card of cards) {
+    if (activePlayerCard === card) deactivatePlayer(card);
+    cardObserver?.unobserve(card);
+    card.remove();
+  }
+}
+
+function virtualizeCards() {
+  const cards = [...feed.querySelectorAll(".z-feed-card")];
+  if (cards.length < VIRTUALIZE_AT) return;
+  const removeCount = Math.min(VIDEO_BATCH_SIZE, cards.length - MAX_DOM_CARDS);
+  const removed = cards.slice(0, removeCount);
+  removeCards(removed);
+  firstRenderedIndex = Number(removed[removed.length - 1].dataset.feedIndex) + 1;
+  updateTopSpacer();
+}
+
+function virtualizeEndCards() {
+  const cards = [...feed.querySelectorAll(".z-feed-card")];
+  if (cards.length <= MAX_DOM_CARDS) return;
+  const removeCount = Math.min(VIDEO_BATCH_SIZE, cards.length - MAX_DOM_CARDS);
+  removeCards(cards.slice(-removeCount));
+  renderedCount -= removeCount;
+  endMessage.hidden = true;
+}
+
+function resetFeed(items, complete) {
+  streamGeneration += 1;
+  if (activePlayerCard) deactivatePlayer(activePlayerCard);
+  removeCards([...feed.querySelectorAll(".z-feed-card")]);
+  firstRenderedIndex = 0;
+  renderedCount = 0;
+  activeIndex = 0;
+  feedItems = items;
+  feed.replaceChildren(topSpacer, placeholder, sentinel, endMessage);
+  topSpacer.style.height = "0px";
+  placeholder.textContent = items.length ? "Chargement des vidéos…" : "Aucune vidéo ne correspond à la recherche ou au filtre.";
+  placeholder.hidden = items.length > 0;
+  endMessage.hidden = true;
+  feed.dataset.complete = String(complete);
+  return streamGeneration;
+}
+
+function updateEndMessage() {
+  if (renderedCount < feedItems.length || !currentListIsComplete()) {
+    endMessage.hidden = true;
+    return;
+  }
+  const summary = document.getElementById("feedEndSummary");
+  if (summary) {
+    if (currentFilter !== "all" || currentSearch.trim()) {
+      summary.textContent = `Fin des résultats : ${feedItems.length} vidéo(s).`;
+    } else {
+      const total = catalog?.index.total ?? catalogVideos.length;
+      const missing = Math.max(0, 3000 - total);
+      summary.textContent = `Catalogue réel : ${total} lien(s) vidéo. ${missing ? `Il en manque ${missing} pour atteindre l'objectif de 3 000.` : "L'objectif de 3 000 liens est atteint."}`;
+    }
+  }
+  endMessage.hidden = false;
+}
+
+async function loadMore() {
+  if (isLoadingBatch || !catalog) return;
+  isLoadingBatch = true;
+  const generation = streamGeneration;
+  clearError();
+  setLoading(true);
+  try {
+    if (renderedCount >= feedItems.length && !currentListIsComplete()) {
+      const result = await catalog.loadNextBatch();
+      addToCatalogCache(result.videos);
+      if (generation !== streamGeneration) return;
+      const currentIds = new Set(feedItems.map((video) => video.id));
+      feedItems.push(...result.videos.filter((video) => !currentIds.has(video.id)));
+      if (!result.hasMore) catalogFullyLoaded = true;
+      if (result.errors.length) console.warn("Anomalies du catalogue vidéo :", result.errors);
+    }
+    if (generation !== streamGeneration) return;
+    const nextPage = feedItems.slice(renderedCount, renderedCount + VIDEO_BATCH_SIZE);
+    if (nextPage.length) {
+      appendPage(nextPage, renderedCount);
+    } else {
+      updateEndMessage();
+    }
+    updateEndMessage();
+  } catch (error) {
+    showError(error);
+  } finally {
+    isLoadingBatch = false;
+    setLoading(false);
+  }
+}
+
+async function applySelection() {
+  const version = resetFeed([], false);
+  clearError();
+  setLoading(true, "Recherche dans le catalogue complet…");
+  try {
+    const videos = await ensureAllVideosLoaded();
+    if (version !== streamGeneration) return;
+    const filtered = filteredVideos(videos);
+    resetFeed(filtered, true);
+    if (!filtered.length) {
+      placeholder.hidden = false;
+      updateEndMessage();
+      return;
+    }
+    await loadMore();
+  } catch (error) {
+    if (version === streamGeneration) showError(error);
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function goToIndex(index) {
+  if (index < 0) return;
+  while (index >= renderedCount) {
+    if (renderedCount >= feedItems.length && currentListIsComplete()) return;
+    const before = renderedCount;
+    await loadMore();
+    if (renderedCount === before || loadError) return;
+  }
+  while (index < firstRenderedIndex) {
+    if (!prependPreviousBatch()) return;
+  }
+  feed.querySelector(`[data-feed-index="${index}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function prependPreviousBatch() {
+  if (firstRenderedIndex <= 0) return false;
+  const start = Math.max(0, firstRenderedIndex - VIDEO_BATCH_SIZE);
+  const firstCard = feed.querySelector(".z-feed-card");
+  if (!firstCard) return false;
+  const fragment = document.createDocumentFragment();
+  for (let index = start; index < firstRenderedIndex; index += 1) {
+    fragment.appendChild(createCard(feedItems[index], index));
+  }
+  feed.insertBefore(fragment, firstCard);
+  firstRenderedIndex = start;
+  updateTopSpacer();
+  virtualizeEndCards();
+  return true;
+}
+
+function maybeLoadPreviousCards() {
+  if (firstRenderedIndex <= 0) return;
+  if (feed.scrollTop <= topSpacer.offsetHeight + cardHeight() * 1.5) prependPreviousBatch();
+}
+
+function setupObservers() {
+  if (typeof IntersectionObserver !== "function") return;
+  cardObserver?.disconnect();
+  batchObserver?.disconnect();
+  cardObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const card = entry.target;
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+        const index = Number(card.dataset.feedIndex);
+        activeIndex = index;
+        const video = feedItems[index];
+        if (!viewedIds.has(card.dataset.videoId)) {
+          viewedIds.add(card.dataset.videoId);
+          logZEvent("view", { videoId: card.dataset.videoId, platform: video?.platform });
+        }
+        // Auto-lecture de la vidéo active (fil vertical). Une seule vidéo à la fois.
+        if (video && video.availability !== "inaccessible" && activePlayerCard !== card) {
+          const canPlay = video.type === "direct" || Boolean(getOfficialEmbedUrl(video));
+          if (canPlay) activateCard(card, video, { autoplay: true });
+        }
+      }
+      if (activePlayerCard === card && (!entry.isIntersecting || entry.intersectionRatio < 0.6)) {
+        deactivatePlayer(card);
+      }
+    }
+  }, { root: feed, threshold: [0, 0.6] });
+  batchObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) loadMore();
+  }, { root: feed, rootMargin: "120% 0px", threshold: 0 });
+  batchObserver.observe(sentinel);
+  feed.addEventListener("scroll", maybeLoadPreviousCards, { passive: true });
+}
+
+function updateActiveCardFromPosition() {
+  const middle = feed.scrollTop + feed.clientHeight / 2;
+  let closest = null;
+  let distance = Number.POSITIVE_INFINITY;
+  for (const card of feed.querySelectorAll(".z-feed-card")) {
+    const cardMiddle = card.offsetTop + card.offsetHeight / 2;
+    const nextDistance = Math.abs(cardMiddle - middle);
+    if (nextDistance < distance) {
+      distance = nextDistance;
+      closest = card;
+    }
+  }
+  if (closest) {
+    activeIndex = Number(closest.dataset.feedIndex);
+    if (activePlayerCard && closest !== activePlayerCard) deactivatePlayer(activePlayerCard);
+    const video = feedItems[activeIndex];
+    if (video && activePlayerCard !== closest) {
+      const canPlay = video.type === "direct" || Boolean(getOfficialEmbedUrl(video));
+      if (canPlay && video.availability !== "inaccessible") activateCard(closest, video, { autoplay: true });
+    }
+  }
+}
+
+function setupToolbar() {
+  const toolbar = document.getElementById("zFeedToolbar");
+  const toggle = document.getElementById("toggleSearchBtn");
+  const close = document.getElementById("closeSearchBtn");
+  const search = document.getElementById("zSearchInput");
+  const filter = document.getElementById("zPlatformFilter");
+  const setOpen = (open) => {
+    toolbar.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) search.focus();
+  };
+  toggle.addEventListener("click", () => setOpen(toolbar.hidden));
+  close.addEventListener("click", () => setOpen(false));
+  search.addEventListener("input", () => {
+    currentSearch = search.value;
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(applySelection, 180);
+  });
+  filter.addEventListener("change", () => {
+    currentFilter = filter.value;
+    applySelection();
+  });
+}
+
+function setupKeyboard() {
+  window.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      event.preventDefault();
+      goToIndex(activeIndex + 1);
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToIndex(activeIndex - 1);
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && activePlayerCard) deactivatePlayer(activePlayerCard);
+  });
+}
+
+function renderSourcesCatalog() {
+  const grid = document.getElementById("zSourcesGrid");
+  document.getElementById("zStatTotal").textContent = String(SOURCES_CATALOG.length);
+  document.getElementById("zStatVerified").textContent = String(getVerifiedCount(SOURCES_CATALOG));
+  document.getElementById("zStatAccessible").textContent = String(getAccessibleCount(SOURCES_CATALOG));
+  grid.replaceChildren();
+
+  for (const source of SOURCES_CATALOG) {
+    const card = document.createElement("article");
+    card.className = "z-source-card";
+    const name = document.createElement("h3");
+    name.textContent = source.name;
+    const url = document.createElement("p");
+    url.className = "z-source-url";
+    url.textContent = source.url;
+    const description = document.createElement("p");
+    description.className = "z-source-desc";
+    description.textContent = source.description;
+    const platforms = document.createElement("p");
+    platforms.className = "z-source-tags";
+    platforms.textContent = source.platforms.join(" · ");
+    const badges = document.createElement("p");
+    badges.className = "z-source-badges";
+    const status = document.createElement("span");
+    status.className = `status-badge ${STATUS_BADGE_CLASS[source.status] || "status-indisponible"}`;
+    status.textContent = STATUS_LABELS[source.status] || source.status;
+    const pricing = document.createElement("span");
+    pricing.className = `pricing-badge pricing-${source.pricing}`;
+    pricing.textContent = PRICING_LABELS[source.pricing] || source.pricing;
+    badges.append(status, pricing);
+    const actions = document.createElement("div");
+    actions.className = "z-source-actions";
+    const open = document.createElement("a");
+    open.className = "header-button";
+    open.href = source.url;
+    open.target = "_blank";
+    open.rel = "noopener noreferrer";
+    open.textContent = "Ouvrir";
+    const details = document.createElement("button");
+    details.className = "header-button";
+    details.type = "button";
+    details.textContent = "Détails";
+    details.addEventListener("click", () => showToast(
+      `${source.name} · ${source.category} · ${source.platforms.join(", ")} · ${PRICING_LABELS[source.pricing] || source.pricing} · ${STATUS_LABELS[source.status] || source.status}`
+    ));
+    actions.append(open, details);
+    card.append(name, url, description, platforms, badges, actions);
+    grid.appendChild(card);
+  }
 }
 
 async function initAnalytics() {
@@ -68,667 +683,110 @@ async function initAnalytics() {
     analyticsDb = mod.db;
     analyticsAuth = mod.auth;
     const { onAuthStateChanged, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js");
-    onAuthStateChanged(analyticsAuth, (u) => { analyticsUser = u; });
+    onAuthStateChanged(analyticsAuth, (user) => { analyticsUser = user; });
     if (!analyticsAuth.currentUser) await signInAnonymously(analyticsAuth);
     analyticsUser = analyticsAuth.currentUser;
     analyticsReady = true;
-  } catch (e) {
-    console.warn("Firebase analytics non disponible:", e?.message);
+  } catch (error) {
+    console.warn("Analytique Firebase non disponible :", error?.message || error);
   }
 }
 
-function anonSessionId() {
-  let id = sessionStorage.getItem("z_anon_session");
-  if (!id) {
-    id = (crypto?.randomUUID?.() || ("s-" + Date.now().toString(36) + Math.random().toString(36).slice(2)));
-    sessionStorage.setItem("z_anon_session", id);
+function anonymousSessionId() {
+  try {
+    let id = sessionStorage.getItem("z_anon_session");
+    if (!id) {
+      id = globalThis.crypto?.randomUUID?.() || `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+      sessionStorage.setItem("z_anon_session", id);
+    }
+    return id;
+  } catch (error) {
+    console.warn("Session analytique locale indisponible :", error?.message || error);
+    return `s-${Date.now().toString(36)}`;
   }
-  return id;
 }
 
-async function logZEvent(action, details) {
-  const data = details || {};
-  zEventQueue.push({ action, data });
-  if (zEventQueue.length >= 20) {
-    flushZEvents();
-  } else if (!zEventFlushTimer) {
-    zEventFlushTimer = setTimeout(flushZEvents, 15000);
-  }
+function logZEvent(action, data = {}) {
+  eventQueue.push({ action, data });
   try {
     const key = "z_local_agg_v1";
-    const agg = JSON.parse(localStorage.getItem(key) || "{}");
-    agg[action] = (agg[action] || 0) + 1;
-    localStorage.setItem(key, JSON.stringify(agg));
-  } catch (e) { /* ignore */ }
+    const aggregate = JSON.parse(localStorage.getItem(key) || "{}");
+    aggregate[action] = (aggregate[action] || 0) + 1;
+    localStorage.setItem(key, JSON.stringify(aggregate));
+  } catch (error) {
+    console.warn("Agrégation locale des événements Z indisponible :", error?.message || error);
+  }
+  if (eventQueue.length >= 20) {
+    void flushZEvents();
+  } else if (!eventFlushTimer) {
+    eventFlushTimer = window.setTimeout(() => void flushZEvents(), 15000);
+  }
 }
 
 async function flushZEvents() {
-  if (zEventFlushTimer) clearTimeout(zEventFlushTimer);
-  zEventFlushTimer = null;
-  if (!zEventQueue.length) return;
-  const queued = zEventQueue.splice(0, zEventQueue.length);
+  if (eventFlushTimer) window.clearTimeout(eventFlushTimer);
+  eventFlushTimer = null;
+  if (!eventQueue.length || !analyticsReady || !analyticsDb || !analyticsUser) return;
+  const queued = eventQueue.splice(0, eventQueue.length);
   try {
-    if (analyticsReady && analyticsDb && analyticsUser) {
-      const { collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js");
-      await Promise.all(queued.map(async (event) => {
-        const payload = {
-          visitorId: analyticsUser.uid,
-          action: event.action,
-          anonymousSessionId: anonSessionId(),
-          createdAt: serverTimestamp()
-        };
-        for (const [key, value] of Object.entries(event.data)) {
-          payload[key] = typeof value === "string" ? value.slice(0, 200) : value;
-        }
-        await addDoc(collection(analyticsDb, "z_video_events"), payload);
-      }));
-    }
-  } catch (e) {
-    console.warn("Écriture analytique Z différée:", e?.message);
-  }
-}
-
-function embedUrlFor(data) {
-  const platform = data.platform;
-  const id = data.videoId;
-  const url = data.url;
-  if (platform === "youtube" && id) return `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1`;
-  if (platform === "tiktok" && id) return `https://www.tiktok.com/embed/v2/${encodeURIComponent(id)}`;
-  if (platform === "instagram" && id) return `https://www.instagram.com/p/${encodeURIComponent(id)}/embed`;
-  if (platform === "facebook" && url) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=560`;
-  if (platform === "snapchat" && url) return url;
-  if (platform === "vimeo" && id) return `https://player.vimeo.com/video/${encodeURIComponent(id)}`;
-  if (platform === "dailymotion" && id) return `https://www.dailymotion.com/embed/video/${encodeURIComponent(id)}`;
-  return null;
-}
-
-function isPlayable(data) {
-  return data.status === "active" && !!data.url;
-}
-
-function canEmbed(data) {
-  const platform = data.platform;
-  return ["youtube", "tiktok", "instagram", "facebook", "snapchat", "vimeo", "dailymotion", "html5", "direct"].includes(platform);
-}
-
-function playableEmbeddable(data) {
-  return isPlayable(data) && canEmbed(data);
-}
-
-function setLoaderVisible(visible) {
-  const l = document.getElementById("feedLoader");
-  if (l) l.style.display = visible ? "flex" : "none";
-}
-
-function showFeedMessage(message) {
-  const stream = document.getElementById("videoFeedStream");
-  if (!stream) return;
-  let status = document.getElementById("videoFeedEmpty");
-  if (!status) {
-    status = document.createElement("p");
-    status.id = "videoFeedEmpty";
-    status.className = "video-feed-message";
-    status.setAttribute("role", "status");
-    stream.appendChild(status);
-  }
-  status.textContent = message;
-}
-
-function openVideoModal(data) {
-  const backdrop = document.getElementById("zVideoModal");
-  const titleEl = document.getElementById("zModalTitle");
-  const playerEl = document.getElementById("zModalPlayer");
-  const infoEl = document.getElementById("zModalInfo");
-  const actionsEl = document.getElementById("zModalActions");
-  const platformBadge = document.getElementById("zModalPlatform");
-
-  if (!backdrop || !titleEl || !playerEl || !infoEl || !actionsEl) return;
-
-  modalVideoData = data;
-  modalIframe = null;
-  modalVideoElement = null;
-
-  titleEl.textContent = data.title;
-  platformBadge.textContent = escapeHtml(data.platform.toUpperCase());
-  platformBadge.className = "z-modal-platform-badge";
-
-  playerEl.innerHTML = "";
-  infoEl.innerHTML = `
-    <h3>${escapeHtml(data.title)}</h3>
-    <p><strong>Source :</strong> ${escapeHtml(data.source || data.platform)}</p>
-    <p><strong>Plateforme :</strong> ${escapeHtml(data.platform)}</p>
-    <p>${escapeHtml(data.description)}</p>
-    ${data.url ? `<p><strong>Lien original :</strong> <a href="${escapeHtml(data.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.url)}</a></p>` : ""}
-  `;
-
-  actionsEl.innerHTML = "";
-
-  if (playableEmbeddable(data)) {
-    const embedUrl = embedUrlFor(data);
-    if (data.platform === "html5" || data.platform === "direct") {
-      const video = document.createElement("video");
-      video.className = "feed-video";
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.src = data.url;
-      video.style.width = "100%";
-      video.style.height = "auto";
-      video.style.borderRadius = "8px";
-      playerEl.appendChild(video);
-      modalVideoElement = video;
-      video.addEventListener("play", () => logZEvent("play", { videoId: data.id, platform: data.platform }));
-      video.addEventListener("ended", () => logZEvent("complete", { videoId: data.id, platform: data.platform }));
-      video.addEventListener("error", () => {
-        showToast("Lecture impossible directement. Ouvrez sur la plateforme source.");
-        playerEl.innerHTML = `<p style="color:#fff; text-align:center; padding:40px;">Cette vidéo ne peut pas être lue directement depuis ici.</p>`;
-      });
-      video.play().catch(() => {});
-    } else if (embedUrl) {
-      const iframe = document.createElement("iframe");
-      iframe.src = embedUrl;
-      iframe.loading = "lazy";
-      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.style.border = "0";
-      iframe.style.width = "100%";
-      iframe.style.height = "100%";
-      playerEl.appendChild(iframe);
-      modalIframe = iframe;
-    }
-    const btnExternal = document.createElement("button");
-    btnExternal.className = "btn-modal btn-modal-outline";
-    btnExternal.textContent = "Ouvrir sur la source";
-    btnExternal.addEventListener("click", () => {
-      if (data.url) window.open(data.url, "_blank");
-    });
-    actionsEl.appendChild(btnExternal);
-  } else {
-    playerEl.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:200px; color:var(--muted); font-size:16px;">Cette vidéo ne peut pas être intégrée directement.</div>`;
-    const btnExternal = document.createElement("button");
-    btnExternal.className = "btn-modal btn-modal-primary";
-    btnExternal.textContent = data.url ? "Ouvrir sur la plateforme source" : "Aucun lien disponible";
-    btnExternal.addEventListener("click", () => {
-      if (data.url) window.open(data.url, "_blank");
-    });
-    actionsEl.appendChild(btnExternal);
-  }
-
-  backdrop.classList.add("active");
-  logZEvent("modal_open", { videoId: data.id, platform: data.platform });
-}
-
-function closeVideoModal() {
-  const backdrop = document.getElementById("zVideoModal");
-  const playerEl = document.getElementById("zModalPlayer");
-  if (!backdrop) return;
-  backdrop.classList.remove("active");
-  if (playerEl) playerEl.innerHTML = "";
-  if (modalVideoElement) {
-    modalVideoElement.pause();
-    modalVideoElement.remove();
-    modalVideoElement = null;
-  }
-  if (modalIframe) {
-    modalIframe.remove();
-    modalIframe = null;
-  }
-  modalVideoData = null;
-  logZEvent("modal_close", {});
-}
-
-function setupSearchAndFilters() {
-  const searchInput = document.getElementById("zSearchInput");
-  const chipsContainer = document.getElementById("zCategoryChips");
-
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      currentSearch = e.target.value.toLowerCase();
-      renderFilteredVideos();
-    });
-  }
-
-  if (chipsContainer) {
-    CATEGORIES.forEach((cat) => {
-      const btn = document.createElement("button");
-      btn.className = `chip-btn${cat.key === currentFilter ? " active" : ""}`;
-      btn.textContent = cat.label;
-      btn.dataset.category = cat.key;
-      btn.addEventListener("click", () => {
-        currentFilter = cat.key;
-        chipsContainer.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderFilteredVideos();
-      });
-      chipsContainer.appendChild(btn);
-    });
-  }
-}
-
-function renderFilteredVideos() {
-  const stream = document.getElementById("videoFeedStream");
-  if (!stream) return;
-
-  let filtered = allVideos.filter((v) => {
-    const matchFilter = currentFilter === "all" || v.platform === currentFilter || (v.category && v.category === currentFilter);
-    const matchSearch = !currentSearch ||
-      v.title.toLowerCase().includes(currentSearch) ||
-      v.creator.toLowerCase().includes(currentSearch) ||
-      v.platform.toLowerCase().includes(currentSearch) ||
-      (v.tags || []).some((t) => t.toLowerCase().includes(currentSearch));
-    return matchFilter && matchSearch;
-  });
-
-  stream.innerHTML = "";
-  renderedItems = [];
-  renderedCount = 0;
-
-  if (filtered.length === 0) {
-    showFeedMessage("Aucune vidéo ne correspond à votre recherche ou filtre.");
-    setLoaderVisible(false);
-    return;
-  }
-
-  const firstBatch = filtered.slice(0, INITIAL_BATCH);
-  renderBatch(firstBatch, filtered);
-}
-
-function renderBatch(items, fullList = null) {
-  const stream = document.getElementById("videoFeedStream");
-  if (!stream) return;
-  items.forEach((data) => {
-    const card = buildCard(data);
-    stream.appendChild(card);
-    renderedItems.push({ data, card });
-    renderedCount++;
-    videoVisibilityObserver?.observe(card);
-    lazyEmbedObserver?.observe(card);
-  });
-  if (fullList) {
-    window._zFullList = fullList;
-  }
-}
-
-function loadNextBatchIfNeeded() {
-  if (isFetching) return;
-  const stream = document.getElementById("videoFeedStream");
-  if (!stream) return;
-
-  let filtered = allVideos.filter((v) => {
-    const matchFilter = currentFilter === "all" || v.platform === currentFilter || (v.category && v.category === currentFilter);
-    const matchSearch = !currentSearch ||
-      v.title.toLowerCase().includes(currentSearch) ||
-      v.creator.toLowerCase().includes(currentSearch) ||
-      v.platform.toLowerCase().includes(currentSearch) ||
-      (v.tags || []).some((t) => t.toLowerCase().includes(currentSearch));
-    return matchFilter && matchSearch;
-  });
-
-  if (renderedCount >= filtered.length) {
-    const end = document.getElementById("feedEndMessage");
-    if (end) end.style.display = "block";
-    setLoaderVisible(false);
-    return;
-  }
-  isFetching = true;
-  setLoaderVisible(true);
-  const next = filtered.slice(renderedCount, renderedCount + INITIAL_BATCH);
-  setTimeout(() => {
-    renderBatch(next);
-    isFetching = false;
-    setLoaderVisible(false);
-    persistState();
-  }, 200);
-}
-
-function renderSourcesCatalog() {
-  const grid = document.getElementById("zSourcesGrid");
-  const totalEl = document.getElementById("zStatTotal");
-  const verifiedEl = document.getElementById("zStatVerified");
-  const accessibleEl = document.getElementById("zStatAccessible");
-
-  if (!grid) return;
-
-  totalEl.textContent = SOURCES_CATALOG.length;
-  verifiedEl.textContent = getVerifiedCount(SOURCES_CATALOG);
-  accessibleEl.textContent = getAccessibleCount(SOURCES_CATALOG);
-
-  grid.innerHTML = SOURCES_CATALOG.map((src) => {
-    const pricingClass = `pricing-${src.pricing}`;
-    const statusClass = STATUS_BADGE_CLASS[src.status] || "status-indisponible";
-    return `
-      <article class="z-source-card">
-        <div class="z-source-header">
-          <span class="z-source-name">${escapeHtml(src.name)}</span>
-        </div>
-        <div class="z-source-url">${escapeHtml(src.url)}</div>
-        <div class="z-source-desc">${escapeHtml(src.description)}</div>
-        <div class="z-source-meta">
-          ${src.platforms.map((p) => `<span class="z-source-tag">${escapeHtml(p)}</span>`).join("")}
-        </div>
-        <div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap;">
-          <span class="status-badge ${statusClass}">${STATUS_LABELS[src.status] || src.status}</span>
-          <span class="pricing-badge ${pricingClass}">${PRICING_LABELS[src.pricing] || src.pricing}</span>
-        </div>
-        <div class="z-source-actions">
-          <button class="btn-open" onclick="window.open('${escapeHtml(src.url)}', '_blank')">Ouvrir</button>
-          <button class="btn-outline" title="Détails" onclick="showSourceDetails('${escapeHtml(src.name)}', ${JSON.stringify(src).replace(/'/g, "\\'")})">?</button>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-function showSourceDetails(name, src) {
-  const details = `
-    ${src.name}
-    URL: ${src.url}
-    Catégorie: ${src.category}
-    Plateformes: ${src.platforms.join(", ")}
-    Tarification: ${PRICING_LABELS[src.pricing] || src.pricing}
-    Statut: ${STATUS_LABELS[src.status] || src.status}
-    Vérifié: ${src.verified ? "Oui" : "Non"}
-    Notes: ${src.notes || "Aucune"}
-  `;
-  showToast(details.substring(0, 200) + (details.length > 200 ? "..." : ""));
-}
-function buildCard(data) {
-  const card = document.createElement("article");
-  card.className = "z-feed-card";
-  card.id = `video-${data.id}`;
-  card.dataset.videoId = data.id;
-  card.dataset.platform = data.platform;
-
-  const tagsHtml = (data.tags || []).map((t) => `<span class="tag-item">${escapeHtml(t)}</span>`).join(" ");
-  const playable = isPlayable(data);
-  const embeddable = canEmbed(data);
-
-  card.innerHTML = `
-    <div class="feed-card-header">
-      <div class="card-creator-info">
-        <img class="creator-avatar" alt="" loading="lazy" />
-        <div class="creator-names">
-          <span class="creator-name">${escapeHtml(data.creator)}</span>
-          <span class="creator-handle">${escapeHtml(data.creatorHandle)}</span>
-        </div>
-      </div>
-      <div class="card-badges-wrap">
-        <span class="badge-category">${escapeHtml(data.platform)}</span>
-      </div>
-    </div>
-
-    <div class="video-player-container paused${playable ? "" : " media-unavailable"}${embeddable ? "" : " media-unavailable"}">
-      <div class="video-embed-slot" data-platform="${escapeHtml(data.platform)}"></div>
-      <div class="video-poster-placeholder">
-        ${data.thumbnail ? `<img src="${escapeHtml(data.thumbnail)}" alt="" loading="lazy" />` : ""}
-        ${!playable ? `<p class="video-media-status">Vidéo indisponible ou à vérifier.</p>` : `<button class="video-play-toggle" type="button">▶ Lire</button>`}
-      </div>
-      <div class="video-loading-spinner" aria-hidden="true" hidden></div>
-    </div>
-
-    <div class="feed-card-body">
-      <h2 class="feed-card-title">${escapeHtml(data.title)}</h2>
-      <p class="feed-card-desc">${escapeHtml(data.description)}</p>
-      <div class="feed-tags-row">${tagsHtml}</div>
-      <div class="feed-card-footer">
-        <div class="feed-actions">
-          <button class="action-btn like-btn" type="button" aria-label="Aimer la vidéo">
-            <span>❤️</span>
-            <span class="like-counter">${data.likes}</span>
-          </button>
-          <button class="action-btn share-btn" type="button" aria-label="Partager la vidéo">
-            <span>🔗</span>
-            <span>Partager</span>
-          </button>
-        </div>
-        ${!playable && data.url ? `<a href="${escapeHtml(data.url)}" target="_blank" rel="noopener noreferrer" class="action-btn external-btn" style="color:#c084fc;">Ouvrir sur la source →</a>` : ""}
-      </div>
-    </div>
-  `;
-
-  const avatar = card.querySelector(".creator-avatar");
-  if (avatar && data.avatar) { avatar.src = data.avatar; avatar.alt = data.creator; }
-
-  const playBtn = card.querySelector(".video-play-toggle");
-  if (playBtn) {
-    playBtn.addEventListener("click", () => openVideoModal(data));
-  }
-
-  const likeBtn = card.querySelector(".like-btn");
-  likeBtn?.addEventListener("click", () => {
-    const isLiked = likeBtn.classList.toggle("liked");
-    const counter = likeBtn.querySelector(".like-counter");
-    const count = Number.parseInt(counter.textContent, 10) || 0;
-    counter.textContent = String(isLiked ? count + 1 : Math.max(0, count - 1));
-    logZEvent(isLiked ? "like" : "unlike", { videoId: data.id, platform: data.platform });
-  });
-
-  const shareBtn = card.querySelector(".share-btn");
-  shareBtn?.addEventListener("click", async () => {
-    const shareUrl = new URL(window.location.href);
-    shareUrl.hash = card.id;
-    try {
-      await navigator.clipboard.writeText(shareUrl.href);
-      showToast("Lien de cette vidéo copié.");
-    } catch (e) {
-      showToast("Copie impossible dans ce navigateur.");
-    }
-    logZEvent("share", { videoId: data.id, platform: data.platform });
-  });
-
-  return card;
-}
-
-function activateCard(card, data) {
-  const container = card.querySelector(".video-player-container");
-  const slot = card.querySelector(".video-embed-slot");
-  const placeholder = card.querySelector(".video-poster-placeholder");
-  if (!container || !slot) return;
-
-  const embedUrl = embedUrlFor(data);
-  if (data.platform === "html5" || data.platform === "direct") {
-    if (!slot.querySelector("video")) {
-      const video = document.createElement("video");
-      video.className = "feed-video";
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.src = data.url;
-      slot.appendChild(video);
-      video.addEventListener("play", () => logZEvent("play", { videoId: data.id, platform: data.platform }));
-      video.addEventListener("ended", () => logZEvent("complete", { videoId: data.id, platform: data.platform }));
-    }
-    const video = slot.querySelector("video");
-    video?.addEventListener("ended", () => {
-      logZEvent("complete", { videoId: data.id, platform: data.platform });
-      const card = video.closest(".z-feed-card");
-      const next = card?.nextElementSibling;
-      next?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    video?.addEventListener("error", () => {
-      logZEvent("playback_error", { videoId: data.id, platform: data.platform });
-      const status = document.createElement("p");
-      status.className = "video-media-status";
-      status.textContent = window.LumesysI18n
-        ? window.LumesysI18n.t("dynamic.video.playbackError", {}, "Lecture impossible. Passage au contenu suivant.")
-        : "Lecture impossible. Passage au contenu suivant.";
-      slot.replaceChildren(status);
-      const card = video.closest(".z-feed-card");
-      setTimeout(() => card?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" }), 1200);
-    });
-    video?.play().catch(() => {});
-  } else if (embedUrl) {
-    if (!slot.querySelector("iframe")) {
-      const iframe = document.createElement("iframe");
-      iframe.src = embedUrl;
-      iframe.loading = "lazy";
-      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.style.border = "0";
-      iframe.style.width = "100%";
-      iframe.style.height = "100%";
-      slot.appendChild(iframe);
-    }
-  }
-  if (placeholder) placeholder.style.display = "none";
-  container.classList.remove("paused");
-  container.classList.add("is-playing");
-  logZEvent("start", { videoId: data.id, platform: data.platform });
-}
-
-function deactivateCard(card) {
-  const slot = card.querySelector(".video-embed-slot");
-  const placeholder = card.querySelector(".video-poster-placeholder");
-  const container = card.querySelector(".video-player-container");
-  if (slot) slot.replaceChildren();
-  if (placeholder) placeholder.style.display = "";
-  if (container) {
-    container.classList.add("paused");
-    container.classList.remove("is-playing");
-  }
-}
-
-function setupObservers() {
-  if ("IntersectionObserver" in window) {
-    videoVisibilityObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const card = entry.target;
-        const id = card.dataset.videoId;
-        const data = renderedItems.find((r) => r.data.id === id)?.data;
-        if (!data) return;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          if (!viewedIds.has(id)) {
-            viewedIds.add(id);
-            logZEvent("view", { videoId: id, platform: data.platform });
-          }
-        }
-      });
-    }, { threshold: [0.5] });
-
-    lazyEmbedObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const card = entry.target;
-        if (!entry.isIntersecting) {
-          const rect = card.getBoundingClientRect();
-          const farAway = Math.abs(rect.top) > window.innerHeight * 3;
-          if (farAway) deactivateCard(card);
-        }
-      });
-    }, { rootMargin: "400px 0px" });
-
-    const sentinel = document.getElementById("feedSentinel");
-    if (sentinel) {
-      sentinelObserver = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) loadNextBatchIfNeeded();
-      }, { rootMargin: "300px" });
-      sentinelObserver.observe(sentinel);
-    }
-  }
-}
-
-function persistState() {
-  try {
-    const state = {
-      renderedCount,
-      viewedCount: viewedIds.size,
-      scrollY: window.scrollY,
-      timestamp: Date.now()
-    };
-    sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
-    localStorage.setItem(STATE_KEY, JSON.stringify(state));
-  } catch (e) { /* ignore */ }
-}
-
-function restoreState() {
-  try {
-    const raw = sessionStorage.getItem(STATE_KEY) || localStorage.getItem(STATE_KEY);
-    if (!raw) return null;
-    const state = JSON.parse(raw);
-    if (Date.now() - (state.timestamp || 0) > 30 * 60 * 1000) return null;
-    return state;
-  } catch (e) { return null; }
-}
-
-async function applyBackendRecommendations() {
-  if (!allVideos.length) return;
-  try {
-    const mod = await import("../firebase/client/firebase-init.js");
-    const { getFunctions, httpsCallable } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js");
-    const functions = getFunctions(mod.app, "us-central1");
-    const recommend = httpsCallable(functions, "recommendZVideos");
-    const result = await recommend({
-      candidates: allVideos.slice(0, 100).map((video) => ({
-        id: video.id,
-        title: video.title,
-        creator: video.creator,
-        platform: video.platform,
-        tags: video.tags,
-        likes: video.likes,
-        status: video.status
-      }))
-    });
-    if (Array.isArray(result.data?.videos) && result.data.videos.length) {
-      const metaById = new Map(allVideos.map((video) => [video.id, video]));
-      allVideos = result.data.videos
-        .map((item) => metaById.get(item.id))
-        .filter(Boolean);
-    }
+    const { collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js");
+    await Promise.all(queued.map((event) => addDoc(collection(analyticsDb, "z_video_events"), {
+      visitorId: analyticsUser.uid,
+      action: event.action,
+      anonymousSessionId: anonymousSessionId(),
+      videoId: event.data.videoId || "",
+      platform: event.data.platform || "",
+      createdAt: serverTimestamp()
+    })));
   } catch (error) {
-    console.warn("Recommandation Z locale conservée:", error?.message);
+    eventQueue.unshift(...queued);
+    console.warn("Écriture analytique Z différée :", error?.message || error);
   }
 }
 
-async function init() {
+async function initializeCatalog() {
+  clearError();
+  setLoading(true, "Lecture de l'index vidéo…");
+  try {
+    catalog = await createVideoCatalog({ baseUrl: new URL("./", document.baseURI).href });
+    await loadMore();
+  } catch (error) {
+    showError(error);
+  } finally {
+    setLoading(false);
+  }
+}
+
+function setupRetry() {
+  document.getElementById("retryFeedBtn").addEventListener("click", () => {
+    clearError();
+    if (!catalog) {
+      initializeCatalog();
+    } else {
+      loadMore();
+    }
+  });
+}
+
+function setupNavigation() {
+  document.getElementById("backToTopBtn").addEventListener("click", () => {
+    feed.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  window.addEventListener("resize", updateTopSpacer);
+  window.addEventListener("beforeunload", () => void flushZEvents());
+  window.addEventListener("pagehide", () => void flushZEvents());
+}
+
+function init() {
+  favorites = readFavorites();
+  setupToolbar();
   setupObservers();
-  await initAnalytics();
-  setupSearchAndFilters();
-
-  const backTopBtn = document.getElementById("backToTopBtn");
-  backTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-  // Modal close
-  document.getElementById("zModalClose")?.addEventListener("click", closeVideoModal);
-  document.getElementById("zVideoModal")?.addEventListener("click", (e) => {
-    if (e.target === document.getElementById("zVideoModal")) closeVideoModal();
-  });
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeVideoModal();
-  });
-
-  try {
-    catalog = await createVideoCatalog({ baseUrl: document.baseURI });
-    allVideos = catalog.videos || [];
-    if (catalog.errors?.length) console.warn("Anomalies catalogue:", catalog.errors);
-    await applyBackendRecommendations();
-
-    renderSourcesCatalog();
-
-    const state = restoreState();
-    renderFilteredVideos();
-    setLoaderVisible(false);
-
-    if (state && state.scrollY) {
-      setTimeout(() => window.scrollTo(0, state.scrollY), 100);
-    }
-
-    logZEvent("session_start", { videoCount: allVideos.length });
-  } catch (error) {
-    console.error("Impossible de charger le catalogue vidéo Z.", error);
-    showFeedMessage(window.LumesysI18n
-      ? window.LumesysI18n.t("dynamic.video.catalogError", {}, "Le catalogue vidéo n'a pas pu être chargé. Vérifiez les fichiers video1_1.json etc.")
-      : "Le catalogue vidéo n'a pas pu être chargé. Vérifiez les fichiers video1_1.json etc.");
-    setLoaderVisible(false);
-  }
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY % 200 < 5) persistState();
-  }, { passive: true });
-
-  window.addEventListener("beforeunload", persistState);
-  window.addEventListener("pagehide", flushZEvents);
+  setupKeyboard();
+  setupRetry();
+  setupNavigation();
+  renderSourcesCatalog();
+  void initAnalytics();
+  initializeCatalog();
 }
 
-document.addEventListener("DOMContentLoaded", init);
-
+document.addEventListener("DOMContentLoaded", init, { once: true });

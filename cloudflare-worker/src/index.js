@@ -211,7 +211,7 @@ async function writeArticles(articles, accessToken) {
 async function upsertSources(sourceResults, accessToken, sources) {
   const now = new Date().toISOString();
   const sourceDocIds = await Promise.all(sources.map(async (source) =>
-    (await stableId(normalizeurl(source.url))).slice(0, 40)
+    (await stableId(normalizeUrl(source.url))).slice(0, 40)
   ));
   const docPaths = sourceDocIds.map((id) => `info_sources/${id}`);
   const existing = await batchGetDocs(docPaths, accessToken);

@@ -3,7 +3,7 @@
  * Conçu pour consommer moins de 1 ms de temps CPU.
  */
 
-export function normalizeurl(value) {
+export function normalizeUrl(value) {
   const parsed = new URL(String(value));
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error("URL d'article non prise en charge.");
@@ -108,7 +108,7 @@ export async function parseRssFeed(xmlText, source) {
 
     let normalizedUrl;
     try {
-      normalizedUrl = normalizeurl(rawUrl);
+      normalizedUrl = normalizeUrl(rawUrl);
     } catch {
       continue;
     }
@@ -124,7 +124,7 @@ export async function parseRssFeed(xmlText, source) {
       description,
       content: description,
       image,
-      sourceId: (await stableId(normalizeurl(source.url))).slice(0, 40),
+      sourceId: (await stableId(normalizeUrl(source.url))).slice(0, 40),
       sourceName: source.name,
       sourceUrl: source.website || source.url,
       originalUrl: normalizedUrl,
