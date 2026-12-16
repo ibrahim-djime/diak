@@ -1,4 +1,23 @@
 {
+  "concoursHome": {
+    "title": "Competitions",
+    "tagline": "Prepare for success and discover competitions suited to your path.",
+    "subjects": "Subjects",
+    "explore": "Explore"
+  },
+  "recruitmentHome": {
+    "title": "Recruitment",
+    "tagline": "Discover professional opportunities that can move your career forward.",
+    "maliPages": "Visit Mali Pages",
+    "maliBaara": "Visit Mali Baara"
+  },
+  "contactHome": {
+    "title": "Let’s stay in touch",
+    "tagline": "A question, a project or need for guidance? Connect with Lumesys.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Address"
+  },
   "site": {
     "homeTitle": "Lumesys: Knowledge and Useful Downloads",
     "ibraTitle": "Lumesys — Knowledge Hub and Learning Resources",
@@ -17,7 +36,722 @@
     "evening": "Good evening"
   },
   "bourses": {
-    "title": "Find international scholarships easily"
+    "title": "Find international scholarships easily",
+    "documents": {
+      "nav": "My folders",
+      "title": "My folders — Prepare your application",
+      "intro": "Find the documents you need, learn how to prepare them and download examples to build your application file."
+    },
+    "auto": {
+      "0": "html",
+      "1": "Lumesys - Scholarships",
+      "2": "Access to the Scholarships section",
+      "3": "Login is required to access the entire Scholarships page.",
+      "4": "Sign in with Google",
+      "5": "TOP NAVBAR",
+      "6": "Lumina",
+      "7": "Home",
+      "8": "Scholarships",
+      "9": "My files",
+      "10": "Apply",
+      "11": "Tips",
+      "12": "Loading opportunities…",
+      "13": "‹",
+      "14": "›",
+      "15": "HOME",
+      "16": "SCHOLARSHIPS",
+      "17": "================= HEADER =================",
+      "18": "International financing opportunities",
+      "19": "Consult the calls listed and filter according to your level and nationality. Information is verified at the call level, with reservations displayed when a date or condition remains to be confirmed.",
+      "20": "================= FILTERS =================",
+      "21": "Level of education",
+      "22": "All",
+      "23": "License",
+      "24": "Master",
+      "25": "PhD",
+      "26": "Financing",
+      "27": "Fully Funded",
+      "28": "Partially funded",
+      "29": "Your country of nationality",
+      "30": "All nationalities",
+      "31": "You can enter another country. If its criteria are not documented, eligibility will be indicated as TBC.",
+      "32": "Calls closed or deadlines passed",
+      "33": "Other portals already listed — campaigns and eligibility to check",
+      "34": "These general links are kept as resources. They do not necessarily represent a currently open call, and their eligibility depends on the program, country or institution.",
+      "35": "================= GENERAL PORTALS =================",
+      "36": "Erasmus Mundus",
+      "37": "Fully funded European Masters with mobility between several partner universities.",
+      "38": "Explore",
+      "39": "World Bank",
+      "40": "Funding program for young professionals from developing countries.",
+      "41": "See",
+      "42": "Turkiye",
+      "43": "Full scholarship covering studies, accommodation and travel in Türkiye.",
+      "44": "VLIR",
+      "45": "Belgian scholarships focused on research, development and innovation.",
+      "46": "WASCAL",
+      "47": "African program specializing in climate, environment and sustainable agriculture.",
+      "48": "Innovative Medicine",
+      "49": "Advanced European programs in medicine, biotechnology and clinical research.",
+      "50": "See more",
+      "51": "Plant Health",
+      "52": "Specialized training in intelligent agriculture and plant health.",
+      "53": "Discover",
+      "54": "Agrifood",
+      "55": "European program in food innovation and modern agriculture.",
+      "56": "Access",
+      "57": "DAAD",
+      "58": "Highly reputable German scholarships covering international studies and research.",
+      "59": "Fulbright",
+      "60": "Prestigious American scholarship for studies and research in the United States.",
+      "61": "Humphrey",
+      "62": "Professional Leadership Program in USA without degree.",
+      "63": "AAUW",
+      "64": "Scholarships for international women in masters and doctorates in the USA.",
+      "65": "CSC",
+      "66": "Chinese scholarships covering full studies in public universities.",
+      "67": "MEXT",
+      "68": "Very competitive Japanese scholarship covering studies and living expenses.",
+      "69": "GKS",
+      "70": "South Korean scholarship for full studies with accommodation and stipend.",
+      "71": "Open Doors",
+      "72": "Russian scholarship for international master's and doctoral students.",
+      "73": "Eiffel",
+      "74": "French excellence scholarship for high-level international students.",
+      "75": "ARES",
+      "76": "Belgian scholarships for training and capacity building.",
+      "77": "Orange Knowledge",
+      "78": "Dutch Scholarship for Development and International Cooperation.",
+      "79": "Swiss",
+      "80": "Swiss scholarships for advanced research and doctorate.",
+      "81": "Swedish",
+      "82": "Swedish Scholarships for Fully Funded Masters.",
+      "83": "Chevening",
+      "84": "Prestigious UK Scholarship for Fully Funded Masters.",
+      "85": "Commonwealth",
+      "86": "Scholarships for students from Commonwealth countries.",
+      "87": "Gates",
+      "88": "Prestigious scholarship for studies in Cambridge (UK).",
+      "89": "Knight Hennessy",
+      "90": "Leadership Scholarship for Stanford University.",
+      "91": "Rotary",
+      "92": "Fellowships for Community Development and Global Leadership.",
+      "93": "IsDB",
+      "94": "Islamic Development Bank scholarships for member countries.",
+      "95": "African Union",
+      "96": "African Union scholarships for higher studies and research.",
+      "97": "MY FILES",
+      "98": "PRACTICAL APPLICATION GUIDE",
+      "99": "My files — Prepare your application",
+      "100": "Find the necessary documents, discover how to prepare them and download examples to build your file.",
+      "101": "FICTIONAL EXAMPLE",
+      "102": "Aminata Diallo — fictional example",
+      "103": "Malian nationality · Bachelor's degree in computer science · fictitious average of 14.2/20 · three-month internship in IT assistance · voluntary participation in digital introductions · English B2 · project: Master in cybersecurity abroad.",
+      "104": "This profile is for educational support only. It represents neither a real application nor an official file.",
+      "105": "Curriculum Vitae (CV)",
+      "106": "Show your academic background, experiences and skills.",
+      "107": "Often asked",
+      "108": "What is this document for?",
+      "109": "The CV gives a quick overview of your education, experiences, projects and skills. It must be adapted to the intended program.",
+      "110": "What should it contain?",
+      "111": "Name and professional contact details, academic objective, training, experiences, internships, projects, technical skills, languages, volunteer activities, distinctions and publications where they exist.",
+      "112": "Concrete example",
+      "113": "FICTITIOUS EXAMPLE — NOT FOR USE AS AN OFFICIAL DOCUMENT",
+      "114": "Aminata Diallo · Bachelor’s degree in computer science · average 14.2/20",
+      "115": "Three-month internship in IT support",
+      "116": "Volunteering: introduction to digital",
+      "117": "Programming, beginner cybersecurity, English B2",
+      "118": "To avoid",
+      "119": "Resume that is too long or disorganized, made-up skills, irrelevant information, spelling mistakes, or an unprofessional email address.",
+      "120": "View a template or guide",
+      "121": "Cover letter",
+      "122": "Explain why you want this program and why you meet their expectations.",
+      "123": "The letter links your background to the chosen training and shows your motivation, your project and the skills that you can bring.",
+      "124": "Presentation and training, reasons for choice, relevant experiences, academic and professional objectives, project after training, conclusion and thanks.",
+      "125": "“My training in IT and my experience in technical assistance reinforced my interest in the security of digital systems. I would like to deepen this knowledge in order to contribute to the protection of IT infrastructures and the development of solutions adapted to organizations in my country. »",
+      "126": "Copying a letter found online, sending it to all universities, repeating the CV, making unrealistic promises or forgetting the program in question.",
+      "127": "Transcripts",
+      "128": "Prove the results obtained during the studies.",
+      "129": "Official document",
+      "130": "The report presents the units, grades and official results obtained during the years or semesters of study.",
+      "131": "Academic year, semester, teaching units, grades, general average and signature or validation of the establishment when provided. Certified translations may be required.",
+      "132": "Aminata · Computer science degree · semester 5 · Programming: 15/20 · Networks: 14/20 · Introductory cybersecurity: 13/20 · general average: 14.2/20.",
+      "133": "Blurred photos, missing pages, altered notes or an unofficial statement when the organization requires a certified document.",
+      "134": "Always request the official statement from your establishment. Never create a statement yourself to replace the original.",
+      "135": "Diploma or certificate of achievement",
+      "136": "Prove that you have the required diploma.",
+      "137": "It confirms the diploma obtained, the establishment, the specialty and the date of obtaining.",
+      "138": "Name of diploma, establishment, field or specialty, date obtained, signatures, stamps and authentication elements. Distinguish between final diploma, certificate of achievement and provisional certificate.",
+      "139": "Educational model: “Bachelor's degree in computer science”, fictitious establishment, fictitious date, computer science specialty. The diploma, establishment, date and authentication fields are shown for reading purposes only.",
+      "140": "Send a screenshot when the original is required, modify a date or result, or present a provisional document as a final diploma.",
+      "141": "Request this document from the establishment that issued it.",
+      "142": "Letter of recommendation",
+      "143": "Have your qualities confirmed by someone who really knows your work.",
+      "144": "According to the program",
+      "145": "A teacher, supervisor or professional manager confirms your skills, behavior and results with concrete examples.",
+      "146": "Identity and function of the recommender, relationship with the candidate, skills observed, specific examples, length of knowledge, signature and delivery methods requested.",
+      "147": "A computer science teacher can explain that Aminata participated seriously in a university project, worked in a team and learned quickly. Communicate your CV, the targeted program, the deadlines and the skills to be highlighted.",
+      "148": "Write the letter yourself and fake a signature, ask someone who doesn't know you for a recommendation, or use a generic letter unrelated to the training.",
+      "149": "Passport or ID",
+      "150": "Confirm your identity and nationality.",
+      "151": "It confirms your identity, your nationality and, depending on the appeal, the validity of your passport.",
+      "152": "Biographical page, name, date of birth, nationality, number, expiration date and sufficient scan quality. Check if the program requires a passport, ID card or proof of nationality.",
+      "153": "Neutral model without number, photo or real data. The biographical area is highlighted to explain useful information to verify.",
+      "154": "Blurry or cut scan, expired document, or sharing your parts with an unverified person or site.",
+      "155": "Language certificate",
+      "156": "Prove the language level required by the establishment.",
+      "157": "It shows that your language level matches the program requirements.",
+      "158": "Name of the exam, date, scores by skill, overall result, level requested, minimum score, duration of validity and any exemptions accepted.",
+      "159": "Aminata · English B2 · fictitious sheet with reading, writing, oral expression and comprehension · fictitious date · fictitious overall result.",
+      "160": "Declaring a level without proof, modifying a score or using an unaccepted certificate. Not all scholarships require English: check the program rules.",
+      "161": "Study project or research proposal",
+      "162": "Present what you want to study, research or achieve.",
+      "163": "It explains your topic, your method and the expected contribution. Distinguish between study project, Statement of Purpose, research project and research proposal.",
+      "164": "Title, context and problem, main objective, questions, methodology, expected results, provisional timetable and bibliography when requested.",
+      "165": "Title: “Study of phishing detection methods adapted to small organizations”. Problem: limited resources. Objective: to study accessible methods. Method: compare classification techniques. Result: propose an approach adapted to the available resources.",
+      "166": "Too broad a subject, unrealistic objectives, statements without sources or a proposal that does not correspond to the intended program.",
+      "167": "Certificate of experience or internship",
+      "168": "Prove professional experience, an internship or a requested activity.",
+      "169": "It confirms an experience, a mission or an activity required by the scholarship or training.",
+      "170": "Name of the structure, function, dates, missions, responsibilities, name and function of the signatory, signature and validation of the structure.",
+      "171": "Aminata · fictitious three-month internship in IT assistance · user assistance · installation of workstations · monitoring of equipment.",
+      "172": "Inventing an experience, exaggerating one's responsibilities or providing a certificate without validation from the structure concerned.",
+      "173": "Translations and certifications",
+      "174": "Make documents readable and authenticable in the requested language.",
+      "175": "A translation allows the establishment to read a document in the requested language and, when certified, to verify its authenticity.",
+      "176": "Difference between simple and certified translation, case of legalization or authentication, conservation of the original and its translation, requirements of the country and the establishment.",
+      "177": "Original document in French → certified translation into English if the program requires it → submission of both versions.",
+      "178": "Translate yourself when certified translation is mandatory, modify the content or submit only the translation when the original is requested.",
+      "179": "What does a well-prepared file look like?",
+      "180": "Here is an example of organization for the fictional profile of Aminata Diallo. This list is not mandatory for all scholarships.",
+      "181": "Dossier_Aminata_Diallo/ ├── 01_CV_Aminata_Diallo.pdf ├── 02_Lettre_Motivation.pdf ├── 03_Diplome_Licence.pdf ├── 04_Releves_Notes.pdf ├── 05_Recommendation.pdf ├── 06_Passeport.pdf ├── 07_Certificat_Langue.pdf ├── 08_Projet_Etudes.pdf ├── 09_Attestation_Internship.pdf └── 10_Certified_Translations.pdf",
+      "182": "The actual application must always respect the list of documents and formats imposed by the call concerned.",
+      "183": "BEFORE SENDING",
+      "184": "What to do and not to do?",
+      "185": "To include",
+      "186": "Read the scholarship requirements carefully.",
+      "187": "Check that each requested document is present.",
+      "188": "Check dates, information and readability of files.",
+      "189": "Respect translations, formats and file names.",
+      "190": "Keep a complete copy of the sent file.",
+      "191": "Send identity documents, diplomas or statements to an unverified site.",
+      "192": "Not all documents are required for all scholarships. The official list of each program remains priority.",
+      "193": "Transmit sensitive documents only to verified official agencies and portals.",
+      "194": "MY FILES WORKSHOP",
+      "195": "PREPARATION WORKSHOP",
+      "196": "1",
+      "197": "Prepare",
+      "198": "2",
+      "199": "Check",
+      "200": "3",
+      "201": "Translate or certify",
+      "202": "4",
+      "203": "Organize and file",
+      "204": "Discover an example of a candidate",
+      "205": "Aminata Diallo — fictional profile",
+      "206": "Bachelor's degree in computer science · fictitious average 14.2/20 · three-month internship · English B2 · fictitious Master's project in cybersecurity.",
+      "207": "TEACHING EXAMPLE — FICTITIOUS DATA — NOT FOR USE AS AN OFFICIAL RECORD.",
+      "208": "Academic career",
+      "209": "Motivation and project",
+      "210": "References and experience",
+      "211": "Languages and formalities",
+      "212": "Identity",
+      "213": "To create",
+      "214": "Present your academic background, experiences and skills.",
+      "215": "EDITABLE EXAMPLE",
+      "216": "What is it for?",
+      "217": "What should you put in it?",
+      "218": "Example presentation",
+      "219": "How to obtain or create it?",
+      "220": "Download the Word example",
+      "221": "See the official guide",
+      "222": "Is your file ready?",
+      "223": "Read the official requirements carefully.",
+      "224": "Check each requested document and its readability.",
+      "225": "Respect translations, formats and file names.",
+      "226": "Send sensitive documents to an unverified site.",
+      "227": "APPLY",
+      "228": "TIPS",
+      "229": "CANDIDATE GUIDE",
+      "230": "Tips for a successful application",
+      "231": "This section supports the preparation of the file, the verification of information and the prevention of common errors.",
+      "232": "Avoid scams",
+      "233": "Protect your money, your data and your file.",
+      "234": "Never pay for a false registration",
+      "235": "Check if the application is free or if there are fees provided for in the official rules. Never transmit money to an individual who promises guaranteed admission or scholarship. Be wary of payments requested on WhatsApp, via a personal account or a transfer service not mentioned in the procedure. When a fee is announced, confirm its existence with the establishment. No payment can guarantee a scholarship.",
+      "236": "A purse guaranteed for money is a scam signal.",
+      "237": "Check official domains",
+      "238": "Check the full domain name of the university, department or organization. A spelling mistake can imitate an official site. An HTTPS padlock protects the connection, but does not alone prove that the site is official. Always go back to the main institutional site to find the announcement and the form. Avoid shortened links and portal copies.",
+      "239": "Best practice: open the official university website, then navigate to the form instead of clicking on a link received from a stranger.",
+      "240": "Beware of fake emails",
+      "241": "Check the sender's full address. Be wary of messages that ask for money, a password or validation code, or that advertise a guaranteed selection without an official procedure. Contact the establishment with the address published on its official website when a message seems suspicious. Don't open an unexpected attachment or forward your personal documents to an unverified address.",
+      "242": "Important criteria",
+      "243": "Strengthen your motivation, your language level and your academic record.",
+      "244": "Good motivation",
+      "245": "A cover letter must demonstrate genuine interest in the program. Explain why you chose this training and this establishment, then link your previous studies to your future project. Show what you want to contribute to your field, your community or your country. Avoid a generic letter sent without adaptation.",
+      "246": "Practical advice: support your motivation with specific examples of projects, experiences or achievements rather than general statements.",
+      "247": "Good level of English",
+      "248": "Some universities require IELTS, TOEFL or other language proof, but the requirements are not the same for all scholarships. Check the level requested in the announcement and the conditions of the program. Some establishments accept other supporting documents or grant an exemption depending on the course. Prepare for your test early enough when it is mandatory.",
+      "249": "Not all scholarships automatically require English: always check the program rules.",
+      "250": "Good academic results",
+      "251": "Transcripts and diplomas must be official, legible and comply with minimum averages where they exist. If your route includes interruptions or changes, provide the requested explanations or supporting documents. Add certificates of classification, success or recognition of the diploma when the program requires them.",
+      "252": "Academic criteria vary according to establishments and programs.",
+      "253": "Practical advice",
+      "254": "Organize your calendar, your CV and every file.",
+      "255": "Start applications early",
+      "256": "Start the search several months before the deadline. Establish a personal calendar of deadlines and anticipate recommendation, translation and certification deadlines. Distinguish the date of establishment from that of the financing organization. An appointment or pre-admission requires even earlier preparation.",
+      "257": "Use a tracking list showing the program, necessary documents, deadline and status.",
+      "258": "Prepare a professional CV",
+      "259": "Organize personal information and contact details. Present training, diplomas, professional experience, internships, research, projects and associative commitments. Value technical and linguistic skills. The CV must be clear, structured, flawless and adapted to the application.",
+      "260": "An academic CV can be more detailed than a traditional professional CV. Always respect the format requested by the establishment. Never invent an experience or skill.",
+      "261": "Customize each folder",
+      "262": "Each scholarship has its own criteria. Adapt the cover letter to the program, link your objectives to the training areas of the establishment and check all the required documents. Avoid sending the exact same folder to all programs.",
+      "263": "Checklist before sending",
+      "264": "The eligibility criteria have been read.",
+      "265": "The documents are complete.",
+      "266": "The CV corresponds to the program.",
+      "267": "The cover letter is personalized.",
+      "268": "The correct official form is used.",
+      "269": "The application will be submitted before the deadline.",
+      "270": "Reread the entire file before validation, then check the date and time of submission.",
+      "271": "Lumesys - International Stock Exchange Platform",
+      "272": "Select a country",
+      "273": "Complete my profile",
+      "274": "This information is used only for eligibility rules and the preparation of your application.",
+      "275": "Country code",
+      "276": "+",
+      "277": "Phone number",
+      "278": "Nationality",
+      "279": "Country of residence",
+      "280": "Save my profile",
+      "281": "Log out",
+      "282": "Estimated connection country by IP address",
+      "283": "This estimate concerns the Internet connection. It is not the current GPS position.",
+      "284": "Current device position",
+      "285": "GPS city and country not available: No existing reverse geocoding services are used.",
+      "286": "Update position",
+      "287": "Authorize my location",
+      "288": "Open your browser's location settings to allow this site, then try again.",
+      "289": "Checking the connection…",
+      "290": "Log in with your Lumesys account to access the entire Scholarships page.",
+      "291": "STOCK EXCHANGE DASHBOARD",
+      "292": "Discover the opportunities tailored to your profile",
+      "293": "Recommendations only use your nationality, residence and information published by the programs.",
+      "294": "Recommended Opportunities",
+      "295": "Selected from published information, without inventing criteria.",
+      "296": "Search opportunities",
+      "297": "See the entire catalog",
+      "298": "APPLICATION SUPPORT",
+      "299": "Prepare, submit and follow up on an application",
+      "300": "Each step is distinct. No deposit or status is simulated.",
+      "301": "My profile",
+      "302": "View the information used for your application.",
+      "303": "Edit my profile",
+      "304": "My eligibility",
+      "305": "Undocumented rules remain marked as TBC.",
+      "306": "Choose a scholarship",
+      "307": "Select an opportunity before preparing your file.",
+      "308": "Prepare my application",
+      "309": "Use the Word templates, explanations and tips already available in My Files.",
+      "310": "Open My Files",
+      "311": "5",
+      "312": "Submit my application",
+      "313": "Actual submission is done only on the official portal.",
+      "314": "Choose an exchange to view its official portal.",
+      "315": "6",
+      "316": "Track my applications",
+      "317": "Statuses are saved only after your confirmation.",
+      "318": "Mark in preparation",
+      "319": "I submitted on the official portal",
+      "320": "A “deposited” status is only recorded after your explicit confirmation."
+    },
+    "dynamic": {
+      "erasmus-mundus-joint-masters": {
+        "program_cycle": "Calls specific to each consortium",
+        "destination_country": "Europe (partner universities)",
+        "funding_details": "Funding and scholarship places depend on the consortium and the call chosen.",
+        "eligibility_summary": "Applicants from all over the world. The criteria, dates, documents and procedure vary depending on the master's degree. A person who has already received an EMJM scholarship cannot receive a second one.",
+        "application_steps": [
+          "Choose a master from the official catalog.",
+          "Check your criteria and schedule.",
+          "Submit the file to the consortium."
+        ],
+        "deadline_note": "No single deadline: consult the chosen consortium."
+      },
+      "france-excellence-eiffel-2027": {
+        "program_cycle": "2027",
+        "destination_country": "France",
+        "eligibility_summary": "Foreign candidates, according to the criteria of the level and the establishment. The candidate does not send his or her request directly to Campus France: the French establishment selects and submits the file.",
+        "application_steps": [
+          "Contact an eligible French establishment.",
+          "Follow its internal selection procedure.",
+          "The establishment sends the file to Campus France."
+        ],
+        "deadline_note": "January 6, 2027: deadline for transmission by French establishments, not a deadline for direct deposit by the student.",
+        "fields": [
+          "Seven priority areas defined by Campus France"
+        ]
+      },
+      "planthealth-emjm-2026": {
+        "program_cycle": "2026 scholarship campaign",
+        "destination_country": "Spain and partner universities",
+        "funding_details": "Do not confuse this scholarship campaign with subsequent self-funded or externally funded rounds.",
+        "eligibility_summary": "The Erasmus Mundus framework welcomes candidates from all regions. Detailed criteria and funding should be verified in the official campaign.",
+        "application_steps": [
+          "Read the official criteria for the 2026 campaign.",
+          "Use the official program form."
+        ],
+        "deadline_note": "To be confirmed: the calendar consulted still presents the 2025–2026 cycle, already closed.",
+        "fields": [
+          "Plant health",
+          "Agriculture"
+        ]
+      },
+      "ejust-ticad9-fall-2027": {
+        "program_cycle": "Fall 2027",
+        "destination_country": "Egypt",
+        "funding_details": "The report does not confirm the details of the expenses covered.",
+        "eligibility_summary": "Nationals of African countries except Egypt, with current residence in Africa. The profiles sought include researchers and teachers, or people likely to become so.",
+        "residence_conditions": "The candidate must currently reside in an African country.",
+        "application_steps": [
+          "Consult the official Fall 2027 guide.",
+          "Submit the application via the E-JUST international admission procedure."
+        ],
+        "deadline_note": "November 8, 2026 – January 10, 2027; deadline not specified in the report.",
+        "fields": [
+          "Engineering",
+          "Computer science / IT",
+          "Basic and applied sciences",
+          "International affairs",
+          "Humanities"
+        ]
+      },
+      "jjwbgsp-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Participating universities outside the country of citizenship and residence",
+        "eligibility_summary": "Citizenship of a developing country member of the World Bank; no dual nationality from a developed country; license obtained at least three years before closing; three years of relevant paid employment in development in the last six years; admission without conditions other than funding to a participating master's degree.",
+        "residence_conditions": "Admission to a participating master's degree outside the country of citizenship and residence.",
+        "application_steps": [
+          "Check your nationality in the official 2027 list.",
+          "Obtain eligible admission to the participating master's degree.",
+          "Submit the application during one of the official windows."
+        ],
+        "deadline_note": "Two windows announced: January 18–February 26 and March 29–May 21, 2027. Check the full list of eligible countries before concluding for a specific country.",
+        "fields": [
+          "44 participating masters"
+        ]
+      },
+      "cas-anso-2027": {
+        "program_cycle": "2027",
+        "destination_country": "China",
+        "eligibility_summary": "International candidates. The rules depend on the participating establishment (CAS, UCAS or USTC) and the program chosen.",
+        "application_steps": [
+          "Choose the participating establishment and program.",
+          "Check CAS/UCAS/USTC application rules.",
+          "Confirm the deadline in the portal before filing."
+        ],
+        "deadline_note": "Deadline announced as February 28, 2027, to be confirmed in the portal (Beijing time)."
+      },
+      "aims-google-deepmind-ai-science-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Africa (AIMS program)",
+        "funding_details": "Full Google DeepMind Scholarship announced for students admitted to the AIMS program.",
+        "eligibility_summary": "Citizens of African countries. Four-year undergraduate degree, or three-year degree completed by an Honors year, no later than August 2027.",
+        "residence_conditions": "Residing in Africa at the time of application. This requirement does not apply to people displaced by war.",
+        "application_steps": [
+          "View the criteria and the AIMS application portal.",
+          "Submit the file online as soon as it opens on January 4, 2027."
+        ],
+        "deadline_note": "Opening January 4, 2027; due March 8, 2027 at 11:59 p.m. SAST (UTC+2).",
+        "fields": [
+          "Sciences with a strong mathematical or computational component"
+        ]
+      },
+      "imim-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Europe (partner universities)",
+        "eligibility_summary": "International master's program in innovative medicine. Check the academic criteria, documents and funding arrangements in the official call.",
+        "application_steps": [
+          "Consult the official IMIM 2027–2028 call.",
+          "Prepare the requested documents.",
+          "Submit the application before the announced deadline."
+        ],
+        "deadline_note": "Maturity indexed to January 4, 2027, to be confirmed; the official form still displays “Call ’26 closed”.",
+        "fields": [
+          "Innovative medicine",
+          "Biotechnology",
+          "Clinical research"
+        ]
+      },
+      "ucas-chinese-government-scholarship-2027": {
+        "program_cycle": "2027",
+        "destination_country": "China (UCAS)",
+        "eligibility_summary": "Chinese Government Scholarship for study at the Chinese University of Academies of Sciences. The levels, areas and benefits depend on the UCAS 2027 rules.",
+        "application_steps": [
+          "Choose an eligible UCAS programme.",
+          "Check application requirements and required documents.",
+          "Submit the application via the UCAS portal before the deadline."
+        ],
+        "deadline_note": "Deadline announced on February 28, 2027, Beijing time (UTC+8)."
+      },
+      "turkiye-burslari-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Türkiye",
+        "funding_details": "Full scholarship according to the rules of the announced cycle; confirm the benefits in form 2027.",
+        "eligibility_summary": "International Turkish Scholarship Program. The 2027 cycle remains to be confirmed: the announced period must be verified in the official form before publication.",
+        "application_steps": [
+          "Wait for the official opening of the 2027 form.",
+          "Check cycle, levels and required parts.",
+          "Submit the application during the official window."
+        ],
+        "deadline_note": "Forecast window from January 10 to February 20, 2027; official 2027 calendar and activation of the form to be confirmed."
+      },
+      "mandela-rhodes-2028": {
+        "program_cycle": "Cohort 2028",
+        "destination_country": "South Africa",
+        "eligibility_summary": "Citizens of any African country; age 19 to 29 during the year of application; undergraduate degree with very good results as of January 1, 2028; English sufficient for postgraduate studies.",
+        "application_steps": [
+          "Check eligibility and recognized South African programs.",
+          "Submit the file in the official portal during the opening period."
+        ],
+        "deadline_note": "Opening March 9, 2027; closes April 14, 2027 at 11:59 p.m. UTC+2."
+      },
+      "mauritius-africa-scholarship-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Mauritius",
+        "eligibility_summary": "License age: over 18 and under 26 as of January 1, 2028. MPhil/PhD: under 40. Full-time face-to-face admission to a Mauritian public establishment required.",
+        "residence_conditions": "The candidate must be a resident of an active member state of the African Union or an African Commonwealth country.",
+        "application_steps": [
+          "Apply for admission to an eligible program in Mauritius.",
+          "Send the file to the nominating agency of the country of citizenship; direct files are not processed."
+        ],
+        "deadline_note": "Electronic deadline March 17, 2027; paper file on March 31, 2027. The HEC and ministry pages are accessible; no direct form has been verified. Follow the national nominating agency."
+      },
+      "isdb-icf-undergraduate-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "IsDB member countries",
+        "eligibility_summary": "ICF program for least developed member countries. Mali is indicated among the eligible countries; the complete list should be checked in the current guide.",
+        "application_steps": [
+          "Check your nationality in the current ICF guide.",
+          "Monitor academic and financial conditions.",
+          "Confirm portal and deadline before submission."
+        ],
+        "deadline_note": "2027–2028 call announced, but deadline not confirmed."
+      },
+      "isdb-msc-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "IsDB member countries",
+        "eligibility_summary": "M.Sc. program for least developed member countries. Eligibility depends on the country, level and academic criteria of the current guide.",
+        "application_steps": [
+          "Check your nationality in the current M.Sc. guide.",
+          "Monitor academic conditions.",
+          "Confirm portal and deadline before submission."
+        ],
+        "deadline_note": "2027–2028 call announced, but deadline not confirmed."
+      },
+      "isdb-msp-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "IsDB member countries",
+        "eligibility_summary": "MSP program for member countries. The level, discipline and file conditions must be verified in the current guide.",
+        "application_steps": [
+          "Check your nationality in the MSP rules.",
+          "Control areas, level and parts.",
+          "Confirm portal and deadline before submission."
+        ],
+        "deadline_note": "2027–2028 call announced, but deadline not confirmed.",
+        "fields": [
+          "Applied sciences",
+          "Cutting-edge technologies"
+        ]
+      },
+      "isdb-spmc-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Countries not members of the IsDB (Muslim communities)",
+        "eligibility_summary": "Separate SPMC program, aimed at Muslim communities in non-member countries. Mali is a member of the IsDB and should not be treated as eligible for this component.",
+        "residence_conditions": "Program aimed at certain Muslim communities in non-member countries.",
+        "application_steps": [
+          "Check that the country is not a member of the IsDB.",
+          "Monitor Muslim community rules and levels.",
+          "Confirm portal and deadline before submission."
+        ],
+        "deadline_note": "2027–2028 call announced, but deadline not confirmed."
+      },
+      "nl-scholarship-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Netherlands",
+        "funding_details": "Aid of €5,000 for the first year; not fully funded.",
+        "eligibility_summary": "Applicants from outside the European Economic Area, subject to the criteria of the participating institution. Full-time studies; the applicant must not have already obtained a degree from a Dutch institution.",
+        "application_steps": [
+          "Choose a participating establishment.",
+          "Check its deadline and its own requirements.",
+          "Submit the application according to the establishment’s instructions."
+        ],
+        "deadline_note": "No single national date; deadlines set by each establishment."
+      },
+      "vlir-uos-icp-connect-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Belgium",
+        "eligibility_summary": "The official list of 25 countries does not mention Mali, while the call page indicates that Mali was recently added. Malian eligibility is contradictory and must remain to be confirmed. Age limits and other criteria vary by program.",
+        "residence_conditions": "The general rule requires an eligible nationality and residence in one of the eligible countries at the time of application; it is not necessarily the country of nationality.",
+        "application_steps": [
+          "Select an ICP Connect program from the 12 announced.",
+          "Check the deadline and the conditions of the chosen program.",
+          "For Mali, obtain written confirmation from VLIR-UOS before treating eligibility as confirmed."
+        ],
+        "deadline_note": "February 28, 2027 is a reference deadline; check the dates specific to the chosen program.",
+        "fields": [
+          "12 programs; criteria and dates specific to each program"
+        ]
+      },
+      "auf-eugen-ionescu-2026-2027": {
+        "program_cycle": "2026–2027",
+        "destination_country": "Romania",
+        "eligibility_summary": "Nationalities of OIF member or observer states/governments, as well as Algeria, are eligible according to the call. You must be a doctoral student or teacher-researcher affiliated with an AUF member establishment, have a minimum B2 level of French and a Romanian reception certificate.",
+        "residence_conditions": "Affiliation with a higher education establishment that is a member of the AUF located in an eligible country; a reception certificate from a partner Romanian establishment is required.",
+        "application_steps": [
+          "Obtain the reception certificate from a partner Romanian establishment.",
+          "Prepare proof of affiliation and language.",
+          "Submit the file online before closing."
+        ],
+        "deadline_note": "December 15, 2026 at 11:59 p.m. Bucharest time (GMT+2), or 9:59 p.m. in Bamako."
+      },
+      "mbzuai-msc-phd-2027": {
+        "program_cycle": "Admission 2027",
+        "destination_country": "United Arab Emirates",
+        "funding_details": "Funding announced for the majority of MSc/PhD programs; check the exact program.",
+        "eligibility_summary": "International candidates. Academic requirements, documents and funding depend on the MSc or PhD program chosen.",
+        "application_steps": [
+          "Choose the MSc or PhD program.",
+          "Check the academic conditions of the program.",
+          "Submit the application via the official portal before the deadline."
+        ],
+        "deadline_note": "December 15, 2026 at 5 p.m. GST (1 p.m. in Bamako), for most MSc/PhD programs.",
+        "fields": [
+          "Artificial intelligence",
+          "Computer science",
+          "Computational sciences"
+        ]
+      },
+      "mbzuai-computational-biology-2027": {
+        "program_cycle": "Admission 2027",
+        "destination_country": "United Arab Emirates",
+        "funding_details": "Funding to be verified under the conditions specific to the Computational Biology course.",
+        "eligibility_summary": "International candidates meeting the academic conditions specific to the Computational Biology program.",
+        "application_steps": [
+          "Consult the conditions of the Computational Biology program.",
+          "Prepare the required academic documents.",
+          "Submit the application via the official portal."
+        ],
+        "deadline_note": "January 22, 2027 at 5 p.m. GST.",
+        "fields": [
+          "Computational biology",
+          "Artificial intelligence",
+          "Life Sciences"
+        ]
+      },
+      "mbzuai-applied-ai-2027": {
+        "program_cycle": "Master 2027",
+        "destination_country": "United Arab Emirates",
+        "funding_details": "Specific financing to be verified; do not automatically apply funding from other MSc/PhD programs.",
+        "eligibility_summary": "International candidates meeting the academic conditions of the Master Applied AI.",
+        "application_steps": [
+          "Read the specific conditions of the Master Applied AI.",
+          "Check the financing services advertised.",
+          "Submit the application via the official portal."
+        ],
+        "deadline_note": "February 28, 2027; time not specified in the audit.",
+        "fields": [
+          "Applied artificial intelligence"
+        ]
+      },
+      "khalifa-bachelor-fall-2027": {
+        "program_cycle": "Fall 2027",
+        "destination_country": "United Arab Emirates",
+        "funding_details": "Merit-based Bachelor scholarships; check rates and cycle conditions.",
+        "eligibility_summary": "International applicants for Bachelor Fall 2027 admission. Scholarships are awarded according to the university's merit rules.",
+        "application_steps": [
+          "Consult the Bachelor admission conditions.",
+          "Check merit criteria.",
+          "Submit the application via the official portal."
+        ],
+        "deadline_note": "February 1, 2027; Deadline indicated for Bachelor applications, not for all programs."
+      },
+      "khalifa-phd-fall-2027": {
+        "program_cycle": "Fall 2027",
+        "destination_country": "United Arab Emirates",
+        "funding_details": "PhD funding according to program rules and selection.",
+        "eligibility_summary": "International candidates for PhD Fall 2027 admission. Funding and conditions are specific to the chosen program.",
+        "application_steps": [
+          "Choosing a PhD program.",
+          "Check academic and funding conditions.",
+          "Submit the application via the official portal."
+        ],
+        "deadline_note": "February 1, 2027; Deadline indicated for PhD applications, not for all Masters."
+      },
+      "oead-ernst-mach-2027": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Austria",
+        "funding_details": "Financing a mobility stay; not presented as a full degree scholarship.",
+        "eligibility_summary": "Bachelor or Master students registered at a university outside Europe, for a mobility of 4 to 10 months in an Austrian University of Applied Sciences.",
+        "residence_conditions": "Student registered at a university located outside Europe.",
+        "application_steps": [
+          "Obtain acceptance from the host Austrian establishment.",
+          "Prepare the mobility file.",
+          "Submit the application before the deadline."
+        ],
+        "deadline_note": "February 1, 2027 at 11:59 p.m. CET; mobility of 4 to 10 months, not a full diploma.",
+        "fields": [
+          "Study or research mobility"
+        ]
+      },
+      "eismv-senegal-master-2026": {
+        "program_cycle": "Call 2026",
+        "destination_country": "Senegal",
+        "funding_details": "12 Master’s scholarships announced; check the exact services in the call.",
+        "eligibility_summary": "Call reserved for Senegalese nationals. This form should not be offered to Malian candidates.",
+        "application_steps": [
+          "Check the Senegalese nationality conditions.",
+          "Consult the official DBS Togo announcement.",
+          "Submit the file according to the procedure indicated."
+        ],
+        "deadline_note": "December 15, 2026 at 5 p.m. GMT; call reserved for Senegalese nationals.",
+        "fields": [
+          "Animal health",
+          "Animal production"
+        ]
+      },
+      "inagbe-angola-licence-2026": {
+        "program_cycle": "Call 2026",
+        "destination_country": "Angola",
+        "funding_details": "Funding to be confirmed in the official call.",
+        "eligibility_summary": "Call reserved for Angolan citizens residing or registered in Angola; maximum age 25 years and average of at least 16/20.",
+        "residence_conditions": "Residency or registration in Angola.",
+        "application_steps": [
+          "Verify nationality and residence or registration in Angola.",
+          "Check age, average and targeted sectors.",
+          "Check immediately if the gate remains open."
+        ],
+        "deadline_note": "December 14, 2026 at 11:59 p.m. call time; portal to be checked immediately.",
+        "fields": [
+          "Sectors targeted by the call"
+        ]
+      },
+      "meig-geneva-admission-2027": {
+        "program_cycle": "Admission 2027–2028",
+        "destination_country": "Switzerland",
+        "funding_details": "Possibility of partial financial aid for tuition fees; it is not a guaranteed full scholarship.",
+        "eligibility_summary": "International admission to the Master of Advanced Studies MEIG. Partial financial assistance may be requested with the application.",
+        "application_steps": [
+          "Check the academic prerequisites of the program.",
+          "Submit the application for admission.",
+          "Request partial financial assistance with the file if necessary."
+        ],
+        "deadline_note": "Current session until December 20, 2026; other session announced from January 1 to February 15, 2027.",
+        "fields": [
+          "European and international governance"
+        ]
+      }
+    }
   },
   "messenger": {
     "searchByName": "Search by name, first name, or email…",

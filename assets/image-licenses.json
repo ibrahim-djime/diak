@@ -1,0 +1,925 @@
+{
+  "generated_at": "2026-12-14",
+  "policy": "Only resources with an established license are used as active visual resources. Existing assets with unknown provenance are retained but not used in active UI.",
+  "resources": [
+    {
+      "file": "assets/images/bourses/erasmus-mundus-joint-masters.svg",
+      "name": "Erasmus Mundus Joint Masters",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/earth",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/earth.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/earth.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/france-excellence-eiffel-2027.svg",
+      "name": "France Excellence Eiffel",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/building",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/building.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/building.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/planthealth-emjm-2026.svg",
+      "name": "PlantHealth Erasmus Mundus",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/sprout",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/sprout.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/sprout.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/ejust-ticad9-fall-2027.svg",
+      "name": "E-JUST TICAD9",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/book-open",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/book-open.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/book-open.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/jjwbgsp-2027.svg",
+      "name": "JJ/WBGSP Banque mondiale",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/landmark",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/landmark.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/landmark.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/cas-anso-2027.svg",
+      "name": "CAS-ANSO",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/flask-conical",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/flask-conical.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/flask-conical.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/aims-google-deepmind-ai-science-2027.svg",
+      "name": "AIMS Google DeepMind",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/brain",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/brain.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/brain.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/imim-2027-2028.svg",
+      "name": "IMIM Innovative Medicine",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/microscope",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/microscope.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/microscope.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/ucas-chinese-government-scholarship-2027.svg",
+      "name": "Bourse gouvernementale UCAS",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/school",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/school.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/school.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/turkiye-burslari-2027.svg",
+      "name": "Türkiye Bursları",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/languages",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/languages.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/languages.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/mandela-rhodes-2028.svg",
+      "name": "Mandela Rhodes",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/users",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/users.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/users.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/mauritius-africa-scholarship-2027.svg",
+      "name": "Mauritius Africa Scholarship",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/map",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/map.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/map.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/isdb-icf-undergraduate-2027-2028.svg",
+      "name": "IsDB ICF Undergraduate",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/graduation-cap",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/graduation-cap.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/graduation-cap.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/isdb-msc-2027-2028.svg",
+      "name": "IsDB M.Sc.",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/library-big",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/library-big.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/library-big.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/isdb-msp-2027-2028.svg",
+      "name": "IsDB Merit Scholarship",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/award",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/award.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/award.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/isdb-spmc-2027-2028.svg",
+      "name": "IsDB SPMC",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/heart-handshake",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/heart-handshake.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/heart-handshake.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/nl-scholarship-2027-2028.svg",
+      "name": "NL Scholarship",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/university",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/university.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/university.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/vlir-uos-icp-connect-2027-2028.svg",
+      "name": "VLIR-UOS ICP Connect",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/network",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/network.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/network.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/auf-eugen-ionescu-2026-2027.svg",
+      "name": "AUF Eugen Ionescu",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/badge-check",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/badge-check.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/badge-check.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/mbzuai-msc-phd-2027.svg",
+      "name": "MBZUAI MSc et PhD",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/cpu",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/cpu.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/cpu.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/mbzuai-computational-biology-2027.svg",
+      "name": "MBZUAI Computational Biology",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/dna",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/dna.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/dna.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/mbzuai-applied-ai-2027.svg",
+      "name": "MBZUAI Applied AI",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/bot",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/bot.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/bot.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/khalifa-bachelor-fall-2027.svg",
+      "name": "Khalifa Bachelor",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/book-check",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/book-check.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/book-check.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/khalifa-phd-fall-2027.svg",
+      "name": "Khalifa PhD",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/scan-search",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/scan-search.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/scan-search.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/oead-ernst-mach-2027.svg",
+      "name": "OeAD Ernst Mach",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/plane",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/plane.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/plane.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/eismv-senegal-master-2026.svg",
+      "name": "EISMV Sénégal",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/paw-print",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/paw-print.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/paw-print.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/inagbe-angola-licence-2026.svg",
+      "name": "INAGBE Angola",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/library",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/library.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/library.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/bourses/meig-geneva-admission-2027.svg",
+      "name": "MEIG Genève",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/scale",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/scale.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/opportunities.js",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/scale.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/anti-fraude.svg",
+      "name": "Éviter les arnaques",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/shield-check",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/shield-check.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/shield-check.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/criteres-importants.svg",
+      "name": "Critères importants",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/graduation-cap",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/graduation-cap.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/graduation-cap.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/conseils-pratiques.svg",
+      "name": "Conseils pratiques",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/clipboard-check",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/clipboard-check.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/clipboard-check.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/paiement-securise.svg",
+      "name": "Paiement sécurisé",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/badge-dollar-sign",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/badge-dollar-sign.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/badge-dollar-sign.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/domaines-officiels.svg",
+      "name": "Domaines officiels",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/earth",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/earth.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/earth.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/faux-emails.svg",
+      "name": "Faux emails",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/mail-x",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/mail-x.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/mail-x.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/motivation.svg",
+      "name": "Bonne motivation",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/user-round-check",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/user-round-check.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/user-round-check.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/anglais.svg",
+      "name": "Bon niveau d'anglais",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/languages",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/languages.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/languages.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/resultats-academiques.svg",
+      "name": "Bons résultats académiques",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/chart-no-axes-column",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/chart-no-axes-column.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/chart-no-axes-column.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/planification.svg",
+      "name": "Commencer tôt",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/calendar-days",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/calendar-days.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/calendar-days.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/cv-professionnel.svg",
+      "name": "CV professionnel",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/file-user",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-user.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/file-user.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "assets/images/conseils/candidature-personnalisee.svg",
+      "name": "Candidature personnalisée",
+      "source_library": "Lucide",
+      "source_url": "https://lucide.dev/icons/clipboard-check",
+      "source_file_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/clipboard-check.svg",
+      "author": "Lucide Contributors",
+      "license": "ISC (Lucide); MIT for Feather-derived icons",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "attribution": "No attribution required; copyright and permission notice preserved in assets/icons/lucide/LICENSE.",
+      "downloaded_at": "2026-12-14",
+      "format": "SVG",
+      "dimensions": "1280x720",
+      "used_in": [
+        "bourses/bourses.html",
+        "bourses/bourses.js"
+      ],
+      "generated_from": "assets/icons/lucide/clipboard-check.svg",
+      "redistribution_status": "allowed by Lucide ISC license; MIT for Feather-derived icons"
+    },
+    {
+      "file": "images/P5.jpg",
+      "name": "P5",
+      "source_library": "Existing project asset",
+      "source_url": null,
+      "author": "Unknown",
+      "license": "Unknown",
+      "license_url": null,
+      "attribution": "Not established",
+      "downloaded_at": null,
+      "format": "JPEG",
+      "dimensions": "526x610",
+      "used_in": [],
+      "status": "retained; not used in active UI because provenance is not established"
+    },
+    {
+      "file": "images/p8.jpg",
+      "name": "P8",
+      "source_library": "Existing project asset",
+      "source_url": null,
+      "author": "Unknown",
+      "license": "Unknown",
+      "license_url": null,
+      "attribution": "Not established",
+      "downloaded_at": null,
+      "format": "JPEG",
+      "dimensions": "980x980",
+      "used_in": [],
+      "status": "retained; not used in active UI because provenance is not established"
+    },
+    {
+      "file": "images/p6.jpg",
+      "name": "P6",
+      "source_library": "Existing project asset",
+      "source_url": null,
+      "author": "Unknown",
+      "license": "Unknown",
+      "license_url": null,
+      "attribution": "Not established",
+      "downloaded_at": null,
+      "format": "JPEG",
+      "dimensions": "2121x1414",
+      "used_in": [],
+      "status": "retained; not used in active UI because provenance is not established"
+    },
+    {
+      "file": "assets/images/recrutements/recruitment-opportunities.jpg",
+      "name": "Team meeting and professional opportunities",
+      "source_library": "Pexels",
+      "source_url": "https://www.pexels.com/photo/people-working-on-laptop-3184465/",
+      "source_file_url": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+      "author": "Fauxels",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Fauxels / Pexels",
+      "downloaded_at": "2026-12-15",
+      "format": "JPG",
+      "dimensions": "1200x675",
+      "used_in": [
+        "index.html"
+      ],
+      "redistribution_status": "allowed under the Pexels License",
+      "status": "active UI resource"
+    },
+    {
+      "file": "assets/images/contact/lumesys-contact-team.jpg",
+      "name": "Professional team communication",
+      "source_library": "Pexels",
+      "source_url": "https://www.pexels.com/photo/photo-of-people-doing-handshakes-3184360/",
+      "source_file_url": "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+      "author": "Pexels contributor",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "attribution": "Pexels",
+      "downloaded_at": "2026-12-15",
+      "format": "JPG",
+      "dimensions": "1200x675",
+      "used_in": [
+        "index.html"
+      ],
+      "redistribution_status": "allowed under the Pexels License",
+      "status": "active UI resource"
+    },
+    {
+      "file": "assets/images/concours/african-student-studying.jpg",
+      "name": "African student studying at dormitory from tablet computer",
+      "source_library": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:African_student_studying_at_dormitory_from_tablet_computer,.jpg",
+      "source_file_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/African_student_studying_at_dormitory_from_tablet_computer,.jpg",
+      "author": "Tinsae Belay",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Tinsae Belay, Wikimedia Commons, CC BY-SA 4.0",
+      "downloaded_at": "2026-12-15",
+      "format": "JPG",
+      "dimensions": "1200x720",
+      "used_in": [
+        "index.html"
+      ],
+      "redistribution_status": "allowed with attribution and ShareAlike",
+      "status": "active UI resource"
+    },
+    {
+      "file": "images/icon-512x512.png",
+      "name": "Lumesys fallback icon",
+      "source_library": "Existing project asset",
+      "source_url": null,
+      "author": "Unknown",
+      "license": "Unknown",
+      "license_url": null,
+      "attribution": "Not established",
+      "downloaded_at": null,
+      "format": "PNG",
+      "dimensions": "512x512",
+      "used_in": [
+        "bourses/bourses.js"
+      ],
+      "status": "local fallback"
+    }
+  ]
+}

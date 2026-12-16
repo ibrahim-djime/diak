@@ -1,4 +1,23 @@
 {
+  "concoursHome": {
+    "title": "Sɛgɛsɛgɛliw",
+    "tagline": "I ka ɲɛnabɔli labɛn ka sɛgɛsɛgɛliw dɔn i ka siyɔrɔ ma.",
+    "subjects": "Kɔnɔkow",
+    "explore": "Yɛlɛ"
+  },
+  "recruitmentHome": {
+    "title": "Baarakow",
+    "tagline": "Baarakow caya minw bɛ se ka i ka taamasyɛn yiriwa.",
+    "maliPages": "Mali Pages lajɛ",
+    "maliBaara": "Mali Baara lajɛ"
+  },
+  "contactHome": {
+    "title": "An ka to ɲɔgɔn kɔrɔ",
+    "tagline": "Ɲininkali, poroze walima dɛmɛ bɛ i fɛ? An ka Lumesys weele.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Sigiyɔrɔ"
+  },
   "site": {
     "homeTitle": "Lumesys: Kalan ni dɔgɔfɛn nafolo",
     "ibraTitle": "Lumesys — Kalan ni kunnafoni",
@@ -17,7 +36,722 @@
     "evening": "I ni wula"
   },
   "bourses": {
-    "title": "Aw ye bursi wɛrɛw sɔrɔ nɔgɔya la"
+    "title": "Aw ye bursi wɛrɛw sɔrɔ nɔgɔya la",
+    "documents": {
+      "nav": "Ne ka dosiyew",
+      "title": "Ne ka dosiyew — Aw ka aw ka ɲini labɛn",
+      "intro": "Aw ye sɛbɛnni wajibiyalenw sɔrɔ, aw ye u labɛn cogoya lɔn ani misaliw telesarji walisa aw ka dosiye labɛn."
+    },
+    "auto": {
+      "0": "html",
+      "1": "Lumesys - Burusiyaw",
+      "2": "Se ka don Burukina Faso yɔrɔ la",
+      "3": "Donni ka kan ka kɛ walasa ka don Scholarships ɲɛ bɛɛ la.",
+      "4": "I ka don ni Google ye",
+      "5": "TOP NAVBAR (NAVBAR) min bɛ yen",
+      "6": "Lumina (Lumina) ye",
+      "7": "I danse",
+      "8": "Burukina Fasokan2009-09_enterneti_kalanni.dis.html",
+      "9": "N ka dosiyew",
+      "10": "Walasa ka ɲinini kɛ",
+      "11": "Laadilikan",
+      "12": "Loading cogoyaw...",
+      "13": "‹",
+      "14": "›",
+      "15": "I DANSE",
+      "16": "BURUW KA ƝƐNABƆLI",
+      "17": "================== KUNBA ================",
+      "18": "Dugukolo kan wariko siraw",
+      "19": "Aw ye weleli minnu kofɔlen don, aw bɛ olu lajɛ ani ka u filɛ ka kɛɲɛ ni aw ka hakɛ ni aw ka jamana ye. Kunnafoni bɛ sɛgɛsɛgɛ weleli hakɛ la, ni jatebɔw bɛ jira ni don walima cogoya dɔ tora ka dafa.",
+      "20": "================== FILTƐRIW =================",
+      "21": "Kalan hakɛ",
+      "22": "Bɛɛ",
+      "23": "Lasegin kɛra",
+      "24": "Makɛ",
+      "25": "Dɔkitɔri",
+      "26": "Nafolo sɔrɔli",
+      "27": "Nafolo bɛrɛbɛrɛ",
+      "28": "A yɔrɔ dɔ ye wari sɔrɔ",
+      "29": "I ka jamana min ye i ka jamana ye",
+      "30": "Jamana bɛɛ",
+      "31": "I bɛ se ka don jamana wɛrɛ la. Ni a sariyaw ma sɛbɛn, a seko bɛna jira ko TBC.",
+      "32": "Weelekanw dafara walima waati dantigɛlenw tɛmɛna",
+      "33": "Portal wɛrɛw minnu tɔgɔ sɛbɛnna kaban — kanpaɲiw ani setigiya ka sɛgɛsɛgɛli kɛ",
+      "34": "O jɛgɛn jɛrɛn ninnu bɛ mara i n’a fɔ nafolo. U tɛ weleli da wulilen jira sisan, wa u ka setigiya bɛ bɔ porogaramu, jamana walima baarada de la.",
+      "35": "================== PORTAL GENERAL ================",
+      "36": "Erasmus Mundus ye o ye",
+      "37": "Erɔpu Masterw ka wari bɛrɛbɛrɛ ni mobili ye jɛɲɔgɔn inivɛrisite caman cɛ.",
+      "38": "Ka mafilɛ",
+      "39": "Diɲɛ Banki",
+      "40": "Nafolosɔrɔ porogaramu min bɛ kɛ baarakɛla kamalenninw ye minnu bɔra jamana yiriwalenw na.",
+      "41": "Ka ye",
+      "42": "Turkiye",
+      "43": "Burusiya dafalen min bɛ kalan, sigiyɔrɔ ani taamako ɲɛfɔ Türkiye.",
+      "44": "VLIR ye",
+      "45": "Bɛliziki ka lakɔlisobɔsira tun sinsinnen bɛ ɲinini, yiriwali ani kokuradonni kan.",
+      "46": "WASCAL (WASCAL) ye",
+      "47": "Afiriki porogaramu min ɲɛsinnen bɛ waati cogoya, sigida ani sɛnɛ sabatili ma.",
+      "48": "Furakɛcogo kura",
+      "49": "Erɔpu jamanaw ka porogaramu kɔrɔlenw furakɛli, biyoteknoloji ani kɛnɛyako ɲininiw na.",
+      "50": "Aw ye kunnafoni wɛrɛw lajɛ",
+      "51": "Fɛnɲɛnɛmaw ka kɛnɛya",
+      "52": "Kalan kɛrɛnkɛrɛnnenw sɛnɛko hakilitigi ni jiriw kɛnɛyako la.",
+      "53": "Ka ye",
+      "54": "Sɛnɛfɛnw ka dumuni",
+      "55": "Erɔpu porogaramu min bɛ dumuniko kura ni bi sɛnɛko la.",
+      "56": "Ka se a ma",
+      "57": "DAAD ye",
+      "58": "Alemaɲi ka lakɔlisobɔsira minnu tɔgɔ ka bon kosɛbɛ, minnu bɛ diɲɛ kalanw ni ɲininiw ɲɛfɔ.",
+      "59": "Fulbright ye baara kɛ",
+      "60": "Ameriki ka lakɔlisobɔsira tɔgɔba min bɛ kalanw ni ɲininiw na Ameriki.",
+      "61": "Humphrey ye baara kɛ",
+      "62": "Baarakɛlaw ka ɲɛmɔgɔya porogaramu USA jamana na ni diplomu tɛ.",
+      "63": "AAUW",
+      "64": "Dugukolo kan musow ka lakɔlisobɔsira master ni dɔgɔtɔrɔya la USA.",
+      "65": "CSC ye",
+      "66": "Sinuwaw ka lakɔlisobɔsira minnu bɛ kalan dafalenw ɲɛfɔ foroba iniwɛrisitew la.",
+      "67": "MEXT",
+      "68": "Japon ka lakɔlisobɔsira min bɛ ɲɔgɔn sɔrɔ kosɛbɛ, o bɛ kalan ni ɲɛnamaya musakaw dafa.",
+      "69": "GKS ye",
+      "70": "Kore Dugu ka lakɔlisobɔsira kalan dafalenw kama ni sigiyɔrɔ ni dɛmɛ ye.",
+      "71": "Da wulilenw",
+      "72": "Irisi jamana ka lakɔlisobɔsira min bɛ di diɲɛ master ni dɔgɔtɔrɔya kalandenw ma.",
+      "73": "Eiffel (Eiffel) ye",
+      "74": "Faransikan ka ɲɛtaa bolodalen ye diɲɛ kalandenw ye minnu bɛ sanfɛ.",
+      "75": "ARES ye baara kɛ",
+      "76": "Bɛliziki ka lakɔlisobɔsira kalanni ni seko ni dɔnko yiriwali kama.",
+      "77": "Orange Dɔnniya",
+      "78": "Hollande ka lakɔlisobɔsira min bɛ yiriwali ni diɲɛ jɛkafɔ kan.",
+      "79": "Suwisi jamana ka",
+      "80": "Suwisi ka lakɔlisobɔsiraw ɲinini ɲɛtaa ni dɔgɔtɔrɔya la.",
+      "81": "Suwɛdikan na",
+      "82": "Suwɛdi ka bolomafaraw ka ɲɛsin Masterw ma minnu bɛ wari bɛɛ lajɛlen sɔrɔ.",
+      "83": "Chevening (Chevening) ye",
+      "84": "Angletɛri ka lakɔlisobɔsira tɔgɔba ye Masters ye min bɛ wari bɛɛ lajɛlen sɔrɔ.",
+      "85": "Commonwealth (jamanaba) min bɛ wele ko Commonwealth",
+      "86": "Burusiya minnu bɛ di kalandenw ma minnu bɛ bɔ Commonwealth jamanaw na.",
+      "87": "Dabaw",
+      "88": "Burusiya tɔgɔba sɔrɔli kalanko la Cambridge (UK).",
+      "89": "Knight Hennessy ye baara kɛ",
+      "90": "Kunnafoni ɲɛmɔgɔyaso ka bolomafara min bɛ Stanford Iniwɛrisite la.",
+      "91": "Rotary (Yɛlɛma-yɛlɛma).",
+      "92": "Baarakɛɲɔgɔnya minnu bɛ kɛ sigida yiriwali ni diɲɛ ɲɛmɔgɔya la.",
+      "93": "IsDB ye",
+      "94": "Silamɛya yiriwali Banki ka bolomafaraw di jamana minnu ye tɔndenw ye.",
+      "95": "Afiriki kelenyatɔnba",
+      "96": "Afiriki tɔnba ka bolomafaraw ka kalan sanfɛtaw ni ɲininiw kama.",
+      "97": "N KA FILES YE",
+      "98": "GAFE ƝƐNABƆLI ƝƐNABƆLI ƝƐNABƆLI",
+      "99": "N ka dosiyew — I ka application labɛn",
+      "100": "Sɛbɛn minnu ka kan, olu ɲini, k’u labɛncogo dɔn ani ka misaliw telesarse walasa k’i ka dosiye jɔ.",
+      "101": "MISALI ƝƐNABƆLI",
+      "102": "Aminata Diallo — misali ye min ye nsiirin ye",
+      "103": "Mali jamanaden · Bacelor degree in ordinateur science · fictitious moyenne de 14,2/20 · kalo saba stage kɛ IT dɛmɛni na · a yɛrɛ sago kɛli nizɛri daminɛko la · Angilɛkan B2 · poroze : Master in cybersecurity abroad.",
+      "104": "Nin kunnafoni in ye kalan dɛmɛni dɔrɔn de ye. A tɛ application lakika jira, wa a tɛ dosiye ofisiyali fana jira.",
+      "105": "Kalansenw (CV) .",
+      "106": "I ka kalan kɛcogo, i ka ko kɛlenw ani i ka sekow jira.",
+      "107": "Tuma caman na ɲininkali bɛ kɛ",
+      "108": "Nin sɛbɛn in bɛ kɛ mun kama?",
+      "109": "CV bɛ kunnafoni teliya di i ka kalan, i ka ko kɛlenw, i ka porozɛw ani i ka sekow kan. A ka kan ka ladilan ka kɛɲɛ ni porogaramu laɲininen ye.",
+      "110": "Mun ka kan ka sɔrɔ a kɔnɔ?",
+      "111": "Tɔgɔ ni baarakɛlaw ka ɲɔgɔnye kunnafoniw, kalan kuntilenna, kalan, ko kɛlenw, stage, porozɛw, fɛɛrɛko sekow, kanw, ŋaniyajira baara, danfara ani sɛbɛnw bɛ yɔrɔ minnu na.",
+      "112": "Misali jɛlen",
+      "113": "MISALI ƝƐNABƆLI — A TƐ KA BAARA KƐ I n’a fɔ SƐBƐN OFFICIAL",
+      "114": "Aminata Diallo · Bakalawɔri diplomu sɔrɔ ɔridinatɛri dɔnniya la · a hakɛ cayalenba ye 14,2/20 ye",
+      "115": "Kalo saba stage kɛli IT dɛmɛni na",
+      "116": "Volontaire (baarakɛcogo): daminɛ na nizɛrikan na",
+      "117": "Porogaramuw, daminɛbagaw ka ɛntɛrinɛti lakanani, Angilɛkan B2",
+      "118": "Walasa ka i yɛrɛ tanga",
+      "119": "Resume min ka jan kojugu walima min ma labɛn, seko dabɔlenw, kunnafoni minnu tɛ foyi ɲɛ, sɛbɛnni filiw, walima imɛri ladɛrɛsi min tɛ baarakɛlaw ta ye.",
+      "120": "Jatebɔsɛbɛn walima gafe dɔ lajɛ",
+      "121": "Sɛbɛn ɲɛnama",
+      "122": "A ɲɛfɔ mun na i b’a fɛ nin porogaramu in ka kɛ ani mun na i b’u ka jigiya dafa.",
+      "123": "Sɛbɛn bɛ i ka kɔkankow ni kalan sugandilen cɛsiri ani k’i ka dusudon, i ka porozɛ ani seko minnu jira i bɛ se ka na ni minnu ye.",
+      "124": "Ɲɛjirali ni kalan, sugandili kunw, ko kɛlenw minnu bɛ tali kɛ o la, kalanko ni baarakɛcogo kuntilenna, porozɛ kalan kɔfɛ, kuncɛli ani barika dali.",
+      "125": "« N ka kalan min kɛra IT la ani n ka dɔnniya min kɛra fɛɛrɛko dɛmɛni na, o ye n ka nafa bonya nizɛri sistɛmuw lakanani na.Ne b’a fɛ ka nin dɔnniya in juguya walasa ka dɛmɛ don IT ka baarakɛminɛnw lakanani na ani ka fɛɛrɛw yiriwa minnu bɛ bɛn jɛkuluw ma n ka jamana kɔnɔ. »",
+      "126": "Sɛbɛn min sɔrɔla ɛntɛrinɛti kan, o kopi kɛli, k’a ci inivɛrisite bɛɛ ma, ka segin CV kan, ka layidu ta minnu tɛ tiɲɛ ye walima ka ɲinɛ porogaramu kɔ min kofɔlen don.",
+      "127": "Sɛbɛnw (Transcripts) minnu bɛ kɛ",
+      "128": "Aw ye jaabi minnu sɔrɔ kalanw senfɛ, aw k’olu jira.",
+      "129": "Sɛbɛn ofisiyali",
+      "130": "Raporo in bɛ unitw, kalataw ani jaabi ofisiyali minnu sɔrɔla kalan sanw walima kalansenw kɔnɔ, olu jira.",
+      "131": "Lakɔli san, kalolabɔ, kalanbolodalenw, kalataw, hakɛ cayalenba ani sigida bolonɔbila walima a tiɲɛni ni o dira. Bamanankan bayɛlɛmani sɛbɛnnenw bɛ se ka wajibiya.",
+      "132": "Aminata · Ɔridinatɛri kalan · san 5nan · Porogaramu: 15/20 · Réseau: 14/20 · Sibɛri lakanani daminɛ na : 13/20 · cɛmancɛ bɛɛ lajɛlen : 14,2/20.",
+      "133": "Fotow ma jɛya, ɲɛw tununnen, sɛbɛnni caman caman cili walima kuma fɔlen min tɛ ofisi ye ni jɛkulu bɛ sɛbɛn dɔ ɲini min sɛgɛsɛgɛlen don.",
+      "134": "Aw bɛ kunnafoni ofisiyali ɲini tuma bɛɛ aw ka sigida la. I yɛrɛ kana kumasen dɔ da abada walasa ka fɔlɔ ta bila a nɔ na.",
+      "135": "Diplomu walima seere min b’a jira ko a ye baara kɛ",
+      "136": "A jira ko diplomu wajibiyalen bɛ i bolo.",
+      "137": "A bɛ diplomu sɔrɔlen, a sigili, a kɛrɛnkɛrɛnnen ani a sɔrɔdon Sɛmɛntiya.",
+      "138": "Diplomu tɔgɔ, sigida, foro walima kɛrɛnkɛrɛnnenya la, a sɔrɔ don, bolonɔbila, timbrew ani dantigɛlifɛnw. Danfara don diplomu laban, seko ni dɔnko seere ani waatilatigɛ seere cɛ.",
+      "139": "Kalan misali : « Bacelor degree in ordinateur science », sigicogo nsiirin, don nsiirin, ɔridinatɛri dɔnniya kɛrɛnkɛrɛnnen. Diplomu, sigili, don ani dantigɛli yɔrɔw jiralen don kalan dɔrɔn de kama.",
+      "140": "Aw bɛ ekran ja ci ni a ɲininen don fɔlɔ, ka don walima jaabi dɔ sɛmɛntiya, walima ka waati kuntaala surun sɛbɛn dɔ jira i n’a fɔ diplomu laban.",
+      "141": "Aw ye nin sɛbɛn in ɲini sigida la min y’a di.",
+      "142": "Ladilikan sɛbɛn",
+      "143": "Mɔgɔ min b’i ka baara dɔn tiɲɛ na, o k’a to i jogo ɲumanw ka sinsin o kan.",
+      "144": "Ka kɛɲɛ ni porogaramu ye",
+      "145": "Karamɔgɔ, ɲɛmɔgɔ walima baarakɛla ɲɛmɔgɔ dɔ b’i ka sekow, i ka kɛwalew ani i ka jaabiw sinsin ni misali jɔnjɔnw ye.",
+      "146": "Ladilikɛla ka danyɔrɔ n’a baara, jɛɲɔgɔnya ni kandida ye, seko minnu kɔlɔsira, misali kɛrɛnkɛrɛnnenw, dɔnniya janya, bolonɔbila ani lasecogo minnu ɲinina.",
+      "147": "Ɔridinatɛri karamɔgɔ dɔ bɛ se k’a ɲɛfɔ ko Aminata y’a sen don kosɛbɛ inivɛrisite porozɛ dɔ la, ka baara kɛ ekipu dɔ kɔnɔ ani ka kalan kɛ joona. I ka CV, porogaramu laɲininen, waati dantigɛlenw ani seko minnu ka kan ka jira, olu fɔ.",
+      "148": "I yɛrɛ ka bataki sɛbɛn ani ka bolonɔbila nkalonma kɛ, ka ladilikan ɲini mɔgɔ dɔ fɛ min t’i dɔn, walima ka baara kɛ ni bataki caman ye min ni kalan tɛ kelen ye.",
+      "149": "Pasipɔri walima ID",
+      "150": "I ka mɔgɔya ni i ka jamana min ye, i k’o dafa.",
+      "151": "A b’i ka danyɔrɔ, i ka jamana ani, ka kɛɲɛ ni appelé ye, i ka pasipɔri tiɲɛni.",
+      "152": "Biografi ɲɛ, tɔgɔ, wolodon, jamana, nimɔrɔ, waati dafalen ani scan jogo bɛrɛbɛrɛ. A lajɛ ni o porogaramu bɛ pasipɔri, ID karti walima jamanaden dɔ de wajibiya.",
+      "153": "Modèle neutre sans numéro, foto walima data lakikaw. Biografi yɔrɔ jiralen don walasa ka kunnafoni nafamaw ɲɛfɔ walasa ka sɛgɛsɛgɛli kɛ.",
+      "154": "Scan blurry walima cut, sɛbɛn min waati tɛmɛna, walima k’i ka yɔrɔw tila ni mɔgɔ walima yɔrɔ ye min ma sɛgɛsɛgɛ.",
+      "155": "Kanko seere",
+      "156": "Kanko hakɛ min wajibiyalen don sigida la, o jira.",
+      "157": "A b’a jira ko i ka kan hakɛ bɛ bɛn porogaramu ka wajibiw ma.",
+      "158": "Sɛgɛsɛgɛli tɔgɔ, don, jatedenw ka kɛɲɛ ni seko ye, jatebɔ bɛɛ lajɛlen, hakɛ ɲininen, jateden fitinin, a kɛcogo kuntaala ani dankarili fɛn o fɛn bɛ sɔn.",
+      "159": "Aminata · Bamanankan B2 · sɛbɛnfura min bɛ kɛ ni kalan, sɛbɛnni, kuma fɔcogo ani faamuyali ye · don min bɛ kɛ ni nsiirin ye · jaabi bɛɛ lajɛlen nsiirin.",
+      "160": "Nivo dɔ fɔli k’a sɔrɔ dalilu tɛ, ka jatebɔ dɔ sɛmɛntiya walima ka baara kɛ ni seere ye min ma sɔn. Burusiya bɛɛ tɛ tubabukan wajibiya: aw ye porogaramu sariyaw lajɛ.",
+      "161": "Kalan poroze walima ɲinini proposition",
+      "162": "I b’a fɛ ka min kalan, ka ɲinini kɛ walima ka min sɔrɔ, i k’o jira.",
+      "163": "A b’i ka barokun ɲɛfɔ, i ka fɛɛrɛ ani dɛmɛ min bɛ makɔnɔ. Danfara don kalan porozɛ, Laɲini fɔcogo, ɲinini porozɛ ani ɲinini laɲini cɛ.",
+      "164": "Title, contexte ani gɛlɛya, kuntilenna kunba, ɲininkaliw, fɛɛrɛ, jaabi makɔnɔnenw, waatibolodacogo waatilama ani gafew jatebɔ ni ɲinini kɛra.",
+      "165": "Title: “Fishing detection fɛɛrɛw kalanni minnu bɛ bɛn jɛkulu misɛnninw ma”. Gɛlɛya: nafolo danmadɔ. Laɲini : ka fɛɛrɛw kalan minnu bɛ se ka sɔrɔ. Fɛɛrɛ : aw bɛ danfaralanw suma ɲɔgɔn na. Jateminɛ : ka fɛɛrɛ dɔ labɛn min bɛ bɛn nafolo sɔrɔlenw ma.",
+      "166": "Barokun min ka bon kojugu, kuntilenna minnu tɛ tiɲɛ ye, kuma minnu tɛ sɔrɔyɔrɔw sɔrɔ walima hakilina min tɛ bɛn porogaramu laɲininen ma.",
+      "167": "Sɛbɛn min b’a jira ko dɔnniya walima stage",
+      "168": "Aw bɛ baarakɛcogo dɔn, stage walima baara ɲininen dɔ jira.",
+      "169": "A bɛ ko kɛlen dɔ, cidenyabaara walima baara dɔ sinsin min wajibiyalen don bursi walima kalan fɛ.",
+      "170": "Jɛkulu tɔgɔ, baara, donw, cidenyabaara, kunkanbaaraw, bolonɔbilabaga tɔgɔ n’a baara, siginiden bolonɔbila ani a tiɲɛni.",
+      "171": "Aminata · kalo saba stage fictitious IT dɛmɛni na · baarakɛlaw dɛmɛni · baarakɛyɔrɔw sigili · minɛnw kɔlɔsili.",
+      "172": "Ka ko kɛlen dɔ dabɔ, ka mɔgɔ ka kunkanbaaraw damatɛmɛ walima ka seere dɔ di k’a sɔrɔ a ma tiɲɛni kɛ ka bɔ sigida min ɲɛsinnen bɛ o ma.",
+      "173": "Bamanankan baarakɛcogo ni seereyaw",
+      "174": "Sɛbɛnw kɛ minnu bɛ se ka kalan ani minnu bɛ se ka tiɲɛ kan ɲininen na.",
+      "175": "Bamanankan baarakɛcogo b’a to sigida bɛ se ka sɛbɛn dɔ kalan kan ɲininen na, ani ni a sɛgɛsɛgɛra, k’a tiɲɛni sɛgɛsɛgɛ.",
+      "176": "Danfara min bɛ bamanankan bamanankan nɔgɔman ni bamanankan-falen-falen-sɛbɛnni cɛ, sariya siratigɛ la walima a tiɲɛni ko, a fɔlɔ n’a bamanankan-falen-falen lakanani, jamana ni sigida ka wajibiw.",
+      "177": "Sɛbɛn fɔlɔ faransikan na → bamanankan bamanankansɛbɛn min sɛgɛsɛgɛra tubabukan na ni porogaramu b’a ɲini a fɛ → a bɔko fila bɛɛ ci.",
+      "178": "I yɛrɛ ka baara kɛ ni bamanankan baarakɛcogo sɛgɛsɛgɛlen ye wajibi ye, i ka kɔnɔkow sɛmɛntiya walima ka bamanankan baara dɔrɔn de ci ni bamanankan fɔlɔ ɲinina.",
+      "179": "Dosiyɛri min labɛnna ka ɲɛ, o bɛ cogo di?",
+      "180": "Nin ye misali ye min bɛ kɛ ka ɲɛsin Aminata Diallo ka ɲɛfɔli nsiirin ma. Nin lisi in tɛ wajibi ye bursi bɛɛ la.",
+      "181": "Dossier_Aminata_Diallo/ ├── 01_CV_Aminata_Diallo.pdf ├── 02_Lettre_Motivation.pdf ├── 03_Diplome_Licence.pdf ├─ 04_Releves_Notes.pdf ├── 05_Ladilikan.pdf ├── 06_Passeport.pdf ├── 07_Certificat_Langue.pdf ├── 08_Projet_Etudes.pdf ├── 09_Attestation_Internship.pdf └── 10_Bamanankan_bamanankan_kalangafe4-zup.repl.html.pdf",
+      "182": "Aplikasi yɛrɛ ka kan ka sɛbɛnw ni cogoyaw lisɛli bonya tuma bɛɛ, weleli min ɲɛsinnen bɛ o ma.",
+      "183": "SANI A KA CI",
+      "184": "Mun ka kan ka kɛ ani ka kan ka mun kɛ?",
+      "185": "Ka don a kɔnɔ",
+      "186": "Aw ye lakɔlisobɔsira wajibiyalenw kalan ka ɲɛ.",
+      "187": "Aw ye a lajɛ ni sɛbɛn ɲininen kelen-kelen bɛɛ bɛ yen.",
+      "188": "Aw ye donw, kunnafoniw ani dosiyew kalanni lajɛ.",
+      "189": "Bamanankan baarakɛcogo, a cogoyaw ani dosiye tɔgɔw bonya.",
+      "190": "Dosiyɛri cilen in kopi dafalen mara.",
+      "191": "Aw bɛ danyɔrɔ sɛbɛnw, diplomuw walima sɛbɛnw ci yɔrɔ la min ma sɛgɛsɛgɛ.",
+      "192": "Sɛbɛnw bɛɛ man kan ka kɛ bursi bɛɛ la. Porogaramu kelen-kelen bɛɛ ka lisi ofisiyali bɛ to ka kɛ fɔlɔfɔlɔko ye.",
+      "193": "Sɛbɛn nafamaw ci dɔrɔn ofisiyali baaradaw ni dakunw ma minnu sɛgɛsɛgɛra.",
+      "194": "N KA FILES ATELIER",
+      "195": "LABƐNNI ƝƐNABƆLI ƝƐNABƆLI",
+      "196": "1. 1. Ɲɛgɛnɛsiraw ani mɔgɔ dogoyɔrɔw",
+      "197": "Ka labɛn",
+      "198": "2. 2. Ɲɛgɛnɛsiraw ani mɔgɔ dogoyɔrɔw",
+      "199": "Waritasɛbɛn",
+      "200": "3. 3.",
+      "201": "Bamanankan baara walima ka seereyaw di",
+      "202": "4. 4.",
+      "203": "Labɛn ani ka dosiye kɛ",
+      "204": "Kandida dɔ ka misali dɔ sɔrɔ",
+      "205": "Aminata Diallo — a ka ɲɛnamaya kɛcogo",
+      "206": "Bacelor degree sɔrɔ ɔridinatɛri dɔnniya la · fictitious average 14,2/20 · kalo saba stage · Angilɛkan B2 · fictitious Master project in cybersecurity.",
+      "207": "KALANSENW KA MISALI — DATA FICTITIOUS — A TƐ KA BAARA KƐ I n’a fɔ SƐBƐN OFFICIAL.",
+      "208": "Kalan baara",
+      "209": "Dusudon ni porozɛ",
+      "210": "Sɛbɛnw ni ko kɛlenw",
+      "211": "Kanw ni forobaciyɛnko",
+      "212": "Ka yira",
+      "213": "Ka da",
+      "214": "Aw ye aw ka kalan kɛcogo, aw ka ko kɛlenw ani aw ka sekow jira.",
+      "215": "MISALI MIN BƐ SE KA ƝƐNABƆ",
+      "216": "A bɛ kɛ mun de kama?",
+      "217": "I ka kan ka mun don a kɔnɔ?",
+      "218": "Misali jiracogo",
+      "219": "A bɛ Se k’a Sɔrɔ cogo di walima k’a Dabɔ cogo di?",
+      "220": "Kuma misali telesarse",
+      "221": "Aw ye gafe ɲɛbilasɛbɛn lajɛ",
+      "222": "Yala i ka dosiye labɛnnen don wa?",
+      "223": "Faama ka wajibiw kalan ka ɲɛ.",
+      "224": "Sɛbɛn ɲininen kelen-kelen bɛɛ lajɛ ani a kalancogo.",
+      "225": "Bamanankan baarakɛcogo, a cogoyaw ani dosiye tɔgɔw bonya.",
+      "226": "Sɛbɛn nafamaw ci yɔrɔ la min ma sɛgɛsɛgɛ.",
+      "227": "KA ƝƐNABƆLI KƐ",
+      "228": "LAADILIKAN",
+      "229": "KADI ƝƐFƆLI ƝƐNABƆLI",
+      "230": "Ladilikanw minnu bɛ se ka kɛ walasa ka baara kɛ ka ɲɛ",
+      "231": "Nin dakun in bɛ dɛmɛ don dosiye labɛnni na, kunnafoniw sɛgɛsɛgɛli ani fili minnu bɛ kɛ tuma caman na, olu kunbɛnni.",
+      "232": "Aw ye aw yɛrɛ tanga nanbarakow ma",
+      "233": "Aw ye aw ka wari, aw ka data ani aw ka dosiye lakana.",
+      "234": "Aw kana wari sara abada mɔgɔ tɔgɔ sɛbɛnni nkalonma na",
+      "235": "Aw ye a lajɛ ni o ɲinini ye fu ye walima ni wari dɔw fɔra sariya fɔlɔw kɔnɔ. Aw kana wari ci abada mɔgɔ kelen ma min ye layidu ta ko a bɛna don walima ka lakɔlisobɔsira garanti. Aw ye aw janto wari sarataw la minnu ɲininen don WhatsApp kan, aw yɛrɛ ka jatebɔsɛbɛn fɛ walima fɛnw jiginni baarakɛyɔrɔ fɛ min ma fɔ taabolo kɔnɔ. Ni sara dɔ laseli kɛra, aw k’a ka kɛta dafa ni sigida ye. Sara si tɛ se ka kɛ sababu ye ka bursi sɔrɔ.",
+      "236": "Bɔrɔsi min garanti bɛ wari la, o ye nanbara taamasiyɛn ye.",
+      "237": "Domani ofisiyaliw lajɛ",
+      "238": "Inivɛrisite, baarakɛyɔrɔ walima jɛkulu tɔgɔ dafalen lajɛ. Sɛbɛnni fili bɛ se ka kɛ ka siti ofisiyali dɔ ladege. HTTPS padlock bɛ ɲɔgɔndan lakana, nka a kelen t’a jira ko site web in ye ofisi ye. Aw bɛ segin tuma bɛɛ baarada yɔrɔba la walasa ka laseli ni sɛbɛnfura sɔrɔ. Aw ye aw yɛrɛ tanga jɛgɛnsira surunw ni dakunw kopiw ma.",
+      "239": "Fɛɛrɛ ɲuman : inivɛrisite ka siti ofisiyali da wuli, o kɔ, i ka taa sɛbɛnfura la sanni i ka jɛgɛnsira dɔ digi min sɔrɔla i dɔnbaga fɛ.",
+      "240": "Aw ye aw janto imɛri nkalonmaw na",
+      "241": "A cibaga ka ladɛrɛsi dafalen lajɛ. Aw ye aw janto cikanw na minnu bɛ wari ɲini, ka tɔgɔlasɛbɛn walima dantigɛli kode ɲini, walima minnu bɛ sugandili garanti dɔ laseli kɛ k’a sɔrɔ taabolo fɔlɔ ma kɛ. Aw bɛ se ka kuma sigida in fɛ ni ladɛrɛsi ye min bɔra a ka siti ofisiyali kan ni cikan dɔ bɛ i n’a fɔ siga bɛ a la. Kana attachement dɔ da wuli i ma miiri min na, walima k’i yɛrɛ ka sɛbɛnw ci ladɛrɛsi dɔ la min ma sɛgɛsɛgɛ.",
+      "242": "Sariya nafamaw",
+      "243": "I ka dusu don i kɔnɔ, i ka kan hakɛ ani i ka kalan kɛcogo barika bonya.",
+      "244": "Dusudon ɲuman",
+      "245": "Ɲɛfɔli sɛbɛn ka kan k’a jira ko a mago bɛ o porogaramu la tiɲɛ na. A ɲɛfɔ mun na i ye nin kalan in ni nin sigida in sugandi, o kɔfɛ, i ka kalan tɛmɛnenw ni i ka porozɛ nata cɛsiri. I b’a fɛ ka min kɛ i ka foro la, i ka sigida la walima i ka jamana na, i k’o jira. Aw ye aw yɛrɛ tanga bataki jɛlen ma min cilen don k’a sɔrɔ a ma ladamu.",
+      "246": "Ladilikan nafamaw : aw ka aw ka dusudon dɛmɛ ni porozew, ko kɛlenw walima seko ni dɔnko misali kɛrɛnkɛrɛnnenw ye sanni ka kuma caman fɔ.",
+      "247": "Angilɛkan fɔcogo ɲuman",
+      "248": "Inivɛrisite dɔw bɛ IELTS, TOEFL walima kan wɛrɛw daliluw wajibiya, nka wajibiw tɛ kelen ye lakɔlisobɔsira bɛɛ la. Nivo min ɲinina laseli kɔnɔ ani porogaramu cogoyaw lajɛ. Sigida dɔw bɛ sɔn sɛbɛn wɛrɛw ma minnu bɛ u dɛmɛ walima ka dankarili di ka kɛɲɛ ni kalan ye. Aw bɛ aw labɛn aw ka sɛgɛsɛgɛli kama joona ni a wajibiyalen don.",
+      "249": "Burusiya bɛɛ tɛ tubabukan wajibiya u yɛrɛma: aw bɛ porogaramu sariyaw lajɛ tuma bɛɛ.",
+      "250": "Kalan sɔrɔcogo ɲumanw",
+      "251": "Sɛbɛnw ni diplomuw ka kan ka kɛ ofisi ye, minnu bɛ se ka kalan ani ka kɛɲɛ ni hakɛ fitininw ye u bɛ yɔrɔ minnu na. Ni i ka sira tigɛra walima ni fɛn dɔw b’a la, i ka ɲɛfɔli ɲininenw walima sɛbɛnw di minnu bɛ o dɛmɛ. Aw bɛ diplomu ka danfara, ɲɛtaa walima a dɔnni seereyaw fara a kan ni porogaramu b’u wajibiya.",
+      "252": "Kalan sariyaw tɛ kelen ye ka kɛɲɛ ni sigidaw ni porogaramuw ye.",
+      "253": "Ladilikan nafamaw",
+      "254": "Aw ye aw ka kalolabɔ, aw ka CV ani dosiye bɛɛ labɛn.",
+      "255": "Aw bɛ ɲininiw daminɛ joona",
+      "256": "Aw bɛ ɲinini daminɛ kalo damadɔw sanni waati dantigɛlen ka se. Aw ye waati dantigɛlenw ka kalolabɔ kɛ aw yɛrɛ ye ani ka ladilikanw, bamanankan baara ani seereyaw waati dantigɛlenw makɔnɔ. Aw bɛ danfara don a sigili don ni wariko jɛkulu ta cɛ. Lajɛ walima ka kɔn don ɲɛ, o bɛ a ɲini hali ka kɔn ka labɛn.",
+      "257": "Baara kɛ ni tugu-tugu-sɛbɛn ye min bɛ porogaramu jira, sɛbɛn wajibiyalenw, waati dantigɛlen ani a cogoya.",
+      "258": "Aw ye CV professionnel dɔ labɛn",
+      "259": "I yɛrɛ ka kunnafoniw ni i ka kunnafoniw labɛn. Kalan, diplomu, baarakɛcogo dɔnniya, stage, ɲinini, porozɛ ani jɛkulu ka layidu talenw jira. Nafa don fɛɛrɛko ni kanko seko la. CV ka kan ka jɛya, ka labɛn, ka dafa, ani ka bɛn baarakɛcogo ma.",
+      "260": "Kalan CV bɛ se ka ɲɛfɔ ka ɲɛ ka tɛmɛ laadala baarakɛlaw ka CV kan. Sigida in ye cogoya min ɲini, aw bɛ o bonya tuma bɛɛ. Aw kana ko kɛlen walima seko dɔ dabɔ abada.",
+      "261": "Foli kelen-kelen bɛɛ kɛ ka kɛɲɛ ni i yɛrɛ sago ye",
+      "262": "Burusiya kelen-kelen bɛɛ n’a ka sariyaw don. I ka sɛbɛn ɲɛbilasɛbɛn bɛrɛbɛn porogaramu ma, k’i ka laɲiniw siri sigida ka kalan yɔrɔw la ani ka sɛbɛnw bɛɛ lajɛ minnu wajibiyalen don. I yɛrɛ tanga ka foli kelen tigitigi ci porogaramuw bɛɛ ma.",
+      "263": "Sɛgɛsɛgɛli sɛbɛn sani i ka ci",
+      "264": "Sɛbɛn minnu bɛ se ka kɛ, olu kalanna.",
+      "265": "Sɛbɛnw dafalen don.",
+      "266": "CV bɛ bɛn porogaramu ma.",
+      "267": "Ɲɛfɔli sɛbɛn bɛ kɛ ka kɛɲɛ ni mɔgɔ yɛrɛ ta ye.",
+      "268": "Baara bɛ kɛ ni sɛbɛnfura ofisiyali ɲuman ye.",
+      "269": "Sɛbɛn bɛna ci ka kɔn waati dantigɛlen ɲɛ.",
+      "270": "Aw ye dosiye bɛɛ kalan kokura sani a ka tiɲɛ, o kɔ, a ci don n’a waati lajɛ.",
+      "271": "Lumesys - Duniya ka bolomafaraw ka tɔnba",
+      "272": "Jamana dɔ sugandi",
+      "273": "Aw ye n ka profil dafa",
+      "274": "Nin kunnafoniw bɛ kɛ dɔrɔn ka kɛɲɛ ni seko ni dɔnko sariyaw ye ani i ka ɲinini sɛbɛn labɛnni ye.",
+      "275": "Jamana kode",
+      "276": "+",
+      "277": "Telefɔni nimɔrɔ",
+      "278": "Jàmanadenya",
+      "279": "Jamana min bɛ yen",
+      "280": "Aw ye n ka profil mara",
+      "281": "Aw bɛ bɔ kɛnɛma",
+      "282": "Jɛɲɔgɔnya jamana jateminɛlen ka kɛɲɛ ni IP ladɛrɛsi ye",
+      "283": "Nin jateminɛ in ɲɛsinnen bɛ ɛntɛrinɛti jɛɲɔgɔnya ma. O tɛ GPS jɔyɔrɔ ye min bɛ yen sisan.",
+      "284": "Sisan minɛnw jɔyɔrɔ",
+      "285": "GPS dugu ni jamana tɛ sɔrɔ: Baara tɛ kɛ ni reverse geocoding baarakɛminɛnw ye minnu bɛ yen.",
+      "286": "Yɔrɔ kura la",
+      "287": "Aw ye yamaruya di ne sigiyɔrɔ ma",
+      "288": "I ka navigatɛri yɔrɔ labɛncogo da wuli walisa ka sira di nin yɔrɔ in ma, o kɔ, i k’a lajɛ kokura.",
+      "289": "Ka jɛgɛncogo lajɛ...",
+      "290": "Aw bɛ don ni aw ka Lumesys jatebɔsɛbɛn ye walasa ka se ka Scholarships ɲɛ bɛɛ sɔrɔ.",
+      "291": "STOCK EXCHANGE ƝƐNABƆLI ƝƐNABƆLI",
+      "292": "Aw ye cogoyaw sɔrɔ minnu bɛ bɛn aw ka kunnafoniw ma",
+      "293": "Ladilikanw bɛ baara kɛ ni i ka jamana, i sigiyɔrɔ ani kunnafoniw dɔrɔn de ye minnu bɔra porogaramuw fɛ.",
+      "294": "Cogoya minnu bɛ ladilikan di",
+      "295": "A sugandira ka bɔ kunnafoniw na minnu bɔra kɛnɛ kan, k’a sɔrɔ u ma sariyaw dabɔ.",
+      "296": "Ɲini cogoyaw",
+      "297": "Aw ye gafesɛbɛn bɛɛ lajɛ",
+      "298": "APPLICATION DƐMƐ",
+      "299": "Sɛbɛn dɔ labɛn, k’a bila ani ka tugu a kɔ",
+      "300": "Sen kelen-kelen bɛɛ tɛ kelen ye. Deposit walima status si tɛ simulate.",
+      "301": "N ka profil",
+      "302": "Kunnafoni minnu bɛ kɛ i ka application (application) kama, olu lajɛ.",
+      "303": "N ka profil ladilan",
+      "304": "Ne ka setigiya",
+      "305": "Sariya minnu ma sɛbɛn, olu bɛ to taamasiyɛn ye ko TBC.",
+      "306": "Burusiya dɔ sugandi",
+      "307": "Fɛɛrɛ dɔ sugandi sani i ka i ka dosiye labɛn.",
+      "308": "N ka ɲinini sɛbɛn labɛn",
+      "309": "Baara kɛ ni Word jatebɔlanw, ɲɛfɔliw ani laadilikanw ye minnu bɛ sɔrɔ kaban My Files kɔnɔ.",
+      "310": "N ka Dosiyɛriw da wuli",
+      "311": "5. 5.",
+      "312": "N ka sɛbɛn di",
+      "313": "Sɛbɛnni lakika bɛ Kɛ dakun ofisiyali dɔrɔn de kan.",
+      "314": "Exchange dɔ sugandi walasa k’a ka dakun ofisiyali lajɛ.",
+      "315": "6. 6.",
+      "316": "Aw ye n ka applicationw lajɛ",
+      "317": "Jateblaw bɛ mara dɔrɔn i ka dantigɛli kɔfɛ.",
+      "318": "Marka kɛ labɛnni na",
+      "319": "N ye submit (sɛbɛn) kɛ portal officiel (dakun ofisiyali) kan",
+      "320": "“Deposité” cogoya bɛ sɛbɛn dɔrɔn i ka dantigɛli jɛlen kɔfɛ."
+    },
+    "dynamic": {
+      "erasmus-mundus-joint-masters": {
+        "program_cycle": "Weelekan minnu kɛrɛnkɛrɛnnen don jɛkulu kelen-kelen bɛɛ ma",
+        "destination_country": "Erɔpu (jɛɲɔgɔnw ka inivɛrisitew) .",
+        "funding_details": "Nafolo ni lakɔlisobɔyɔrɔw bɛ bɔ jɛkulu ni weleli sugandilen de la.",
+        "eligibility_summary": "Sɔrɔdasi minnu bɛ bɔ diɲɛ fan bɛɛ la. Sariyaw, donw, sɛbɛnw ani taabolo bɛ danfara ka kɛɲɛ ni master degree ye. Mɔgɔ min ye EMJM ka lakɔlisobɔsira sɔrɔ kaban, o tigi tɛ se ka filanan sɔrɔ.",
+        "application_steps": [
+          "Matigi dɔ sugandi ka bɔ katalogu ofisiyali kɔnɔ.",
+          "Aw ye aw ka sariyaw ni aw ka waati bolodacogo lajɛ.",
+          "Aw ye dosiye in di jɛkulu ma."
+        ],
+        "deadline_note": "Waati dantigɛlen kelen tɛ yen: aw bɛ lajɛ kɛ jɛkulu sugandilen na."
+      },
+      "france-excellence-eiffel-2027": {
+        "program_cycle": "2027 sàn",
+        "destination_country": "Faransi",
+        "eligibility_summary": "Dunanw ka kandidaw, ka kɛɲɛ ni nivo ni sigikafɔ sariyaw ye. Kandidati t’a ka ɲinini ci k’a ɲɛsin Campus France ma : Faransi sigida de bɛ dosiye sugandi k’a bila.",
+        "application_steps": [
+          "Aw ye kuma Faransi sigida dɔ fɛ min bɛ se ka kɛ.",
+          "Aw bɛ a kɔnɔna sugandili kɛcogo labato.",
+          "Sìgiyɔrɔ in bɛ o dosiye in Ci Campus France ma."
+        ],
+        "deadline_note": "Zanwuyekalo tile 6, san 2027 : Faransi sigidaw ka kunnafonidi waati dantigɛlen, a tɛ kɛ waati dantigɛlen ye kalanden ka wari bilali siratigɛ la.",
+        "fields": [
+          "Yɔrɔ wolonwula minnu ka kan ka bila ɲɛfɛ, olu ɲɛfɔra Campus France fɛ"
+        ]
+      },
+      "planthealth-emjm-2026": {
+        "program_cycle": "2026 sàn lakɔlikaramɔgɔya kanpaɲi",
+        "destination_country": "Ɛsipaɲi ani jɛɲɔgɔnya inivɛrisitew",
+        "funding_details": "Aw kana nin lakɔlikaramɔgɔya kanpaɲi in ɲagami ni yɛrɛ-wari-wari-taama-taama nataw ye walima kɛnɛma-wari-taama.",
+        "eligibility_summary": "Erasmus Mundus karamɔgɔya bɛ kandidaw bisimila ka bɔ mara bɛɛ la. Sariya caman ni wariko ka kan ka sɛgɛsɛgɛ kanpaɲi ofisiyali kɔnɔ.",
+        "application_steps": [
+          "Aw ye san 2026 kanpaɲi sariyaw kalan.",
+          "Baara kɛ ni porogramu sɛbɛnfura ofisiyali ye."
+        ],
+        "deadline_note": "Ka da a kan : kalandriya min lajɛra, o bɛ san 2025–2026 taabolo jira hali bi, min datugulen don kaban.",
+        "fields": [
+          "Fɛnɲɛnɛmaw ka kɛnɛya",
+          "Sɛnɛ"
+        ]
+      },
+      "ejust-ticad9-fall-2027": {
+        "program_cycle": "San 2027 sàn",
+        "destination_country": "Misira",
+        "funding_details": "Rapport tɛ musaka minnu kɛra, olu ɲɛfɔcogo ɲɛfɔ.",
+        "eligibility_summary": "Farafinna jamanaw ka jamanadenw fo Misira, ni u sigilen bɛ Afiriki sisan. Profil minnu bɛ ɲini, olu ye ɲininikɛlaw ni karamɔgɔw ye, walima mɔgɔ minnu bɛ se ka kɛ ten.",
+        "residence_conditions": "Kandida ka kan ka sigi Afiriki jamana dɔ la sisan.",
+        "application_steps": [
+          "Aw ye Fall 2027 gafe ofisiyali lajɛ.",
+          "Aw ye sɛbɛn di E-JUST jamana wɛrɛw ka doncogo fɛɛrɛ fɛ."
+        ],
+        "deadline_note": "Nowanburukalo tile 8, san 2026 – Zanwuyekalo tile 10, san 2027; waati dantigɛlen ma fɔ rapɔɔri kɔnɔ.",
+        "fields": [
+          "Ɛntɛrinɛti kalanni",
+          "Ɔridinatɛri dɔnniya / IT",
+          "Dɔnniya jɔnjɔnw ni dɔnniya waleyali",
+          "Dugukolo kan koɲɛw",
+          "Hadamadenw ka dɔnniyaw"
+        ]
+      },
+      "jjwbgsp-2027": {
+        "program_cycle": "2027 sàn",
+        "destination_country": "Inivɛrisite minnu bɛ u sen don a la jamanaden ni sigiyɔrɔ kɔkan",
+        "eligibility_summary": "Jamana yiriwalen dɔ ka jamanadenya min ye diɲɛ banki kɔnɔmɔgɔ ye; jamana fila si tɛ bɔ jamana yiriwalen dɔ la; lase min sɔrɔla san saba ni kɔ ka sɔrɔ ka da tugu; san saba baara saralen min bɛ tali kɛ yiriwali la san wɔɔrɔ tɛmɛnenw kɔnɔ ; donni ni sarati wɛrɛw tɛ ni wari sɔrɔli tɛ ka se master degree ma min sen bɛ o la.",
+        "residence_conditions": "Donni master degree min sen bɛ o la jamanaden ni sigiyɔrɔ kɔkan.",
+        "application_steps": [
+          "Aw ye aw ka jamana lajɛ san 2027 lisi ofisiyali kɔnɔ.",
+          "Aw ye don sɔrɔ min bɛ se ka don master degree la min sen bɛ o la.",
+          "Aw ye sɛbɛn di ofisiyali finɛtiri dɔ la."
+        ],
+        "deadline_note": "Fenɛtiri fila laseli kɛra: Zanwuyekalo tile 18–Feburuyekalo tile 26 ani Marisikalo tile 29–Mekalo tile 21, san 2027. Jamana minnu bɛ se ka kɛ, olu tɔgɔw bɛɛ lajɛlen lajɛ sani i ka dantigɛli kɛ jamana kɛrɛnkɛrɛnnen dɔ kama.",
+        "fields": [
+          "44 ye matigiw ye minnu y’u sen don a la"
+        ]
+      },
+      "cas-anso-2027": {
+        "program_cycle": "2027 sàn",
+        "destination_country": "Sinuwa jamana",
+        "eligibility_summary": "Dugukolo kan kandidaw. Sariyaw bɛ bɔ sigida min sen bɛ o la (CAS, UCAS walima USTC) ani porogaramu min sugandira.",
+        "application_steps": [
+          "Sigida ni porogaramu min bɛna u sen don a la, o sugandi.",
+          "CAS/UCAS/USTC ka baarakɛcogo sariyaw lajɛ.",
+          "Aw bɛ waati dantigɛlen dafa dakun na sani aw ka sɛbɛn di."
+        ],
+        "deadline_note": "Waati laban min Laseli Kɛra feburuyekalo tle 28, 2027 sàn, o bɛna Sɛmɛntiya dakun na (Pekin waati)."
+      },
+      "aims-google-deepmind-ai-science-2027": {
+        "program_cycle": "2027 sàn",
+        "destination_country": "Afiriki (AIMS porogaramu)",
+        "funding_details": "Google DeepMind Scholarship dafalen laseli kɛra kalandenw ye minnu donna AIMS porogaramu kɔnɔ.",
+        "eligibility_summary": "Farafinna jamanaw jamanadenw. San naani diplomu fɔlɔ, walima san saba diplomu min bɛ ban ni Honors san ye, o tɛ tɛmɛ san 2027 Awirilikalo kan.",
+        "residence_conditions": "A sigilen bɛ Afiriki kɔnɔ ɲinini kɛtuma na. O wajibi tɛ tali kɛ mɔgɔw la minnu bɔra u ka yɔrɔw la kɛlɛ sababu fɛ.",
+        "application_steps": [
+          "Aw ye sariyaw ni AIMS ka baarakɛminɛnw dakun lajɛ.",
+          "Aw bɛ o dosiye bila ɛntɛrinɛti kan ni a dabɔra dɔrɔn san 2027 Zanwuyekalo tile 4."
+        ],
+        "deadline_note": "A daminɛna san 2027 Zanwuyekalo tile 4; ka kan ka kɛ Marisikalo tile 8 san 2027 nɛgɛ kanɲɛ 23 ni sanga 59 cɛ. SAST (UTC+2) ye.",
+        "fields": [
+          "Dɔnniya minnu bɛ ni jatebɔ walima jatebɔ yɔrɔ barikama ye"
+        ]
+      },
+      "imim-2027-2028": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "Erɔpu (jɛɲɔgɔnw ka inivɛrisitew) .",
+        "eligibility_summary": "Dugukolo kan master porogaramu min bɛ furakɛli kura la. Aw ye kalanko sariyaw, sɛbɛnw ani wariko labɛnw lajɛ welekan ofisiyali kɔnɔ.",
+        "application_steps": [
+          "Aw ye IMIM 2027–2028 weleli ofisiyali lajɛ.",
+          "Sɛbɛn ɲininenw labɛn.",
+          "Aw ye sɛbɛn di sani waati dantigɛlen ka se."
+        ],
+        "deadline_note": "Kɔgɔli hakɛ min jirala ka se san 2027 zanwuyekalo tile 4 ma, o bɛna dafa; sɛbɛn ofisiyali bɛ “Call ’26 closed” jira hali bi.",
+        "fields": [
+          "Furakɛcogo kura",
+          "Biotechnologie (Biyoteknoloji) ye",
+          "Dɔgɔtɔrɔso ɲininiw"
+        ]
+      },
+      "ucas-chinese-government-scholarship-2027": {
+        "program_cycle": "2027 sàn",
+        "destination_country": "Sinuwa jamana (UCAS) .",
+        "eligibility_summary": "Sinuwa gɔfɛrɛnaman ka lakɔlisobɔsira ka kalan kɛ Sinuwa dɔnniyakalansow ka lakɔliso la. Nivow, yɔrɔw ani nafaw bɛ bɔ UCAS 2027 sariyaw de la.",
+        "application_steps": [
+          "UCAS porogaramu dɔ sugandi min bɛ se ka kɛ.",
+          "Aw ye sɛbɛn ɲininenw ni sɛbɛnw lajɛ minnu wajibiyalen don.",
+          "Aw ye sɛbɛn di UCAS dakun fɛ sanni waati dantigɛlen ka se."
+        ],
+        "deadline_note": "Waati dantigɛli laseli kɛra feburuyekalo tile 28 san 2027, Pekin waati (UTC+8)."
+      },
+      "turkiye-burslari-2027": {
+        "program_cycle": "2027 sàn",
+        "destination_country": "Türkiye ye",
+        "funding_details": "Kalan dafalen ka kɛɲɛ ni sɛgɛsɛgɛli laseli sariyaw ye; nafa minnu bɛ sɔrɔ sɛbɛnfura 2027 kɔnɔ, olu sinsin.",
+        "eligibility_summary": "Duniya Turki ka lakɔlikaramɔgɔya porogaramu. San 2027 kɔnɔna na, a ma dafa: waati laselilen ka kan ka sɛgɛsɛgɛ sɛbɛn ofisiyali la sanni a ka bɔ kɛnɛ kan.",
+        "application_steps": [
+          "Aw ye san 2027 sɛbɛn daminɛcogo makɔnɔ.",
+          "Aw bɛ cycle, nivow ani yɔrɔ wajibiyalenw lajɛ.",
+          "Aw ye sɛbɛn ci o finɛtiri ofisiyali waati la."
+        ],
+        "deadline_note": "Forobaciyɛn finɛtiri min bɛ daminɛ Zanwuyekalo tile 10 na ka se Feburuyekalo tile 20 ma san 2027; san 2027 kalandriya ofisiyali ani sɛbɛn in baarakɛcogo ka kan ka dafa."
+      },
+      "mandela-rhodes-2028": {
+        "program_cycle": "Kohorte 2028. Bamako, Mali",
+        "destination_country": "Afiriki tilebinyanfan fɛ",
+        "eligibility_summary": "Farafinna jamana o jamana jamanadenw; san 19 ka se san 29 ma ɲinini san kɔnɔ; diplomu fɔlɔ min kɛra ni jaabi ɲumanba ye kabini san 2028 zanwuyekalo tile fɔlɔ ; Angilɛkan min bɛ se ka kɛ kalanso kɔfɛ kalanw ye.",
+        "application_steps": [
+          "Aw ye Afiriki tilebinyanfan porogaramuw lajɛ minnu bɛ se ka kɛ ani minnu lakodɔnnen don.",
+          "Aw ye dosiye in bila dakun ofisiyali la dakun daminɛ waati la."
+        ],
+        "deadline_note": "A daminɛna Marisikalo tile 9 san 2027; bɛ daminɛ Awirilikalo tile 14 san 2027 nɛgɛ kanɲɛ 11 ni sanga 59 cɛ. UTC+2 ye."
+      },
+      "mauritius-africa-scholarship-2027": {
+        "program_cycle": "2027 sàn",
+        "destination_country": "Morisi jamana na",
+        "eligibility_summary": "Lase si hakɛ: san 18 ni kɔ ani san 26 duguma ka se san 2028 zanwuyekalo tile fɔlɔ ma.MPhil/PhD: san 40. Donni ɲɛda ni ɲɛda waati dafalen na Morisi jamana foroba baarakɛyɔrɔ dɔ la, o wajibiyalen don.",
+        "residence_conditions": "Kandidati ka kan ka kɛ Afiriki tɔnba jamana dɔ sigibaga ye min bɛ baara la walima Afiriki jɛkulu jamana dɔ la.",
+        "application_steps": [
+          "A ɲini ka don porogaramu dɔ la min bɛ se ka kɛ Morisi jamana na.",
+          "Ka dosiye ci jamanadenw ka jamana ka mɔgɔ sugandili baarada ma ; dosiye tilennenw tɛ baara kɛ."
+        ],
+        "deadline_note": "Ɛntɛrinɛti kan waati dantigɛlen Marisikalo tile 17 san 2027; papiye dosiye min kɛra marisikalo tile 31 san 2027. HEC ni minisiriso ɲɛw bɛ se ka sɔrɔ ; sɛbɛn tilennen si ma sɛgɛsɛgɛ. Aw ye jamana ka mɔgɔ sugandili baarada nɔfɛ."
+      },
+      "isdb-icf-undergraduate-2027-2028": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "IsDB tɔndenw ka jamanaw",
+        "eligibility_summary": "ICF ka porogaramu min bɛ kɛ jamanadenw ka jamanaw ye minnu ma yiriwa kosɛbɛ. Mali jiralen don jamana minnu bɛ se ka kɛ ; lisi dafalen ka kan ka lajɛ gafe kɔnɔ min bɛ sen na sisan.",
+        "application_steps": [
+          "Aw ye aw ka jamana lajɛ ICF ka gafe kɔnɔ min bɛ sen na sisan.",
+          "Kalan ni wariko cogoyaw kɔlɔsi.",
+          "Aw ye dakun ni waati dantigɛli dafa sani aw ka ci."
+        ],
+        "deadline_note": "2027–2028 weleli laseli kɛra, nka waati dantigɛlen ma dafa."
+      },
+      "isdb-msc-2027-2028": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "IsDB tɔndenw ka jamanaw",
+        "eligibility_summary": "M.Sc. porogaramu min bɛ kɛ jamanadenw ka jamanaw ye minnu ma yiriwa kosɛbɛ. Seko ni dɔnko bɛ bɔ jamana, hakɛ ani kalanko sariyaw la minnu bɛ gafe kɔnɔ sisan.",
+        "application_steps": [
+          "Aw ye aw ka jamana lajɛ M.Sc. bereminɛbaa.",
+          "Kalan cogoyaw kɔlɔsi.",
+          "Aw ye dakun ni waati dantigɛli dafa sani aw ka ci."
+        ],
+        "deadline_note": "2027–2028 weleli laseli kɛra, nka waati dantigɛlen ma dafa."
+      },
+      "isdb-msp-2027-2028": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "IsDB tɔndenw ka jamanaw",
+        "eligibility_summary": "MSP porogaramu min bɛ kɛ jamana minnu ye tɔndenw ye. Nivo, discipline ani file cogoyaw ka kan ka sɛgɛsɛgɛ sisan gafe kɔnɔ.",
+        "application_steps": [
+          "Aw ye aw ka jamanadenya lajɛ MSP sariyaw kɔnɔ.",
+          "Kɔlɔsili yɔrɔw, nivo ani yɔrɔw.",
+          "Aw ye dakun ni waati dantigɛli dafa sani aw ka ci."
+        ],
+        "deadline_note": "2027–2028 weleli laseli kɛra, nka waati dantigɛlen ma dafa.",
+        "fields": [
+          "Dɔnniya waleyali",
+          "Fɛɛrɛ kura tigɛlenw"
+        ]
+      },
+      "isdb-spmc-2027-2028": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "Jamana minnu tɛ IsDB (silamɛw ka jɛkuluw) kɔnɔ .",
+        "eligibility_summary": "SPMC porogaramu danfaralen, min ɲɛsinnen bɛ silamɛ sigidaw ma jamana minnu tɛ tɔndenw ye. Mali ye IsDB ka tɔnden ye, wa a man kan ka jate ko a bɛ se ka kɛ nin yɔrɔ in na.",
+        "residence_conditions": "Porogaramu min ɲɛsinnen bɛ silamɛya jɛkulu dɔw ma jamana minnu tɛ tɔndenw ye.",
+        "application_steps": [
+          "Aw ye a lajɛ ni jamana tɛ IsDB ka tɔnden ye.",
+          "Silamɛw ka sigida sariyaw n’u hakɛw kɔlɔsi.",
+          "Aw ye dakun ni waati dantigɛli dafa sani aw ka ci."
+        ],
+        "deadline_note": "2027–2028 weleli laseli kɛra, nka waati dantigɛlen ma dafa."
+      },
+      "nl-scholarship-2027-2028": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "Pays-Bas jamana",
+        "funding_details": "Dɛmɛ min ye €5000 ye san fɔlɔ kɔnɔ; wari tɛ sɔrɔ a la kosɛbɛ.",
+        "eligibility_summary": "Sɔrɔdasi minnu bɛ bɔ Erɔpu sɔrɔko yɔrɔ kɔkan, ka kɛɲɛ ni baarada min sen bɛ o la, o ka sariyaw ye. Kalan minnu bɛ kɛ waati dafalen na; ɲininikɛla man kan ka diplomu sɔrɔ kaban Ɔsitarali kalanso dɔ la.",
+        "application_steps": [
+          "Sigida dɔ sugandi min bɛna a sen don a la.",
+          "A ka waati dantigɛlen n’a yɛrɛ ka wajibiw lajɛ.",
+          "Aw bɛ sɛbɛn di ka kɛɲɛ ni sigida ka cikanw ye."
+        ],
+        "deadline_note": "Jamana don kelen tɛ yen; waati dantigɛlenw sigilen bɛ sigida kelen-kelen bɛɛ fɛ."
+      },
+      "vlir-uos-icp-connect-2027-2028": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "Bɛliziki jamana na",
+        "eligibility_summary": "Jamana 25 ka lisi ofisiyali ma Mali kofɔ, k’a sɔrɔ weleli ɲɛ b’a jira ko Mali farala kɔsa in na. Mali ka setigiya bɛ ɲɔgɔn sɔsɔ, wa a ka kan ka to ka dafa. San hakɛw ni sariya wɛrɛw bɛ danfara ka kɛɲɛ ni porogaramu ye.",
+        "residence_conditions": "Sariyabaju b’a ɲini mɔgɔ fɛ min bɛ se ka kɛ jamanaden ye ani ka sigiyɔrɔ sɔrɔ jamana minnu bɛ se ka kɛ, olu dɔ la kelen na, ɲinini kɛtuma na; a man kan ka kɛ fasodenɲumanya jamana ye.",
+        "application_steps": [
+          "ICP Connect porogaramu dɔ sugandi ka bɔ 12 laseli la.",
+          "Waati dantigɛlen ani porogaramu sugandilen cogoyaw lajɛ.",
+          "Mali ta fan fɛ, i ka sɛbɛn sɔrɔ VLIR-UOS fɛ sani i ka setigiya minɛ i n’a fɔ a dafara cogo min na."
+        ],
+        "deadline_note": "San 2027 feburuyekalo tile 28 ye kunnafoni-falen-falen don ye; don minnu kɛrɛnkɛrɛnnen don porogaramu sugandilen na, olu lajɛ.",
+        "fields": [
+          "12 porogaramuw; sariyaw ni don minnu kɛrɛnkɛrɛnnen don porogaramu kelen-kelen bɛɛ ma"
+        ]
+      },
+      "auf-eugen-ionescu-2026-2027": {
+        "program_cycle": "2026-2027 sànw",
+        "destination_country": "Rumani jamana na",
+        "eligibility_summary": "OIF tɔnden walima kɔlɔsili jamanaw/gofɛrɛnamanw ka jamanaw, ani Alzeri, olu bɛ se ka kɛ ka kɛɲɛ ni welekan ye. I ka kan ka kɛ dɔgɔtɔrɔ kalanden ye walima karamɔgɔ-sɛgɛsɛgɛlikɛla min ni AUF tɔndenw ka sigida dɔ bɛ ɲɔgɔn na, i ka kan ka kɛ ni faransikan B2 hakɛ ye min ka dɔgɔn ani Rumani jaabisɛbɛn.",
+        "residence_conditions": "Ka jɛɲɔgɔnya kɛ ni sanfɛkalanso dɔ ye min ye AUF ka tɔnden dɔ ye min bɛ jamana kɔnɔ min bɛ se ka kɛ ; jaabisɛbɛn min bɛ bɔ jɛɲɔgɔn Rumani sigida la, o de wajibiyalen don.",
+        "application_steps": [
+          "Aw ye jatigilasɛbɛn sɔrɔ ka bɔ Rumani sigida jɛɲɔgɔn dɔ fɛ.",
+          "Aw ye jɛkulu ni kanko daliluw labɛn.",
+          "Aw ye dosiye bila ɛntɛrinɛti kan sani aw ka da tugu."
+        ],
+        "deadline_note": "Desanburukalo tile 15, san 2026, nɛgɛ kanɲɛ 23 ni sanga 59 cɛ. Bucarest waati (GMT+2), walima 9:59 sɔgɔmada fɛ. ka Bamakɔ."
+      },
+      "mbzuai-msc-phd-2027": {
+        "program_cycle": "Donni 2027 sàn",
+        "destination_country": "Arabu jamanaw ka kelenya",
+        "funding_details": "Nafolo laseli kɛra MSc/PhD porogaramu fanba kama; porogaramu tigitigi lajɛ.",
+        "eligibility_summary": "Dugukolo kan kandidaw. Kalan wajibiyalenw, sɛbɛnw ani wariko bɛ bɔ MSc walima PhD porogaramu sugandilen de la.",
+        "application_steps": [
+          "MSc walima PhD porogaramu sugandi.",
+          "Porogaramu ka kalanko cogoyaw lajɛ.",
+          "Aw ye sɛbɛn di dakun ofisiyali fɛ sanni waati dantigɛlen ka se."
+        ],
+        "deadline_note": "Desanburukalo tile 15, san 2026 nɛgɛ kanɲɛ 5 waati. GST (1 h.m. Bamakɔ), MSc/PhD porogaramu fanba kama.",
+        "fields": [
+          "Hakilila dilannen",
+          "Ɔridinatɛri dɔnniya",
+          "Jateblaw dɔnniyaw"
+        ]
+      },
+      "mbzuai-computational-biology-2027": {
+        "program_cycle": "Donni 2027 sàn",
+        "destination_country": "Arabu jamanaw ka kelenya",
+        "funding_details": "Nafolo min ka kan ka sɛgɛsɛgɛ ka kɛɲɛ ni sariya kɛrɛnkɛrɛnnenw ye minnu ɲɛsinnen bɛ Computational Biology kalan ma.",
+        "eligibility_summary": "Dugukolo kan kandidaw minnu bɛ kalanko cogoyaw dafa minnu kɛrɛnkɛrɛnnen don Computational Biology porogaramu ma.",
+        "application_steps": [
+          "Aw ye Computational Biology porogaramu cogoyaw lajɛ.",
+          "Kalan sɛbɛnw labɛn minnu wajibiyalen don.",
+          "Aw ye ɲinini sɛbɛn di dakun ofisiyali fɛ."
+        ],
+        "deadline_note": "Zanwuyekalo tile 22, san 2027 nɛgɛ kanɲɛ 5 waati. GST (GST) ye.",
+        "fields": [
+          "Jateblaw ka ɲɛnamayako",
+          "Hakilila dilannen",
+          "Ɲɛnamaya dɔnniyaw"
+        ]
+      },
+      "mbzuai-applied-ai-2027": {
+        "program_cycle": "Master 2027. Bamako",
+        "destination_country": "Arabu jamanaw ka kelenya",
+        "funding_details": "Nafolo kɛrɛnkɛrɛnnen minnu ka kan ka sɛgɛsɛgɛ; kana wari ɲini i yɛrɛma ka bɔ MSc/PhD porogaramu wɛrɛw la.",
+        "eligibility_summary": "Dugukolo kan kandidaw minnu bɛ Master Applied AI ka kalanko sariyaw dafa.",
+        "application_steps": [
+          "Aw ye Master Applied AI ka cogoya kɛrɛnkɛrɛnnenw kalan.",
+          "Nafolosɔrɔsiraw lajɛ minnu bɛ laseli kɛ.",
+          "Aw ye ɲinini sɛbɛn di dakun ofisiyali fɛ."
+        ],
+        "deadline_note": "Feburuyekalo tile 28, san 2027; waati min ma fɔ jatebɔ la.",
+        "fields": [
+          "Hakilila dilannen min bɛ baara kɛ"
+        ]
+      },
+      "khalifa-bachelor-fall-2027": {
+        "program_cycle": "San 2027 sàn",
+        "destination_country": "Arabu jamanaw ka kelenya",
+        "funding_details": "Bacelor ka lakɔlisobɔsira minnu sinsinnen bɛ seko ni dɔnko kan; hakɛw ni cycle cogoyaw lajɛ.",
+        "eligibility_summary": "Dugukolo kan ɲininikɛlaw ka Bacelor Fall 2027 don. Burusiya bɛ di ka kɛɲɛ ni inivɛrisite ka seko ni dɔnko sariyaw ye.",
+        "application_steps": [
+          "Aw ye Bacelor doncogo sariyaw lajɛ.",
+          "Aw ye seko ni dɔnko sariyaw lajɛ.",
+          "Aw ye ɲinini sɛbɛn di dakun ofisiyali fɛ."
+        ],
+        "deadline_note": "Feburuyekalo tile fɔlɔ, san 2027; Waati dantigɛlen jiralen don Bacelor ɲininiw kama, a tɛ jira porogaramuw bɛɛ la."
+      },
+      "khalifa-phd-fall-2027": {
+        "program_cycle": "San 2027 sàn",
+        "destination_country": "Arabu jamanaw ka kelenya",
+        "funding_details": "PhD wariko ka kɛɲɛ ni porogaramu sariyaw ni sugandili ye.",
+        "eligibility_summary": "Dugukolo kan kandidaw ka PhD Fall 2027 don. Nafolo ni cogoyaw ye porogaramu sugandilen kɛrɛnkɛrɛnnen ye.",
+        "application_steps": [
+          "PhD porogaramu dɔ sugandili.",
+          "Kalan ni wariko cogoyaw lajɛ.",
+          "Aw ye ɲinini sɛbɛn di dakun ofisiyali fɛ."
+        ],
+        "deadline_note": "Feburuyekalo tile fɔlɔ, san 2027; Waati dantigɛlen jiralen don doktora ɲininiw kama, a tɛ jira Master bɛɛ la."
+      },
+      "oead-ernst-mach-2027": {
+        "program_cycle": "2027-2028 sànw",
+        "destination_country": "Ɔtirisi jamana na",
+        "funding_details": "Nafolo sɔrɔli mobili sigili la; a ma jira iko diplomu dafalen ka lakɔlisobɔsira.",
+        "eligibility_summary": "Bakalawɔri walima Master kalanden minnu y’u tɔgɔ sɛbɛn Erɔpu kɔkan inivɛrisite dɔ la, walasa u ka se ka taa kalo 4 fo kalo 10 kɔnɔ Ɔtirisi Iniwɛrisite dɔ la min bɛ dɔnniyaw ɲɛnabɔ.",
+        "residence_conditions": "Kalanden min y’a tɔgɔ sɛbɛn inivɛrisite dɔ la min bɛ Erɔpu kɔkan.",
+        "application_steps": [
+          "Aw ye sɔn sɔrɔ ka bɔ Ɔtirisi sigida la min bɛ aw jatigila.",
+          "Aw bɛ mobilite dosiye labɛn.",
+          "Aw ye sɛbɛn di sani waati dantigɛlen ka se."
+        ],
+        "deadline_note": "Feburuyekalo tile fɔlɔ, san 2027, nɛgɛ kanɲɛ 11 ni sanga 59 waati. CET (CET) ; taama-taama kalo 4 fo kalo 10, a tɛ diplomu dafalen ye.",
+        "fields": [
+          "Kalan walima ɲinini taamacogo"
+        ]
+      },
+      "eismv-senegal-master-2026": {
+        "program_cycle": "Aw ye 2026 wele",
+        "destination_country": "Senegali",
+        "funding_details": "12 Master’s ka lakɔlisobɔsira laseli kɛra; baara tigitigiw lajɛ weleli kɔnɔ.",
+        "eligibility_summary": "Weele bilalen bɛ Senegali jamanadenw de kama. Nin sɛbɛn in man kan ka di Mali kandidaw ma.",
+        "application_steps": [
+          "Senegali jamana cogoyaw lajɛ.",
+          "Aw ye DBS Togo ka laseli ofisiyali lajɛ.",
+          "Aw bɛ dosiye bila ka kɛɲɛ ni taabolo jiralen ye."
+        ],
+        "deadline_note": "Desanburukalo tile 15, san 2026 nɛgɛ kanɲɛ 5 waati. GMT ye; weleli bilalen bɛ Senegali jamanadenw de kama.",
+        "fields": [
+          "Baganw ka kɛnɛya",
+          "Baganw ka sɛnɛfɛnw"
+        ]
+      },
+      "inagbe-angola-licence-2026": {
+        "program_cycle": "Aw ye 2026 wele",
+        "destination_country": "Angola jamana",
+        "funding_details": "Nafolo ka kan ka dafa weleli ofisiyali la.",
+        "eligibility_summary": "Weelekan bilalen bɛ Angola jamanadenw ye minnu sigilen bɛ Angola walima minnu tɔgɔ sɛbɛnna Angola; a si hakɛ cayalenba ye san 25 ye ani a hakɛ cayalenba ye san 16/20 ye.",
+        "residence_conditions": "Sigida walima i tɔgɔ sɛbɛnni Angola.",
+        "application_steps": [
+          "A’ ye jamana ni sigiyɔrɔ walima a tɔgɔ sɛbɛn Angola jamana na, o sɛgɛsɛgɛ.",
+          "Aw ye san hakɛ, cɛmancɛ ani seko ni dɔnko laɲinitaw lajɛ.",
+          "Aw bɛ a lajɛ joona ni da wulilen tora."
+        ],
+        "deadline_note": "Desanburukalo tile 14, san 2026, nɛgɛ kanɲɛ 11 ni sanga 59 waati. weleli waati; dakun min ka kan ka lajɛ joona.",
+        "fields": [
+          "Sekɔrɔ minnu ɲɛsinnen bɛ weleli ma"
+        ]
+      },
+      "meig-geneva-admission-2027": {
+        "program_cycle": "Donni san 2027–2028",
+        "destination_country": "Suwisi jamana ka",
+        "funding_details": "Nafolo dɛmɛni yɔrɔ dɔ sɔrɔli seko ni dɔnko kalan musakaw kama; o tɛ dɔnniya dafalen garanti ye.",
+        "eligibility_summary": "Dugukolo kan donko Master of Advanced Studies MEIG la. Nafolo dɛmɛni yɔrɔ dɔ bɛ se ka ɲini ni sɛbɛn ye.",
+        "application_steps": [
+          "Porogaramu ka kalanko wajibiyalenw lajɛ.",
+          "Aw ye sɛbɛn di walasa ka don.",
+          "Aw bɛ wariko dɛmɛ yɔrɔ dɔ ɲini ni dosiye ye ni a mago bɛ a la."
+        ],
+        "deadline_note": "Sisan kalansen fo ka se san 2026 desanburukalo tile 20 ma; lajɛ wɛrɛ laseli kɛra k’a ta san 2027 zanwuyekalo tile fɔlɔ la ka se feburuyekalo tile 15 ma.",
+        "fields": [
+          "Erɔpu ni diɲɛ jamanaw ka marako"
+        ]
+      }
+    }
   },
   "messenger": {
     "searchByName": "Ɲini tɔgɔ, tɔgɔ kɔrɔ, walima email fɛ…",

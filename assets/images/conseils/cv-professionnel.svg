@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid slice">
+<title id="title">CV professionnel</title>
+<desc id="desc">Illustration locale pour CV professionnel.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3d536d"/><stop offset="1" stop-color="#7691ad"/></linearGradient>
+<pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#fff" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<rect width="1280" height="720" fill="url(#grid)"/>
+<circle cx="640" cy="360" r="230" fill="#fff" fill-opacity=".10"/>
+<circle cx="640" cy="360" r="170" fill="#fff" fill-opacity=".08"/>
+<g transform="translate(448 168) scale(16)" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M16 22a4 4 0 0 0-8 0" />
+  <circle cx="12" cy="15" r="3" />
+</g>
+</svg>

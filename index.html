@@ -91,13 +91,13 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
       href="./images/icon-192x192.png">
 
 <!-- Feuilles de styles -->
-<link rel="stylesheet" href="style4.css">
+<link rel="stylesheet" href="style4.css?v=20261215-download-market-r8">
 <link rel="stylesheet" href="assets/css/index.css">
     <link rel="stylesheet" href="profile/avatar-upload.css">
 <link rel="stylesheet" href="information/info.css">
 <link rel="stylesheet" href="about/about.css">
-<link rel="stylesheet" href="Lang/language.css?v=20261124-shared-i18n-r10">
-<script defer src="Lang/language.js?v=20261129-information-i18n-r12"></script>
+<link rel="stylesheet" href="Lang/language.css?v=20261215-central-language-r14">
+<script defer src="Lang/language.js?v=20261215-central-language-r14"></script>
 <script type="module" src="information/info-feed.mjs?v=20261207-public-feed-r2"></script>
 
 <link rel="alternate" hreflang="fr" href="index.html">
@@ -126,7 +126,7 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
     })(window, document);
 </script>
     <script type="module" src="firebase/info-firestore.mjs?v=home-today-feed-r4"></script>
-    <script src="scripts.js"></script>
+    <script src="scripts.js?v=20261215-download-market-r8"></script>
 
 </head>
 
@@ -164,7 +164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </li>
 
       <li class="nav-item">
-        <a href="concours/concours.html" class="nav-button" aria-label="Concours" title="Concours" data-i18n-aria-label="contestsPage.title" data-i18n-title="contestsPage.title">
+        <a href="index.html#concours" class="nav-button" aria-label="Concours" title="Concours" data-i18n-aria-label="contestsPage.title" data-i18n-title="contestsPage.title">
           <img src="ico/concours.svg" alt="Concours" class="nav-icon" data-i18n-alt="contestsPage.title">
           <span data-i18n="contestsPage.title">Concours</span>
         </a>
@@ -2028,7 +2028,7 @@ document.addEventListener("DOMContentLoaded", function () {
 ></script>
 
 <section id="#Accueil" class="container">
-    <div class="section">
+    <div class="section download-welcome">
                 <div id="maccueil">
   <div id="accueil-bienvenue" class="accueil-bienvenue" aria-live="polite">
     <span id="currentUserAvatar" class="accueil-bienvenue-avatar">
@@ -2036,8 +2036,8 @@ document.addEventListener("DOMContentLoaded", function () {
         <path d="M12 12a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Zm0 2c-4.1 0-7.5 2.1-7.5 4.75V21h15v-2.25C19.5 16.1 16.1 14 12 14Z"/>
       </svg>
     </span>
-    <img class="accueil-bienvenue-photo" alt="" hidden>
-    <span class="accueil-bienvenue-message">Bonjour</span>
+    <img class="accueil-bienvenue-photo" src="https://lh3.googleusercontent.com/a/ACg8ocIvKQj4VOT0VojJpiJcahDE9PAQjXaFR1iy8RCRjVi6d3lu0sKc=s96-c" alt="Ibrahim" hidden>
+    <span class="accueil-bienvenue-message">Bonsoir Ibrahim</span>
   </div>
 </div>
 </div>
@@ -2169,128 +2169,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-            <div id="share-section">
-    <button id="share-button">Partager ce site</button>
-</div>
-<div class="social-buttons-container">
-    <!-- Bouton WhatsApp -->
-    <a href="https://wa.me/?text=https://ibrahim-djime.github.io/diak/" 
-       target="_blank" 
-       class="social-btn whatsapp-button" 
-       aria-label="Partager sur WhatsApp">
-        <img src="icone/wa.png" alt="WhatsApp" />
-    </a>
-
-    <!-- Bouton Facebook -->
-    <a href="https://www.facebook.com/sharer/sharer.php?u=https://ibrahim-djime.github.io/diak/" 
-       target="_blank" 
-       class="social-btn facebook-button" 
-       aria-label="Partager sur Facebook">
-        <img src="icone/facebook.png" alt="Facebook" />
-    </a>
-
-    <!-- Bouton Twitter -->
-    <a href="https://twitter.com/intent/tweet?url=https://ibrahim-djime.github.io/diak/" 
-       target="_blank" 
-       class="social-btn twitter-button" 
-       aria-label="Partager sur Twitter">
-        <img src="icone/x.png" alt="Twitter" />
-    </a>
-
-    <!-- Bouton Instagram -->
-    <a href="https://www.instagram.com/sharer.php?u=https://ibrahim-djime.github.io/diak/" 
-       target="_blank" 
-       class="social-btn instagram-button" 
-       aria-label="Partager sur Instagram">
-        <img src="icone/insta.png" alt="Instagram" />
-    </a>
-
-    <!-- Bouton TikTok -->
-    <a href="https://www.tiktok.com/share?url=https://ibrahim-djime.github.io/diak/" 
-       target="_blank" 
-       class="social-btn tiktok-button" 
-       aria-label="Partager sur TikTok">
-        <img src="icone/tiktok.png" alt="TikTok" />
-    </a>
-
-    <!-- Bouton LinkedIn -->
-    <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://ibrahim-djime.github.io/diak/" 
-       target="_blank" 
-       class="social-btn linkedin-button" 
-       aria-label="Partager sur LinkedIn">
-        <img src="icone/linkedin.png" alt="LinkedIn" />
-    </a>
-
-    <!-- Bouton Snapchat -->
-    <a href="https://www.snapchat.com/scan?url=https://ibrahim-djime.github.io/diak/" 
-       target="_blank" 
-       class="social-btn snapchat-button" 
-       aria-label="Partager sur Snapchat">
-        <img src="icone/snap.png" alt="Snapchat" />
-    </a>
-</div>
-
-
-      <div class="caroull">
-       
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#Chosse" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/Chaussures/IMG-20250108-WA0013.jpg" alt="photo du produit1" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#vesth" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/veste/IMG-20250109-WA0028.jpg" alt="photo du produit2" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#lacost" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/lacoste2/IMG-20250109-WA0102.jpg" alt="photo du produit3" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#ptissu" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/tissu/IMG-20250108-WA0213.jpg" alt="photo du produit4" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#bazin" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/bazin/IMG-20250110-WA0032.jpg" alt="photo du produit5" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="#Sacdos" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/sac/IMG-20250109-WA0131.jpg" alt="photo du produit6" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#cafpr" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/cafePresse/IMG-20250108-WA0160.jpg" alt="photo du produit7" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/chemise/IMG-20250108-WA0112.jpg" alt="photo du produit8" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-<div class="ecard">
-    <a href="https://lumeshop.vercel.app/#survetus" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/survet3p/IMG-20250109-WA0039.jpg" alt="photo du produit9" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#tisbrod" alt="lien d'achat" class="lieAffi">
-    <img src="Articles/tissu_brode/IMG-20250110-WA0017.jpg" alt="photo du produit10" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-  <div class="ecard">
-    <a href="https://lumeshop.vercel.app/#Chosse" alt="lien d'achat" class="lieAffi">
-      <img src="Articles/Chaussures/IMG-20250108-WA0013.jpg" alt="photo du produit1" title="clic pour voir plus!" class="phtaffi">
-    </a>
-  </div>
-
-
-</div>
+            <section class="download-discovery" aria-label="Découverte Lumesys">
+                <div class="download-share-panel">
+                    <h2>Partage Lumesys avec tes amis</h2>
+                    <div class="download-share-actions" aria-label="Partager Lumesys">
+                        <a class="download-share-button" data-share="whatsapp" href="https://wa.me/?text=https://ibrahim-djime.github.io/diak/" target="_blank" rel="noopener noreferrer" aria-label="Partager sur WhatsApp"><img src="icone/wa.png" alt="" loading="lazy"></a>
+                        <a class="download-share-button" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://ibrahim-djime.github.io/diak/" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Facebook"><img src="icone/facebook.png" alt="" loading="lazy"></a>
+                        <a class="download-share-button" data-share="twitter" href="https://twitter.com/intent/tweet?url=https://ibrahim-djime.github.io/diak/" target="_blank" rel="noopener noreferrer" aria-label="Partager sur X"><img src="icone/x.png" alt="" loading="lazy"></a>
+                        <a class="download-share-button" data-share="instagram" href="https://www.instagram.com/ibrahim_djime_diakite" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Instagram"><img src="icone/insta.png" alt="" loading="lazy"></a>
+                        <button type="button" class="download-share-button" data-share="tiktok" aria-label="Partager le lien avec TikTok"><img src="icone/tiktok.png" alt="" loading="lazy"></button>
+                        <a class="download-share-button" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https://ibrahim-djime.github.io/diak/" target="_blank" rel="noopener noreferrer" aria-label="Partager sur LinkedIn"><img src="icone/linkedin.png" alt="" loading="lazy"></a>
+                        <a class="download-share-button" data-share="snapchat" href="https://www.snapchat.com/scan?attachmentUrl=https://ibrahim-djime.github.io/diak/" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Snapchat"><img src="icone/snap.png" alt="" loading="lazy"></a>
+                        <button type="button" class="download-share-button download-share-native" data-share="native" aria-label="Partager avec une autre application">↗</button>
+                        <button type="button" class="download-share-button download-share-copy" data-share="copy" aria-label="Copier le lien">⌘</button>
+                    </div>
+                    <span class="download-share-feedback" role="status" aria-live="polite"></span>
+                </div>
+            </section>
 
 </section>
     
@@ -2307,31 +2202,51 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
 
 
-<!-- Bannière publicitaire -->
-<section class="ad-banner ad-banner-blue">
-  <div class="ad-content">
-    <p class="ad-text">🌟 <strong>Ne manquez pas nos meilleures offres !</strong></p>
-    <p class="ad-subtext">Produits chics et accessibles à un clic. Découvrez-les maintenant !</p>
-    <a href="https://ibrahim-diak.github.io/lumeco/#categorie" class="ad-button">Voir les offres</a>
+<section class="lumeco-offers-banner" aria-label="Offres LumeCo">
+  <div class="lumeco-offers-copy">
+    <p class="lumeco-offers-title"><strong>Ne manquez pas nos meilleures offres !</strong></p>
+    <p class="lumeco-offers-subtitle">Des produits chics et accessibles à un clic. Découvrez les offres qui vous attendent.</p>
+    <a href="https://ibrahim-diak.github.io/lumeco/#categorie" class="lumeco-offers-action">Voir les offres</a>
+  </div>
+  <div class="lumeco-offers-images" aria-hidden="true">
+    <img src="Articles/Chaussures/IMG-20250108-WA0003.jpg" alt="" loading="lazy" decoding="async">
+    <img src="Articles/veste/IMG-20250109-WA0025.jpg" alt="" loading="lazy" decoding="async">
+    <img src="Articles/cafePresse/IMG-20250108-WA0142.jpg" alt="" loading="lazy" decoding="async">
   </div>
 </section>
 
 
 
         <section id="concours" class="container home-editorial-section">
-            <div class="section">
-                <h2>Concours</h2>
-                <p><strong>Trouvez toutes les informations dont vous avez besoin sur les concours et le recrutement !</strong> 🎓 Nous avons rassemblé pour vous des sujets d'examen gratuits et des conseils pour vous aider à vous préparer efficacement. Que vous soyez en quête d’opportunités ou simplement désireux de vous améliorer, nous avons ce qu'il vous faut. Explorez nos ressources et maximisez vos chances de succès. Bonne chance dans vos préparations ! 🍀</p>
-                <p> Touve tous les sujets de concours du site ici: <br />
-                    <a href="download/Ibra.html#concours" target="_blank" class="btn5">Sujets de concours</a>
-                    <a href="concours/concours.html" class="btn5">Découvrir l’espace Concours</a>
-                </p>
+            <div class="section concours-home-section">
+                <div class="concours-home-image">
+                    <img src="assets/images/concours/african-student-studying.jpg"
+                        alt="Étudiant africain préparant ses examens sur une tablette"
+                        width="1200" height="720" loading="lazy" decoding="async">
+                </div>
+                <div class="concours-home-content">
+                    <h2 data-i18n="concoursHome.title">Concours</h2>
+                    <p data-i18n="concoursHome.tagline">Préparez votre réussite et découvrez les concours adaptés à votre parcours.</p>
+                    <div class="concours-home-actions">
+                        <a href="download/Ibra.html#concours" target="_blank" rel="noopener noreferrer" class="concours-home-button concours-home-button--primary" data-i18n="concoursHome.subjects">Sujets</a>
+                        <a href="concours/concours.html" class="concours-home-button concours-home-button--outline" data-i18n="concoursHome.explore">Explorer</a>
+                    </div>
+                </div>
             </div>
-                      <div class="section">
-    <h2 id="recru">Recrutements</h2>
-    <p><strong>Accédez à toutes les informations essentielles sur les opportunités de recrutement !</strong> 🎓 Nous vous guidons vers des plateformes spécialisées qui publient régulièrement des offres d'emploi. Consultez nos ressources pour maximiser vos chances de trouver l'opportunité qui vous correspond. Que vous soyez en recherche active ou simplement à la découverte de nouvelles perspectives, explorez les sites ci-dessous et lancez votre carrière. Bonne chance dans vos démarches ! 🍀</p>
-    <a href="https://www.malipages.com/" class="btn" target="_blank">Visitez Mali Pages</a>
-    <a href="https://malibaara.com/" class="btn" target="_blank">Visitez Mali Baara</a>
+                      <div class="section recrutement-home-section">
+    <div class="recrutement-home-image">
+        <img src="assets/images/recrutements/recruitment-opportunities.jpg"
+            alt="Professionnels participant à une réunion autour des opportunités d'emploi"
+            width="1200" height="675" loading="lazy" decoding="async">
+    </div>
+    <div class="recrutement-home-content">
+        <h2 id="recru" data-i18n="recruitmentHome.title">Recrutements</h2>
+        <p data-i18n="recruitmentHome.tagline">Découvrez les opportunités professionnelles qui peuvent faire évoluer votre parcours.</p>
+        <div class="recrutement-home-actions">
+            <a href="https://www.malipages.com/" class="btn recrutement-home-button" target="_blank" rel="noopener noreferrer" data-i18n="recruitmentHome.maliPages">Visitez Mali Pages</a>
+            <a href="https://malibaara.com/" class="btn recrutement-home-button" target="_blank" rel="noopener noreferrer" data-i18n="recruitmentHome.maliBaara">Visitez Mali Baara</a>
+        </div>
+    </div>
     </div>
 
 
@@ -3548,6 +3463,47 @@ async function renderInfoCards(loadMore, rerenderExisting) {
                 Appelez directement le veudeur et convenez du prix et de la livraison.
             </p>
 
+            <div class="market-mosaic" aria-label="Sélection visuelle du marché">
+                <a class="market-mosaic-card market-mosaic-card--quad" href="https://lumeshop.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Voir les catégories du marché">
+                    <span class="market-mosaic-title market-mosaic-title--upper">Nouveautés<br>en un regard</span>
+                    <span class="market-quad-grid">
+                        <img src="Articles/Chaussures/IMG-20250108-WA0003.jpg" alt="Chaussures CS3" loading="lazy" decoding="async">
+                        <img src="Articles/maillot/IMG-20250109-WA0072.jpg" alt="Maillot MAL72" loading="lazy" decoding="async">
+                        <img src="Articles/cafePresse/IMG-20250108-WA0142.jpg" alt="Presse café CAF142" loading="lazy" decoding="async">
+                        <img src="Articles/sac/IMG-20250109-WA0130.jpg" alt="Sac à dos SA130" loading="lazy" decoding="async">
+                    </span>
+                </a>
+                <div class="market-mosaic-card market-mosaic-card--carousel" data-market-carousel>
+                    <h3>À découvrir</h3>
+                    <div class="market-carousel-track">
+                        <a class="market-carousel-slide active" href="https://lumeshop.vercel.app/#bazin" target="_blank" rel="noopener noreferrer"><img src="Articles/bazin/IMG-20250110-WA0027.jpg" alt="Bazin BZ27" loading="lazy" decoding="async"></a>
+                        <a class="market-carousel-slide" href="https://lumeshop.vercel.app/#ptissu" target="_blank" rel="noopener noreferrer"><img src="Articles/tissu/IMG-20250108-WA0125.jpg" alt="Tissu TT125" loading="lazy" decoding="async"></a>
+                        <a class="market-carousel-slide" href="https://lumeshop.vercel.app/#ptarfum" target="_blank" rel="noopener noreferrer"><img src="Articles/parfum/IMG-20250115-WA0001.jpg" alt="Parfum PA1" loading="lazy" decoding="async"></a>
+                        <a class="market-carousel-slide" href="https://lumeshop.vercel.app/#survetus" target="_blank" rel="noopener noreferrer"><img src="Articles/survet3p/IMG-20250109-WA0072.jpg" alt="Survêtement SU29" loading="lazy" decoding="async"></a>
+                        <a class="market-carousel-slide" href="https://lumeshop.vercel.app/#lacost" target="_blank" rel="noopener noreferrer"><img src="Articles/lacoste2/IMG-20250109-WA0092.jpg" alt="Produit Lacoste LLA92" loading="lazy" decoding="async"></a>
+                    </div>
+                    <div class="market-carousel-controls" aria-label="Navigation du carrousel">
+                        <button type="button" class="market-carousel-prev" aria-label="Image précédente">‹</button>
+                        <div class="market-carousel-dots" aria-hidden="true"></div>
+                        <button type="button" class="market-carousel-next" aria-label="Image suivante">›</button>
+                    </div>
+                </div>
+                <article class="market-mosaic-card market-standard-card market-standard-card--fashion">
+                    <h3>Vestes</h3>
+                    <a href="https://wa.me/22351223272?text=Je%20souhaite%20acheter%20le%20produit%20V25" target="_blank" rel="noopener noreferrer"><img src="Articles/veste/IMG-20250109-WA0025.jpg" alt="Produit V25" loading="lazy" decoding="async"></a>
+                    <div class="market-standard-details"><strong>V25</strong><span>80 000 FCFA</span></div>
+                </article>
+                <article class="market-mosaic-card market-standard-card market-standard-card--textile">
+                    <a href="https://wa.me/22362002473?text=Je%20souhaite%20acheter%20le%20produit%20PT83" target="_blank" rel="noopener noreferrer"><img src="Articles/pantalons/IMG-20250108-WA0083.jpg" alt="Pantalon PT83" loading="lazy" decoding="async"></a>
+                    <div class="market-standard-details"><h3>Pantalons</h3><strong>PT83</strong><span>12 500 FCFA</span></div>
+                </article>
+                <article class="market-mosaic-card market-standard-card market-standard-card--accessory">
+                    <h3>Sacs à dos</h3>
+                    <a href="https://wa.me/22351223272?text=Je%20souhaite%20acheter%20le%20produit%20SA130" target="_blank" rel="noopener noreferrer"><img src="Articles/sac/IMG-20250109-WA0130.jpg" alt="Sac à dos SA130" loading="lazy" decoding="async"></a>
+                    <div class="market-standard-details"><strong>SA130</strong><span>17 500 FCFA</span></div>
+                </article>
+            </div>
+
 
 
                            <!--veste-->
@@ -4320,117 +4276,55 @@ async function renderInfoCards(loadMore, rerenderExisting) {
             </div>
         </section>
         <section id="contacts" class="container home-editorial-section home-contact-section">
-            <div class="section">
-                <h2>Contacts</h2>
-                <p><strong>Votre Voix Compte, Partageons Ensemble !</strong> 💬</p>
-                <p>Chaque mot, chaque conseil, et chaque recommandation de votre part est un trésor pour moi. Que vous ayez une suggestion, une observation, ou même un simple salut, je suis ici pour vous écouter.</p>
-                <div class="card">
-                    <p><strong>Contactez-moi :</strong></p>
-                <ul>
-                    <li><strong>Téléphone :</strong> 📞 62 00 24 73 </li>
-                </ul>
-                <p><a href="https://wa.me/22362002473?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20site%20web."
-   target="_blank"
-   class="whatsapp-button"
-   aria-label="Contactez-nous sur WhatsApp">
-  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" />
-</a>
-</p>
-                <p><strong>Email :</strong> dibrahimdjime@gmail.com</p>
-                 <p><strong>Adresse :</strong> Kalaban Coura, Bamako, Mali</p>
+            <div class="section lumesys-contact-section">
+                <div class="lumesys-contact-copy">
+                    <h2 data-i18n="contactHome.title">Restons en contact</h2>
+                    <p data-i18n="contactHome.tagline">Une question, un projet ou besoin d’accompagnement ? Échangeons avec Lumesys.</p>
+                </div>
+                <div class="lumesys-contact-details">
+                    <a class="lumesys-contact-item" href="https://wa.me/22362002473?text=Bonjour!%20Je%20souhaite%20contacter%20Lumesys." target="_blank" rel="noopener noreferrer">
+                        <span class="lumesys-contact-icon" aria-hidden="true">WA</span>
+                        <span><strong data-i18n="contactHome.whatsapp">WhatsApp</strong><small>+223 62 00 24 73</small></span>
+                    </a>
+                    <a class="lumesys-contact-item" href="mailto:dibrahimdjime@gmail.com">
+                        <span class="lumesys-contact-icon" aria-hidden="true">@</span>
+                        <span><strong data-i18n="contactHome.email">E-mail</strong><small>dibrahimdjime@gmail.com</small></span>
+                    </a>
+                    <a class="lumesys-contact-item" href="https://www.google.com/maps/search/?api=1&query=Kalaban+Coura+Bamako+Mali" target="_blank" rel="noopener noreferrer">
+                        <span class="lumesys-contact-icon" aria-hidden="true">⌖</span>
+                        <span><strong data-i18n="contactHome.address">Adresse</strong><small>Kalaban Coura, Bamako, Mali</small></span>
+                    </a>
+                </div>
+                <div class="lumesys-contact-visual" aria-hidden="true">
+                    <img src="assets/images/contact/lumesys-contact-team.jpg" alt="" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
 
-        <section>
-             <div class="section">
-                <h2 id="dialaservice">Diala services</h2>
-                <p>Accédez à tous les articles qui vous intéressent en un clic. Achetez votre commande et faites-vous livrer dans les plus brefs délais.</p>
-                <!-- Formulaire de contact -->
-                <div class="caroull">
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/A2.png" alt="photo du produit1" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/A21.png" alt="photo du produit2" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/app.png" alt="photo du produit3" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/app3.png" alt="photo du produit4" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/app5 - Copie.png" alt="photo du produit5" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/app8.png" alt="photo du produit6" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/M1.png" alt="photo du produit7" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/M11.png" alt="photo du produit8" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/maison1.png" alt="photo du produit9" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/Maison2.png" alt="photo du produit10" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-<div class="ecard">
-  <a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." alt="lien d'achat" class="lieAffi">
-    <img src="maison/A2.png" alt="photo du produit1" title="clic pour voir plus!" class="phtaffi"> 
-  </a>
-</div>
-
-</div>
-
-                <div class="card">
-                    <p><strong>Contactez-moi :</strong></p>
-                <ul>
-                    <li><strong>Téléphone :</strong> 📞 78 52 89 73 | 60 73 44 83</li>
-                </ul>
-                <p><a href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala."
-   target="_blank"
-   class="whatsapp-button"
-   aria-label="Contactez-nous sur WhatsApp">
-  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" />
-</a>
-</p>
-                <p><strong>Email :</strong> servicediala@gmail.com</p>
-                 <p><strong>Adresse :</strong> Heremakono, Bougouni, Mali</p>
+        <section class="home-diala-ad" aria-labelledby="dialaservice">
+            <div class="section diala-ad-banner" data-diala-carousel>
+                <div class="diala-ad-copy">
+                    <span class="diala-ad-label">PUBLICITÉ</span>
+                    <h2 id="dialaservice">Diala Service</h2>
+                    <p>Plans, maisons et prestations visuelles présentées par Diala Service.</p>
+                    <a class="diala-ad-action" href="https://wa.me/22378528973?text=Bonjour!%20Je%20souhaite%20en%20savoir%20plus%20sur%20votre%20entreprise%20Diala." target="_blank" rel="noopener noreferrer">Contacter Diala Service</a>
+                </div>
+                <div class="diala-ad-carousel" aria-label="Plans et prestations Diala Service">
+                    <div class="diala-ad-track">
+                        <figure class="diala-ad-slide active"><img src="maison/A2.png" alt="Plan Diala Service A2" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/A21.png" alt="Plan Diala Service A21" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/app.png" alt="Prestation Diala Service" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/app3.png" alt="Prestation Diala Service app3" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/app5 - Copie.png" alt="Plan Diala Service app5" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/app8.png" alt="Prestation Diala Service app8" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/M1.png" alt="Plan Diala Service M1" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/M11.png" alt="Plan Diala Service M11" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/maison1.png" alt="Prestation Diala Service maison1" loading="lazy" decoding="async"></figure>
+                        <figure class="diala-ad-slide"><img src="maison/Maison2.png" alt="Prestation Diala Service Maison2" loading="lazy" decoding="async"></figure>
+                    </div>
+                    <button type="button" class="diala-ad-prev" aria-label="Image précédente">‹</button>
+                    <button type="button" class="diala-ad-next" aria-label="Image suivante">›</button>
+                    <div class="diala-ad-dots" aria-hidden="true"></div>
                 </div>
             </div>
         </section>

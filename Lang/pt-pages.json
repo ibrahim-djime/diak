@@ -1,4 +1,23 @@
 {
+  "concoursHome": {
+    "title": "Concursos",
+    "tagline": "Prepare o seu sucesso e descubra concursos adequados ao seu percurso.",
+    "subjects": "Temas",
+    "explore": "Explorar"
+  },
+  "recruitmentHome": {
+    "title": "Recrutamentos",
+    "tagline": "Descubra oportunidades profissionais que podem impulsionar a sua carreira.",
+    "maliPages": "Visitar Mali Pages",
+    "maliBaara": "Visitar Mali Baara"
+  },
+  "contactHome": {
+    "title": "Vamos manter contato",
+    "tagline": "Uma pergunta, um projeto ou necessidade de apoio? Fale com a Lumesys.",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "address": "Morada"
+  },
   "site": {
     "homeTitle": "Lumesys: Conhecimento e downloads úteis",
     "ibraTitle": "Lumesys — Recursos educativos e conhecimento",
@@ -17,7 +36,12 @@
     "evening": "Boa noite"
   },
   "bourses": {
-    "title": "Encontre bolsas internacionais facilmente"
+    "title": "Encontre bolsas internacionais facilmente",
+    "documents": {
+      "nav": "Meus dossiês",
+      "title": "Meus dossiês — Prepare sua candidatura",
+      "intro": "Encontre os documentos necessários, saiba como prepará-los e baixe exemplos para montar seu dossiê."
+    }
   },
   "messenger": {
     "searchByName": "Pesquisar por nome, sobrenome ou e-mail…",

@@ -1,4 +1,23 @@
 {
+  "concoursHome": {
+    "title": "Concursos",
+    "tagline": "Prepárate para triunfar y descubre los concursos adecuados para tu trayectoria.",
+    "subjects": "Temas",
+    "explore": "Explorar"
+  },
+  "recruitmentHome": {
+    "title": "Reclutamientos",
+    "tagline": "Descubre oportunidades profesionales que pueden impulsar tu trayectoria.",
+    "maliPages": "Visitar Mali Pages",
+    "maliBaara": "Visitar Mali Baara"
+  },
+  "contactHome": {
+    "title": "Mantengamos el contacto",
+    "tagline": "¿Una pregunta, un proyecto o necesitas acompañamiento? Contacta con Lumesys.",
+    "whatsapp": "WhatsApp",
+    "email": "Correo electrónico",
+    "address": "Dirección"
+  },
   "site": {
     "homeTitle": "Lumesys: Conocimientos y descargas útiles",
     "ibraTitle": "Lumesys — Recursos educativos y conocimiento",
@@ -17,7 +36,722 @@
     "evening": "Buenas tardes"
   },
   "bourses": {
-    "title": "Encuentra becas internacionales fácilmente"
+    "title": "Encuentra becas internacionales fácilmente",
+    "documents": {
+      "nav": "Mis expedientes",
+      "title": "Mis expedientes — Prepare su candidatura",
+      "intro": "Encuentre los documentos necesarios, descubra cómo prepararlos y descargue ejemplos para crear su expediente."
+    },
+    "auto": {
+      "0": "HTML",
+      "1": "Lumesys - Becas",
+      "2": "Acceso a la sección de Becas",
+      "3": "Es necesario iniciar sesión para acceder a toda la página de Becas.",
+      "4": "Iniciar sesión con Google",
+      "5": "BARRA DE NAVEGACIÓN SUPERIOR",
+      "6": "lumina",
+      "7": "Bienvenido",
+      "8": "Becas",
+      "9": "Mis archivos",
+      "10": "Para aplicar",
+      "11": "Consejo",
+      "12": "Cargando oportunidades…",
+      "13": "‹",
+      "14": "›",
+      "15": "BIENVENIDO",
+      "16": "BECAS",
+      "17": "================= ENCABEZADO ==================",
+      "18": "Oportunidades de financiación internacional",
+      "19": "Consulta las convocatorias listadas y filtra según tu nivel y nacionalidad. La información se verifica a nivel de llamada, mostrándose las reservas cuando queda por confirmar una fecha o condición.",
+      "20": "================= FILTROS ==================",
+      "21": "Nivel de educación",
+      "22": "Todo",
+      "23": "Licencia",
+      "24": "Maestro",
+      "25": "Doctor en Filosofía",
+      "26": "Fondos",
+      "27": "Totalmente financiado",
+      "28": "Parcialmente financiado",
+      "29": "Tu país de nacionalidad",
+      "30": "Todas las nacionalidades",
+      "31": "Puedes ingresar a otro país. Si sus criterios no están documentados, la elegibilidad se indicará como TBC.",
+      "32": "Convocatorias cerradas o plazos superados",
+      "33": "Otros portales ya enumerados: campañas y elegibilidad para verificar",
+      "34": "Estos enlaces generales se mantienen como recursos. No necesariamente representan una convocatoria abierta actualmente y su elegibilidad depende del programa, país o institución.",
+      "35": "================= PORTALES GENERALES =================",
+      "36": "Erasmus Mundus",
+      "37": "Máster europeo totalmente financiado con movilidad entre varias universidades asociadas.",
+      "38": "Explorar",
+      "39": "Banco mundial",
+      "40": "Programa de financiación para jóvenes profesionales de países en desarrollo.",
+      "41": "Ver",
+      "42": "Turquía",
+      "43": "Beca completa que cubre estudios, alojamiento y viajes en Türkiye.",
+      "44": "VLIR",
+      "45": "Becas belgas centradas en investigación, desarrollo e innovación.",
+      "46": "WASCAL",
+      "47": "Programa africano especializado en clima, medio ambiente y agricultura sostenible.",
+      "48": "Medicina innovadora",
+      "49": "Programas europeos avanzados en medicina, biotecnología e investigación clínica.",
+      "50": "Ver más",
+      "51": "Sanidad Vegetal",
+      "52": "Formación especializada en agricultura inteligente y sanidad vegetal.",
+      "53": "Descubrir",
+      "54": "Agroalimentario",
+      "55": "Programa europeo en innovación alimentaria y agricultura moderna.",
+      "56": "Acceso",
+      "57": "DAAD",
+      "58": "Becas alemanas de gran reputación que cubren estudios e investigaciones internacionales.",
+      "59": "Fulbrillante",
+      "60": "Prestigiosa beca americana para estudios e investigaciones en Estados Unidos.",
+      "61": "humphrey",
+      "62": "Programa de Liderazgo Profesional en USA sin título.",
+      "63": "AAUW",
+      "64": "Becas para mujeres internacionales en maestrías y doctorados en USA.",
+      "65": "CSC",
+      "66": "Becas chinas que cubren estudios completos en universidades públicas.",
+      "67": "MEXT",
+      "68": "Beca japonesa muy competitiva que cubre estudios y gastos de manutención.",
+      "69": "GKS",
+      "70": "Beca surcoreana para estudios completos con alojamiento y estipendio.",
+      "71": "puertas abiertas",
+      "72": "Beca rusa para estudiantes internacionales de maestría y doctorado.",
+      "73": "eiffel",
+      "74": "Beca de excelencia francesa para estudiantes internacionales de alto nivel.",
+      "75": "ARES",
+      "76": "Becas belgas para formación y desarrollo de capacidades.",
+      "77": "Conocimiento naranja",
+      "78": "Beca Holandesa para el Desarrollo y la Cooperación Internacional.",
+      "79": "suizo",
+      "80": "Becas suizas para investigación avanzada y doctorado.",
+      "81": "sueco",
+      "82": "Becas suecas para maestrías totalmente financiadas.",
+      "83": "Chechening",
+      "84": "Prestigiosa beca del Reino Unido para maestría totalmente financiada.",
+      "85": "Mancomunidad",
+      "86": "Becas para estudiantes de países de la Commonwealth.",
+      "87": "Puertas",
+      "88": "Prestigiosa beca para estudios en Cambridge (Reino Unido).",
+      "89": "Caballero Hennessy",
+      "90": "Beca de Liderazgo para la Universidad de Stanford.",
+      "91": "Giratorio",
+      "92": "Becas para el desarrollo comunitario y el liderazgo global.",
+      "93": "IsDB",
+      "94": "Becas del Banco Islámico de Desarrollo para países miembros.",
+      "95": "unión africana",
+      "96": "Becas de la Unión Africana para estudios superiores e investigación.",
+      "97": "MIS ARCHIVOS",
+      "98": "GUÍA PRÁCTICA DE APLICACIÓN",
+      "99": "Mis archivos — Prepare su solicitud",
+      "100": "Encuentra los documentos necesarios, descubre cómo prepararlos y descarga ejemplos para construir tu archivo.",
+      "101": "EJEMPLO FICCIONAL",
+      "102": "Aminata Diallo - ejemplo ficticio",
+      "103": "Nacionalidad maliense · Licenciatura en informática · media ficticia 14,2/20 · prácticas de tres meses en asistencia informática · participación voluntaria en introducciones digitales · Inglés B2 · proyecto: Máster en ciberseguridad en el extranjero.",
+      "104": "Este perfil es sólo para apoyo educativo. No representa ni una aplicación real ni un archivo oficial.",
+      "105": "Currículum Vitae (CV)",
+      "106": "Muestra tu formación académica, experiencias y habilidades.",
+      "107": "A menudo preguntado",
+      "108": "¿Para qué sirve este documento?",
+      "109": "El CV ofrece una descripción general rápida de su educación, experiencias, proyectos y habilidades. Debe adaptarse al programa previsto.",
+      "110": "¿Qué debe contener?",
+      "111": "Nombre y datos de contacto profesional, objetivo académico, formación, experiencias, prácticas, proyectos, habilidades técnicas, idiomas, actividades de voluntariado, distinciones y publicaciones cuando existan.",
+      "112": "Ejemplo concreto",
+      "113": "EJEMPLO FICTICIO: NO PARA UTILIZAR COMO DOCUMENTO OFICIAL",
+      "114": "Aminata Diallo · Licenciatura en informática · promedio 14,2/20",
+      "115": "Prácticas de tres meses en soporte informático.",
+      "116": "Voluntariado: introducción a lo digital",
+      "117": "Programación, ciberseguridad principiante, inglés B2",
+      "118": "para evitar",
+      "119": "Currículum que es demasiado largo o desorganizado, habilidades inventadas, información irrelevante, errores ortográficos o una dirección de correo electrónico no profesional.",
+      "120": "Ver una plantilla o guía",
+      "121": "Carta de presentación",
+      "122": "Explique por qué desea este programa y por qué cumple con sus expectativas.",
+      "123": "La carta vincula tu experiencia con la formación elegida y muestra tu motivación, tu proyecto y las habilidades que puedes aportar.",
+      "124": "Presentación y formación, motivos de elección, experiencias relevantes, objetivos académicos y profesionales, proyecto tras formación, conclusión y agradecimiento.",
+      "125": "\"Mi formación en TI y mi experiencia en asistencia técnica reforzaron mi interés por la seguridad de los sistemas digitales. Me gustaría profundizar estos conocimientos para contribuir a la protección de las infraestructuras TI y al desarrollo de soluciones adaptadas a las organizaciones de mi país. »",
+      "126": "Copiar una carta encontrada online, enviarla a todas las universidades, repetir el CV, hacer promesas poco realistas u olvidar el programa en cuestión.",
+      "127": "Transcripciones",
+      "128": "Acreditar los resultados obtenidos durante los estudios.",
+      "129": "Documento oficial",
+      "130": "El informe presenta las unidades, calificaciones y resultados oficiales obtenidos durante los años o semestres de estudio.",
+      "131": "Año académico, semestre, unidades docentes, calificaciones, promedio general y firma o validación del establecimiento cuando la proporcione. Es posible que se requieran traducciones certificadas.",
+      "132": "Aminata · Licenciatura en informática · semestre 5 · Programación: 15/20 · Redes: 14/20 · Introducción a la ciberseguridad: 13/20 · promedio general: 14.2/20.",
+      "133": "Fotografías borrosas, páginas faltantes, notas alteradas o declaración no oficial cuando la organización requiera un documento certificado.",
+      "134": "Solicite siempre el comunicado oficial de su establecimiento. Nunca cree una declaración usted mismo para reemplazar la original.",
+      "135": "Diploma o certificado de logros",
+      "136": "Acreditar que tienes el diploma requerido.",
+      "137": "Confirma el diploma obtenido, el establecimiento, la especialidad y la fecha de obtención.",
+      "138": "Nombre del diploma, establecimiento, campo o especialidad, fecha de obtención, firmas, sellos y elementos de autenticación. Distinguir entre diploma final, certificado de aprovechamiento y certificado provisional.",
+      "139": "Modelo educativo: “Licenciatura en Informática”, establecimiento ficticio, fecha ficticia, especialidad en informática. Los campos de diploma, establecimiento, fecha y autenticación se muestran únicamente para fines de lectura.",
+      "140": "Enviar una captura de pantalla cuando se requiera el original, modificar una fecha o resultado, o presentar un documento provisional como diploma final.",
+      "141": "Solicite este documento al establecimiento que lo emitió.",
+      "142": "Carta de recomendación",
+      "143": "Haga que sus cualidades sean confirmadas por alguien que realmente conozca su trabajo.",
+      "144": "Según el programa",
+      "145": "Un profesor, supervisor o directivo profesional confirma tus habilidades, comportamiento y resultados con ejemplos concretos.",
+      "146": "Identidad y función del recomendador, relación con el candidato, habilidades observadas, ejemplos específicos, antigüedad de conocimientos, firma y métodos de entrega solicitados.",
+      "147": "Un profesor de informática puede explicar que Aminata participó seriamente en un proyecto universitario, trabajó en equipo y aprendió rápidamente. Comunique su CV, el programa objetivo, los plazos y las habilidades a destacar.",
+      "148": "Escribe la carta tú mismo y falsifica una firma, pídele una recomendación a alguien que no te conozca o utiliza una carta genérica que no esté relacionada con la capacitación.",
+      "149": "Pasaporte o DNI",
+      "150": "Confirma tu identidad y nacionalidad.",
+      "151": "Confirma su identidad, su nacionalidad y, según el recurso, la validez de su pasaporte.",
+      "152": "Página biográfica, nombre, fecha de nacimiento, nacionalidad, número, fecha de caducidad y calidad de escaneo suficiente. Consulta si el programa requiere pasaporte, documento de identidad o comprobante de nacionalidad.",
+      "153": "Modelo neutro sin número, foto ni datos reales. Se resalta el área biográfica para explicar información útil a verificar.",
+      "154": "Escaneo borroso o cortado, documento caducado o compartir sus partes con una persona o sitio no verificado.",
+      "155": "Certificado de idioma",
+      "156": "Acreditar el nivel de idioma requerido por el establecimiento.",
+      "157": "Demuestra que su nivel de idioma coincide con los requisitos del programa.",
+      "158": "Nombre del examen, fecha, puntajes por habilidad, resultado global, nivel solicitado, puntaje mínimo, duración de la vigencia y eventuales exenciones aceptadas.",
+      "159": "Aminata · Inglés B2 · ficha ficticia con lectura, escritura, expresión y comprensión oral · fecha ficticia · resultado global ficticio.",
+      "160": "Declarar un nivel sin acreditar, modificar una puntuación o utilizar un certificado no aceptado. No todas las becas requieren inglés: consulta las reglas del programa.",
+      "161": "Proyecto de estudio o propuesta de investigación.",
+      "162": "Presenta lo que quieres estudiar, investigar o lograr.",
+      "163": "Explica su tema, su método y la contribución esperada. Distinguir entre proyecto de estudio, Declaración de Propósitos, proyecto de investigación y propuesta de investigación.",
+      "164": "Título, contexto y problema, objetivo principal, preguntas, metodología, resultados esperados, cronograma provisional y bibliografía cuando se solicite.",
+      "165": "Título: “Estudio de métodos de detección de phishing adaptados a pequeñas organizaciones”. Problema: recursos limitados. Objetivo: estudiar métodos accesibles. Método: comparar técnicas de clasificación. Resultado: proponer un enfoque adaptado a los recursos disponibles.",
+      "166": "Un tema demasiado amplio, objetivos poco realistas, declaraciones sin fuentes o una propuesta que no se corresponde con el programa previsto.",
+      "167": "Certificado de experiencia o prácticas.",
+      "168": "Acreditar experiencia profesional, unas prácticas o una actividad solicitada.",
+      "169": "Confirma una experiencia, una misión o una actividad requerida por la beca o formación.",
+      "170": "Nombre de la estructura, función, fechas, misiones, responsabilidades, nombre y función del firmante, firma y validación de la estructura.",
+      "171": "Aminata · prácticas ficticias de tres meses en asistencia informática · asistencia a usuarios · instalación de estaciones de trabajo · seguimiento de equipos.",
+      "172": "Inventar una experiencia, exagerar las propias responsabilidades o proporcionar un certificado sin la validación de la estructura en cuestión.",
+      "173": "Traducciones y certificaciones",
+      "174": "Hacer que los documentos sean legibles y autenticables en el idioma solicitado.",
+      "175": "Una traducción permite al establecimiento leer un documento en el idioma solicitado y, cuando está certificado, verificar su autenticidad.",
+      "176": "Diferencia entre traducción simple y certificada, caso de legalización o autenticación, conservación del original y su traducción, requisitos del país y del establecimiento.",
+      "177": "Documento original en francés → traducción jurada al inglés si el programa lo requiere → presentación de ambas versiones.",
+      "178": "Traduce tú mismo cuando la traducción jurada sea obligatoria, modifica el contenido o envía solo la traducción cuando se solicite el original.",
+      "179": "¿Cómo se ve un archivo bien preparado?",
+      "180": "A continuación se muestra un ejemplo de organización para el perfil ficticio de Aminata Diallo. Esta lista no es obligatoria para todas las becas.",
+      "181": "Dossier_Aminata_Diallo/ ├── 01_CV_Aminata_Diallo.pdf ├── 02_Lettre_Motivation.pdf ├── 03_Diplome_Licence.pdf ├── 04_Releves_Notes.pdf ├── 05_Recommendation.pdf ├── 06_Passeport.pdf ├── 07_Certificat_Langue.pdf ├── 08_Projet_Etudes.pdf ├── 09_Attestation_Internship.pdf └── 10_Traducciones_Certificadas.pdf",
+      "182": "La propia solicitud deberá respetar siempre la relación de documentos y formatos impuesta por la convocatoria de que se trate.",
+      "183": "ANTES DE ENVIAR",
+      "184": "¿Qué hacer y qué no hacer?",
+      "185": "incluir",
+      "186": "Lea atentamente los requisitos de la beca.",
+      "187": "Verifique que cada documento solicitado esté presente.",
+      "188": "Consultar fechas, información y legibilidad de los archivos.",
+      "189": "Respeta las traducciones, formatos y nombres de archivos.",
+      "190": "Guarde una copia completa del archivo enviado.",
+      "191": "Enviar documentos de identidad, diplomas o declaraciones a un sitio no verificado.",
+      "192": "No todos los documentos son necesarios para todas las becas. La lista oficial de cada programa sigue siendo prioritaria.",
+      "193": "Transmita documentos confidenciales solo a agencias y portales oficiales verificados.",
+      "194": "TALLER MIS ARCHIVOS",
+      "195": "TALLER DE PREPARACIÓN",
+      "196": "1",
+      "197": "Preparar",
+      "198": "2",
+      "199": "Controlar",
+      "200": "3",
+      "201": "Traducir o certificar",
+      "202": "4",
+      "203": "Organizar y archivar",
+      "204": "Descubra un ejemplo de candidato",
+      "205": "Aminata Diallo - perfil ficticio",
+      "206": "Licenciatura en informática · media ficticia 14,2/20 · prácticas de tres meses · inglés B2 · proyecto de máster ficticio en ciberseguridad.",
+      "207": "EJEMPLO DE ENSEÑANZA — DATOS FICTICIOS — NO PARA UTILIZAR COMO REGISTRO OFICIAL.",
+      "208": "Carrera academica",
+      "209": "Motivación y proyecto.",
+      "210": "Referencias y experiencia",
+      "211": "Idiomas y formalidades",
+      "212": "Identificar",
+      "213": "para crear",
+      "214": "Presente su formación académica, experiencias y habilidades.",
+      "215": "EJEMPLO EDITABLE",
+      "216": "¿Para qué es?",
+      "217": "¿Qué deberías ponerle?",
+      "218": "Presentación de ejemplo",
+      "219": "¿Cómo obtenerlo o crearlo?",
+      "220": "Descargue el ejemplo de Word",
+      "221": "Ver la guía oficial",
+      "222": "¿Está listo su archivo?",
+      "223": "Lea atentamente los requisitos oficiales.",
+      "224": "Verifique cada documento solicitado y su legibilidad.",
+      "225": "Respeta las traducciones, formatos y nombres de archivos.",
+      "226": "Envíe documentos confidenciales a un sitio no verificado.",
+      "227": "PARA APLICAR",
+      "228": "CONSEJO",
+      "229": "GUÍA DEL CANDIDATO",
+      "230": "Consejos para una solicitud exitosa",
+      "231": "Esta sección apoya la preparación del expediente, la verificación de la información y la prevención de errores comunes.",
+      "232": "Evite estafas",
+      "233": "Protege tu dinero, tus datos y tu archivo.",
+      "234": "Nunca pagues por un registro falso",
+      "235": "Comprueba si la solicitud es gratuita o si existen tarifas previstas en las normas oficiales. Nunca transfiera dinero a una persona que prometa admisión o beca garantizada. Tenga cuidado con los pagos solicitados en WhatsApp, a través de una cuenta personal o de un servicio de transferencia no mencionado en el procedimiento. Cuando se anuncie una tarifa, confirmar su existencia con el establecimiento. Ningún pago puede garantizar una beca.",
+      "236": "Un bolso garantizado por dinero es una señal de estafa.",
+      "237": "Consulta dominios oficiales",
+      "238": "Verifique el nombre de dominio completo de la universidad, departamento u organización. Un error ortográfico puede imitar un sitio oficial. Un candado HTTPS protege la conexión, pero no prueba por sí solo que el sitio sea oficial. Vuelva siempre al sitio institucional principal para encontrar el anuncio y el formulario. Evite enlaces acortados y copias del portal.",
+      "239": "Mejor práctica: abra el sitio web oficial de la universidad, luego navegue hasta el formulario en lugar de hacer clic en un enlace recibido de un extraño.",
+      "240": "Cuidado con los correos electrónicos falsos",
+      "241": "Verifique la dirección completa del remitente. Tenga cuidado con los mensajes que solicitan dinero, una contraseña o un código de validación, o que anuncian una selección garantizada sin un procedimiento oficial. Contacta con el establecimiento con la dirección publicada en su web oficial cuando algún mensaje te parezca sospechoso. No abra un archivo adjunto inesperado ni envíe sus documentos personales a una dirección no verificada.",
+      "242": "Criterios importantes",
+      "243": "Fortalece tu motivación, tu nivel de idioma y tu expediente académico.",
+      "244": "buena motivacion",
+      "245": "Una carta de presentación debe demostrar un interés genuino en el programa. Explica por qué elegiste esta formación y este establecimiento, luego vincula tus estudios anteriores a tu proyecto futuro. Muestra lo que quieres aportar a tu campo, a tu comunidad o a tu país. Evite una carta genérica enviada sin adaptación.",
+      "246": "Consejos prácticos: apoye su motivación con ejemplos específicos de proyectos, experiencias o logros en lugar de declaraciones generales.",
+      "247": "Buen nivel de ingles",
+      "248": "Algunas universidades exigen IELTS, TOEFL u otra prueba de idioma, pero los requisitos no son los mismos para todas las becas. Consulta el nivel solicitado en la convocatoria y las condiciones del programa. Algunos establecimientos aceptan otros documentos justificativos o conceden una exención según el curso. Prepárese para su examen con suficiente antelación cuando sea obligatorio.",
+      "249": "No todas las becas requieren automáticamente el inglés: consulta siempre las reglas del programa.",
+      "250": "Buenos resultados academicos",
+      "251": "Los expedientes académicos y los diplomas deben ser oficiales, legibles y cumplir con los promedios mínimos cuando existan. Si su ruta incluye interrupciones o cambios, proporcione las explicaciones o documentos justificativos solicitados. Agregar certificados de clasificación, aprovechamiento o reconocimiento del diploma cuando el programa los requiera.",
+      "252": "Los criterios académicos varían según establecimientos y programas.",
+      "253": "Consejos prácticos",
+      "254": "Organiza tu calendario, tu CV y ​​cada archivo.",
+      "255": "Iniciar las solicitudes temprano",
+      "256": "Inicie la búsqueda varios meses antes de la fecha límite. Establece un calendario personal de plazos y anticipa los plazos de recomendación, traducción y certificación. Distinguir la fecha de constitución de la de la entidad financiadora. Una cita o preingreso requiere una preparación aún más temprana.",
+      "257": "Utilice una lista de seguimiento que muestre el programa, los documentos necesarios, la fecha límite y el estado.",
+      "258": "Preparar un CV profesional",
+      "259": "Organizar la información personal y los datos de contacto. Presentar formación, diplomas, experiencia profesional, pasantías, investigaciones, proyectos y compromisos asociativos. Valorar las habilidades técnicas y lingüísticas. El CV debe ser claro, estructurado, impecable y adaptado a la solicitud.",
+      "260": "Un CV académico puede ser más detallado que un CV profesional tradicional. Respetar siempre el formato solicitado por el establecimiento. Nunca inventes una experiencia o habilidad.",
+      "261": "Personaliza cada carpeta",
+      "262": "Cada beca tiene sus propios criterios. Adapta la carta de presentación al programa, vincula tus objetivos a las áreas de formación del establecimiento y consulta toda la documentación requerida. Evite enviar exactamente la misma carpeta a todos los programas.",
+      "263": "Lista de verificación antes de enviar",
+      "264": "Se han leído los criterios de elegibilidad.",
+      "265": "Los documentos están completos.",
+      "266": "El CV corresponde al programa.",
+      "267": "La carta de presentación es personalizada.",
+      "268": "Se utiliza el formulario oficial correcto.",
+      "269": "La solicitud se presentará antes de la fecha límite.",
+      "270": "Vuelva a leer el archivo completo antes de la validación, luego verifique la fecha y hora de envío.",
+      "271": "Lumesys - Plataforma de Bolsa Internacional",
+      "272": "Seleccione un país",
+      "273": "Completa mi perfil",
+      "274": "Esta información se utiliza únicamente para las reglas de elegibilidad y la preparación de su solicitud.",
+      "275": "Código del país",
+      "276": "+",
+      "277": "Número de teléfono",
+      "278": "Nacionalidad",
+      "279": "País de residencia",
+      "280": "guardar mi perfil",
+      "281": "Finalizar la sesión",
+      "282": "País de conexión estimado por dirección IP",
+      "283": "Esta estimación se refiere a la conexión a Internet. No es la posición GPS actual.",
+      "284": "Posición actual del dispositivo",
+      "285": "Ciudad y país GPS no disponibles: no se utilizan servicios de codificación geográfica inversa existentes.",
+      "286": "Actualizar posición",
+      "287": "Autorizar mi ubicación",
+      "288": "Abra la configuración de ubicación de su navegador para permitir este sitio y vuelva a intentarlo.",
+      "289": "Comprobando la conexión...",
+      "290": "Inicie sesión con su cuenta Lumesys para acceder a toda la página de Becas.",
+      "291": "TABLERO DE BOLSA DE VALORES",
+      "292": "Descubre las oportunidades adaptadas a tu perfil",
+      "293": "Las recomendaciones sólo utilizan tu nacionalidad, residencia e información publicada por los programas.",
+      "294": "Oportunidades recomendadas",
+      "295": "Seleccionados a partir de información publicada, sin inventar criterios.",
+      "296": "Oportunidades de búsqueda",
+      "297": "Ver todo el catálogo",
+      "298": "SOPORTE DE APLICACIONES",
+      "299": "Preparar, presentar y dar seguimiento a una solicitud.",
+      "300": "Cada paso es distinto. No se simula ningún depósito ni estado.",
+      "301": "mi perfil",
+      "302": "Vea la información utilizada para su aplicación.",
+      "303": "Editar mi perfil",
+      "304": "Mi elegibilidad",
+      "305": "Las reglas no documentadas permanecen marcadas como TBC.",
+      "306": "Elige una beca",
+      "307": "Seleccione una oportunidad antes de preparar su expediente.",
+      "308": "preparar mi solicitud",
+      "309": "Utilice las plantillas, explicaciones y consejos de Word que ya están disponibles en Mis archivos.",
+      "310": "Abrir mis archivos",
+      "311": "5",
+      "312": "Enviar mi solicitud",
+      "313": "El envío real se realiza únicamente en el portal oficial.",
+      "314": "Elija un intercambio para ver su portal oficial.",
+      "315": "6",
+      "316": "Seguimiento de mis solicitudes",
+      "317": "Los estados se guardan solo después de su confirmación.",
+      "318": "Marca en preparación",
+      "319": "Envié en el portal oficial.",
+      "320": "El estado \"depositado\" sólo se registra después de su confirmación explícita."
+    },
+    "dynamic": {
+      "erasmus-mundus-joint-masters": {
+        "program_cycle": "Convocatorias específicas de cada consorcio",
+        "destination_country": "Europa (universidades asociadas)",
+        "funding_details": "La financiación y las plazas de becas dependen del consorcio y de la convocatoria elegida.",
+        "eligibility_summary": "Solicitantes de todo el mundo. Los criterios, fechas, documentos y procedimiento varían en función del máster. Una persona que ya haya recibido una beca EMJM no puede recibir una segunda.",
+        "application_steps": [
+          "Elige un máster del catálogo oficial.",
+          "Consulta tus criterios y horarios.",
+          "Presentar el expediente al consorcio."
+        ],
+        "deadline_note": "No hay plazo único: consultar al consorcio elegido."
+      },
+      "france-excellence-eiffel-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Francia",
+        "eligibility_summary": "Candidatos extranjeros, según los criterios del nivel y del establecimiento. El candidato no envía su solicitud directamente a Campus France: el establecimiento francés selecciona y envía el expediente.",
+        "application_steps": [
+          "Póngase en contacto con un establecimiento francés elegible.",
+          "Seguir su procedimiento de selección interno.",
+          "El establecimiento envía el expediente a Campus France."
+        ],
+        "deadline_note": "6 de enero de 2027: fecha límite de transmisión por parte de los establecimientos franceses, no fecha límite de depósito directo por parte del estudiante.",
+        "fields": [
+          "Siete áreas prioritarias definidas por Campus France"
+        ]
+      },
+      "planthealth-emjm-2026": {
+        "program_cycle": "Campaña de becas 2026",
+        "destination_country": "España y universidades asociadas",
+        "funding_details": "No confunda esta campaña de becas con rondas posteriores autofinanciadas o financiadas externamente.",
+        "eligibility_summary": "El marco Erasmus Mundus da la bienvenida a candidatos de todas las regiones. Los criterios detallados y la financiación deben verificarse en la campaña oficial.",
+        "application_steps": [
+          "Lea los criterios oficiales para la campaña 2026.",
+          "Utilice el formulario oficial del programa."
+        ],
+        "deadline_note": "Por confirmar: el calendario consultado aún presenta el ciclo 2025-2026, ya cerrado.",
+        "fields": [
+          "Sanidad vegetal",
+          "Agricultura"
+        ]
+      },
+      "ejust-ticad9-fall-2027": {
+        "program_cycle": "Otoño 2027",
+        "destination_country": "Egipto",
+        "funding_details": "El informe no confirma los detalles de los gastos cubiertos.",
+        "eligibility_summary": "Nacionales de países africanos excepto Egipto, con residencia actual en África. Los perfiles buscados incluyen investigadores y docentes, o personas con posibilidades de llegar a serlo.",
+        "residence_conditions": "El candidato debe residir actualmente en un país africano.",
+        "application_steps": [
+          "Consulta la guía oficial Otoño 2027.",
+          "Presentar la solicitud a través del procedimiento de admisión internacional E-JUST."
+        ],
+        "deadline_note": "8 de noviembre de 2026 – 10 de enero de 2027; plazo no especificado en el informe.",
+        "fields": [
+          "Ingeniería",
+          "Informática / TI",
+          "Ciencias basicas y aplicadas",
+          "Asuntos internacionales",
+          "Humanidades"
+        ]
+      },
+      "jjwbgsp-2027": {
+        "program_cycle": "2027",
+        "destination_country": "",
+        "eligibility_summary": "Ciudadanía de un país en desarrollo miembro del Banco Mundial; no tener doble nacionalidad de un país desarrollado; licencia obtenida al menos tres años antes del cierre; tres años de empleo remunerado relevante en desarrollo en los últimos seis años; admisión sin más condiciones que la financiación a un máster participante.",
+        "residence_conditions": "Admisión a una maestría participante fuera del país de ciudadanía y residencia.",
+        "application_steps": [
+          "Consulta tu nacionalidad en la lista oficial 2027.",
+          "Obtener la admisión elegible a la maestría participante.",
+          "Envíe la solicitud durante una de las ventanas oficiales."
+        ],
+        "deadline_note": "Se anunciaron dos períodos: del 18 de enero al 26 de febrero y del 29 de marzo al 21 de mayo de 2027. Consulte la lista completa de países elegibles antes de concluir para un país específico.",
+        "fields": [
+          "44 maestros participantes"
+        ]
+      },
+      "cas-anso-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Porcelana",
+        "eligibility_summary": "Candidatos internacionales. Las reglas dependen del establecimiento participante (CAS, UCAS o USTC) y del programa elegido.",
+        "application_steps": [
+          "Elige el establecimiento y programa participante.",
+          "Consulte las reglas de solicitud de CAS/UCAS/USTC.",
+          "Confirmar el plazo en el portal antes de presentar la solicitud."
+        ],
+        "deadline_note": "Fecha límite anunciada como el 28 de febrero de 2027, a confirmar en el portal (hora de Beijing)."
+      },
+      "aims-google-deepmind-ai-science-2027": {
+        "program_cycle": "2027",
+        "destination_country": "",
+        "funding_details": "Se anuncia la beca completa Google DeepMind para estudiantes admitidos en el programa AIMS.",
+        "eligibility_summary": "Ciudadanos de países africanos. Licenciatura de cuatro años, o título de tres años completado con un año de honores, a más tardar en agosto de 2027.",
+        "residence_conditions": "Residir en África en el momento de la solicitud. Este requisito no se aplica a las personas desplazadas por la guerra.",
+        "application_steps": [
+          "Vea los criterios y el portal de solicitud de AIMS.",
+          "Envíe el archivo en línea tan pronto como se abra el 4 de enero de 2027."
+        ],
+        "deadline_note": "Inauguración el 4 de enero de 2027; Fecha límite para el 8 de marzo de 2027 a las 11:59 p.m. SAST (UTC+2).",
+        "fields": [
+          "Ciencias con un fuerte componente matemático o computacional"
+        ]
+      },
+      "imim-2027-2028": {
+        "program_cycle": "2027-2028",
+        "destination_country": "",
+        "eligibility_summary": "Programa de maestría internacional en medicina innovadora. Consulta los criterios académicos, documentos y modalidades de financiación en la convocatoria oficial.",
+        "application_steps": [
+          "Consulta la convocatoria oficial IMIM 2027–2028.",
+          "Preparar los documentos solicitados.",
+          "Presentar la solicitud antes de la fecha límite anunciada."
+        ],
+        "deadline_note": "Vencimiento indexado al 4 de enero de 2027, por confirmar; el formulario oficial todavía muestra \"Convocatoria 26 cerrada\".",
+        "fields": [
+          "Medicina innovadora",
+          "Biotecnología",
+          ""
+        ]
+      },
+      "ucas-chinese-government-scholarship-2027": {
+        "program_cycle": "2027",
+        "destination_country": "China (UCAS)",
+        "eligibility_summary": "Beca del Gobierno Chino para estudiar en la Universidad de Academias de Ciencias de China. Los niveles, áreas y beneficios dependen de las reglas UCAS 2027.",
+        "application_steps": [
+          "Elija un programa UCAS elegible.",
+          "Consulta los requisitos de solicitud y los documentos requeridos.",
+          "Presentar la solicitud a través del portal UCAS antes de la fecha límite."
+        ],
+        "deadline_note": "La fecha límite se anunció el 28 de febrero de 2027, hora de Beijing (UTC+8)."
+      },
+      "turkiye-burslari-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Turquía",
+        "funding_details": "Beca completa según las reglas del ciclo anunciado; Confirmar los beneficios en el modelo 2027.",
+        "eligibility_summary": "Programa internacional de becas turcas. El ciclo 2027 aún está por confirmar: el período anunciado deberá verificarse en el formulario oficial antes de su publicación.",
+        "application_steps": [
+          "Espere la apertura oficial del formulario 2027.",
+          "Verificar ciclo, niveles y piezas requeridas.",
+          "Envíe la solicitud durante la ventana oficial."
+        ],
+        "deadline_note": "Ventana de pronóstico del 10 de enero al 20 de febrero de 2027; Calendario oficial 2027 y activación del formulario por confirmar."
+      },
+      "mandela-rhodes-2028": {
+        "program_cycle": "cohorte 2028",
+        "destination_country": "Sudáfrica",
+        "eligibility_summary": "Ciudadanos de cualquier país africano; 19 a 29 años durante el año de solicitud; título universitario con muy buenos resultados a partir del 1 de enero de 2028; Inglés suficiente para estudios de posgrado.",
+        "application_steps": [
+          "Verifique la elegibilidad y los programas sudafricanos reconocidos.",
+          "Presentar el expediente en el portal oficial durante el periodo de apertura."
+        ],
+        "deadline_note": "Inauguración el 9 de marzo de 2027; cierra el 14 de abril de 2027 a las 11:59 p.m. UTC+2."
+      },
+      "mauritius-africa-scholarship-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Mauricio",
+        "eligibility_summary": "Edad de la licencia: mayor de 18 años y menor de 26 años a partir del 1 de enero de 2028. MPhil/PhD: menor de 40 años. Se requiere admisión presencial a tiempo completo en un establecimiento público de Mauricio.",
+        "residence_conditions": "El candidato debe ser residente de un estado miembro activo de la Unión Africana o de un país de la Commonwealth africana.",
+        "application_steps": [
+          "Solicite la admisión a un programa elegible en Mauricio.",
+          "Enviar el expediente a la agencia nominadora del país de ciudadanía; Los archivos directos no se procesan."
+        ],
+        "deadline_note": "Fecha límite electrónica 17 de marzo de 2027; expediente en papel el 31 de marzo de 2027. Las páginas de HEC y del ministerio son accesibles; no se ha verificado ninguna forma directa. Siga la agencia nacional de nominaciones."
+      },
+      "isdb-icf-undergraduate-2027-2028": {
+        "program_cycle": "2027-2028",
+        "destination_country": "Países miembros del BIsD",
+        "eligibility_summary": "Programa ICF para los países miembros menos desarrollados. Malí está indicado entre los países elegibles; la lista completa debe consultarse en la guía actual.",
+        "application_steps": [
+          "Consulta tu nacionalidad en la guía ICF vigente.",
+          "Monitorear las condiciones académicas y financieras.",
+          "Confirmar portal y fecha límite antes del envío."
+        ],
+        "deadline_note": "Se anuncia convocatoria 2027-2028, pero fecha límite no confirmada."
+      },
+      "isdb-msc-2027-2028": {
+        "program_cycle": "2027-2028",
+        "destination_country": "Países miembros del BIsD",
+        "eligibility_summary": "Maestría en Ciencias programa para los países miembros menos adelantados. La elegibilidad depende del país, nivel y criterios académicos de la guía actual.",
+        "application_steps": [
+          "Consulta tu nacionalidad en el M.Sc. vigente. guía.",
+          "Monitorear las condiciones académicas.",
+          "Confirmar portal y fecha límite antes del envío."
+        ],
+        "deadline_note": "Se anuncia convocatoria 2027-2028, pero fecha límite no confirmada."
+      },
+      "isdb-msp-2027-2028": {
+        "program_cycle": "2027-2028",
+        "destination_country": "Países miembros del BIsD",
+        "eligibility_summary": "Programa MSP para países miembros. El nivel, disciplina y condiciones del expediente deberán verificarse en la guía vigente.",
+        "application_steps": [
+          "Consulta tu nacionalidad en las normas del MSP.",
+          "Áreas de control, nivel y piezas.",
+          "Confirmar portal y fecha límite antes del envío."
+        ],
+        "deadline_note": "Se anuncia convocatoria 2027-2028, pero fecha límite no confirmada.",
+        "fields": [
+          "ciencias aplicadas",
+          "Tecnologías de vanguardia"
+        ]
+      },
+      "isdb-spmc-2027-2028": {
+        "program_cycle": "2027-2028",
+        "destination_country": "Países no miembros del BIsD (comunidades musulmanas)",
+        "eligibility_summary": "Programa independiente SPMC, dirigido a comunidades musulmanas de países no miembros. Malí es miembro del BIsD y no debería considerarse elegible para este componente.",
+        "residence_conditions": "Programa dirigido a determinadas comunidades musulmanas de países no miembros.",
+        "application_steps": [
+          "Compruebe que el país no sea miembro del IsDB.",
+          "Monitorear las reglas y niveles de la comunidad musulmana.",
+          "Confirmar portal y fecha límite antes del envío."
+        ],
+        "deadline_note": "Se anuncia convocatoria 2027-2028, pero fecha límite no confirmada."
+      },
+      "nl-scholarship-2027-2028": {
+        "program_cycle": "2027-2028",
+        "destination_country": "Países Bajos",
+        "funding_details": "Ayuda de 5.000€ para el primer año; no totalmente financiado.",
+        "eligibility_summary": "Solicitantes de fuera del Espacio Económico Europeo, sujeto al criterio de la institución participante. Estudios de tiempo completo; el solicitante no debe haber obtenido ya un título de una institución holandesa.",
+        "application_steps": [
+          "Elige un establecimiento participante.",
+          "Consulta su plazo y sus propios requisitos.",
+          "Presentar la solicitud según las instrucciones del establecimiento."
+        ],
+        "deadline_note": "Ninguna fecha nacional única; plazos fijados por cada establecimiento."
+      },
+      "vlir-uos-icp-connect-2027-2028": {
+        "program_cycle": "2027-2028",
+        "destination_country": "Bélgica",
+        "eligibility_summary": "La lista oficial de 25 países no menciona a Malí, mientras que la página de la convocatoria indica que Malí se agregó recientemente. La elegibilidad de Malí es contradictoria y aún debe confirmarse. Los límites de edad y otros criterios varían según el programa.",
+        "residence_conditions": "La regla general requiere una nacionalidad elegible y residencia en uno de los países elegibles al momento de la solicitud; no es necesariamente el país de nacionalidad.",
+        "application_steps": [
+          "Seleccione un programa ICP Connect de los 12 anunciados.",
+          "Consulta el plazo y las condiciones del programa elegido.",
+          "Para Mali, obtenga una confirmación por escrito de VLIR-UOS antes de considerar la elegibilidad como confirmada."
+        ],
+        "deadline_note": "El 28 de febrero de 2027 es fecha límite de referencia; Consulta las fechas específicas del programa elegido.",
+        "fields": [
+          "12 programas; Criterios y fechas específicas de cada programa."
+        ]
+      },
+      "auf-eugen-ionescu-2026-2027": {
+        "program_cycle": "2026-2027",
+        "destination_country": "Rumania",
+        "eligibility_summary": "Según la convocatoria, son elegibles las nacionalidades de los Estados/gobiernos miembros u observadores de la OIF, así como Argelia. Debe ser estudiante de doctorado o profesor-investigador afiliado a un establecimiento miembro de la AUF, tener un nivel mínimo de francés B2 y un certificado de recepción en rumano.",
+        "residence_conditions": "Afiliación a un establecimiento de educación superior miembro de la AUF ubicado en un país elegible; Se requiere un certificado de recepción de un establecimiento rumano asociado.",
+        "application_steps": [
+          "Obtener el certificado de recepción en un establecimiento rumano asociado.",
+          "Preparar prueba de afiliación e idioma.",
+          "Envíe el archivo en línea antes de cerrarlo."
+        ],
+        "deadline_note": "15 de diciembre de 2026 a las 23:59 hora de Bucarest (GMT+2), o 21:59. en Bamako."
+      },
+      "mbzuai-msc-phd-2027": {
+        "program_cycle": "Admisión 2027",
+        "destination_country": "Emiratos Árabes Unidos",
+        "funding_details": "Financiamiento anunciado para la mayoría de los programas de maestría/doctorado; Consulta el programa exacto.",
+        "eligibility_summary": "Candidatos internacionales. Los requisitos académicos, los documentos y la financiación dependen del programa de maestría o doctorado elegido.",
+        "application_steps": [
+          "Elija el programa de maestría o doctorado.",
+          "Consulta las condiciones académicas del programa.",
+          "Envíe la solicitud a través del portal oficial antes de la fecha límite."
+        ],
+        "deadline_note": "15 de diciembre de 2026 a las 17 h. GST (13:00 en Bamako), para la mayoría de los programas de maestría y doctorado.",
+        "fields": [
+          "Inteligencia artificial",
+          "Ciencias de la Computación",
+          "Ciencias computacionales"
+        ]
+      },
+      "mbzuai-computational-biology-2027": {
+        "program_cycle": "Admisión 2027",
+        "destination_country": "Emiratos Árabes Unidos",
+        "funding_details": "Financiación a verificar en las condiciones específicas del curso de Biología Computacional.",
+        "eligibility_summary": "Candidatos internacionales que cumplan con las condiciones académicas específicas del programa de Biología Computacional.",
+        "application_steps": [
+          "Consulta las condiciones del programa de Biología Computacional.",
+          "Elaborar los documentos académicos requeridos.",
+          "Envíe la solicitud a través del portal oficial."
+        ],
+        "deadline_note": "22 de enero de 2027 a las 17 h. IVA.",
+        "fields": [
+          "Biología computacional",
+          "Inteligencia artificial",
+          "Ciencias de la vida"
+        ]
+      },
+      "mbzuai-applied-ai-2027": {
+        "program_cycle": "Maestro 2027",
+        "destination_country": "Emiratos Árabes Unidos",
+        "funding_details": "Financiamiento específico a verificar; no aplique automáticamente fondos de otros programas de maestría/doctorado.",
+        "eligibility_summary": "Candidatos internacionales que cumplan con las condiciones académicas del Master Applied AI.",
+        "application_steps": [
+          "Lee las condiciones específicas del Master Applied AI.",
+          "Consulta los servicios de financiación anunciados.",
+          "Envíe la solicitud a través del portal oficial."
+        ],
+        "deadline_note": "28 de febrero de 2027; tiempo no especificado en la auditoría.",
+        "fields": [
+          "Inteligencia artificial aplicada"
+        ]
+      },
+      "khalifa-bachelor-fall-2027": {
+        "program_cycle": "Otoño 2027",
+        "destination_country": "Emiratos Árabes Unidos",
+        "funding_details": "Becas de Licenciatura basadas en el mérito; consultar tarifas y condiciones del ciclo.",
+        "eligibility_summary": "Solicitantes internacionales para la admisión de licenciatura en otoño de 2027. Las becas se otorgan según las reglas de mérito de la universidad.",
+        "application_steps": [
+          "Consulta las condiciones de admisión a Grado.",
+          "Consultar criterios de mérito.",
+          "Envíe la solicitud a través del portal oficial."
+        ],
+        "deadline_note": "1 de febrero de 2027; Fecha límite indicada para solicitudes de Licenciatura, no para todos los programas."
+      },
+      "khalifa-phd-fall-2027": {
+        "program_cycle": "Otoño 2027",
+        "destination_country": "Emiratos Árabes Unidos",
+        "funding_details": "Financiación del doctorado según las normas y la selección del programa.",
+        "eligibility_summary": "Candidatos internacionales para la admisión de doctorado en otoño de 2027. La financiación y las condiciones son específicas del programa elegido.",
+        "application_steps": [
+          "Elegir un programa de doctorado.",
+          "Consulta condiciones académicas y de financiación.",
+          "Envíe la solicitud a través del portal oficial."
+        ],
+        "deadline_note": "1 de febrero de 2027; Fecha límite indicada para solicitudes de Doctorado, no para todas las Maestrías."
+      },
+      "oead-ernst-mach-2027": {
+        "program_cycle": "2027-2028",
+        "destination_country": "Austria",
+        "funding_details": "Financiar una estancia de movilidad; no presentado como una beca de grado completo.",
+        "eligibility_summary": "Estudiantes de Licenciatura o Máster matriculados en una universidad fuera de Europa, para una movilidad de 4 a 10 meses en una Universidad Austriaca de Ciencias Aplicadas.",
+        "residence_conditions": "Estudiante matriculado en una universidad ubicada fuera de Europa.",
+        "application_steps": [
+          "Obtener la aceptación del establecimiento austriaco de acogida.",
+          "Elaborar el expediente de movilidad.",
+          "Presentar la solicitud antes de la fecha límite."
+        ],
+        "deadline_note": "1 de febrero de 2027 a las 23:59 horas. hora central europea; Movilidad de 4 a 10 meses, no diploma completo.",
+        "fields": [
+          "Movilidad de estudios o investigación"
+        ]
+      },
+      "eismv-senegal-master-2026": {
+        "program_cycle": "Convocatoria 2026",
+        "destination_country": "Senegal",
+        "funding_details": "Anuncian 12 becas de maestría; Consulta los servicios exactos en la convocatoria.",
+        "eligibility_summary": "Convocatoria reservada a ciudadanos senegaleses. Este formulario no debe ofrecerse a los candidatos malienses.",
+        "application_steps": [
+          "Consulta las condiciones de nacionalidad senegalesa.",
+          "Consulte el anuncio oficial de DBS Togo.",
+          "Presentar el expediente según el procedimiento indicado."
+        ],
+        "deadline_note": "15 de diciembre de 2026 a las 17 h. GMT; llamada reservada a los nacionales senegaleses.",
+        "fields": [
+          "Salud animal",
+          "Producción animal"
+        ]
+      },
+      "inagbe-angola-licence-2026": {
+        "program_cycle": "Convocatoria 2026",
+        "destination_country": "Angola",
+        "funding_details": "Financiación a confirmar en la convocatoria oficial.",
+        "eligibility_summary": "Convocatoria reservada a ciudadanos angoleños residentes o registrados en Angola; edad máxima 25 años y media de al menos 16/20.",
+        "residence_conditions": "Residencia o registro en Angola.",
+        "application_steps": [
+          "Verificar nacionalidad y residencia o registro en Angola.",
+          "Consultar edad, promedio y sectores objetivo.",
+          "Compruebe inmediatamente si la puerta permanece abierta."
+        ],
+        "deadline_note": "14 de diciembre de 2026 a las 23:59 tiempo de llamada; portal para ser revisado inmediatamente.",
+        "fields": [
+          "Sectores destinatarios de la convocatoria"
+        ]
+      },
+      "meig-geneva-admission-2027": {
+        "program_cycle": "Admisión 2027-2028",
+        "destination_country": "",
+        "funding_details": "Posibilidad de ayuda financiera parcial para los derechos de matrícula; no es una beca completa garantizada.",
+        "eligibility_summary": "Admisión internacional al Máster de Estudios Avanzados MEIG. Se puede solicitar asistencia financiera parcial con la solicitud.",
+        "application_steps": [
+          "Consulta los prerrequisitos académicos del programa.",
+          "Presentar la solicitud de admisión.",
+          "Solicite asistencia financiera parcial con el expediente si es necesario."
+        ],
+        "deadline_note": "Sesión actual hasta el 20 de diciembre de 2026; otra sesión anunciada del 1 de enero al 15 de febrero de 2027.",
+        "fields": [
+          "Gobernanza europea e internacional"
+        ]
+      }
+    }
   },
   "messenger": {
     "searchByName": "Buscar por nombre, apellido o correo…",

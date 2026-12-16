@@ -21,13 +21,24 @@
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet" href="bourses.css">
+    <link rel="stylesheet" href="bourses.css?v=20261215-bourses-gate-r2">
 
-    <link rel="stylesheet" href="../Lang/language.css?v=20261124-shared-i18n-r10">
-    <script defer src="../Lang/language.js?v=20261124-shared-i18n-r10"></script>
+    <link rel="stylesheet" href="../Lang/language.css?v=20261215-central-language-r14">
+    <script defer src="../Lang/language.js?v=20261215-central-language-r14"></script>
+    <script defer src="../information/info-geo.js"></script>
 </head>
 
-<body>
+<body class="bourses-protected">
+
+    <div id="bourses-protection-overlay" class="bourses-protection-overlay"
+        role="dialog" aria-modal="true" aria-labelledby="bourses-access-title">
+        <div id="bourses-access-gate" class="bourses-access-gate">
+            <section class="bourses-access__panel">
+                <h2 id="bourses-access-title">Connectez-vous pour continuer</h2>
+                <button type="button" class="bourses-access__button">Se connecter</button>
+            </section>
+        </div>
+    </div>
 
     <!-- TOP NAVBAR -->
 
@@ -52,7 +63,7 @@
 
             <button class="tab-btn" data-tab="documents">
                 <i class="fa-solid fa-file-lines"></i>
-                <span>Documents</span>
+                <span data-i18n="bourses.documents.nav">Mes dossiers</span>
             </button>
 
             <button class="tab-btn" data-tab="postuler">
@@ -73,109 +84,25 @@
 
     <main>
 
+        <section class="scholarship-carousel" data-scholarship-carousel
+            aria-label="Opportunités de bourses à la une">
+            <div class="scholarship-carousel__track" aria-live="polite">
+                <p class="scholarship-carousel__status">Chargement des opportunités…</p>
+            </div>
+            <div class="scholarship-carousel__controls" hidden>
+                <button type="button" class="scholarship-carousel__previous"
+                    aria-label="Opportunité précédente">‹</button>
+                <span class="scholarship-carousel__position" aria-hidden="true"></span>
+                <button type="button" class="scholarship-carousel__next"
+                    aria-label="Opportunité suivante">›</button>
+            </div>
+        </section>
+
         <!-- ACCUEIL -->
 
         <section class="tab-content active" id="accueil">
-
-            <section class="scholarship-carousel" data-scholarship-carousel
-                aria-label="Offres de bourses disponibles">
-                <div class="scholarship-carousel__track" aria-live="polite">
-                    <p class="scholarship-carousel__status">Chargement des offres disponibles…</p>
-                </div>
-                <div class="scholarship-carousel__controls" hidden>
-                    <button type="button" class="scholarship-carousel__previous"
-                        aria-label="Offre précédente">‹</button>
-                    <span class="scholarship-carousel__position" aria-hidden="true"></span>
-                    <button type="button" class="scholarship-carousel__next"
-                        aria-label="Offre suivante">›</button>
-                </div>
-            </section>
-
-
-
-            <!-- INTRO -->
-
-            <section class="intro-section">
-
-                <div class="section-header">
-
-                    <h2>
-                        Qu’est-ce qu’une bourse d’étude ?
-                    </h2>
-                     <p class="intro-description">
-
-            Une bourse d’étude est une aide financière destinée
-            aux étudiants afin de faciliter l’accès aux études
-            supérieures. Certaines bourses sont partiellement
-            financées tandis que d’autres couvrent entièrement
-            les dépenses académiques et le coût de la vie.
-
-        </p>
-
-                </div>
-
-
-                <div class="intro-grid">
-
-                    <div class="intro-card">
-
-                        <i class="fa-solid fa-graduation-cap"></i>
-
-                        <h3>Frais universitaires</h3>
-
-                        <p>
-                            Plusieurs programmes couvrent totalement les études
-                            universitaires dans des universités internationales.
-                        </p>
-
-                    </div>
-
-
-                    <div class="intro-card">
-
-                        <i class="fa-solid fa-plane"></i>
-
-                        <h3>Voyage & Visa</h3>
-
-                        <p>
-                            Certaines bourses prennent en charge le billet d’avion
-                            ainsi que les frais administratifs.
-                        </p>
-
-                    </div>
-
-
-                    <div class="intro-card">
-
-                        <i class="fa-solid fa-house"></i>
-
-                        <h3>Logement</h3>
-
-                        <p>
-                            Les étudiants peuvent bénéficier d’un hébergement
-                            universitaire ou d’une allocation logement.
-                        </p>
-
-                    </div>
-
-
-                    <div class="intro-card">
-
-                        <i class="fa-solid fa-users"></i>
-
-                        <h3>Famille</h3>
-
-                        <p>
-                            Quelques programmes permettent même de voyager
-                            avec sa famille selon les conditions.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
+            <div id="accueil-access-gate" class="bourses-access-gate"></div>
+            <div id="accueil-dashboard" class="bourses-dashboard" hidden></div>
         </section>
 
 
@@ -187,7 +114,7 @@
 <div class="bourses-header">
     <h2 class="main-title">Opportunités internationales de financement</h2>
     <p class="bourses-subtitle">
-        Explore les bourses disponibles et filtre selon ton niveau et ton objectif d’études.
+        Consulte les appels recensés et filtre selon ton niveau et ta nationalité. Les informations sont vérifiées au niveau de l’appel, avec les réserves affichées lorsqu’une date ou une condition reste à confirmer.
     </p>
 </div>
 
@@ -209,14 +136,36 @@
         <button class="filter-btn" data-filter="partiel">Partiellement financé</button>
     </div>
 
+    <div class="filter-group nationality-filter">
+        <label for="nationalityFilter">Votre pays de nationalité</label>
+        <input id="nationalityFilter" type="text" list="nationalitySuggestions"
+            autocomplete="country-name" placeholder="Ex. Mali, Sénégal, Nigeria"
+            aria-describedby="nationalityHelp">
+        <datalist id="nationalitySuggestions"></datalist>
+        <button type="button" class="nationality-clear" id="clearNationality">Toutes les nationalités</button>
+        <p id="nationalityHelp">Vous pouvez saisir un autre pays. Si ses critères ne sont pas documentés, l’admissibilité sera indiquée comme à confirmer.</p>
+    </div>
+
 </div>
 
-<!-- ================= CARDS ================= -->
+<p id="scholarshipResults" class="scholarship-results" aria-live="polite"></p>
+<div id="boursesDynamicCards" class="cards opportunity-cards"></div>
+<section id="closedOpportunities" class="closed-opportunities" hidden>
+    <h3>Appels fermés ou échéances passées</h3>
+    <div id="closedOpportunityCards" class="cards opportunity-cards"></div>
+</section>
+
+<details class="legacy-catalog">
+    <summary>Autres portails déjà répertoriés — campagnes et admissibilité à vérifier</summary>
+    <p class="legacy-catalog__notice">
+        Ces liens généraux sont conservés comme ressources. Ils ne représentent pas nécessairement un appel actuellement ouvert, et leur admissibilité dépend du programme, du pays ou de l’établissement.
+    </p>
+<!-- ================= PORTAILS GÉNÉRAUX ================= -->
 <div class="cards" id="boursesStatiques">
 
 <!-- Erasmus Mundus -->
 <div class="card" data-level="master" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600">
+    <img src="../images/p0.png" loading="lazy" decoding="async" width="320" height="180">
     <h3>Erasmus Mundus</h3>
     <p>Masters européens entièrement financés avec mobilité entre plusieurs universités partenaires.</p>
     <a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Explorer</a>
@@ -224,7 +173,7 @@
 
 <!-- Banque Mondiale -->
 <div class="card" data-level="master" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1600">
+    <img src="../images/p1.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Banque Mondiale</h3>
     <p>Programme de financement pour jeunes professionnels des pays en développement.</p>
     <a href="https://www.worldbank.org/en/programs/scholarships/jj-wbgsp" target="_blank">Voir</a>
@@ -232,7 +181,7 @@
 
 <!-- Turkiye -->
 <div class="card" data-level="licence master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=1600">
+    <img src="../images/p2.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Turkiye Burslari</h3>
     <p>Bourse complète couvrant études, logement et voyage en Turquie.</p>
     <a href="https://tbbs.turkiyeburslari.gov.tr" target="_blank">Voir</a>
@@ -240,7 +189,7 @@
 
 <!-- VLIR -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=1600">
+    <img src="../images/p3.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>VLIR-UOS Belgique</h3>
     <p>Bourses belges axées sur recherche, développement et innovation.</p>
     <a href="https://www.vliruos.be/get-funded/study-scholarships" target="_blank">Voir</a>
@@ -248,7 +197,7 @@
 
 <!-- WASCAL -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600">
+    <img src="../images/p4.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>WASCAL</h3>
     <p>Programme africain spécialisé en climat, environnement et agriculture durable.</p>
     <a href="https://wascal.org/fr/changement-climatique/" target="_blank">Explorer</a>
@@ -256,7 +205,7 @@
 
 <!-- Innovative Medicine -->
 <div class="card" data-level="doctorat master" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1600">
+    <img src="../assets/images/bourses/imim-2027-2028.svg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Innovative Medicine</h3>
     <p>Programmes européens avancés en médecine, biotechnologie et recherche clinique.</p>
     <a href="https://www.innovativemedicine.eu/imim" target="_blank">Voir plus</a>
@@ -264,7 +213,7 @@
 
 <!-- Plant Health -->
 <div class="card" data-level="master" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=1600">
+    <img src="../assets/images/bourses/planthealth-emjm-2026.svg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Plant Health</h3>
     <p>Formation spécialisée en agriculture intelligente et santé végétale.</p>
     <a href="https://www.planthealth.upv.es/web/apply/application-procedure/" target="_blank">Découvrir</a>
@@ -272,7 +221,7 @@
 
 <!-- Agrifood -->
 <div class="card" data-level="master" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1600">
+    <img src="../images/p7.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Agrifood Master</h3>
     <p>Programme européen en innovation alimentaire et agriculture moderne.</p>
     <a href="https://agrifoodmaster.eu/index.html" target="_blank">Accéder</a>
@@ -280,7 +229,7 @@
 
 <!-- DAAD -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600">
+    <img src="../assets/images/bourses/erasmus-mundus-joint-masters.svg" loading="lazy" decoding="async" width="320" height="180">
     <h3>DAAD Allemagne</h3>
     <p>Bourses allemandes très réputées couvrant études et recherche internationale.</p>
     <a href="https://www.daad.de/en/" target="_blank">Voir</a>
@@ -288,7 +237,7 @@
 
 <!-- Fulbright -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600">
+    <img src="../images/p9.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Fulbright (USA)</h3>
     <p>Bourse américaine prestigieuse pour études et recherche aux États-Unis.</p>
     <a href="https://foreign.fulbrightonline.org/" target="_blank">Voir</a>
@@ -296,7 +245,7 @@
 
 <!-- Humphrey -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600">
+    <img src="../images/p01.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Humphrey Fellowship</h3>
     <p>Programme de leadership professionnel aux États-Unis sans diplôme.</p>
     <a href="https://www.humphreyfellowship.org/" target="_blank">Voir</a>
@@ -304,7 +253,7 @@
 
 <!-- AAUW -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600">
+    <img src="../images/p02.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>AAUW Fellowship</h3>
     <p>Bourses pour femmes internationales en master et doctorat aux USA.</p>
     <a href="https://www.aauw.org/resources/programs/fellowships-grants/" target="_blank">Voir</a>
@@ -312,7 +261,7 @@
 
 <!-- CSC -->
 <div class="card" data-level="licence master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1526481280695-3c687fd5432c?q=80&w=1600">
+    <img src="../images/p61.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>CSC Chine</h3>
     <p>Bourses chinoises couvrant études complètes dans les universités publiques.</p>
     <a href="https://www.csc.edu.cn/" target="_blank">Voir</a>
@@ -320,7 +269,7 @@
 
 <!-- MEXT -->
 <div class="card" data-level="licence master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=1600">
+    <img src="../images/p62.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>MEXT Japon</h3>
     <p>Bourse japonaise très compétitive couvrant études et frais de vie.</p>
     <a href="https://www.studyinjapan.go.jp/en/" target="_blank">Voir</a>
@@ -328,7 +277,7 @@
 
 <!-- GKS -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600">
+    <img src="../images/download.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>GKS Corée</h3>
     <p>Bourse sud-coréenne pour études complètes avec logement et allocation.</p>
     <a href="https://www.studyinkorea.go.kr/" target="_blank">Voir</a>
@@ -336,7 +285,7 @@
 
 <!-- Open Doors -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600">
+    <img src="../images/p0.png" loading="lazy" decoding="async" width="320" height="180">
     <h3>Open Doors Russie</h3>
     <p>Bourse russe pour étudiants internationaux en master et doctorat.</p>
     <a href="https://od.globaluni.ru/" target="_blank">Voir</a>
@@ -344,7 +293,7 @@
 
 <!-- Eiffel -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1600">
+    <img src="../images/p1.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Eiffel Excellence</h3>
     <p>Bourse française d’excellence pour étudiants internationaux haut niveau.</p>
     <a href="https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence" target="_blank">Voir</a>
@@ -352,7 +301,7 @@
 
 <!-- ARES -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1600">
+    <img src="../images/p2.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>ARES Belgique</h3>
     <p>Bourses belges pour formation et renforcement des capacités.</p>
     <a href="https://www.ares-ac.be/en/" target="_blank">Voir</a>
@@ -360,7 +309,7 @@
 
 <!-- Orange Knowledge -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1515168833906-d2a3b82b302a?q=80&w=1600">
+    <img src="../images/p3.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Orange Knowledge</h3>
     <p>Bourse néerlandaise pour développement et coopération internationale.</p>
     <a href="https://www.studyinnl.org/scholarships/orange-knowledge-programme" target="_blank">Voir</a>
@@ -368,7 +317,7 @@
 
 <!-- Swiss -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?q=80&w=1600">
+    <img src="../images/p4.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Swiss Excellence</h3>
     <p>Bourses suisses pour recherche avancée et doctorat.</p>
     <a href="https://www.sbfi.admin.ch/scholarships_en.html" target="_blank">Voir</a>
@@ -376,7 +325,7 @@
 
 <!-- Swedish -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&w=1600">
+    <img src="../assets/images/bourses/erasmus-mundus-joint-masters.svg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Swedish Institute</h3>
     <p>Bourses suédoises pour master entièrement financé.</p>
     <a href="https://si.se/en/apply/scholarships/" target="_blank">Voir</a>
@@ -384,7 +333,7 @@
 
 <!-- Chevening -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60b?q=80&w=1600">
+    <img src="../assets/images/bourses/erasmus-mundus-joint-masters.svg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Chevening UK</h3>
     <p>Bourse britannique prestigieuse pour master entièrement financé.</p>
     <a href="https://www.chevening.org/" target="_blank">Voir</a>
@@ -392,7 +341,7 @@
 
 <!-- Commonwealth -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1515165562835-c1c3f8e0b8f4?q=80&w=1600">
+    <img src="../images/p7.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Commonwealth</h3>
     <p>Bourses pour étudiants des pays du Commonwealth.</p>
     <a href="https://cscuk.fcdo.gov.uk/" target="_blank">Voir</a>
@@ -400,7 +349,7 @@
 
 <!-- Gates -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1600">
+    <img src="../assets/images/bourses/erasmus-mundus-joint-masters.svg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Gates Cambridge</h3>
     <p>Bourse de prestige pour études à Cambridge (UK).</p>
     <a href="https://www.gatescambridge.org/" target="_blank">Voir</a>
@@ -408,7 +357,7 @@
 
 <!-- Knight-Hennessy -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600">
+    <img src="../images/p9.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Knight-Hennessy</h3>
     <p>Bourse de leadership pour Stanford University.</p>
     <a href="https://knight-hennessy.stanford.edu/" target="_blank">Voir</a>
@@ -416,7 +365,7 @@
 
 <!-- Rotary -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600">
+    <img src="../images/p01.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>Rotary Foundation</h3>
     <p>Bourses pour développement communautaire et leadership mondial.</p>
     <a href="https://www.rotary.org/en/our-programs/scholarships" target="_blank">Voir</a>
@@ -424,7 +373,7 @@
 
 <!-- IsDB -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600">
+    <img src="../images/p02.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>IsDB Scholarships</h3>
     <p>Bourses de la Banque islamique de développement pour pays membres.</p>
     <a href="https://www.isdb.org/scholarships" target="_blank">Voir</a>
@@ -432,7 +381,7 @@
 
 <!-- African Union -->
 <div class="card" data-level="master doctorat" data-funding="total">
-    <img src="https://images.unsplash.com/photo-1520975958225-5d9c5a4f0a33?q=80&w=1600">
+    <img src="../images/p61.jpg" loading="lazy" decoding="async" width="320" height="180">
     <h3>African Union</h3>
     <p>Bourses de l’Union Africaine pour études supérieures et recherche.</p>
     <a href="https://au.int/en/scholarships" target="_blank">Voir</a>
@@ -440,373 +389,462 @@
 
 </div>
 
-<p id="boursesDynamicStatus" class="bourses-subtitle" hidden></p>
-<div id="boursesDynamiques" class="cards" hidden></div>
+</details>
               </section>
 
 
-    <!-- DOCUMENTS -->
+    <!-- MES DOSSIERS -->
+<section class="tab-content dossier-section" id="documents-legacy" hidden>
+    <header class="dossier-header">
+        <div>
+            <p class="dossier-header__eyebrow">GUIDE PRATIQUE DE CANDIDATURE</p>
+            <h2 data-i18n="bourses.documents.title">Mes dossiers — Préparez votre candidature</h2>
+            <p data-i18n="bourses.documents.intro">Retrouvez les documents nécessaires, découvrez comment les préparer et téléchargez des exemples pour constituer votre dossier.</p>
+        </div>
+        <div class="dossier-header__visual" aria-hidden="true">
+            <img src="../assets/icons/lucide/library.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
+        </div>
+    </header>
 
-<section class="tab-content" id="documents">
+    <aside class="dossier-profile" aria-label="Profil pédagogique fictif">
+        <div>
+            <span class="dossier-badge dossier-badge--info">EXEMPLE FICTIF</span>
+            <h3>Aminata Diallo — exemple fictif</h3>
+            <p>Nationalité malienne · Licence en informatique · moyenne fictive de 14,2/20 · stage de trois mois en assistance informatique · participation bénévole à des initiations au numérique · anglais B2 · projet : Master en cybersécurité à l’étranger.</p>
+        </div>
+        <p class="dossier-profile__warning">Ce profil est uniquement un support pédagogique. Il ne représente ni une vraie candidature, ni un dossier officiel.</p>
+    </aside>
 
-    <div class="bourses-header">
-        <h2 class="main-title">Documents à préparer pour une bourse</h2>
-        <p class="bourses-subtitle">
-            Chaque document est une pièce stratégique de votre candidature.
-            Voici comment les réussir efficacement.
-        </p>
+    <div class="dossier-cards">
+        <details class="conseil-card dossier-card" id="dossier-cv">
+            <summary aria-expanded="false" aria-controls="dossier-cv-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/file-user.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading">
+                    <span>
+                        <strong>Curriculum Vitae (CV)</strong>
+                        <small>Montrer votre parcours académique, vos expériences et vos compétences.</small>
+                        <span class="dossier-badge dossier-badge--success">Souvent demandé</span>
+                    </span>
+                </span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-cv-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Le CV donne une vue rapide de votre formation, de vos expériences, de vos projets et de vos compétences. Il doit être adapté au programme visé.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Nom et coordonnées professionnelles, objectif académique, formation, expériences, stages, projets, compétences techniques, langues, activités bénévoles, distinctions et publications lorsqu’elles existent.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><ul><li>Aminata Diallo · Licence en informatique · moyenne 14,2/20</li><li>Stage de trois mois en assistance informatique</li><li>Bénévolat : initiation au numérique</li><li>Programmation, cybersécurité débutante, anglais B2</li></ul></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">CV trop long ou désorganisé, compétences inventées, informations sans rapport, fautes d’orthographe ou adresse électronique non professionnelle.</p></article>
+                <a class="dossier-resource" href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener noreferrer">Voir un modèle ou un guide <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-lettre">
+            <summary aria-expanded="false" aria-controls="dossier-lettre-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/book-open.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Lettre de motivation</strong><small>Expliquer pourquoi vous souhaitez ce programme et pourquoi vous correspondez à ses attentes.</small><span class="dossier-badge dossier-badge--success">Souvent demandé</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-lettre-content">
+                <article><h3>À quoi sert ce document ?</h3><p>La lettre relie votre parcours à la formation choisie et montre votre motivation, votre projet et les compétences que vous pouvez apporter.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Présentation et formation, raisons du choix, expériences pertinentes, objectifs académiques et professionnels, projet après la formation, conclusion et remerciements.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>« Ma formation en informatique et mon expérience en assistance technique ont renforcé mon intérêt pour la sécurité des systèmes numériques. Je souhaite approfondir ces connaissances afin de contribuer à la protection des infrastructures informatiques et au développement de solutions adaptées aux organisations de mon pays. »</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Copier une lettre trouvée en ligne, l’envoyer à toutes les universités, répéter le CV, faire des promesses irréalistes ou oublier le programme concerné.</p></article>
+                <a class="dossier-resource" href="https://europass.europa.eu/en/create-europass-cover-letter" target="_blank" rel="noopener noreferrer">Voir un modèle ou un guide <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-releves">
+            <summary aria-expanded="false" aria-controls="dossier-releves-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/chart-no-axes-column.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Relevés de notes</strong><small>Prouver les résultats obtenus pendant les études.</small><span class="dossier-badge dossier-badge--official">Document officiel</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-releves-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Le relevé présente les unités, les notes et les résultats officiels obtenus pendant les années ou semestres d’études.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Année universitaire, semestre, unités d’enseignement, notes, moyenne générale et signature ou validation de l’établissement lorsqu’elle est prévue. Les traductions certifiées peuvent être exigées.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Aminata · Licence informatique · semestre 5 · Programmation : 15/20 · Réseaux : 14/20 · Cybersécurité introductive : 13/20 · moyenne générale : 14,2/20.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Photos floues, pages manquantes, notes modifiées ou relevé non officiel lorsque l’organisme exige un document certifié.</p><p class="dossier-warning">Demandez toujours le relevé officiel à votre établissement. Ne créez jamais vous-même un relevé pour remplacer l’original.</p></article>
+                <a class="dossier-resource" href="https://grad.ucalgary.ca/awards/award-guide/step-1-applying/preparing-your-application" target="_blank" rel="noopener noreferrer">Voir un modèle ou un guide <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-diplome">
+            <summary aria-expanded="false" aria-controls="dossier-diplome-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/award.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Diplôme ou attestation de réussite</strong><small>Prouver que vous possédez le diplôme exigé.</small><span class="dossier-badge dossier-badge--official">Document officiel</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-diplome-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Il confirme le diplôme obtenu, l’établissement, la spécialité et la date d’obtention.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Nom du diplôme, établissement, domaine ou spécialité, date d’obtention, signatures, cachets et éléments d’authentification. Distinguez diplôme définitif, attestation de réussite et certificat provisoire.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Maquette pédagogique : « Licence en informatique », établissement fictif, date fictive, spécialité informatique. Les zones de diplôme, établissement, date et authentification sont indiquées uniquement pour expliquer la lecture.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Envoyer une capture d’écran lorsque l’original est exigé, modifier une date ou un résultat, ou présenter un document provisoire comme diplôme définitif.</p><p class="dossier-warning">Demandez ce document à l’établissement qui l’a délivré.</p></article>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-recommandation">
+            <summary aria-expanded="false" aria-controls="dossier-recommandation-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/user-round-check.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Lettre de recommandation</strong><small>Faire confirmer vos qualités par une personne qui connaît réellement votre travail.</small><span class="dossier-badge dossier-badge--info">Selon le programme</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-recommandation-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Un enseignant, un encadrant ou un responsable professionnel confirme vos compétences, votre comportement et vos résultats avec des exemples concrets.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Identité et fonction du recommandant, lien avec le candidat, compétences observées, exemples précis, durée de connaissance, signature et modalités d’envoi demandées.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Un enseignant en informatique peut expliquer qu’Aminata a participé sérieusement à un projet universitaire, travaillé en équipe et appris rapidement. Communiquez-lui votre CV, le programme visé, les échéances et les compétences à mettre en valeur.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Rédiger vous-même la lettre et imiter une signature, demander une recommandation à une personne qui ne vous connaît pas ou utiliser une lettre générique sans rapport avec la formation.</p></article>
+                <a class="dossier-resource" href="https://urds.uoregon.edu/letters-recommendation-guide" target="_blank" rel="noopener noreferrer">Voir un modèle ou un guide <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-passeport">
+            <summary aria-expanded="false" aria-controls="dossier-passeport-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/scan-search.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Passeport ou pièce d’identité</strong><small>Confirmer votre identité et votre nationalité.</small><span class="dossier-badge dossier-badge--official">Document officiel</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-passeport-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Il confirme votre identité, votre nationalité et, selon l’appel, la validité de votre passeport.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Page biographique, nom, date de naissance, nationalité, numéro, date d’expiration et qualité suffisante du scan. Vérifiez si le programme exige un passeport, une carte d’identité ou un justificatif de nationalité.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Maquette neutre sans numéro, photo ou donnée réelle. La zone biographique est mise en évidence pour expliquer les informations utiles à vérifier.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Scan flou ou coupé, document expiré, ou partage de vos pièces avec une personne ou un site non vérifié.</p></article>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-langue">
+            <summary aria-expanded="false" aria-controls="dossier-langue-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/languages.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Certificat de langue</strong><small>Prouver le niveau linguistique exigé par l’établissement.</small><span class="dossier-badge dossier-badge--info">Selon le programme</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-langue-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Il montre que votre niveau linguistique correspond aux exigences du programme.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Nom de l’examen, date, scores par compétence, résultat global, niveau demandé, score minimum, durée de validité et éventuelles exemptions acceptées.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Aminata · anglais B2 · fiche fictive avec lecture, écriture, expression orale et compréhension · date fictive · résultat global fictif.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Déclarer un niveau sans preuve, modifier un score ou utiliser un certificat non accepté. Toutes les bourses ne demandent pas l’anglais : vérifiez les règles du programme.</p></article>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-recherche">
+            <summary aria-expanded="false" aria-controls="dossier-recherche-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/microscope.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Projet d’études ou proposition de recherche</strong><small>Présenter ce que vous souhaitez étudier, rechercher ou réaliser.</small><span class="dossier-badge dossier-badge--info">Selon le programme</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-recherche-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Il explique votre sujet, votre méthode et la contribution attendue. Distinguez projet d’études, Statement of Purpose, projet de recherche et proposition de recherche.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Titre, contexte et problème, objectif principal, questions, méthodologie, résultats attendus, calendrier prévisionnel et bibliographie lorsque demandée.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Titre : « Étude de méthodes de détection du phishing adaptées aux petites organisations ». Problème : moyens limités. Objectif : étudier des méthodes accessibles. Méthode : comparer des techniques de classification. Résultat : proposer une approche adaptée aux ressources disponibles.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Sujet trop large, objectifs irréalistes, affirmations sans sources ou proposition qui ne correspond pas au programme visé.</p></article>
+                <a class="dossier-resource" href="https://www.daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants/" target="_blank" rel="noopener noreferrer">Voir un modèle ou un guide <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-stage">
+            <summary aria-expanded="false" aria-controls="dossier-stage-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/badge-check.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Attestation d’expérience ou de stage</strong><small>Prouver une expérience professionnelle, un stage ou une activité demandée.</small><span class="dossier-badge dossier-badge--info">Selon le programme</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-stage-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Il confirme une expérience, une mission ou une activité exigée par la bourse ou la formation.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Nom de la structure, fonction, dates, missions, responsabilités, nom et fonction du signataire, signature et validation de la structure.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Aminata · stage fictif de trois mois en assistance informatique · assistance aux utilisateurs · installation de postes · suivi des équipements.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Inventer une expérience, exagérer ses responsabilités ou fournir une attestation sans validation de la structure concernée.</p></article>
+            </div>
+        </details>
+
+        <details class="conseil-card dossier-card" id="dossier-traductions">
+            <summary aria-expanded="false" aria-controls="dossier-traductions-content">
+                <span class="dossier-card__visual"><img src="../assets/icons/lucide/library-big.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+                <span class="conseil-card__heading"><span><strong>Traductions et certifications</strong><small>Rendre les documents lisibles et authentifiables dans la langue demandée.</small><span class="dossier-badge dossier-badge--info">Selon le programme</span></span></span>
+                <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+            </summary>
+            <div class="conseil-card__content dossier-card__content" id="dossier-traductions-content">
+                <article><h3>À quoi sert ce document ?</h3><p>Une traduction permet à l’établissement de lire un document dans la langue demandée et, lorsqu’elle est certifiée, d’en vérifier l’authenticité.</p></article>
+                <article><h3>Que doit-il contenir ?</h3><p>Différence entre traduction simple et certifiée, cas de légalisation ou authentification, conservation de l’original et de sa traduction, exigences du pays et de l’établissement.</p></article>
+                <article><h3>Exemple concret</h3><div class="dossier-example"><strong>EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL</strong><p>Document original en français → traduction certifiée en anglais si le programme l’exige → dépôt des deux versions.</p></div></article>
+                <article><h3>À éviter</h3><p class="dossier-danger">Traduire soi-même lorsque la traduction certifiée est obligatoire, modifier le contenu ou déposer uniquement la traduction lorsque l’original est demandé.</p></article>
+            </div>
+        </details>
     </div>
 
-    <div class="documents-grid">
+    <section class="dossier-example-folder" aria-labelledby="dossier-folder-title">
+        <div>
+            <span class="dossier-badge dossier-badge--info">EXEMPLE FICTIF</span>
+            <h3 id="dossier-folder-title">À quoi ressemble un dossier bien préparé ?</h3>
+            <p>Voici un exemple d’organisation pour le profil fictif d’Aminata Diallo. Cette liste n’est pas obligatoire pour toutes les bourses.</p>
+        </div>
+        <pre class="dossier-file-tree">Dossier_Aminata_Diallo/
+├── 01_CV_Aminata_Diallo.pdf
+├── 02_Lettre_Motivation.pdf
+├── 03_Diplome_Licence.pdf
+├── 04_Releves_Notes.pdf
+├── 05_Recommandation.pdf
+├── 06_Passeport.pdf
+├── 07_Certificat_Langue.pdf
+├── 08_Projet_Etudes.pdf
+├── 09_Attestation_Stage.pdf
+└── 10_Traductions_Certifiees.pdf</pre>
+        <p class="dossier-warning">La candidature réelle doit toujours respecter la liste de documents et les formats imposés par l’appel concerné.</p>
+    </section>
 
-        <!-- CV -->
-        <div class="doc-box">
+    <section class="dossier-checklist" aria-labelledby="dossier-checklist-title">
+        <div>
+            <p class="dossier-header__eyebrow">AVANT D’ENVOYER</p>
+            <h3 id="dossier-checklist-title">Que faut-il faire et ne pas faire ?</h3>
+        </div>
+        <ul>
+            <li><span class="dossier-badge dossier-badge--success">À inclure</span> Lire attentivement les exigences de la bourse.</li>
+            <li><span class="dossier-badge dossier-badge--success">À inclure</span> Vérifier que chaque document demandé est présent.</li>
+            <li><span class="dossier-badge dossier-badge--success">À inclure</span> Contrôler les dates, les informations et la lisibilité des fichiers.</li>
+            <li><span class="dossier-badge dossier-badge--success">À inclure</span> Respecter les traductions, les formats et les noms de fichiers.</li>
+            <li><span class="dossier-badge dossier-badge--success">À inclure</span> Conserver une copie complète du dossier envoyé.</li>
+            <li><span class="dossier-badge dossier-badge--danger">À éviter</span> Envoyer des documents d’identité, diplômes ou relevés à un site non vérifié.</li>
+        </ul>
+        <p class="dossier-warning">Tous les documents ne sont pas demandés pour toutes les bourses. La liste officielle de chaque programme reste prioritaire.</p>
+        <p class="dossier-safety">Transmettez les documents sensibles uniquement aux organismes et portails officiels vérifiés.</p>
+    </section>
+</section>
 
-            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1600" alt="CV">
 
-            <h3>CV académique</h3>
-
-            <p>
-                Le CV est le premier filtre des bourses. Il doit être clair,
-                structuré et orienté résultats (1–2 pages maximum).
-            </p>
-
-            <ul>
-                <li>✔ Compétences & projets</li>
-                <li>✔ Expériences académiques</li>
-                <li>✔ Langues maîtrisées</li>
-                <li>❌ Trop long ou flou</li>
-            </ul>
-
-            <div class="doc-links">
-                <a href="https://www.canva.com/resumes/templates/" target="_blank">Canva CV</a>
-                <a href="https://europa.eu/europass/fr/create-europass-cv" target="_blank">Europass</a>
+    <!-- ATELIER MES DOSSIERS -->
+<section class="tab-content dossier-workshop" id="documents">
+    <header class="dossier-workshop__hero">
+        <div>
+            <p class="dossier-workshop__eyebrow">ATELIER DE PRÉPARATION</p>
+            <h2 data-i18n="bourses.documents.title">Mes dossiers — Préparez votre candidature</h2>
+            <p data-i18n="bourses.documents.intro">Retrouvez les documents nécessaires, découvrez comment les préparer et téléchargez des exemples pour constituer votre dossier.</p>
+            <div class="dossier-workshop__steps" aria-label="Étapes de préparation">
+                <span><b>1</b> Préparer</span>
+                <span><b>2</b> Vérifier</span>
+                <span><b>3</b> Traduire ou certifier</span>
+                <span><b>4</b> Organiser et déposer</span>
             </div>
+        </div>
+        <div class="dossier-workshop__hero-art" aria-hidden="true">
+            <span class="dossier-workshop__folder"></span>
+            <span class="dossier-workshop__paper dossier-workshop__paper--one"></span>
+            <span class="dossier-workshop__paper dossier-workshop__paper--two"></span>
+            <span class="dossier-workshop__paper dossier-workshop__paper--three"></span>
+        </div>
+    </header>
 
+    <aside class="dossier-workshop__profile" aria-label="Découvrir un exemple de candidat">
+        <div>
+            <span class="dossier-workshop__label">Découvrir un exemple de candidat</span>
+            <h3>Aminata Diallo — profil fictif</h3>
+            <p>Licence en informatique · moyenne fictive 14,2/20 · stage de trois mois · anglais B2 · projet fictif de Master en cybersécurité.</p>
+        </div>
+        <p>EXEMPLE PÉDAGOGIQUE — DONNÉES FICTIVES — NE PAS UTILISER COMME DOSSIER OFFICIEL.</p>
+    </aside>
+
+    <div class="dossier-workbench dossier-workbench--new">
+        <div class="dossier-workbench__nav-shell" id="dossier-navigation-shell">
+            <nav class="dossier-workbench__categories" aria-label="Sous-onglets des catégories de documents">
+                <button type="button" class="dossier-category is-active" data-dossier-category="academique" aria-pressed="true">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Parcours académique</span>
+                </button>
+                <button type="button" class="dossier-category" data-dossier-category="motivation" aria-pressed="false">
+                    <i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>Motivation et projet</span>
+                </button>
+                <button type="button" class="dossier-category" data-dossier-category="experience" aria-pressed="false">
+                    <i class="fa-solid fa-user-check" aria-hidden="true"></i><span>Références et expérience</span>
+                </button>
+                <button type="button" class="dossier-category" data-dossier-category="formalites" aria-pressed="false">
+                    <i class="fa-solid fa-language" aria-hidden="true"></i><span>Langues et formalités</span>
+                </button>
+                <button type="button" class="dossier-category" data-dossier-category="identite" aria-pressed="false">
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Identité</span>
+                </button>
+            </nav>
         </div>
 
-        <!-- LETTRE -->
-        <div class="doc-box">
-
-            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1600" alt="Lettre">
-
-            <h3>Lettre de motivation</h3>
-
-            <p>
-                Elle explique votre projet et votre motivation. Elle doit être
-                personnelle, claire et convaincante.
-            </p>
-
-            <ul>
-                <li>✔ Projet académique clair</li>
-                <li>✔ Motivation précise</li>
-                <li>✔ Lien avec la bourse</li>
-                <li>❌ Texte générique copié</li>
-            </ul>
-
-            <div class="doc-links">
-                <a href="https://zety.com/cover-letter-builder" target="_blank">Exemples</a>
-                <a href="https://novoresume.com/cover-letter-templates" target="_blank">Templates</a>
-            </div>
-
+        <div class="dossier-workbench__content">
+            <div class="dossier-document-tabs" id="dossier-document-tabs" role="tablist" aria-label="Documents du parcours académique"></div>
+            <section class="dossier-preview dossier-preview--workshop" id="dossier-preview" role="tabpanel" aria-live="polite" aria-labelledby="dossier-preview-title">
+                <div class="dossier-preview__top">
+                    <div>
+                        <span class="dossier-preview__status" id="dossier-preview-status">À créer</span>
+                        <h3 id="dossier-preview-title">Curriculum Vitae (CV)</h3>
+                        <p id="dossier-preview-summary">Présenter votre parcours académique, vos expériences et vos compétences.</p>
+                    </div>
+                    <span class="dossier-preview__type" id="dossier-preview-type">EXEMPLE MODIFIABLE</span>
+                </div>
+                <div class="dossier-preview__layout">
+                    <div class="dossier-preview__visual dossier-preview__visual--cv" id="dossier-preview-visual" aria-hidden="true">
+                        <span class="dossier-preview__name"></span>
+                        <span class="dossier-preview__profile"></span>
+                        <span class="dossier-preview__section dossier-preview__section--one"></span>
+                        <span class="dossier-preview__section dossier-preview__section--two"></span>
+                        <span class="dossier-preview__section dossier-preview__section--three"></span>
+                    </div>
+                    <div class="dossier-preview__details">
+                        <div><h4>À quoi sert-il ?</h4><p id="dossier-preview-purpose"></p></div>
+                        <div><h4>Que faut-il mettre dedans ?</h4><p id="dossier-preview-content"></p></div>
+                        <div><h4>Exemple de présentation</h4><p id="dossier-preview-example"></p></div>
+                        <div><h4>À éviter</h4><p id="dossier-preview-avoid"></p></div>
+                        <div><h4>Comment l’obtenir ou le créer ?</h4><p id="dossier-preview-how"></p></div>
+                    </div>
+                </div>
+                <div class="dossier-preview__actions" id="dossier-preview-actions">
+                    <a class="dossier-action dossier-action--primary" id="dossier-download-docx" href="../assets/documents/CV_Aminata_Exemple.docx" download>Télécharger l’exemple Word</a>
+                    <a class="dossier-action" id="dossier-guide" href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener noreferrer">Voir le guide officiel</a>
+                    <a class="dossier-action" id="dossier-guide-secondary" hidden target="_blank" rel="noopener noreferrer"></a>
+                    <a class="dossier-action" id="dossier-guide-tertiary" hidden target="_blank" rel="noopener noreferrer"></a>
+                </div>
+            </section>
         </div>
-
-        <!-- PASSEPORT -->
-        <div class="doc-box">
-
-            <img src="https://images.unsplash.com/photo-1524522173746-f628baad3644?q=80&w=1600" alt="Passeport">
-
-            <h3>Passeport</h3>
-
-            <p>
-                Document obligatoire pour toute candidature internationale.
-                Il doit être valide au moins 6 à 12 mois.
-            </p>
-
-            <ul>
-                <li>✔ Validité longue durée</li>
-                <li>✔ Données lisibles</li>
-                <li>❌ Passeport expiré</li>
-            </ul>
-
-        </div>
-
-        <!-- ANGLAIS -->
-        <div class="doc-box">
-
-            <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1600" alt="Anglais">
-
-            <h3>Certificat d’anglais</h3>
-
-            <p>
-                IELTS ou TOEFL sont souvent requis pour prouver votre niveau
-                dans les universités internationales.
-            </p>
-
-            <ul>
-                <li>✔ IELTS / TOEFL / Duolingo</li>
-                <li>✔ Score minimum requis</li>
-                <li>❌ Certificat non officiel</li>
-            </ul>
-
-            <div class="doc-links">
-                <a href="https://www.ielts.org/" target="_blank">IELTS</a>
-                <a href="https://www.ets.org/toefl" target="_blank">TOEFL</a>
-            </div>
-
-        </div>
-
-        <!-- PROJET -->
-        <div class="doc-box">
-
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600" alt="Projet">
-
-            <h3>Projet d’études / recherche</h3>
-
-            <p>
-                Il décrit votre objectif académique et votre plan de carrière.
-                Très important pour Master et Doctorat.
-            </p>
-
-            <ul>
-                <li>✔ Objectif clair</li>
-                <li>✔ Problématique définie</li>
-                <li>✔ Impact du projet</li>
-                <li>❌ Projet vague</li>
-            </ul>
-
-        </div>
-
-        <!-- RECOMMANDATIONS -->
-        <div class="doc-box">
-
-            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1600" alt="Recommandation">
-
-            <h3>Lettres de recommandation</h3>
-
-            <p>
-                Elles renforcent votre crédibilité académique auprès des jurys.
-                Elles doivent venir de professeurs ou encadrants sérieux.
-            </p>
-
-            <ul>
-                <li>✔ Professeur universitaire</li>
-                <li>✔ Encadrant de stage</li>
-                <li>❌ Ami ou membre de famille</li>
-            </ul>
-
-        </div>
-
     </div>
 
+    <button type="button" class="dossier-scroll-arrow dossier-scroll-arrow--up" id="dossier-scroll-up" aria-label="Revenir aux catégories" hidden><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+    <button type="button" class="dossier-scroll-arrow dossier-scroll-arrow--down" id="dossier-scroll-down" aria-label="Atteindre la fin du document actif" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+
+    <section class="dossier-workshop__check" aria-labelledby="dossier-check-title">
+        <div>
+            <p class="dossier-workshop__eyebrow">AVANT D’ENVOYER</p>
+            <h3 id="dossier-check-title">Votre dossier est-il prêt ?</h3>
+        </div>
+        <ul>
+            <li><b>À inclure</b> Lire attentivement les exigences officielles.</li>
+            <li><b>À inclure</b> Vérifier chaque document demandé et sa lisibilité.</li>
+            <li><b>À inclure</b> Respecter les traductions, formats et noms de fichiers.</li>
+            <li><b>À éviter</b> Envoyer des documents sensibles à un site non vérifié.</li>
+        </ul>
+        <p>Tous les documents ne sont pas demandés pour toutes les bourses. La liste officielle de chaque programme reste prioritaire.</p>
+    </section>
 </section>
 
 
        <!-- POSTULER -->
 <section class="tab-content postuler-section" id="postuler">
-
-    <section class="scholarship-carousel" data-scholarship-carousel
-        aria-label="Offres de bourses disponibles">
-        <div class="scholarship-carousel__track" aria-live="polite">
-            <p class="scholarship-carousel__status">Chargement des offres disponibles…</p>
-        </div>
-        <div class="scholarship-carousel__controls" hidden>
-            <button type="button" class="scholarship-carousel__previous"
-                aria-label="Offre précédente">‹</button>
-            <span class="scholarship-carousel__position" aria-hidden="true"></span>
-            <button type="button" class="scholarship-carousel__next"
-                aria-label="Offre suivante">›</button>
-        </div>
-    </section>
-
-    <div class="postuler-header">
-        <h2>Votre chemin vers une bourse internationale</h2>
-        <p>
-            Obtenir une bourse n’est pas un hasard. C’est un processus stratégique qui ressemble davantage à une préparation de dossier d’excellence qu’à une simple candidature.
-            À travers ces étapes, vous allez comprendre comment un étudiant moyen peut devenir un candidat compétitif.
-        </p>
-    </div>
-
-    <!-- STEP 1 -->
-    <div class="postuler-block left">
-
-        <div class="postuler-text">
-            <h3>1. Choisir une direction claire (et éviter la dispersion)</h3>
-
-            <p>
-                Beaucoup d’étudiants échouent non pas par manque de niveau, mais parce qu’ils postulent partout sans logique.
-                Par exemple, un étudiant en informatique qui postule à des bourses en sciences sociales “par opportunité” réduit fortement ses chances.
-            </p>
-
-            <p>
-                L’objectif ici est simple : définir une trajectoire cohérente entre ton domaine, ton pays cible et ton projet professionnel.
-            </p>
-
-            <p class="advice">
-                💡 Exemple concret : si tu veux travailler dans l’IA, cible des bourses en Allemagne ou au Canada dans les programmes STEM, plutôt que des programmes généraux.
-            </p>
-        </div>
-
-        <div class="postuler-image">
-            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644" alt="planification stratégie études">
-        </div>
-
-    </div>
-
-    <!-- STEP 2 -->
-    <div class="postuler-block right">
-
-        <div class="postuler-image">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40" alt="préparation dossier académique">
-        </div>
-
-        <div class="postuler-text">
-            <h3>2. Construire un dossier qui raconte une histoire</h3>
-
-            <p>
-                Un bon dossier ne liste pas des documents — il raconte un parcours.
-                Par exemple, un simple stage dans une ONG peut devenir un élément fort si tu expliques ce qu’il t’a appris.
-            </p>
-
-            <p>
-                Les jurys cherchent une cohérence : progression académique, motivation, et impact potentiel.
-            </p>
-
-            <p class="advice">
-                💡 Exemple : au lieu de dire “j’ai fait du bénévolat”, explique comment tu as organisé une activité avec 20 jeunes dans ton quartier.
-            </p>
-        </div>
-
-    </div>
-
-    <!-- STEP 3 -->
-    <div class="postuler-block left">
-
-        <div class="postuler-text">
-            <h3>3. Dépasser le simple score linguistique</h3>
-
-            <p>
-                Beaucoup pensent que réussir IELTS ou TOEFL suffit. En réalité, les universités évaluent ta capacité à penser, structurer et argumenter en anglais académique.
-            </p>
-
-            <p>
-                Un étudiant avec un bon score mais incapable d’écrire un essai structuré sera toujours désavantagé.
-            </p>
-
-            <p class="advice">
-                💡 Exemple : apprendre à écrire un essai avec introduction → argument → contre-argument → conclusion est plus important que mémoriser du vocabulaire.
-            </p>
-        </div>
-
-        <div class="postuler-image">
-            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173" alt="étude et apprentissage">
-        </div>
-
-    </div>
-
-    <!-- STEP 4 -->
-    <div class="postuler-block right">
-
-        <div class="postuler-image">
-            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85" alt="soumission candidature en ligne">
-        </div>
-
-        <div class="postuler-text">
-            <h3>4. Comprendre les règles invisibles des candidatures</h3>
-
-            <p>
-                Deux candidats peuvent avoir le même profil, mais l’un sera refusé simplement à cause d’erreurs de forme : document mal nommé, lettre trop générique, ou délai non respecté.
-            </p>
-
-            <p>
-                Les universités ne corrigent pas les erreurs — elles éliminent.
-            </p>
-
-            <p class="advice">
-                💡 Exemple : un PDF intitulé “final_final_v3.pdf” donne une impression d’amateurisme. Un nom propre et structuré change la perception.
-            </p>
-        </div>
-
-    </div>
-
-    <!-- STEP 5 -->
-    <div class="postuler-block left">
-
-        <div class="postuler-text">
-            <h3>5. Se préparer à vivre dans un nouvel environnement</h3>
-
-            <p>
-                Obtenir la bourse est une étape, mais l’adaptation en est une autre.
-                Beaucoup d’étudiants échouent après l’admission faute de préparation mentale, financière ou culturelle.
-            </p>
-
-            <p>
-                Il faut anticiper le logement, le budget, et surtout le choc académique.
-            </p>
-
-            <p class="advice">
-                💡 Exemple : dans certaines universités européennes, 70% du travail se fait en autonomie — ce qui surprend beaucoup d’étudiants africains au départ.
-            </p>
-        </div>
-
-        <div class="postuler-image">
-            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="étudiants internationaux">
-        </div>
-
-    </div>
-
+    <div id="postuler-access-gate" class="bourses-access-gate"></div>
+    <div id="postuler-workflow" class="postuler-workflow" hidden></div>
 </section>
 
 
 
         <!-- CONSEILS -->
 
-        <section class="tab-content" id="conseils">
+        <section class="tab-content conseils-section" id="conseils">
+            <header class="conseils-header">
+                <p class="conseils-header__eyebrow" data-i18n="bourses.conseils.eyebrow">GUIDE DU CANDIDAT</p>
+                <h2 data-i18n="bourses.conseils.title">Conseils pour réussir sa candidature</h2>
+                <p data-i18n="bourses.conseils.intro">Cette rubrique accompagne la préparation du dossier, la vérification des informations et la prévention des erreurs courantes.</p>
+            </header>
 
-            <h2>Conseils Importants</h2>
+            <div class="conseils-cards">
+                <details class="conseil-card" id="conseil-arnaques">
+                    <summary aria-expanded="false" aria-controls="conseil-arnaques-content">
+                        <img src="../assets/images/conseils/anti-fraude.svg" alt="" width="126" height="96" loading="lazy" decoding="async">
+                        <span class="conseil-card__heading">
+                            <span class="conseil-card__icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                            <span>
+                                <strong data-i18n="bourses.conseils.scams.title">Éviter les arnaques</strong>
+                                <small data-i18n="bourses.conseils.scams.summary">Protégez votre argent, vos données et votre dossier.</small>
+                            </span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+                    </summary>
+                    <div class="conseil-card__content" id="conseil-arnaques-content">
+                        <article>
+                            <img src="../assets/images/conseils/paiement-securise.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.scams.payment.title">Ne jamais payer une fausse inscription</h3>
+                            <p data-i18n="bourses.conseils.scams.payment.text">Vérifiez si la candidature est gratuite ou si des frais sont prévus par le règlement officiel. Ne transmettez jamais d’argent à un individu qui promet une admission ou une bourse garantie. Méfiez-vous des paiements demandés sur WhatsApp, via un compte personnel ou un service de transfert non cité dans la procédure. Lorsqu’un frais est annoncé, confirmez son existence auprès de l’établissement. Aucun paiement ne peut garantir une bourse.</p>
+                            <p class="conseil-alert" data-i18n="bourses.conseils.scams.payment.alert">Une bourse garantie contre de l’argent est un signal d’arnaque.</p>
+                        </article>
+                        <article>
+                            <img src="../assets/images/conseils/domaines-officiels.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.scams.domain.title">Vérifier les domaines officiels</h3>
+                            <p data-i18n="bourses.conseils.scams.domain.text">Contrôlez le nom complet du domaine de l’université, du ministère ou de l’organisme. Une faute d’orthographe peut imiter un site officiel. Un cadenas HTTPS protège la connexion, mais ne prouve pas à lui seul que le site est officiel. Repartissez toujours du site institutionnel principal pour retrouver l’annonce et le formulaire. Évitez les liens raccourcis et les copies de portails.</p>
+                            <p class="conseil-action" data-i18n="bourses.conseils.scams.domain.action">Bonne pratique : ouvrez le site officiel de l’université, puis naviguez jusqu’au formulaire au lieu de cliquer sur un lien reçu d’un inconnu.</p>
+                        </article>
+                        <article>
+                            <img src="../assets/images/conseils/faux-emails.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.scams.email.title">Attention aux faux emails</h3>
+                            <p data-i18n="bourses.conseils.scams.email.text">Vérifiez l’adresse complète de l’expéditeur. Méfiez-vous des messages qui demandent de l’argent, un mot de passe ou un code de validation, ou qui annoncent une sélection garantie sans procédure officielle. Contactez l’établissement avec l’adresse publiée sur son site officiel lorsqu’un message semble suspect. N’ouvrez pas une pièce jointe inattendue et ne transmettez pas vos documents personnels à une adresse non vérifiée.</p>
+                        </article>
+                    </div>
+                </details>
 
-            <div class="tips-container">
+                <details class="conseil-card" id="conseil-criteres">
+                    <summary aria-expanded="false" aria-controls="conseil-criteres-content">
+                        <img src="../assets/images/conseils/criteres-importants.svg" alt="" width="126" height="96" loading="lazy" decoding="async">
+                        <span class="conseil-card__heading">
+                            <span class="conseil-card__icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span>
+                                <strong data-i18n="bourses.conseils.criteria.title">Critères importants</strong>
+                                <small data-i18n="bourses.conseils.criteria.summary">Renforcez votre motivation, votre niveau linguistique et votre dossier académique.</small>
+                            </span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+                    </summary>
+                    <div class="conseil-card__content" id="conseil-criteres-content">
+                        <article>
+                            <img src="../assets/images/conseils/motivation.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.criteria.motivation.title">Bonne motivation</h3>
+                            <p data-i18n="bourses.conseils.criteria.motivation.text">Une lettre de motivation doit démontrer un intérêt réel pour le programme. Expliquez pourquoi vous avez choisi cette formation et cet établissement, puis reliez vos études précédentes à votre projet futur. Montrez ce que vous souhaitez apporter à votre domaine, à votre communauté ou à votre pays. Évitez une lettre générique envoyée sans adaptation.</p>
+                            <p class="conseil-action" data-i18n="bourses.conseils.criteria.motivation.action">Conseil pratique : appuyez votre motivation avec des exemples précis de projets, expériences ou réalisations plutôt que des affirmations générales.</p>
+                        </article>
+                        <article>
+                            <img src="../assets/images/conseils/anglais.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.criteria.english.title">Bon niveau d’anglais</h3>
+                            <p data-i18n="bourses.conseils.criteria.english.text">Certaines universités exigent IELTS, TOEFL ou un autre justificatif linguistique, mais les exigences ne sont pas identiques pour toutes les bourses. Vérifiez le niveau demandé dans l’annonce et les conditions du programme. Certains établissements acceptent d’autres justificatifs ou accordent une exemption selon le parcours. Préparez votre test suffisamment tôt lorsqu’il est obligatoire.</p>
+                            <p class="conseil-note" data-i18n="bourses.conseils.criteria.english.note">Toutes les bourses n’exigent pas automatiquement l’anglais : contrôlez toujours les règles du programme.</p>
+                        </article>
+                        <article>
+                            <img src="../assets/images/conseils/resultats-academiques.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.criteria.academic.title">Bons résultats académiques</h3>
+                            <p data-i18n="bourses.conseils.criteria.academic.text">Les relevés de notes et diplômes doivent être officiels, lisibles et conformes aux moyennes minimales lorsqu’elles existent. Si votre parcours comporte des interruptions ou des changements, fournissez les explications ou justificatifs demandés. Ajoutez les attestations de classement, de réussite ou de reconnaissance du diplôme lorsque le programme les réclame.</p>
+                            <p class="conseil-note" data-i18n="bourses.conseils.criteria.academic.note">Les critères académiques varient selon les établissements et les programmes.</p>
+                        </article>
+                    </div>
+                </details>
 
-                <div class="tip-box">
-
-                    <h3>Éviter les arnaques</h3>
-
-                    <ul>
-                        <li>Ne jamais payer une fausse inscription</li>
-                        <li>Vérifier les domaines officiels</li>
-                        <li>Attention aux faux emails</li>
-                    </ul>
-
-                </div>
-
-
-                <div class="tip-box">
-
-                    <h3>Critères importants</h3>
-
-                    <ul>
-                        <li>Bonne motivation</li>
-                        <li>Bon niveau d’anglais</li>
-                        <li>Bons résultats académiques</li>
-                    </ul>
-
-                </div>
-
-
-                <div class="tip-box">
-
-                    <h3>Conseils pratiques</h3>
-
-                    <ul>
-                        <li>Commencer tôt les candidatures</li>
-                        <li>Préparer un CV professionnel</li>
-                        <li>Personnaliser chaque dossier</li>
-                    </ul>
-
-                </div>
-
+                <details class="conseil-card" id="conseil-pratiques">
+                    <summary aria-expanded="false" aria-controls="conseil-pratiques-content">
+                        <img src="../assets/images/conseils/conseils-pratiques.svg" alt="" width="126" height="96" loading="lazy" decoding="async">
+                        <span class="conseil-card__heading">
+                            <span class="conseil-card__icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span>
+                            <span>
+                                <strong data-i18n="bourses.conseils.practical.title">Conseils pratiques</strong>
+                                <small data-i18n="bourses.conseils.practical.summary">Organisez votre calendrier, votre CV et chaque dossier.</small>
+                            </span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down conseil-card__toggle" aria-hidden="true"></i>
+                    </summary>
+                    <div class="conseil-card__content" id="conseil-pratiques-content">
+                        <article>
+                            <img src="../assets/images/conseils/planification.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.practical.start.title">Commencer tôt les candidatures</h3>
+                            <p data-i18n="bourses.conseils.practical.start.text">Commencez la recherche plusieurs mois avant l’échéance. Établissez un calendrier personnel des dates limites et anticipez les délais de recommandation, de traduction et d’attestation. Distinguez la date de l’établissement de celle de l’organisme financeur. Une nomination ou une préadmission exige une préparation encore plus précoce.</p>
+                            <p class="conseil-action" data-i18n="bourses.conseils.practical.start.action">Utilisez une liste de suivi indiquant le programme, les documents nécessaires, la date limite et l’état d’avancement.</p>
+                        </article>
+                        <article>
+                            <img src="../assets/images/conseils/cv-professionnel.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.practical.cv.title">Préparer un CV professionnel</h3>
+                            <p data-i18n="bourses.conseils.practical.cv.text">Organisez les informations personnelles et les coordonnées. Présentez la formation, les diplômes, les expériences professionnelles, stages, recherches, projets et engagements associatifs. Valorisez les compétences techniques et linguistiques. Le CV doit être clair, structuré, sans faute et adapté à la candidature.</p>
+                            <p class="conseil-note" data-i18n="bourses.conseils.practical.cv.note">Un CV académique peut être plus détaillé qu’un CV professionnel classique. Respectez toujours le format demandé par l’établissement. Ne jamais inventer une expérience ou une compétence.</p>
+                        </article>
+                        <article>
+                            <img src="../assets/images/conseils/candidature-personnalisee.svg" alt="" width="96" height="72" loading="lazy" decoding="async">
+                            <h3 data-i18n="bourses.conseils.practical.personalize.title">Personnaliser chaque dossier</h3>
+                            <p data-i18n="bourses.conseils.practical.personalize.text">Chaque bourse possède ses propres critères. Adaptez la lettre de motivation au programme, reliez vos objectifs aux domaines de formation de l’établissement et contrôlez tous les documents exigés. Évitez d’envoyer exactement le même dossier à tous les programmes.</p>
+                            <div class="conseil-checklist">
+                                <strong data-i18n="bourses.conseils.practical.personalize.checklist.title">Checklist avant envoi</strong>
+                                <ul>
+                                    <li data-i18n="bourses.conseils.practical.personalize.checklist.eligibility">Les critères d’admissibilité ont été lus.</li>
+                                    <li data-i18n="bourses.conseils.practical.personalize.checklist.documents">Les documents sont complets.</li>
+                                    <li data-i18n="bourses.conseils.practical.personalize.checklist.cv">Le CV correspond au programme.</li>
+                                    <li data-i18n="bourses.conseils.practical.personalize.checklist.letter">La lettre de motivation est personnalisée.</li>
+                                    <li data-i18n="bourses.conseils.practical.personalize.checklist.form">Le bon formulaire officiel est utilisé.</li>
+                                    <li data-i18n="bourses.conseils.practical.personalize.checklist.deadline">La candidature sera soumise avant l’échéance.</li>
+                                </ul>
+                            </div>
+                            <p class="conseil-action" data-i18n="bourses.conseils.practical.personalize.action">Relisez l’ensemble du dossier avant validation, puis vérifiez la date et l’heure de soumission.</p>
+                        </article>
+                    </div>
+                </details>
             </div>
-
         </section>
 
     </main>
@@ -820,7 +858,7 @@
     </footer>
 
 
-    <script type="module" src="bourses.js"></script>
+    <script type="module" src="bourses.js?v=20261215-bourses-gate-r2"></script>
 
 </body>
 </html>

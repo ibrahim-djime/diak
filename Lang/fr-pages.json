@@ -1,4 +1,23 @@
 {
+  "concoursHome": {
+    "title": "Concours",
+    "tagline": "Préparez votre réussite et découvrez les concours adaptés à votre parcours.",
+    "subjects": "Sujets",
+    "explore": "Explorer"
+  },
+  "recruitmentHome": {
+    "title": "Recrutements",
+    "tagline": "Découvrez les opportunités professionnelles qui peuvent faire évoluer votre parcours.",
+    "maliPages": "Visitez Mali Pages",
+    "maliBaara": "Visitez Mali Baara"
+  },
+  "contactHome": {
+    "title": "Restons en contact",
+    "tagline": "Une question, un projet ou besoin d’accompagnement ? Échangeons avec Lumesys.",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "address": "Adresse"
+  },
   "site": {
     "homeTitle": "Lumesys: Savoirs et Téléchargements Utiles",
     "ibraTitle": "Lumesys — Univers du savoir et ressources éducatives",
@@ -17,7 +36,792 @@
     "evening": "Bonsoir"
   },
   "bourses": {
-    "title": "Trouvez des bourses d’études internationales facilement"
+    "title": "Trouvez des bourses d’études internationales facilement",
+    "documents": {
+      "nav": "Mes dossiers",
+      "title": "Mes dossiers — Préparez votre candidature",
+      "intro": "Retrouvez les documents nécessaires, découvrez comment les préparer et téléchargez des exemples pour constituer votre dossier."
+    },
+    "conseils": {
+      "eyebrow": "GUIDE DU CANDIDAT",
+      "title": "Conseils pour réussir sa candidature",
+      "intro": "Cette rubrique accompagne la préparation du dossier, la vérification des informations et la prévention des erreurs courantes.",
+      "scams": {
+        "title": "Éviter les arnaques",
+        "summary": "Protégez votre argent, vos données et votre dossier.",
+        "payment": {
+          "title": "Ne jamais payer une fausse inscription",
+          "text": "Vérifiez si la candidature est gratuite ou si des frais sont prévus par le règlement officiel. Ne transmettez jamais d’argent à un individu qui promet une admission ou une bourse garantie. Méfiez-vous des paiements demandés sur WhatsApp, via un compte personnel ou un service de transfert non cité dans la procédure officielle. Lorsqu’un frais est annoncé, confirmez son existence auprès de l’établissement. Aucun paiement ne peut garantir une bourse.",
+          "alert": "Une bourse garantie contre de l’argent est un signal d’arnaque."
+        },
+        "domain": {
+          "title": "Vérifier les domaines officiels",
+          "text": "Contrôlez le nom complet du domaine de l’université, du ministère ou de l’organisme. Une faute d’orthographe peut imiter un site officiel. Un cadenas HTTPS protège la connexion, mais ne prouve pas à lui seul que le site est officiel. Repartissez toujours du site institutionnel principal pour retrouver l’annonce et le formulaire. Évitez les liens raccourcis et les copies de portails.",
+          "action": "Bonne pratique : ouvrez le site officiel de l’université, puis naviguez jusqu’au formulaire au lieu de cliquer sur un lien reçu d’un inconnu."
+        },
+        "email": {
+          "title": "Attention aux faux emails",
+          "text": "Vérifiez l’adresse complète de l’expéditeur. Méfiez-vous des messages qui demandent de l’argent, un mot de passe ou un code de validation, ou qui annoncent une sélection garantie sans procédure officielle. Contactez l’établissement avec l’adresse publiée sur son site officiel lorsqu’un message semble suspect. N’ouvrez pas une pièce jointe inattendue et ne transmettez pas vos documents personnels à une adresse non vérifiée."
+        }
+      },
+      "criteria": {
+        "title": "Critères importants",
+        "summary": "Renforcez votre motivation, votre niveau linguistique et votre dossier académique.",
+        "motivation": {
+          "title": "Bonne motivation",
+          "text": "Une lettre de motivation doit démontrer un intérêt réel pour le programme. Expliquez pourquoi vous avez choisi cette formation et cet établissement, puis reliez vos études précédentes à votre projet futur. Montrez ce que vous souhaitez apporter à votre domaine, à votre communauté ou à votre pays. Évitez une lettre générique envoyée sans adaptation.",
+          "action": "Conseil pratique : appuyez votre motivation avec des exemples précis de projets, expériences ou réalisations plutôt que des affirmations générales."
+        },
+        "english": {
+          "title": "Bon niveau d’anglais",
+          "text": "Certaines universités exigent IELTS, TOEFL ou un autre justificatif linguistique, mais les exigences ne sont pas identiques pour toutes les bourses. Vérifiez le niveau demandé dans l’annonce et les conditions du programme. Certains établissements acceptent d’autres justificatifs ou accordent une exemption selon le parcours. Préparez votre test suffisamment tôt lorsqu’il est obligatoire.",
+          "note": "Toutes les bourses n’exigent pas automatiquement l’anglais : contrôlez toujours les règles du programme."
+        },
+        "academic": {
+          "title": "Bons résultats académiques",
+          "text": "Les relevés de notes et diplômes doivent être officiels, lisibles et conformes aux moyennes minimales lorsqu’elles existent. Si votre parcours comporte des interruptions ou des changements, fournissez les explications ou justificatifs demandés. Ajoutez les attestations de classement, de réussite ou de reconnaissance du diplôme lorsque le programme les réclame.",
+          "note": "Les critères académiques varient selon les établissements et les programmes."
+        }
+      },
+      "practical": {
+        "title": "Conseils pratiques",
+        "summary": "Organisez votre calendrier, votre CV et chaque dossier.",
+        "start": {
+          "title": "Commencer tôt les candidatures",
+          "text": "Commencez la recherche plusieurs mois avant l’échéance. Établissez un calendrier personnel des dates limites et anticipez les délais de recommandation, de traduction et d’attestation. Distinguez la date de l’établissement de celle de l’organisme financeur. Une nomination ou une préadmission exige une préparation encore plus précoce.",
+          "action": "Utilisez une liste de suivi indiquant le programme, les documents nécessaires, la date limite et l’état d’avancement."
+        },
+        "cv": {
+          "title": "Préparer un CV professionnel",
+          "text": "Organisez les informations personnelles et les coordonnées. Présentez la formation, les diplômes, les expériences professionnelles, stages, recherches, projets et engagements associatifs. Valorisez les compétences techniques et linguistiques. Le CV doit être clair, structuré, sans faute et adapté à la candidature.",
+          "note": "Un CV académique peut être plus détaillé qu’un CV professionnel classique. Respectez toujours le format demandé par l’établissement. Ne jamais inventer une expérience ou une compétence."
+        },
+        "personalize": {
+          "title": "Personnaliser chaque dossier",
+          "text": "Chaque bourse possède ses propres critères. Adaptez la lettre de motivation au programme, reliez vos objectifs aux domaines de formation de l’établissement et contrôlez tous les documents exigés. Évitez d’envoyer exactement le même dossier à tous les programmes.",
+          "checklist": {
+            "title": "Checklist avant envoi",
+            "eligibility": "Les critères d’admissibilité ont été lus.",
+            "documents": "Les documents sont complets.",
+            "cv": "Le CV correspond au programme.",
+            "letter": "La lettre de motivation est personnalisée.",
+            "form": "Le bon formulaire officiel est utilisé.",
+            "deadline": "La candidature sera soumise avant l’échéance."
+          },
+          "action": "Relisez l’ensemble du dossier avant validation, puis vérifiez la date et l’heure de soumission."
+        }
+      }
+    },
+    "auto": {
+      "0": "html",
+      "1": "Lumesys - Bourses",
+      "2": "Accès à la section Bourses",
+      "3": "La connexion est nécessaire pour accéder à toute la page Bourses.",
+      "4": "Se connecter avec Google",
+      "5": "TOP NAVBAR",
+      "6": "Lumina",
+      "7": "Accueil",
+      "8": "Bourses",
+      "9": "Mes dossiers",
+      "10": "Postuler",
+      "11": "Conseils",
+      "12": "Chargement des opportunités…",
+      "13": "‹",
+      "14": "›",
+      "15": "ACCUEIL",
+      "16": "BOURSES",
+      "17": "================= HEADER =================",
+      "18": "Opportunités internationales de financement",
+      "19": "Consulte les appels recensés et filtre selon ton niveau et ta nationalité. Les informations sont vérifiées au niveau de l’appel, avec les réserves affichées lorsqu’une date ou une condition reste à confirmer.",
+      "20": "================= FILTRES =================",
+      "21": "Niveau d’études",
+      "22": "Tous",
+      "23": "Licence",
+      "24": "Master",
+      "25": "Doctorat",
+      "26": "Financement",
+      "27": "Entièrement financé",
+      "28": "Partiellement financé",
+      "29": "Votre pays de nationalité",
+      "30": "Toutes les nationalités",
+      "31": "Vous pouvez saisir un autre pays. Si ses critères ne sont pas documentés, l’admissibilité sera indiquée comme à confirmer.",
+      "32": "Appels fermés ou échéances passées",
+      "33": "Autres portails déjà répertoriés — campagnes et admissibilité à vérifier",
+      "34": "Ces liens généraux sont conservés comme ressources. Ils ne représentent pas nécessairement un appel actuellement ouvert, et leur admissibilité dépend du programme, du pays ou de l’établissement.",
+      "35": "================= PORTAILS GÉNÉRAUX =================",
+      "36": "Erasmus Mundus",
+      "37": "Masters européens entièrement financés avec mobilité entre plusieurs universités partenaires.",
+      "38": "Explorer",
+      "39": "Banque Mondiale",
+      "40": "Programme de financement pour jeunes professionnels des pays en développement.",
+      "41": "Voir",
+      "42": "Turkiye",
+      "43": "Bourse complète couvrant études, logement et voyage en Turquie.",
+      "44": "VLIR",
+      "45": "Bourses belges axées sur recherche, développement et innovation.",
+      "46": "WASCAL",
+      "47": "Programme africain spécialisé en climat, environnement et agriculture durable.",
+      "48": "Innovative Medicine",
+      "49": "Programmes européens avancés en médecine, biotechnologie et recherche clinique.",
+      "50": "Voir plus",
+      "51": "Plant Health",
+      "52": "Formation spécialisée en agriculture intelligente et santé végétale.",
+      "53": "Découvrir",
+      "54": "Agrifood",
+      "55": "Programme européen en innovation alimentaire et agriculture moderne.",
+      "56": "Accéder",
+      "57": "DAAD",
+      "58": "Bourses allemandes très réputées couvrant études et recherche internationale.",
+      "59": "Fulbright",
+      "60": "Bourse américaine prestigieuse pour études et recherche aux États-Unis.",
+      "61": "Humphrey",
+      "62": "Programme de leadership professionnel aux États-Unis sans diplôme.",
+      "63": "AAUW",
+      "64": "Bourses pour femmes internationales en master et doctorat aux USA.",
+      "65": "CSC",
+      "66": "Bourses chinoises couvrant études complètes dans les universités publiques.",
+      "67": "MEXT",
+      "68": "Bourse japonaise très compétitive couvrant études et frais de vie.",
+      "69": "GKS",
+      "70": "Bourse sud-coréenne pour études complètes avec logement et allocation.",
+      "71": "Open Doors",
+      "72": "Bourse russe pour étudiants internationaux en master et doctorat.",
+      "73": "Eiffel",
+      "74": "Bourse française d’excellence pour étudiants internationaux haut niveau.",
+      "75": "ARES",
+      "76": "Bourses belges pour formation et renforcement des capacités.",
+      "77": "Orange Knowledge",
+      "78": "Bourse néerlandaise pour développement et coopération internationale.",
+      "79": "Swiss",
+      "80": "Bourses suisses pour recherche avancée et doctorat.",
+      "81": "Swedish",
+      "82": "Bourses suédoises pour master entièrement financé.",
+      "83": "Chevening",
+      "84": "Bourse britannique prestigieuse pour master entièrement financé.",
+      "85": "Commonwealth",
+      "86": "Bourses pour étudiants des pays du Commonwealth.",
+      "87": "Gates",
+      "88": "Bourse de prestige pour études à Cambridge (UK).",
+      "89": "Knight-Hennessy",
+      "90": "Bourse de leadership pour Stanford University.",
+      "91": "Rotary",
+      "92": "Bourses pour développement communautaire et leadership mondial.",
+      "93": "IsDB",
+      "94": "Bourses de la Banque islamique de développement pour pays membres.",
+      "95": "African Union",
+      "96": "Bourses de l’Union Africaine pour études supérieures et recherche.",
+      "97": "MES DOSSIERS",
+      "98": "GUIDE PRATIQUE DE CANDIDATURE",
+      "99": "Mes dossiers — Préparez votre candidature",
+      "100": "Retrouvez les documents nécessaires, découvrez comment les préparer et téléchargez des exemples pour constituer votre dossier.",
+      "101": "EXEMPLE FICTIF",
+      "102": "Aminata Diallo — exemple fictif",
+      "103": "Nationalité malienne · Licence en informatique · moyenne fictive de 14,2/20 · stage de trois mois en assistance informatique · participation bénévole à des initiations au numérique · anglais B2 · projet : Master en cybersécurité à l’étranger.",
+      "104": "Ce profil est uniquement un support pédagogique. Il ne représente ni une vraie candidature, ni un dossier officiel.",
+      "105": "Curriculum Vitae (CV)",
+      "106": "Montrer votre parcours académique, vos expériences et vos compétences.",
+      "107": "Souvent demandé",
+      "108": "À quoi sert ce document ?",
+      "109": "Le CV donne une vue rapide de votre formation, de vos expériences, de vos projets et de vos compétences. Il doit être adapté au programme visé.",
+      "110": "Que doit-il contenir ?",
+      "111": "Nom et coordonnées professionnelles, objectif académique, formation, expériences, stages, projets, compétences techniques, langues, activités bénévoles, distinctions et publications lorsqu’elles existent.",
+      "112": "Exemple concret",
+      "113": "EXEMPLE FICTIF — NE PAS UTILISER COMME DOCUMENT OFFICIEL",
+      "114": "Aminata Diallo · Licence en informatique · moyenne 14,2/20",
+      "115": "Stage de trois mois en assistance informatique",
+      "116": "Bénévolat : initiation au numérique",
+      "117": "Programmation, cybersécurité débutante, anglais B2",
+      "118": "À éviter",
+      "119": "CV trop long ou désorganisé, compétences inventées, informations sans rapport, fautes d’orthographe ou adresse électronique non professionnelle.",
+      "120": "Voir un modèle ou un guide",
+      "121": "Lettre de motivation",
+      "122": "Expliquer pourquoi vous souhaitez ce programme et pourquoi vous correspondez à ses attentes.",
+      "123": "La lettre relie votre parcours à la formation choisie et montre votre motivation, votre projet et les compétences que vous pouvez apporter.",
+      "124": "Présentation et formation, raisons du choix, expériences pertinentes, objectifs académiques et professionnels, projet après la formation, conclusion et remerciements.",
+      "125": "« Ma formation en informatique et mon expérience en assistance technique ont renforcé mon intérêt pour la sécurité des systèmes numériques. Je souhaite approfondir ces connaissances afin de contribuer à la protection des infrastructures informatiques et au développement de solutions adaptées aux organisations de mon pays. »",
+      "126": "Copier une lettre trouvée en ligne, l’envoyer à toutes les universités, répéter le CV, faire des promesses irréalistes ou oublier le programme concerné.",
+      "127": "Relevés de notes",
+      "128": "Prouver les résultats obtenus pendant les études.",
+      "129": "Document officiel",
+      "130": "Le relevé présente les unités, les notes et les résultats officiels obtenus pendant les années ou semestres d’études.",
+      "131": "Année universitaire, semestre, unités d’enseignement, notes, moyenne générale et signature ou validation de l’établissement lorsqu’elle est prévue. Les traductions certifiées peuvent être exigées.",
+      "132": "Aminata · Licence informatique · semestre 5 · Programmation : 15/20 · Réseaux : 14/20 · Cybersécurité introductive : 13/20 · moyenne générale : 14,2/20.",
+      "133": "Photos floues, pages manquantes, notes modifiées ou relevé non officiel lorsque l’organisme exige un document certifié.",
+      "134": "Demandez toujours le relevé officiel à votre établissement. Ne créez jamais vous-même un relevé pour remplacer l’original.",
+      "135": "Diplôme ou attestation de réussite",
+      "136": "Prouver que vous possédez le diplôme exigé.",
+      "137": "Il confirme le diplôme obtenu, l’établissement, la spécialité et la date d’obtention.",
+      "138": "Nom du diplôme, établissement, domaine ou spécialité, date d’obtention, signatures, cachets et éléments d’authentification. Distinguez diplôme définitif, attestation de réussite et certificat provisoire.",
+      "139": "Maquette pédagogique : « Licence en informatique », établissement fictif, date fictive, spécialité informatique. Les zones de diplôme, établissement, date et authentification sont indiquées uniquement pour expliquer la lecture.",
+      "140": "Envoyer une capture d’écran lorsque l’original est exigé, modifier une date ou un résultat, ou présenter un document provisoire comme diplôme définitif.",
+      "141": "Demandez ce document à l’établissement qui l’a délivré.",
+      "142": "Lettre de recommandation",
+      "143": "Faire confirmer vos qualités par une personne qui connaît réellement votre travail.",
+      "144": "Selon le programme",
+      "145": "Un enseignant, un encadrant ou un responsable professionnel confirme vos compétences, votre comportement et vos résultats avec des exemples concrets.",
+      "146": "Identité et fonction du recommandant, lien avec le candidat, compétences observées, exemples précis, durée de connaissance, signature et modalités d’envoi demandées.",
+      "147": "Un enseignant en informatique peut expliquer qu’Aminata a participé sérieusement à un projet universitaire, travaillé en équipe et appris rapidement. Communiquez-lui votre CV, le programme visé, les échéances et les compétences à mettre en valeur.",
+      "148": "Rédiger vous-même la lettre et imiter une signature, demander une recommandation à une personne qui ne vous connaît pas ou utiliser une lettre générique sans rapport avec la formation.",
+      "149": "Passeport ou pièce d’identité",
+      "150": "Confirmer votre identité et votre nationalité.",
+      "151": "Il confirme votre identité, votre nationalité et, selon l’appel, la validité de votre passeport.",
+      "152": "Page biographique, nom, date de naissance, nationalité, numéro, date d’expiration et qualité suffisante du scan. Vérifiez si le programme exige un passeport, une carte d’identité ou un justificatif de nationalité.",
+      "153": "Maquette neutre sans numéro, photo ou donnée réelle. La zone biographique est mise en évidence pour expliquer les informations utiles à vérifier.",
+      "154": "Scan flou ou coupé, document expiré, ou partage de vos pièces avec une personne ou un site non vérifié.",
+      "155": "Certificat de langue",
+      "156": "Prouver le niveau linguistique exigé par l’établissement.",
+      "157": "Il montre que votre niveau linguistique correspond aux exigences du programme.",
+      "158": "Nom de l’examen, date, scores par compétence, résultat global, niveau demandé, score minimum, durée de validité et éventuelles exemptions acceptées.",
+      "159": "Aminata · anglais B2 · fiche fictive avec lecture, écriture, expression orale et compréhension · date fictive · résultat global fictif.",
+      "160": "Déclarer un niveau sans preuve, modifier un score ou utiliser un certificat non accepté. Toutes les bourses ne demandent pas l’anglais : vérifiez les règles du programme.",
+      "161": "Projet d’études ou proposition de recherche",
+      "162": "Présenter ce que vous souhaitez étudier, rechercher ou réaliser.",
+      "163": "Il explique votre sujet, votre méthode et la contribution attendue. Distinguez projet d’études, Statement of Purpose, projet de recherche et proposition de recherche.",
+      "164": "Titre, contexte et problème, objectif principal, questions, méthodologie, résultats attendus, calendrier prévisionnel et bibliographie lorsque demandée.",
+      "165": "Titre : « Étude de méthodes de détection du phishing adaptées aux petites organisations ». Problème : moyens limités. Objectif : étudier des méthodes accessibles. Méthode : comparer des techniques de classification. Résultat : proposer une approche adaptée aux ressources disponibles.",
+      "166": "Sujet trop large, objectifs irréalistes, affirmations sans sources ou proposition qui ne correspond pas au programme visé.",
+      "167": "Attestation d’expérience ou de stage",
+      "168": "Prouver une expérience professionnelle, un stage ou une activité demandée.",
+      "169": "Il confirme une expérience, une mission ou une activité exigée par la bourse ou la formation.",
+      "170": "Nom de la structure, fonction, dates, missions, responsabilités, nom et fonction du signataire, signature et validation de la structure.",
+      "171": "Aminata · stage fictif de trois mois en assistance informatique · assistance aux utilisateurs · installation de postes · suivi des équipements.",
+      "172": "Inventer une expérience, exagérer ses responsabilités ou fournir une attestation sans validation de la structure concernée.",
+      "173": "Traductions et certifications",
+      "174": "Rendre les documents lisibles et authentifiables dans la langue demandée.",
+      "175": "Une traduction permet à l’établissement de lire un document dans la langue demandée et, lorsqu’elle est certifiée, d’en vérifier l’authenticité.",
+      "176": "Différence entre traduction simple et certifiée, cas de légalisation ou authentification, conservation de l’original et de sa traduction, exigences du pays et de l’établissement.",
+      "177": "Document original en français → traduction certifiée en anglais si le programme l’exige → dépôt des deux versions.",
+      "178": "Traduire soi-même lorsque la traduction certifiée est obligatoire, modifier le contenu ou déposer uniquement la traduction lorsque l’original est demandé.",
+      "179": "À quoi ressemble un dossier bien préparé ?",
+      "180": "Voici un exemple d’organisation pour le profil fictif d’Aminata Diallo. Cette liste n’est pas obligatoire pour toutes les bourses.",
+      "181": "Dossier_Aminata_Diallo/ ├── 01_CV_Aminata_Diallo.pdf ├── 02_Lettre_Motivation.pdf ├── 03_Diplome_Licence.pdf ├── 04_Releves_Notes.pdf ├── 05_Recommandation.pdf ├── 06_Passeport.pdf ├── 07_Certificat_Langue.pdf ├── 08_Projet_Etudes.pdf ├── 09_Attestation_Stage.pdf └── 10_Traductions_Certifiees.pdf",
+      "182": "La candidature réelle doit toujours respecter la liste de documents et les formats imposés par l’appel concerné.",
+      "183": "AVANT D’ENVOYER",
+      "184": "Que faut-il faire et ne pas faire ?",
+      "185": "À inclure",
+      "186": "Lire attentivement les exigences de la bourse.",
+      "187": "Vérifier que chaque document demandé est présent.",
+      "188": "Contrôler les dates, les informations et la lisibilité des fichiers.",
+      "189": "Respecter les traductions, les formats et les noms de fichiers.",
+      "190": "Conserver une copie complète du dossier envoyé.",
+      "191": "Envoyer des documents d’identité, diplômes ou relevés à un site non vérifié.",
+      "192": "Tous les documents ne sont pas demandés pour toutes les bourses. La liste officielle de chaque programme reste prioritaire.",
+      "193": "Transmettez les documents sensibles uniquement aux organismes et portails officiels vérifiés.",
+      "194": "ATELIER MES DOSSIERS",
+      "195": "ATELIER DE PRÉPARATION",
+      "196": "1",
+      "197": "Préparer",
+      "198": "2",
+      "199": "Vérifier",
+      "200": "3",
+      "201": "Traduire ou certifier",
+      "202": "4",
+      "203": "Organiser et déposer",
+      "204": "Découvrir un exemple de candidat",
+      "205": "Aminata Diallo — profil fictif",
+      "206": "Licence en informatique · moyenne fictive 14,2/20 · stage de trois mois · anglais B2 · projet fictif de Master en cybersécurité.",
+      "207": "EXEMPLE PÉDAGOGIQUE — DONNÉES FICTIVES — NE PAS UTILISER COMME DOSSIER OFFICIEL.",
+      "208": "Parcours académique",
+      "209": "Motivation et projet",
+      "210": "Références et expérience",
+      "211": "Langues et formalités",
+      "212": "Identité",
+      "213": "À créer",
+      "214": "Présenter votre parcours académique, vos expériences et vos compétences.",
+      "215": "EXEMPLE MODIFIABLE",
+      "216": "À quoi sert-il ?",
+      "217": "Que faut-il mettre dedans ?",
+      "218": "Exemple de présentation",
+      "219": "Comment l’obtenir ou le créer ?",
+      "220": "Télécharger l’exemple Word",
+      "221": "Voir le guide officiel",
+      "222": "Votre dossier est-il prêt ?",
+      "223": "Lire attentivement les exigences officielles.",
+      "224": "Vérifier chaque document demandé et sa lisibilité.",
+      "225": "Respecter les traductions, formats et noms de fichiers.",
+      "226": "Envoyer des documents sensibles à un site non vérifié.",
+      "227": "POSTULER",
+      "228": "CONSEILS",
+      "229": "GUIDE DU CANDIDAT",
+      "230": "Conseils pour réussir sa candidature",
+      "231": "Cette rubrique accompagne la préparation du dossier, la vérification des informations et la prévention des erreurs courantes.",
+      "232": "Éviter les arnaques",
+      "233": "Protégez votre argent, vos données et votre dossier.",
+      "234": "Ne jamais payer une fausse inscription",
+      "235": "Vérifiez si la candidature est gratuite ou si des frais sont prévus par le règlement officiel. Ne transmettez jamais d’argent à un individu qui promet une admission ou une bourse garantie. Méfiez-vous des paiements demandés sur WhatsApp, via un compte personnel ou un service de transfert non cité dans la procédure. Lorsqu’un frais est annoncé, confirmez son existence auprès de l’établissement. Aucun paiement ne peut garantir une bourse.",
+      "236": "Une bourse garantie contre de l’argent est un signal d’arnaque.",
+      "237": "Vérifier les domaines officiels",
+      "238": "Contrôlez le nom complet du domaine de l’université, du ministère ou de l’organisme. Une faute d’orthographe peut imiter un site officiel. Un cadenas HTTPS protège la connexion, mais ne prouve pas à lui seul que le site est officiel. Repartissez toujours du site institutionnel principal pour retrouver l’annonce et le formulaire. Évitez les liens raccourcis et les copies de portails.",
+      "239": "Bonne pratique : ouvrez le site officiel de l’université, puis naviguez jusqu’au formulaire au lieu de cliquer sur un lien reçu d’un inconnu.",
+      "240": "Attention aux faux emails",
+      "241": "Vérifiez l’adresse complète de l’expéditeur. Méfiez-vous des messages qui demandent de l’argent, un mot de passe ou un code de validation, ou qui annoncent une sélection garantie sans procédure officielle. Contactez l’établissement avec l’adresse publiée sur son site officiel lorsqu’un message semble suspect. N’ouvrez pas une pièce jointe inattendue et ne transmettez pas vos documents personnels à une adresse non vérifiée.",
+      "242": "Critères importants",
+      "243": "Renforcez votre motivation, votre niveau linguistique et votre dossier académique.",
+      "244": "Bonne motivation",
+      "245": "Une lettre de motivation doit démontrer un intérêt réel pour le programme. Expliquez pourquoi vous avez choisi cette formation et cet établissement, puis reliez vos études précédentes à votre projet futur. Montrez ce que vous souhaitez apporter à votre domaine, à votre communauté ou à votre pays. Évitez une lettre générique envoyée sans adaptation.",
+      "246": "Conseil pratique : appuyez votre motivation avec des exemples précis de projets, expériences ou réalisations plutôt que des affirmations générales.",
+      "247": "Bon niveau d’anglais",
+      "248": "Certaines universités exigent IELTS, TOEFL ou un autre justificatif linguistique, mais les exigences ne sont pas identiques pour toutes les bourses. Vérifiez le niveau demandé dans l’annonce et les conditions du programme. Certains établissements acceptent d’autres justificatifs ou accordent une exemption selon le parcours. Préparez votre test suffisamment tôt lorsqu’il est obligatoire.",
+      "249": "Toutes les bourses n’exigent pas automatiquement l’anglais : contrôlez toujours les règles du programme.",
+      "250": "Bons résultats académiques",
+      "251": "Les relevés de notes et diplômes doivent être officiels, lisibles et conformes aux moyennes minimales lorsqu’elles existent. Si votre parcours comporte des interruptions ou des changements, fournissez les explications ou justificatifs demandés. Ajoutez les attestations de classement, de réussite ou de reconnaissance du diplôme lorsque le programme les réclame.",
+      "252": "Les critères académiques varient selon les établissements et les programmes.",
+      "253": "Conseils pratiques",
+      "254": "Organisez votre calendrier, votre CV et chaque dossier.",
+      "255": "Commencer tôt les candidatures",
+      "256": "Commencez la recherche plusieurs mois avant l’échéance. Établissez un calendrier personnel des dates limites et anticipez les délais de recommandation, de traduction et d’attestation. Distinguez la date de l’établissement de celle de l’organisme financeur. Une nomination ou une préadmission exige une préparation encore plus précoce.",
+      "257": "Utilisez une liste de suivi indiquant le programme, les documents nécessaires, la date limite et l’état d’avancement.",
+      "258": "Préparer un CV professionnel",
+      "259": "Organisez les informations personnelles et les coordonnées. Présentez la formation, les diplômes, les expériences professionnelles, stages, recherches, projets et engagements associatifs. Valorisez les compétences techniques et linguistiques. Le CV doit être clair, structuré, sans faute et adapté à la candidature.",
+      "260": "Un CV académique peut être plus détaillé qu’un CV professionnel classique. Respectez toujours le format demandé par l’établissement. Ne jamais inventer une expérience ou une compétence.",
+      "261": "Personnaliser chaque dossier",
+      "262": "Chaque bourse possède ses propres critères. Adaptez la lettre de motivation au programme, reliez vos objectifs aux domaines de formation de l’établissement et contrôlez tous les documents exigés. Évitez d’envoyer exactement le même dossier à tous les programmes.",
+      "263": "Checklist avant envoi",
+      "264": "Les critères d’admissibilité ont été lus.",
+      "265": "Les documents sont complets.",
+      "266": "Le CV correspond au programme.",
+      "267": "La lettre de motivation est personnalisée.",
+      "268": "Le bon formulaire officiel est utilisé.",
+      "269": "La candidature sera soumise avant l’échéance.",
+      "270": "Relisez l’ensemble du dossier avant validation, puis vérifiez la date et l’heure de soumission.",
+      "271": "Lumesys - Plateforme de Bourses Internationales",
+      "272": "Sélectionnez un pays",
+      "273": "Compléter mon profil",
+      "274": "Ces informations servent uniquement aux règles d’éligibilité et à la préparation de votre candidature.",
+      "275": "Pays de l’indicatif",
+      "276": "+",
+      "277": "Numéro de téléphone",
+      "278": "Nationalité",
+      "279": "Pays de résidence",
+      "280": "Enregistrer mon profil",
+      "281": "Se déconnecter",
+      "282": "Pays de connexion estimé par adresse IP",
+      "283": "Cette estimation concerne la connexion Internet. Elle n’est pas la position GPS actuelle.",
+      "284": "Position actuelle de l’appareil",
+      "285": "Ville et pays GPS non disponibles: aucun service de géocodage inversé existant n’est utilisé.",
+      "286": "Actualiser la position",
+      "287": "Autoriser ma localisation",
+      "288": "Ouvrez les réglages de localisation du navigateur pour autoriser ce site, puis réessayez.",
+      "289": "Vérification de la connexion…",
+      "290": "Connectez-vous avec votre compte Lumesys pour accéder à toute la page Bourses.",
+      "291": "TABLEAU DE BORD DES BOURSES",
+      "292": "Découvrez les opportunités adaptées à votre profil",
+      "293": "Les recommandations utilisent uniquement votre nationalité, votre résidence et les informations publiées par les programmes.",
+      "294": "Opportunités recommandées",
+      "295": "Sélectionnée à partir des informations publiées, sans inventer de critères.",
+      "296": "Rechercher dans les opportunités",
+      "297": "Voir tout le catalogue",
+      "298": "ACCOMPAGNEMENT DE CANDIDATURE",
+      "299": "Préparer, déposer et suivre une candidature",
+      "300": "Chaque étape est distincte. Aucun dépôt ou statut n’est simulé.",
+      "301": "Mon profil",
+      "302": "Consultez les informations utilisées pour votre candidature.",
+      "303": "Modifier mon profil",
+      "304": "Mon éligibilité",
+      "305": "Les règles non documentées restent indiquées comme à confirmer.",
+      "306": "Choisir une bourse",
+      "307": "Sélectionnez une opportunité avant de préparer votre dossier.",
+      "308": "Préparer ma candidature",
+      "309": "Utilisez les modèles Word, explications et conseils déjà disponibles dans Mes dossiers.",
+      "310": "Ouvrir Mes dossiers",
+      "311": "5",
+      "312": "Déposer ma candidature",
+      "313": "La soumission réelle se fait uniquement sur le portail officiel.",
+      "314": "Choisissez une bourse pour afficher son portail officiel.",
+      "315": "6",
+      "316": "Suivre mes candidatures",
+      "317": "Les statuts sont enregistrés uniquement après votre confirmation.",
+      "318": "Marquer en préparation",
+      "319": "J’ai soumis sur le portail officiel",
+      "320": "Un statut « déposée » n’est enregistré qu’après votre confirmation explicite."
+    },
+    "dynamic": {
+      "erasmus-mundus-joint-masters": {
+        "program_cycle": "Appels propres à chaque consortium",
+        "destination_country": "Europe (universités partenaires)",
+        "funding_details": "Le financement et les places de bourse dépendent du consortium et de l’appel choisi.",
+        "eligibility_summary": "Candidats du monde entier. Les critères, dates, pièces et procédure varient selon le master. Une personne ayant déjà reçu une bourse EMJM ne peut pas en recevoir une seconde.",
+        "application_steps": [
+          "Choisir un master dans le catalogue officiel.",
+          "Vérifier ses critères et son calendrier.",
+          "Déposer le dossier auprès du consortium."
+        ],
+        "deadline_note": "Aucune date limite unique : consulter le consortium choisi."
+      },
+      "france-excellence-eiffel-2027": {
+        "program_cycle": "2027",
+        "destination_country": "France",
+        "eligibility_summary": "Candidats étrangers, selon les critères du niveau et de l’établissement. Le candidat ne transmet pas directement sa demande à Campus France : l’établissement français sélectionne et soumet le dossier.",
+        "application_steps": [
+          "Contacter un établissement français éligible.",
+          "Suivre sa procédure interne de sélection.",
+          "L’établissement transmet le dossier à Campus France."
+        ],
+        "deadline_note": "6 janvier 2027 : échéance de transmission par les établissements français, pas une échéance de dépôt direct par l’étudiant.",
+        "fields": [
+          "Sept domaines prioritaires définis par Campus France"
+        ]
+      },
+      "planthealth-emjm-2026": {
+        "program_cycle": "Campagne de bourse 2026",
+        "destination_country": "Espagne et universités partenaires",
+        "funding_details": "Ne pas confondre cette campagne de bourse avec les tours ultérieurs autofinancés ou financés extérieurement.",
+        "eligibility_summary": "Le cadre Erasmus Mundus accueille des candidats de toutes les régions. Les critères détaillés et le financement doivent être vérifiés dans la campagne officielle.",
+        "application_steps": [
+          "Lire les critères officiels de la campagne 2026.",
+          "Utiliser le formulaire officiel du programme."
+        ],
+        "deadline_note": "À confirmer : le calendrier consulté présente encore le cycle 2025–2026, déjà clôturé.",
+        "fields": [
+          "Santé des plantes",
+          "Agriculture"
+        ]
+      },
+      "ejust-ticad9-fall-2027": {
+        "program_cycle": "Fall 2027",
+        "destination_country": "Égypte",
+        "funding_details": "Le rapport ne confirme pas le détail des dépenses couvertes.",
+        "eligibility_summary": "Ressortissants de pays africains sauf l’Égypte, avec résidence actuelle en Afrique. Les profils recherchés comprennent notamment des chercheurs et enseignants, ou des personnes susceptibles de le devenir.",
+        "residence_conditions": "Le candidat doit résider actuellement dans un pays africain.",
+        "application_steps": [
+          "Consulter le guide officiel Fall 2027.",
+          "Déposer le dossier via la procédure d’admission internationale E-JUST."
+        ],
+        "deadline_note": "8 novembre 2026 – 10 janvier 2027; heure limite non précisée dans le rapport.",
+        "fields": [
+          "Ingénierie",
+          "Informatique / IT",
+          "Sciences fondamentales et appliquées",
+          "Affaires internationales",
+          "Humanités"
+        ]
+      },
+      "jjwbgsp-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Universités participantes hors du pays de citoyenneté et de résidence",
+        "eligibility_summary": "Citoyenneté d’un pays en développement membre de la Banque mondiale; pas de double nationalité d’un pays développé; licence obtenue au moins trois ans avant la clôture; trois ans d’emploi rémunéré pertinent dans le développement au cours des six dernières années; admission sans condition autre que le financement à un master participant.",
+        "residence_conditions": "Admission à un master participant hors du pays de citoyenneté et de résidence.",
+        "application_steps": [
+          "Vérifier sa nationalité dans la liste officielle 2027.",
+          "Obtenir une admission admissible au master participant.",
+          "Déposer la demande pendant l’une des fenêtres officielles."
+        ],
+        "deadline_note": "Deux fenêtres annoncées : 18 janvier–26 février et 29 mars–21 mai 2027. Vérifier la liste complète des pays admissibles avant de conclure pour un pays précis.",
+        "fields": [
+          "44 masters participants"
+        ]
+      },
+      "cas-anso-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Chine",
+        "eligibility_summary": "Candidats internationaux. Les règles dépendent de l’établissement participant (CAS, UCAS ou USTC) et du programme choisi.",
+        "application_steps": [
+          "Choisir l’établissement et le programme participant.",
+          "Vérifier les règles de candidature CAS/UCAS/USTC.",
+          "Confirmer la date limite dans le portail avant le dépôt."
+        ],
+        "deadline_note": "Échéance annoncée au 28 février 2027, à confirmer dans le portail (heure de Pékin)."
+      },
+      "aims-google-deepmind-ai-science-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Afrique (programme AIMS)",
+        "funding_details": "Bourse Google DeepMind complète annoncée pour les étudiants admis au programme AIMS.",
+        "eligibility_summary": "Citoyens de pays africains. Diplôme de premier cycle de quatre ans, ou diplôme de trois ans complété par une année Honours, au plus tard en août 2027.",
+        "residence_conditions": "Résider en Afrique au moment de la candidature. Cette exigence ne s’applique pas aux personnes déplacées par la guerre.",
+        "application_steps": [
+          "Consulter les critères et le portail de candidature AIMS.",
+          "Déposer le dossier en ligne dès l’ouverture annoncée le 4 janvier 2027."
+        ],
+        "deadline_note": "Ouverture le 4 janvier 2027; échéance le 8 mars 2027 à 23 h 59 SAST (UTC+2).",
+        "fields": [
+          "Sciences avec une forte composante mathématique ou computationnelle"
+        ]
+      },
+      "imim-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Europe (universités partenaires)",
+        "eligibility_summary": "Programme international de master en médecine innovante. Vérifier les critères académiques, les documents et les modalités de financement dans l’appel officiel.",
+        "application_steps": [
+          "Consulter l’appel officiel IMIM 2027–2028.",
+          "Préparer les pièces demandées.",
+          "Déposer la candidature avant l’échéance annoncée."
+        ],
+        "deadline_note": "Échéance indexée au 4 janvier 2027, à confirmer; le formulaire officiel affiche encore « Call ’26 closed ».",
+        "fields": [
+          "Médecine innovante",
+          "Biotechnologie",
+          "Recherche clinique"
+        ]
+      },
+      "ucas-chinese-government-scholarship-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Chine (UCAS)",
+        "eligibility_summary": "Bourse du gouvernement chinois pour études à l’Université chinoise des académies des sciences. Les niveaux, domaines et prestations dépendent des règles UCAS 2027.",
+        "application_steps": [
+          "Choisir un programme UCAS admissible.",
+          "Vérifier les exigences de candidature et les pièces requises.",
+          "Déposer la demande via le portail UCAS avant la date limite."
+        ],
+        "deadline_note": "Échéance annoncée le 28 février 2027, heure de Pékin (UTC+8)."
+      },
+      "turkiye-burslari-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Turquie",
+        "funding_details": "Bourse complète selon les règles du cycle annoncé; confirmer les prestations dans le formulaire 2027.",
+        "eligibility_summary": "Programme international de bourses turques. Le cycle 2027 reste à confirmer: la période annoncée doit être vérifiée dans le formulaire officiel avant publication.",
+        "application_steps": [
+          "Attendre l’ouverture officielle du formulaire 2027.",
+          "Vérifier le cycle, les niveaux et les pièces requises.",
+          "Déposer la candidature pendant la fenêtre officielle."
+        ],
+        "deadline_note": "Fenêtre prévisionnelle du 10 janvier au 20 février 2027; calendrier officiel 2027 et activation du formulaire à confirmer."
+      },
+      "mandela-rhodes-2028": {
+        "program_cycle": "Cohorte 2028",
+        "destination_country": "Afrique du Sud",
+        "eligibility_summary": "Citoyens de tout pays africain; âge de 19 à 29 ans durant l’année de candidature; diplôme de premier cycle avec très bons résultats au 1er janvier 2028; anglais suffisant pour des études postgraduate.",
+        "application_steps": [
+          "Vérifier l’admissibilité et les programmes sud-africains reconnus.",
+          "Déposer le dossier dans le portail officiel pendant la période d’ouverture."
+        ],
+        "deadline_note": "Ouverture le 9 mars 2027; clôture le 14 avril 2027 à 23 h 59 UTC+2."
+      },
+      "mauritius-africa-scholarship-2027": {
+        "program_cycle": "2027",
+        "destination_country": "Maurice",
+        "eligibility_summary": "Âge licence : plus de 18 ans et moins de 26 ans au 1er janvier 2028. MPhil/PhD : moins de 40 ans. Admission à temps plein en présentiel dans un établissement public mauricien requise.",
+        "residence_conditions": "Le candidat doit être résident d’un État membre actif de l’Union africaine ou d’un pays africain du Commonwealth.",
+        "application_steps": [
+          "Demander l’admission à un programme admissible à Maurice.",
+          "Transmettre le dossier à l’agence de nomination du pays de citoyenneté; les dossiers directs ne sont pas traités."
+        ],
+        "deadline_note": "Échéance électronique le 17 mars 2027; dossier papier le 31 mars 2027. Les pages HEC et ministère sont accessibles; aucun formulaire direct n’a été vérifié. Suivre l’agence nationale de nomination."
+      },
+      "isdb-icf-undergraduate-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Pays membres de l’IsDB",
+        "eligibility_summary": "Programme ICF pour les pays membres les moins avancés. Le Mali est indiqué parmi les pays admissibles; la liste complète doit être vérifiée dans le guide courant.",
+        "application_steps": [
+          "Vérifier sa nationalité dans le guide ICF courant.",
+          "Contrôler les conditions académiques et financières.",
+          "Confirmer le portail et la date limite avant dépôt."
+        ],
+        "deadline_note": "Appel 2027–2028 annoncé, mais date limite non confirmée."
+      },
+      "isdb-msc-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Pays membres de l’IsDB",
+        "eligibility_summary": "Programme M.Sc. pour les pays membres les moins avancés. L’admissibilité dépend du pays, du niveau et des critères académiques du guide courant.",
+        "application_steps": [
+          "Vérifier sa nationalité dans le guide M.Sc. courant.",
+          "Contrôler les conditions académiques.",
+          "Confirmer le portail et la date limite avant dépôt."
+        ],
+        "deadline_note": "Appel 2027–2028 annoncé, mais date limite non confirmée."
+      },
+      "isdb-msp-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Pays membres de l’IsDB",
+        "eligibility_summary": "Programme MSP pour les pays membres. Les conditions de niveau, de discipline et de dossier doivent être vérifiées dans le guide courant.",
+        "application_steps": [
+          "Vérifier sa nationalité dans les règles MSP.",
+          "Contrôler les domaines, le niveau et les pièces.",
+          "Confirmer le portail et la date limite avant dépôt."
+        ],
+        "deadline_note": "Appel 2027–2028 annoncé, mais date limite non confirmée.",
+        "fields": [
+          "Sciences appliquées",
+          "Technologies de pointe"
+        ]
+      },
+      "isdb-spmc-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Pays non membres de l’IsDB (communautés musulmanes)",
+        "eligibility_summary": "Programme SPMC distinct, destiné aux communautés musulmanes de pays non membres. Le Mali est membre de l’IsDB et ne doit pas être traité comme admissible à ce volet.",
+        "residence_conditions": "Programme destiné à certaines communautés musulmanes dans des pays non membres.",
+        "application_steps": [
+          "Vérifier que le pays est non membre de l’IsDB.",
+          "Contrôler les règles de communauté musulmane et les niveaux.",
+          "Confirmer le portail et la date limite avant dépôt."
+        ],
+        "deadline_note": "Appel 2027–2028 annoncé, mais date limite non confirmée."
+      },
+      "nl-scholarship-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Pays-Bas",
+        "funding_details": "Aide de 5 000 € pour la première année; financement non intégral.",
+        "eligibility_summary": "Candidats hors Espace économique européen, sous réserve des critères de l’établissement participant. Études à temps plein; le candidat ne doit pas déjà avoir obtenu un diplôme dans un établissement néerlandais.",
+        "application_steps": [
+          "Choisir un établissement participant.",
+          "Vérifier sa date limite et ses exigences propres.",
+          "Déposer la candidature selon les instructions de l’établissement."
+        ],
+        "deadline_note": "Aucune date nationale unique; échéances fixées par chaque établissement."
+      },
+      "vlir-uos-icp-connect-2027-2028": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Belgique",
+        "eligibility_summary": "La liste officielle des 25 pays ne cite pas le Mali, alors que la page de l’appel indique que le Mali a récemment été ajouté. L’admissibilité malienne est contradictoire et doit rester à confirmer. Limites d’âge et autres critères varient selon le programme.",
+        "residence_conditions": "La règle générale exige une nationalité admissible et une résidence dans l’un des pays admissibles au moment de la candidature; ce n’est pas nécessairement le pays de nationalité.",
+        "application_steps": [
+          "Sélectionner un programme ICP Connect parmi les 12 annoncés.",
+          "Vérifier sa date limite et les conditions du programme choisi.",
+          "Pour le Mali, obtenir une confirmation écrite de VLIR-UOS avant de traiter l’admissibilité comme confirmée."
+        ],
+        "deadline_note": "28 février 2027 est une échéance de référence; vérifier les dates propres au programme choisi.",
+        "fields": [
+          "12 programmes; critères et dates propres à chaque programme"
+        ]
+      },
+      "auf-eugen-ionescu-2026-2027": {
+        "program_cycle": "2026–2027",
+        "destination_country": "Roumanie",
+        "eligibility_summary": "Les nationalités des États/gouvernements membres ou observateurs de l’OIF, ainsi que l’Algérie, sont admissibles selon l’appel. Il faut être doctorant ou enseignant-chercheur affilié à un établissement membre de l’AUF, avoir un niveau de français B2 minimum et une attestation d’accueil roumaine.",
+        "residence_conditions": "Affiliation à un établissement d’enseignement supérieur membre de l’AUF situé dans un pays admissible; une attestation d’accueil d’un établissement roumain partenaire est requise.",
+        "application_steps": [
+          "Obtenir l’attestation d’accueil d’un établissement roumain partenaire.",
+          "Préparer les justificatifs d’affiliation et de langue.",
+          "Soumettre le dossier en ligne avant la clôture."
+        ],
+        "deadline_note": "15 décembre 2026 à 23 h 59, heure de Bucarest (GMT+2), soit 21 h 59 à Bamako."
+      },
+      "mbzuai-msc-phd-2027": {
+        "program_cycle": "Admission 2027",
+        "destination_country": "Émirats arabes unis",
+        "funding_details": "Financement annoncé pour la majorité des programmes MSc/PhD; vérifier le programme exact.",
+        "eligibility_summary": "Candidats internationaux. Les conditions académiques, les documents et le financement dépendent du programme MSc ou PhD choisi.",
+        "application_steps": [
+          "Choisir le programme MSc ou PhD.",
+          "Vérifier les conditions académiques du programme.",
+          "Déposer la candidature via le portail officiel avant l’échéance."
+        ],
+        "deadline_note": "15 décembre 2026 à 17 h GST (13 h à Bamako), pour la plupart des programmes MSc/PhD.",
+        "fields": [
+          "Intelligence artificielle",
+          "Informatique",
+          "Sciences computationnelles"
+        ]
+      },
+      "mbzuai-computational-biology-2027": {
+        "program_cycle": "Admission 2027",
+        "destination_country": "Émirats arabes unis",
+        "funding_details": "Financement à vérifier dans les conditions propres au parcours Computational Biology.",
+        "eligibility_summary": "Candidats internationaux répondant aux conditions académiques propres au programme Computational Biology.",
+        "application_steps": [
+          "Consulter les conditions du programme Computational Biology.",
+          "Préparer les pièces académiques requises.",
+          "Déposer la candidature via le portail officiel."
+        ],
+        "deadline_note": "22 janvier 2027 à 17 h GST.",
+        "fields": [
+          "Biologie computationnelle",
+          "Intelligence artificielle",
+          "Sciences de la vie"
+        ]
+      },
+      "mbzuai-applied-ai-2027": {
+        "program_cycle": "Master 2027",
+        "destination_country": "Émirats arabes unis",
+        "funding_details": "Financement particulier à vérifier; ne pas appliquer automatiquement le financement des autres programmes MSc/PhD.",
+        "eligibility_summary": "Candidats internationaux répondant aux conditions académiques du Master Applied AI.",
+        "application_steps": [
+          "Lire les conditions spécifiques du Master Applied AI.",
+          "Vérifier les prestations de financement annoncées.",
+          "Déposer la candidature via le portail officiel."
+        ],
+        "deadline_note": "28 février 2027; heure non précisée dans l’audit.",
+        "fields": [
+          "Intelligence artificielle appliquée"
+        ]
+      },
+      "khalifa-bachelor-fall-2027": {
+        "program_cycle": "Fall 2027",
+        "destination_country": "Émirats arabes unis",
+        "funding_details": "Bourses de Bachelor au mérite; vérifier les taux et les conditions du cycle.",
+        "eligibility_summary": "Candidats internationaux pour l’admission Bachelor Fall 2027. Les bourses sont attribuées selon les règles de mérite de l’université.",
+        "application_steps": [
+          "Consulter les conditions d’admission Bachelor.",
+          "Vérifier les critères de mérite.",
+          "Déposer la candidature via le portail officiel."
+        ],
+        "deadline_note": "1er février 2027; échéance indiquée pour les candidatures Bachelor, pas pour tous les programmes."
+      },
+      "khalifa-phd-fall-2027": {
+        "program_cycle": "Fall 2027",
+        "destination_country": "Émirats arabes unis",
+        "funding_details": "Financement PhD selon les règles du programme et la sélection.",
+        "eligibility_summary": "Candidats internationaux pour l’admission PhD Fall 2027. Les financements et les conditions sont propres au programme choisi.",
+        "application_steps": [
+          "Choisir un programme PhD.",
+          "Vérifier les conditions académiques et de financement.",
+          "Déposer la candidature via le portail officiel."
+        ],
+        "deadline_note": "1er février 2027; échéance indiquée pour les candidatures PhD, pas pour tous les Masters."
+      },
+      "oead-ernst-mach-2027": {
+        "program_cycle": "2027–2028",
+        "destination_country": "Autriche",
+        "funding_details": "Financement d’un séjour de mobilité; ne pas présenter comme une bourse pour un diplôme complet.",
+        "eligibility_summary": "Étudiants Bachelor ou Master inscrits dans une université hors d’Europe, pour une mobilité de 4 à 10 mois dans une University of Applied Sciences autrichienne.",
+        "residence_conditions": "Étudiant inscrit dans une université située hors d’Europe.",
+        "application_steps": [
+          "Obtenir l’acceptation de l’établissement autrichien d’accueil.",
+          "Préparer le dossier de mobilité.",
+          "Déposer la demande avant l’échéance."
+        ],
+        "deadline_note": "1er février 2027 à 23 h 59 CET; mobilité de 4 à 10 mois, pas un diplôme complet.",
+        "fields": [
+          "Mobilité d’études ou de recherche"
+        ]
+      },
+      "eismv-senegal-master-2026": {
+        "program_cycle": "Appel 2026",
+        "destination_country": "Sénégal",
+        "funding_details": "12 bourses de Master annoncées; vérifier les prestations exactes dans l’appel.",
+        "eligibility_summary": "Appel réservé aux ressortissants sénégalais. Cette fiche ne doit pas être proposée aux candidats maliens.",
+        "application_steps": [
+          "Vérifier les conditions de nationalité sénégalaise.",
+          "Consulter l’annonce officielle DBS Togo.",
+          "Déposer le dossier selon la procédure indiquée."
+        ],
+        "deadline_note": "15 décembre 2026 à 17 h GMT; appel réservé aux ressortissants sénégalais.",
+        "fields": [
+          "Santé animale",
+          "Production animale"
+        ]
+      },
+      "inagbe-angola-licence-2026": {
+        "program_cycle": "Appel 2026",
+        "destination_country": "Angola",
+        "funding_details": "Financement à confirmer dans l’appel officiel.",
+        "eligibility_summary": "Appel réservé aux citoyens angolais résidant ou inscrits en Angola; âge maximal 25 ans et moyenne d’au moins 16/20.",
+        "residence_conditions": "Résidence ou inscription en Angola.",
+        "application_steps": [
+          "Vérifier la nationalité et la résidence ou inscription en Angola.",
+          "Contrôler l’âge, la moyenne et les filières ciblées.",
+          "Vérifier immédiatement si le portail reste ouvert."
+        ],
+        "deadline_note": "14 décembre 2026 à 23 h 59, heure de l’appel; portail à vérifier immédiatement.",
+        "fields": [
+          "Filières ciblées par l’appel"
+        ]
+      },
+      "meig-geneva-admission-2027": {
+        "program_cycle": "Admission 2027–2028",
+        "destination_country": "Suisse",
+        "funding_details": "Possibilité d’aide financière partielle sur les frais de scolarité; ce n’est pas une bourse intégrale garantie.",
+        "eligibility_summary": "Admission internationale au Master of Advanced Studies MEIG. Une aide financière partielle peut être demandée avec la candidature.",
+        "application_steps": [
+          "Vérifier les prérequis académiques du programme.",
+          "Déposer la demande d’admission.",
+          "Demander l’aide financière partielle avec le dossier si nécessaire."
+        ],
+        "deadline_note": "Session en cours jusqu’au 20 décembre 2026; autre session annoncée du 1er janvier au 15 février 2027.",
+        "fields": [
+          "Gouvernance européenne et internationale"
+        ]
+      }
+    }
   },
   "messenger": {
     "searchByName": "Rechercher par nom, prénom ou e-mail…",

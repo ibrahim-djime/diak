@@ -11,13 +11,14 @@
         { code: "ar", label: "العربية", flag: "🇸🇦", dir: "rtl" }
     ];
     const STORAGE_KEY = "lumesys_language_v1";
-    const CACHE_PREFIX = "lumesys_language_cache_v11_";
+    const CACHE_PREFIX = "lumesys_language_cache_v14_";
     const supported = new Set(LOCALES.map(function (locale) { return locale.code; }));
     const dictionaries = Object.create(null);
     const dictionaryBase = new URL("../Lang/", document.currentScript ? document.currentScript.src : document.baseURI);
     const missingReported = new Set();
     const requestedLocale = readRequestedLocale();
-    let activeLocale = requestedLocale || readSavedLocale();
+    const savedLocale = readSavedLocale();
+    let activeLocale = requestedLocale || savedLocale || detectBrowserLocale() || "fr";
     let pickerOptions = [];
     let selectionVersion = 0;
     let profileRestoreInFlight = false;
@@ -30,10 +31,36 @@
     function readSavedLocale() {
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
-            return supported.has(saved) ? saved : "fr";
+            return supported.has(saved) ? saved : null;
         } catch (_) {
-            return "fr";
+            return null;
         }
+    }
+
+    function detectBrowserLocale() {
+        const candidates = [];
+        try {
+            if (Array.isArray(navigator.languages)) candidates.push.apply(candidates, navigator.languages);
+        } catch (_) {}
+        try {
+            if (navigator.language) candidates.push(navigator.language);
+        } catch (_) {}
+
+        for (let index = 0; index < candidates.length; index += 1) {
+            const normalized = String(candidates[index]).trim().toLowerCase().replace("_", "-");
+            if (!normalized) continue;
+            const exact = LOCALES.find(function (locale) {
+                return locale.code.toLowerCase() === normalized;
+            });
+            if (exact) return exact.code;
+            const base = normalized.split("-")[0];
+            if (base === "zh") return "zh-CN";
+            const baseLocale = LOCALES.find(function (locale) {
+                return locale.code.toLowerCase() === base;
+            });
+            if (baseLocale) return baseLocale.code;
+        }
+        return null;
     }
 
     if (requestedLocale) {
@@ -88,7 +115,7 @@
         } catch (_) {}
 
         try {
-            const version = "20261129-information-i18n-r12";
+            const version = "20261215-central-language-r14";
             const responses = await Promise.all([
                 fetch(new URL(encodeURIComponent(locale) + ".json?v=" + version, dictionaryBase), { cache: "no-cache" }),
                 fetch(new URL(encodeURIComponent(locale) + "-pages.json?v=" + version, dictionaryBase), { cache: "no-cache" })
@@ -274,22 +301,24 @@
 
     async function restoreProfileLocale() {
         const store = window.InfoProfileStore;
-        if (requestedLocale || !store || profileRestoreInFlight) return;
+        if (requestedLocale || readSavedLocale() || !store || profileRestoreInFlight) return false;
         profileRestoreInFlight = true;
         const version = selectionVersion;
         try {
             await store.ready;
             const user = await store.getUser();
-            if (!user || version !== selectionVersion) return;
+            if (!user || version !== selectionVersion) return false;
             const profile = await store.load();
             if (version === selectionVersion && profile && supported.has(profile.preferredLanguage)) {
                 await setLanguage(profile.preferredLanguage);
+                return true;
             }
         } catch (error) {
             console.warn("Lumesys i18n: préférence Firebase indisponible.", error);
         } finally {
             profileRestoreInFlight = false;
         }
+        return false;
     }
 
     async function setLanguage(locale) {
@@ -309,10 +338,15 @@
 
     setDocumentLocale(activeLocale);
     buildPicker();
-    const ready = Promise.all([loadLocale("fr"), loadLocale(activeLocale)]).then(function () {
+    const ready = Promise.all([loadLocale("fr"), loadLocale(activeLocale)]).then(async function () {
         applyTranslations(document);
         updatePicker();
-        restoreProfileLocale();
+        if (!requestedLocale && !readSavedLocale()) {
+            const restored = await restoreProfileLocale();
+            if (!restored) {
+                try { localStorage.setItem(STORAGE_KEY, activeLocale); } catch (_) {}
+            }
+        }
     });
     document.addEventListener("info:firebase-ready", restoreProfileLocale);
 

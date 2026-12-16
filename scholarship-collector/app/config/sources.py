@@ -14,11 +14,15 @@ SOURCES = [
         "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
         "seed_urls": [
             "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+            "https://www.worldbank.org/en/brief/2026/07/15/countries-eligible-for-jjwbgsp-scholarship",
+            "https://www.worldbank.org/en/brief/2026/08/21/jjwbgsp-participating-programs",
+            "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf",
+            "https://thedocs.worldbank.org/en/doc/0d33194c7bbb3436f3c4cb24e8e3fa6f-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W2.pdf",
+        ],
+        "historical_urls": [
             "https://www.worldbank.org/en/programs/scholarships/brief/countries-eligible-for-jjwbgsp-scholarship",
             "https://www.worldbank.org/en/programs/scholarships/brief/jjwbgsp-participating-programs-2022-2024-application-window-1",
             "https://www.worldbank.org/en/programs/scholarships/brief/jjwbgsp-participating-programs-2022-2024-application-window-2",
-            "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf",
-            "https://thedocs.worldbank.org/en/doc/0d33194c7bbb3436f3c4cb24e8e3fa6f-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W2.pdf",
         ],
         "country": "International",
         "priority": 1,
@@ -647,7 +651,7 @@ SOURCES.extend([
     _catalog_source(
         "cape-verde-ficase", "FICASE Cap-Vert", [
             "https://ficase.cv/",
-            "https://ficase.cv/index.php/programas/os-nossos-programas/assets/assets/docs/doc/assets/docs/processos/processos/assets/docs/processos/index.php?page=projeto&programa=Bolsas_de_Estudo",
+            "https://ficase.cv/index.php?page=projeto&programa=Bolsas_de_Estudo",
             "https://ficase.cv/index.php?page=documentos",
             "https://www.dgesc.gov.cv/",
         ],
@@ -902,7 +906,7 @@ SOURCES.extend([
     _catalog_source(
         "north-macedonia-scholarships", "Ministère de l'Éducation de Macédoine du Nord", [
             "https://mon.gov.mk/",
-            "https://stipendiumhungaricum.hu/partners/www.ched.gov.ph/?partner=north-macedonia",
+            "https://stipendiumhungaricum.hu/partners/?partner=north-macedonia",
             "https://vlada.mk/",
         ],
     ),
@@ -998,3 +1002,91 @@ SOURCES.extend([
         ],
     ),
 ])
+
+
+def _apply_catalog_verification_schema():
+    defaults = {
+        "eligible_nationalities": None,
+        "excluded_nationalities": None,
+        "eligible_regions": None,
+        "residence_countries": None,
+        "residence_regions": None,
+        "eligibility_rule_text": None,
+        "application_status": "unknown",
+        "verification_status": "unverified",
+        "opens_at": None,
+        "deadline_at": None,
+        "deadline_timezone": None,
+        "deadline_confidence": "unknown",
+        "source_url": None,
+        "final_url": None,
+        "application_url": None,
+        "page_type": None,
+        "http_status": None,
+        "content_readable": None,
+        "last_checked_at": None,
+        "nationality_evidence_url": None,
+        "deadline_evidence_url": None,
+        "eligibility_evidence_quote": None,
+        "deadline_evidence_quote": None,
+        "eligibility_conflict": False,
+        "historical_urls": [],
+    }
+    for source in SOURCES:
+        for field, value in defaults.items():
+            source.setdefault(field, value)
+        source["source_url"] = source.get("source_url") or source["url"]
+
+    overrides = {
+        "world-bank": {
+            "application_status": "upcoming",
+            "verification_status": "verified",
+            "opens_at": "2027-01-18",
+            "deadline_at": "2027-02-26",
+            "deadline_confidence": "verified",
+            "page_type": "program",
+            "content_readable": True,
+            "last_checked_at": "2026-12-14",
+            "final_url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+            "nationality_evidence_url": "https://www.worldbank.org/en/brief/2026/07/15/countries-eligible-for-jjwbgsp-scholarship",
+            "deadline_evidence_url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+        },
+        "cape-verde-ficase": {
+            "verification_status": "partially_verified",
+            "page_type": "program",
+            "content_readable": True,
+            "final_url": "https://ficase.cv/index.php?page=projeto&programa=Bolsas_de_Estudo",
+            "last_checked_at": "2026-12-14",
+            "historical_urls": [
+                "https://ficase.cv/index.php/programas/os-nossos-programas/assets/assets/docs/doc/assets/docs/processos/processos/assets/docs/processos/index.php?page=projeto&programa=Bolsas_de_Estudo",
+            ],
+        },
+        "north-macedonia-scholarships": {
+            "verification_status": "verified",
+            "page_type": "eligibility",
+            "content_readable": True,
+            "final_url": "https://stipendiumhungaricum.hu/partners/?partner=north-macedonia",
+            "last_checked_at": "2026-12-14",
+            "nationality_evidence_url": "https://stipendiumhungaricum.hu/partners/?partner=north-macedonia",
+            "historical_urls": [
+                "https://stipendiumhungaricum.hu/partners/www.ched.gov.ph/?partner=north-macedonia",
+            ],
+        },
+        "vlir-uos": {
+            "application_status": "open",
+            "verification_status": "partially_verified",
+            "deadline_at": "2027-02-28",
+            "deadline_confidence": "partially_verified",
+            "page_type": "call",
+            "eligibility_conflict": True,
+            "eligibility_rule_text": "La page d'appel mentionne le Mali, mais la liste officielle séparée des 25 pays ne le mentionne pas.",
+            "nationality_evidence_url": "https://www.vliruos.be/icp-connect-scholarship-country-list",
+            "deadline_evidence_url": "https://www.vliruos.be/get-funded/calls/icp-connect-2027-2028",
+        },
+    }
+    source_by_id = {source["id"]: source for source in SOURCES}
+    for source_id, metadata in overrides.items():
+        source_by_id[source_id].update(metadata)
+
+
+_apply_catalog_verification_schema()

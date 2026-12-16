@@ -91,3 +91,15 @@
 [dir="rtl"] body {
     text-align: right;
 }
+
+[dir="rtl"] #concours .concours-home-content {
+    align-items: flex-end;
+}
+
+[dir="rtl"] #concours .concours-home-content p {
+    text-align: right;
+}
+
+[dir="rtl"] .recrutement-home-section .recrutement-home-content p {
+    text-align: right;
+}
