@@ -45,11 +45,22 @@ service cloud.firestore {
       allow read: if isSignedIn() && request.auth.uid == userId;
       allow create, update: if isSignedIn()
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly([
-        'phoneE164', 'phoneCountry', 'phoneStatus', 'phoneLookupEnabled', 'phoneUpdatedAt',
-        'sexe', 'locationSource', 'locationUpdatedAt', 'locationCountry', 'locationRegion',
-        'locationCity', 'latitude', 'longitude', 'accuracyMeters', 'locationSharingEnabled',
-        'lastUpdatedAt', 'legacyPhoneCandidates'
+        && request.resource.data.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly([
+        'firebaseUid', 'firstName', 'lastName', 'displayName', 'preferredLanguage',
+        'profileCreatedAt', 'profileUpdatedAt', 'lastUpdatedAt',
+        'phoneE164', 'phoneCountry', 'phoneStatus', 'phoneVerified', 'phoneLookupEnabled',
+        'phoneUpdatedAt', 'legacyPhoneCandidates',
+        'sexe', 'nationality', 'residenceCountry', 'gender',
+        'locationSource', 'locationUpdatedAt', 'locationSharingEnabled',
+        'locationCountry', 'locationRegion', 'locationCity',
+        'latitude', 'longitude', 'accuracyMeters',
+        'ipCountry', 'ipCountryCode', 'ipCheckedAt',
+        'educationProfile', 'scholarshipProfile', 'scholarshipAccess',
+        'boursesSelectedOpportunityId', 'boursesApplications', 'boursesProfileUpdatedAt',
+        'informationPreferences', 'contentPreferences', 'marketplacePreferences',
+        'videoPreferences', 'concoursPreferences', 'consentPreferences',
+        'recommendationProfile', 'behaviorSummary', 'visitSummary', 'scrollSummary',
+        'downloadSummary', 'searchSummary'
         ])
         && (!('phoneE164' in request.resource.data)
         || (request.resource.data.phoneE164 is string
@@ -58,12 +69,14 @@ service cloud.firestore {
         || (request.resource.data.phoneCountry is string
           && request.resource.data.phoneCountry.matches('^[A-Z]{2}$')))
         && (!('phoneStatus' in request.resource.data)
-        || request.resource.data.phoneStatus == 'pending')
+        || request.resource.data.phoneStatus in ['pending', 'valid-unverified', 'verified'])
         && (!('phoneUpdatedAt' in request.resource.data)
         || request.resource.data.phoneUpdatedAt == request.time
         || (resource != null && request.resource.data.phoneUpdatedAt == resource.data.phoneUpdatedAt))
         && (!('phoneLookupEnabled' in request.resource.data)
         || request.resource.data.phoneLookupEnabled is bool)
+        && (!('phoneVerified' in request.resource.data)
+        || request.resource.data.phoneVerified is bool)
         && (!('legacyPhoneCandidates' in request.resource.data)
         || (request.resource.data.legacyPhoneCandidates is list
           && request.resource.data.legacyPhoneCandidates.size() <= 5))
@@ -83,8 +96,88 @@ service cloud.firestore {
         && (!('longitude' in request.resource.data)
         || (request.resource.data.longitude is number
           && request.resource.data.longitude >= -180
-          && request.resource.data.longitude <= 180));
+          && request.resource.data.longitude <= 180))
+        && (!('nationality' in request.resource.data)
+        || request.resource.data.nationality is string)
+        && (!('residenceCountry' in request.resource.data)
+        || request.resource.data.residenceCountry is string)
+        && (!('preferredLanguage' in request.resource.data)
+        || (request.resource.data.preferredLanguage is string
+          && request.resource.data.preferredLanguage.size() <= 12))
+        && (!('scholarshipAccess' in request.resource.data)
+        || (request.resource.data.scholarshipAccess is map
+          && request.resource.data.scholarshipAccess.size() <= 20))
+        && (!('boursesApplications' in request.resource.data)
+        || (request.resource.data.boursesApplications is map
+          && request.resource.data.boursesApplications.size() <= 100))
+        && (!('educationProfile' in request.resource.data)
+        || (request.resource.data.educationProfile is map
+          && request.resource.data.educationProfile.size() <= 30))
+        && (!('scholarshipProfile' in request.resource.data)
+        || (request.resource.data.scholarshipProfile is map
+          && request.resource.data.scholarshipProfile.size() <= 50))
+        && (!('consentPreferences' in request.resource.data)
+        || (request.resource.data.consentPreferences is map
+          && request.resource.data.consentPreferences.size() <= 20))
+        && (!('boursesSelectedOpportunityId' in request.resource.data)
+        || request.resource.data.boursesSelectedOpportunityId is string);
       allow delete: if false;
+
+      match /activity_events/{eventId} {
+        allow read: if isSignedIn() && request.auth.uid == userId;
+        allow create: if isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.eventType is string
+          && request.resource.data.eventType.size() <= 80
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'uid', 'eventType', 'section', 'contentId', 'category', 'metadata',
+            'createdAt', 'consentType'
+          ])
+          && (!('section' in request.resource.data)
+            || (request.resource.data.section is string
+              && request.resource.data.section.size() <= 40))
+          && (!('contentId' in request.resource.data)
+            || (request.resource.data.contentId is string
+              && request.resource.data.contentId.size() <= 200))
+          && (!('category' in request.resource.data)
+            || (request.resource.data.category is string
+              && request.resource.data.category.size() <= 80))
+          && (!('metadata' in request.resource.data)
+            || (request.resource.data.metadata is map
+              && request.resource.data.metadata.size() <= 30));
+        allow update, delete: if false;
+      }
+
+      match /activity_sessions/{sessionId} {
+        allow read: if isSignedIn() && request.auth.uid == userId;
+        allow create: if isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.startedAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'uid', 'startedAt', 'lastActivityAt', 'endedAt', 'activeDurationMs',
+            'pagesVisited', 'pageDurations', 'ended'
+          ])
+          && (!('activeDurationMs' in request.resource.data)
+            || (request.resource.data.activeDurationMs is number
+              && request.resource.data.activeDurationMs >= 0
+              && request.resource.data.activeDurationMs <= 86400000))
+          && (!('pagesVisited' in request.resource.data)
+            || (request.resource.data.pagesVisited is number
+              && request.resource.data.pagesVisited >= 0
+              && request.resource.data.pagesVisited <= 10000));
+        allow update: if isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'lastActivityAt', 'endedAt', 'activeDurationMs', 'pagesVisited',
+            'pageDurations', 'ended'
+          ])
+          && request.resource.data.startedAt == resource.data.startedAt;
+        allow delete: if false;
+      }
     }
 
     match /users/{userId} {

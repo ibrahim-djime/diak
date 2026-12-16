@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Concours announcement",
+  "type": "object",
+  "required": ["id", "title", "category", "validationStatus", "publicationStatus", "temporalStatus"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "summary": {"type": ["string", "null"]},
+    "detailedContent": {"type": ["string", "null"]},
+    "category": {"type": "string"},
+    "university": {"type": ["string", "null"]},
+    "faculty": {"type": ["string", "null"]},
+    "audience": {"type": ["string", "null"]},
+    "academicYear": {"type": ["string", "null"]},
+    "studyLevel": {"type": ["string", "null"]},
+    "bacSeries": {"type": ["array", "null"], "items": {"type": "string"}},
+    "documents": {"type": ["array", "null"], "items": {"type": "string"}},
+    "applicationMethod": {"type": ["string", "null"]},
+    "publicationDate": {"type": ["string", "null"], "format": "date"},
+    "startDate": {"type": ["string", "null"], "format": "date"},
+    "deadline": {"type": ["string", "null"], "format": "date"},
+    "fees": {"type": ["string", "null"]},
+    "applicationUrl": {"type": ["string", "null"], "format": "uri"},
+    "sourceUrl": {"type": ["string", "null"], "format": "uri"},
+    "lastVerified": {"type": ["string", "null"], "format": "date"},
+    "validationStatus": {"type": "string", "enum": ["confirmed", "pending", "contradictory", "expired", "unusable"]},
+    "publicationStatus": {"type": "string", "enum": ["draft", "published", "archived", "rejected"]},
+    "temporalStatus": {"type": "string", "enum": ["open", "upcoming", "soon", "closed", "results", "confirm"]}
+  },
+  "additionalProperties": true
+}

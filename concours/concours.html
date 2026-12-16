@@ -4,88 +4,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Découvrez les concours, les établissements, les pistes d’orientation et les informations utiles pour poursuivre vos études.">
-  <meta name="author" content="Lumesys">
+  <meta name="description" content="Concours, orientations et informations universitaires au Mali.">
   <link rel="canonical" href="https://ibrahim-djime.github.io/diak/concours/concours.html">
-  <meta property="og:title" content="Concours — Lumesys">
-  <meta property="og:description" content="Concours, orientation scolaire et résultats d’établissements réunis sur Lumesys.">
-  <meta property="og:image" content="https://ibrahim-djime.github.io/diak/images/icon-512x512.png">
-  <meta property="og:url" content="https://ibrahim-djime.github.io/diak/concours/concours.html">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Lumesys">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Concours — Lumesys">
-  <meta name="twitter:description" content="Concours, orientation scolaire et résultats d’établissements sur Lumesys.">
-  <meta name="twitter:image" content="https://ibrahim-djime.github.io/diak/images/icon-512x512.png">
   <link rel="icon" href="../images/icon-96x96.png" type="image/png" sizes="96x96">
-  <title data-i18n="contestsPage.title">Concours — Lumesys</title>
-  <link rel="stylesheet" href="concours.css">
+  <title>Concours — Lumesys</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="concours.css?v=20261216-final-r1">
   <link rel="stylesheet" href="../Lang/language.css?v=20261215-central-language-r14">
   <script defer src="../Lang/language.js?v=20261215-central-language-r14"></script>
-  <script defer src="concours.js"></script>
+  <script type="module" src="concours.js?v=20261216-final-r1"></script>
 </head>
 <body>
   <header class="contest-header">
-    <a class="contest-brand" href="../index.html" aria-label="Lumesys">
+    <a class="contest-brand" href="../index.html" aria-label="Retour à Lumesys">
       <img src="../logo/Lumesys1.png" alt="">
       <span>Lumesys</span>
     </a>
-    <a class="contest-back" href="../index.html" data-i18n="contestsPage.back">Retour à l’accueil</a>
+    <a class="contest-back" href="../index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Accueil</span>
+    </a>
   </header>
 
-  <main>
-    <section class="contest-hero">
-      <div>
-        <p class="contest-eyebrow" data-i18n="contestsPage.eyebrow">Études et avenir</p>
-        <h1 data-i18n="contestsPage.heading">Trouvez votre voie avec confiance</h1>
-        <p data-i18n="contestsPage.introduction">Explorez les établissements, préparez votre orientation et suivez les concours utiles à votre avenir.</p>
-      </div>
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="../index.html">Accueil</a>
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    <span aria-current="page">Concours</span>
+  </nav>
+
+  <main class="contest-main">
+    <section class="scholarship-banner" aria-label="Opportunités de bourses disponibles">
+      <div id="scholarshipSlides" class="scholarship-slides" aria-live="polite"></div>
+      <button type="button" id="scholarshipPrev" class="carousel-arrow carousel-arrow--prev" aria-label="Opportunité précédente">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" id="scholarshipNext" class="carousel-arrow carousel-arrow--next" aria-label="Opportunité suivante">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+      <div id="scholarshipDots" class="carousel-dots" aria-label="Choisir une opportunité"></div>
     </section>
 
-    <section class="important-notices" aria-labelledby="important-notices-title">
-      <div class="notice-heading">
-        <h2 id="important-notices-title" data-i18n="contestsPage.important">Informations importantes</h2>
-        <button id="noticePause" class="notice-pause" type="button" aria-pressed="false" data-i18n="contestsPage.pause">Mettre en pause</button>
-      </div>
-      <div id="noticeTrack" class="notice-track" aria-live="polite">
-        <p class="notice-empty" data-i18n="contestsPage.noAnnouncements">Aucune annonce importante n’est publiée pour le moment.</p>
-      </div>
-    </section>
-
-    <section class="contest-tabs" aria-label="Sections des concours">
-      <div class="tab-list" role="tablist">
-        <button id="tab-establishments" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="panel-establishments" data-i18n="contestsPage.establishments">Établissements</button>
-        <button id="tab-orientation" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-orientation" data-i18n="contestsPage.orientation">Orientation</button>
-        <button id="tab-results" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-results" data-i18n="contestsPage.results">Résultats</button>
+    <section class="main-navigation" aria-label="Navigation principale">
+      <div class="main-tab-list" role="tablist" aria-label="Rubriques principales">
+        <button id="tab-contests" class="main-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-contests" data-tab="contests">
+          <i class="fa-solid fa-mortar-board" aria-hidden="true"></i><span>CONCOURS</span>
+        </button>
+        <button id="tab-orientation" class="main-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-orientation" data-tab="orientation">
+          <i class="fa-solid fa-compass" aria-hidden="true"></i><span>ORIENTATION</span>
+        </button>
+        <button id="tab-information" class="main-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-information" data-tab="information">
+          <i class="fa-solid fa-building-columns" aria-hidden="true"></i><span>INFORMATIONS</span>
+        </button>
       </div>
 
-      <div id="panel-establishments" class="tab-panel active" role="tabpanel" aria-labelledby="tab-establishments">
-        <div id="establishmentGrid" class="establishment-grid">
-          <div class="empty-state">
-            <span aria-hidden="true">🏫</span>
-            <h2 data-i18n="contestsPage.establishmentsSoonTitle">Établissements à venir</h2>
-            <p data-i18n="contestsPage.establishmentsSoon">Les établissements proposés seront ajoutés dès que leurs informations officielles seront disponibles.</p>
-          </div>
+      <section id="panel-contests" class="main-panel active" role="tabpanel" aria-labelledby="tab-contests">
+        <div id="contestSubtabs" class="contest-subtabs" role="tablist" aria-label="Rubriques des concours"></div>
+        <div id="contestContent" class="dynamic-content"></div>
+      </section>
+
+      <section id="panel-orientation" class="main-panel" role="tabpanel" aria-labelledby="tab-orientation" hidden>
+        <div id="orientationSticky" class="orientation-sticky">
+          <div id="facultyRowOne" class="faculty-row" role="tablist" aria-label="Première rangée de facultés"></div>
+          <div id="facultyRowTwo" class="faculty-row" role="tablist" aria-label="Deuxième rangée de facultés"></div>
         </div>
-      </div>
+        <div id="orientationContent" class="orientation-content"></div>
+      </section>
 
-      <div id="panel-orientation" class="tab-panel" role="tabpanel" aria-labelledby="tab-orientation" hidden>
-        <div class="empty-state">
-          <span aria-hidden="true">🧭</span>
-          <h2 data-i18n="contestsPage.orientationSoonTitle">Conseils d’orientation à venir</h2>
-          <p data-i18n="contestsPage.orientationSoon">Les filières, formations et conseils seront publiés lorsqu’ils auront été vérifiés.</p>
-        </div>
-      </div>
-
-      <div id="panel-results" class="tab-panel" role="tabpanel" aria-labelledby="tab-results" hidden>
-        <div class="empty-state">
-          <span aria-hidden="true">📋</span>
-          <h2 data-i18n="contestsPage.resultsSoonTitle">Aucun résultat publié</h2>
-          <p data-i18n="contestsPage.noResults">Il n’y a pas encore de publication officielle de résultats.</p>
-        </div>
-      </div>
+      <section id="panel-information" class="main-panel" role="tabpanel" aria-labelledby="tab-information" hidden>
+        <div id="informationContent" class="information-grid"></div>
+      </section>
     </section>
   </main>
+
+  <div id="detailModal" class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+    <div class="detail-modal__backdrop" data-close-detail></div>
+    <section class="detail-modal__panel">
+      <button type="button" class="detail-modal__close icon-button" data-close-detail aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div id="detailModalContent"></div>
+    </section>
+  </div>
 </body>
 </html>

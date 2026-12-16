@@ -1997,6 +1997,16 @@ margin-bottom: 2%;
     overflow: hidden;
 }
 
+.bourses-verifying {
+    overflow: hidden;
+}
+
+.bourses-verifying > header,
+.bourses-verifying > main,
+.bourses-verifying > footer {
+    visibility: hidden;
+}
+
 .bourses-protection-overlay {
     position: fixed;
     inset: 0;
@@ -2178,28 +2188,16 @@ body.bourses-protected > footer {
     font-size: clamp(1.65rem, 4vw, 2.45rem);
 }
 
+.bourses-dashboard__header h2 {
+    color: #fff;
+}
+
 .bourses-dashboard__eyebrow,
 .postuler-workflow__eyebrow {
     color: #d4af37;
     font-size: .78rem;
     font-weight: 900;
     letter-spacing: .08em;
-}
-
-.bourses-dashboard__account {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 16px 0;
-}
-
-.bourses-dashboard__account span,
-.bourses-dashboard__account strong {
-    padding: 9px 12px;
-    border-radius: 999px;
-    background: #eef5fb;
-    color: #334155;
-    font-size: .86rem;
 }
 
 .bourses-dashboard__summary {
@@ -2223,8 +2221,7 @@ body.bourses-protected > footer {
     font-size: 1.8rem;
 }
 
-.bourses-dashboard__recommended,
-.bourses-dashboard__filters {
+.bourses-dashboard__recommended {
     margin-top: 24px;
     padding: 20px;
     border: 1px solid #dbe4ef;
@@ -2263,38 +2260,6 @@ body.bourses-protected > footer {
     color: #18794e;
     font-size: .75rem;
     font-weight: 900;
-}
-
-.bourses-dashboard__filters {
-    display: grid;
-    grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    align-items: end;
-}
-
-.bourses-dashboard__filters h3 {
-    grid-column: 1 / -1;
-}
-
-.bourses-dashboard__filters input,
-.bourses-dashboard__filters select {
-    width: 100%;
-    min-height: 42px;
-    padding: 9px 11px;
-    border: 1px solid #b8c8d8;
-    border-radius: 9px;
-    background: #fff;
-}
-
-.bourses-dashboard__results {
-    margin: 18px 0 10px;
-    color: #526274;
-}
-
-.bourses-dashboard__catalog {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
 }
 
 .postuler-workflow {
@@ -2348,12 +2313,7 @@ body.bourses-protected > footer {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .bourses-dashboard__recommended-grid,
-    .bourses-dashboard__catalog {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .bourses-dashboard__filters {
+    .bourses-dashboard__recommended-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -2369,7 +2329,6 @@ body.bourses-protected > footer {
     .bourses-dashboard__header,
     .postuler-workflow__header,
     .bourses-dashboard__recommended,
-    .bourses-dashboard__filters,
     .postuler-step {
         padding: 16px;
     }
@@ -2381,9 +2340,7 @@ body.bourses-protected > footer {
     }
 
     .bourses-dashboard__summary,
-    .bourses-dashboard__recommended-grid,
-    .bourses-dashboard__catalog,
-    .bourses-dashboard__filters {
+    .bourses-dashboard__recommended-grid {
         grid-template-columns: 1fr;
     }
 }

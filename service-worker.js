@@ -1,4 +1,4 @@
-const CACHE_NAME = "lumesys-cache-v28";
+const CACHE_NAME = "lumesys-cache-v34";
 
 // ============================================================
 // RESSOURCES À PRÉCHARGER

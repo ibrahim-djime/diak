@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-16T16:06:47.293Z",
+  "sourcesChecked": 8,
+  "sourcesUnavailable": [
+    {
+      "id": "dgesrs",
+      "name": "DGESRS",
+      "reason": "Invalid URL"
+    },
+    {
+      "id": "uyob",
+      "name": "UYOB",
+      "reason": "fetch failed"
+    },
+    {
+      "id": "segou",
+      "name": "Université de Ségou",
+      "reason": "fetch failed"
+    }
+  ],
+  "rawItems": [],
+  "normalizedItems": [],
+  "rejectedItems": [],
+  "pdfLinks": [
+    {
+      "sourceId": "ukb",
+      "url": "https://ukb.edu.ml/uploads/2026/11/514c728d5c3e37d7352dbd32d14eb5dd.pdf"
+    }
+  ]
+}

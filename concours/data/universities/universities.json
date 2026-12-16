@@ -1,0 +1,274 @@
+[
+  {
+    "id": "gao",
+    "name": "Université de Gao",
+    "acronym": "U-Gao",
+    "city": "Gao",
+    "officialUrl": null,
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique malienne recensée dans l’annuaire DGESRS.",
+    "verificationStatus": "listed",
+    "structures": [],
+    "formations": []
+  },
+  {
+    "id": "kayes",
+    "name": "Université de Kayes",
+    "acronym": "UKA",
+    "city": "Kayes",
+    "officialUrl": null,
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique malienne recensée dans l’annuaire DGESRS.",
+    "verificationStatus": "listed",
+    "structures": [],
+    "formations": []
+  },
+  {
+    "id": "segou",
+    "name": "Université de Ségou",
+    "acronym": "USégou",
+    "city": "Ségou",
+    "officialUrl": "https://univ-segou.ml/",
+    "campusImage": null,
+    "logo": null,
+    "description": "Établissement public proposant des formations dans les domaines agro-vétérinaire, social, technique et professionnel.",
+    "verificationStatus": "official_url",
+    "structures": [
+      {"id": "fama", "acronym": "FAMA", "name": "Faculté d’Agronomie et de Médecine Animale", "domain": "Agronomie et sciences vétérinaires", "verified": true},
+      {"id": "fasso", "acronym": "FASSO", "name": "Faculté des Sciences Sociales", "domain": "Sciences sociales", "verified": true},
+      {"id": "fages", "acronym": "FAGES", "name": "Faculté du Génie et des Sciences", "domain": "Génie et sciences", "verified": true},
+      {"id": "iufp", "acronym": "IUFP", "name": "Institut Universitaire de Formation Professionnelle", "domain": "Formation professionnelle", "verified": true}
+    ],
+    "formations": []
+  },
+  {
+    "id": "sikasso",
+    "name": "Université de Sikasso",
+    "acronym": "USi",
+    "city": "Sikasso",
+    "officialUrl": null,
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique malienne recensée dans l’annuaire DGESRS.",
+    "verificationStatus": "listed",
+    "structures": [],
+    "formations": []
+  },
+  {
+    "id": "tombouctou",
+    "name": "Université de Tombouctou",
+    "acronym": "U-Tombouctou",
+    "city": "Tombouctou",
+    "officialUrl": null,
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique malienne recensée dans l’annuaire DGESRS.",
+    "verificationStatus": "listed",
+    "structures": [],
+    "formations": []
+  },
+  {
+    "id": "ussgb",
+    "name": "Université des Sciences Sociales et de Gestion de Bamako",
+    "acronym": "USSGB",
+    "city": "Bamako",
+    "officialUrl": "https://ussgb.edu.ml/",
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique spécialisée dans les sciences sociales, économiques, juridiques et la gestion.",
+    "verificationStatus": "official_url",
+    "structures": [
+      {
+        "id": "fseg",
+        "acronym": "FSEG",
+        "name": "Faculté des Sciences Économiques et de Gestion",
+        "domain": "Économie et gestion",
+        "verified": true,
+        "relayDocuments": [
+          "Demande manuscrite d’inscription timbrée adressée au Doyen",
+          "Originaux de l’attestation du Baccalauréat et du relevé de notes, à restituer",
+          "Copies certifiées de l’attestation du Baccalauréat et des relevés",
+          "Copie d’extrait d’acte de naissance ou jugement supplétif",
+          "Certificat de nationalité",
+          "Certificat de résidence des parents ou des tuteurs"
+        ],
+        "relayStatus": "pending",
+        "fees": "Montant relayé : 6 000 FCFA pour les candidats réguliers et certains candidats libres âgés d’au plus 25 ans — à confirmer"
+      },
+      {
+        "id": "fhg",
+        "acronym": "FHG",
+        "name": "Faculté d’Histoire et de Géographie",
+        "domain": "Histoire et géographie",
+        "verified": true,
+        "relayDocuments": [
+          "Reçu du paiement effectué par TrésorPay, Orange Money, Sama Money ou Moov Money",
+          "Attestation originale du Baccalauréat",
+          "Demande timbrée adressée au Doyen",
+          "Carte scolaire"
+        ],
+        "relayPeriod": "16 novembre au 18 décembre 2026",
+        "relayStatus": "pending",
+        "fees": "À vérifier auprès de l’établissement"
+      },
+      {
+        "id": "iug",
+        "acronym": "IUG",
+        "name": "Institut Universitaire de Gestion",
+        "domain": "Gestion",
+        "verified": true,
+        "relayDocuments": [
+          "Reçu de paiement des frais d’inscription en ligne sur Campus Mali",
+          "Copie légalisée de l’attestation du Baccalauréat ou du BT2, avec présentation de l’original",
+          "Copie de la carte d’identité scolaire ou d’une pièce d’identité valide"
+        ],
+        "relayPeriod": "Campagne relayée comme clôturée au 30 novembre 2026",
+        "relayStatus": "expired",
+        "fees": "À vérifier auprès de l’établissement"
+      },
+      {"id": "iudt", "acronym": "IUDT", "name": "Institut Universitaire de Développement Territorial", "domain": "Développement territorial", "verified": true}
+    ],
+    "formations": []
+  },
+  {
+    "id": "usttb",
+    "name": "Université des Sciences, des Techniques et des Technologies de Bamako",
+    "acronym": "USTTB",
+    "city": "Bamako",
+    "officialUrl": "https://usttb.edu.ml/",
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique spécialisée dans les sciences, les techniques, les technologies, la santé et les disciplines appliquées.",
+    "verificationStatus": "official_url",
+    "structures": [
+      {"id": "fst", "acronym": "FST", "name": "Faculté des Sciences et Techniques", "domain": "Sciences et technologies", "verified": true, "relayStatus": "pending"},
+      {"id": "fmos", "acronym": "FMOS", "name": "Faculté de Médecine et d’Odontostomatologie", "domain": "Médecine et odontostomatologie", "verified": true},
+      {"id": "faph", "acronym": "FAPH", "name": "Faculté de Pharmacie", "domain": "Pharmacie", "verified": true},
+      {"id": "isa", "acronym": "ISA", "name": "Institut des Sciences Appliquées", "domain": "Sciences appliquées", "verified": true}
+    ],
+    "formations": []
+  },
+  {
+    "id": "ukb",
+    "name": "Université Kurukanfuga de Bamako",
+    "acronym": "UKB",
+    "city": "Bamako",
+    "officialUrl": "https://ukb.edu.ml/",
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique malienne organisée autour des sciences juridiques, administratives et politiques.",
+    "verificationStatus": "official_url",
+    "structures": [
+      {
+        "id": "fdpu",
+        "acronym": "FDPU",
+        "name": "Faculté de Droit Public",
+        "domain": "Droit public",
+        "verified": true,
+        "relayDocuments": [
+          "Copie légalisée de l’attestation du Baccalauréat",
+          "Copie légalisée des relevés de notes du Baccalauréat",
+          "Copie de l’extrait d’acte de naissance",
+          "Certificat de nationalité",
+          "Certificat de résidence",
+          "Quatre photos d’identité",
+          "Copie du reçu de paiement TrésorPay"
+        ],
+        "relayPeriod": "29 octobre au 20 novembre 2026",
+        "relayStatus": "expired",
+        "fees": "À vérifier auprès de l’établissement"
+      },
+      {
+        "id": "fdpri",
+        "acronym": "FDPRI",
+        "name": "Faculté de Droit Privé",
+        "domain": "Droit privé",
+        "verified": true,
+        "relayDocuments": [
+          "Copie légalisée de l’attestation du Baccalauréat",
+          "Copie légalisée des relevés de notes du Baccalauréat",
+          "Copie légalisée de l’acte de naissance",
+          "Certificat de nationalité",
+          "Certificat de résidence",
+          "Deux photos buste de l’intéressé",
+          "Deux copies du reçu de paiement"
+        ],
+        "relayStatus": "pending",
+        "fees": "À vérifier auprès de l’établissement"
+      },
+      {
+        "id": "fsap",
+        "acronym": "FSAP",
+        "name": "Faculté des Sciences Administratives et Politiques",
+        "domain": "Administration et sciences politiques",
+        "verified": true,
+        "relayDocuments": [
+          "Copie certifiée conforme de l’attestation du Baccalauréat",
+          "Copie certifiée conforme du relevé de notes",
+          "Copie de l’extrait d’acte de naissance ou jugement supplétif",
+          "Certificat de nationalité",
+          "Quatre photos d’identité récentes",
+          "Reçu de paiement des frais d’inscription"
+        ],
+        "relayPeriod": "2 novembre au 4 décembre 2026",
+        "relayStatus": "expired",
+        "fees": "À vérifier auprès de l’établissement"
+      }
+    ],
+    "formations": []
+  },
+  {
+    "id": "upb",
+    "name": "Université Polytechnique de Bandiagara",
+    "acronym": "UPB",
+    "city": "Bandiagara",
+    "officialUrl": null,
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique malienne recensée dans l’annuaire DGESRS.",
+    "verificationStatus": "listed",
+    "structures": [],
+    "formations": []
+  },
+  {
+    "id": "uyob",
+    "name": "Université Yambo Ouologuem de Bamako",
+    "acronym": "UYOB",
+    "city": "Bamako",
+    "officialUrl": "https://uyob.edu.ml/",
+    "campusImage": null,
+    "logo": null,
+    "description": "Université publique dont les formations comprennent les lettres, les langues, les sciences humaines et l’éducation.",
+    "verificationStatus": "official_url",
+    "structures": [
+      {
+        "id": "fllsl",
+        "acronym": "FLLSL",
+        "name": "Faculté des Lettres, Langues et Sciences du Langage",
+        "domain": "Lettres, langues et langage",
+        "verified": true,
+        "relayDocuments": [
+          "Pièce d’identité obligatoire",
+          "Deux photos d’identité",
+          "Copie légalisée du Baccalauréat",
+          "Copie légalisée du relevé du Baccalauréat",
+          "Certificat de nationalité",
+          "Copie d’acte de naissance",
+          "Certificat de résidence des parents ou du tuteur à Bamako, Kati et environs",
+          "Reçu de paiement TrésorPay"
+        ],
+        "relayPeriod": "30 novembre 2026 au 11 janvier 2027",
+        "relayStatus": "pending",
+          "physicalPresence": "Présence personnelle obligatoire mentionnée dans le message relayé",
+          "location": "Décanat de la faculté à Kabala — à confirmer officiellement",
+          "payment": "TrésorPay — procédure et montant à confirmer",
+        "fees": "À vérifier auprès de l’établissement"
+      },
+      {"id": "fshse", "acronym": "FSHSE", "name": "Faculté des Sciences Humaines et des Sciences de l’Éducation", "domain": "Sciences humaines et éducation", "verified": true},
+      {"id": "iut", "acronym": "IUT", "name": "Institut Universitaire de Technologie", "domain": "Technologie", "verified": true}
+    ],
+    "formations": []
+  }
+]

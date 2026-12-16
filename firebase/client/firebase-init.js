@@ -1,5 +1,10 @@
 import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import {
     getFirestore,
     initializeFirestore,
@@ -21,6 +26,9 @@ export const app = getApps().some(function (existingApp) { return existingApp.na
   ? getApp()
   : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(function (error) {
+  console.warn("Persistance Firebase Authentication impossible:", error);
+});
 export const provider = new GoogleAuthProvider();
 
 // Initialisation Firestore avec persistance multi-onglets moderne (SDK 12.3.0)

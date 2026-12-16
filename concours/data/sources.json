@@ -1,0 +1,12 @@
+[
+  {"id":"dgesrs","name":"DGESRS","url":"https://dg-enseignementsup.ml/","scope":"university_directory","status":"official"},
+  {"id":"dgesrs-public","name":"Annuaire des universités publiques","url":"https://dg-enseignementsup.ml/rubrique/universites/universites-publiques/","scope":"university_directory","status":"official"},
+  {"id":"ministry","name":"Ministère de l’Enseignement supérieur","url":"https://www.enseignementsuperieur.gouv.ml/","scope":"announcements","status":"official"},
+  {"id":"campus-mali","name":"Campus Mali","url":"https://campusmali.edu.ml/","scope":"procedures","status":"official"},
+  {"id":"cenou","name":"CENOU","url":"https://cenoumali.ml/","scope":"student_life","status":"official"},
+  {"id":"usttb","name":"USTTB","url":"https://usttb.edu.ml/","scope":"university","status":"official"},
+  {"id":"ussgb","name":"USSGB","url":"https://ussgb.edu.ml/","scope":"university","status":"official"},
+  {"id":"ukb","name":"UKB","url":"https://ukb.edu.ml/","scope":"university","status":"official"},
+  {"id":"uyob","name":"UYOB","url":"https://uyob.edu.ml/","scope":"university","status":"official"},
+  {"id":"segou","name":"Université de Ségou","url":"https://univ-segou.ml/","scope":"university","status":"official"}
+]

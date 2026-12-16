@@ -27,6 +27,72 @@ service cloud.firestore {
     match /utilisateurs/{email} {
       allow write: if request.auth != null && request.auth.token.email == email;
     }
+    match /public_profiles/{userId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false;
+    }
+    match /private_profiles/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly([
+          'firebaseUid', 'firstName', 'lastName', 'displayName', 'preferredLanguage',
+          'profileCreatedAt', 'profileUpdatedAt', 'lastUpdatedAt',
+          'phoneE164', 'phoneCountry', 'phoneStatus', 'phoneVerified', 'phoneLookupEnabled',
+          'phoneUpdatedAt', 'legacyPhoneCandidates',
+          'sexe', 'nationality', 'residenceCountry', 'gender',
+          'locationSource', 'locationUpdatedAt', 'locationSharingEnabled',
+          'locationCountry', 'locationRegion', 'locationCity',
+          'latitude', 'longitude', 'accuracyMeters',
+          'ipCountry', 'ipCountryCode', 'ipCheckedAt',
+          'educationProfile', 'scholarshipProfile', 'scholarshipAccess',
+          'boursesSelectedOpportunityId', 'boursesApplications', 'boursesProfileUpdatedAt',
+          'informationPreferences', 'contentPreferences', 'marketplacePreferences',
+          'videoPreferences', 'concoursPreferences', 'consentPreferences',
+          'recommendationProfile', 'behaviorSummary', 'visitSummary', 'scrollSummary',
+          'downloadSummary', 'searchSummary'
+        ])
+        && (!('scholarshipAccess' in request.resource.data)
+          || (request.resource.data.scholarshipAccess is map
+            && request.resource.data.scholarshipAccess.size() <= 20))
+        && (!('latitude' in request.resource.data)
+          || (request.resource.data.latitude is number
+            && request.resource.data.latitude >= -90
+            && request.resource.data.latitude <= 90))
+        && (!('longitude' in request.resource.data)
+          || (request.resource.data.longitude is number
+            && request.resource.data.longitude >= -180
+            && request.resource.data.longitude <= 180));
+      allow delete: if false;
+
+      match /activity_events/{eventId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.eventType is string
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'uid', 'eventType', 'section', 'contentId', 'category', 'metadata',
+            'createdAt', 'consentType'
+          ]);
+        allow update, delete: if false;
+      }
+
+      match /activity_sessions/{sessionId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.startedAt == request.time;
+        allow update: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.startedAt == resource.data.startedAt;
+        allow delete: if false;
+      }
+    }
     match /info_visitor_profiles/{visitorId} {
       allow write: if request.auth != null && request.auth.uid == visitorId;
     }

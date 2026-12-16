@@ -6,7 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import {
     doc,
-    getDoc,
+    getDocFromServer,
     serverTimestamp,
     setDoc
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
@@ -529,8 +529,11 @@ function setupBoursesAccess(tabController) {
         authResolved: false,
         user: null,
         profile: {},
+        profileLoading: false,
+        profileLoadError: "",
         gps: null,
         gpsPermission: "unknown",
+        gpsRevoked: false,
         gpsError: "",
         gpsRequestInFlight: false,
         ip: null,
@@ -549,16 +552,35 @@ function setupBoursesAccess(tabController) {
         Number.isFinite(state.gps.latitude) &&
         Number.isFinite(state.gps.longitude) &&
         Number.isFinite(state.gps.accuracy));
-    const canAccess = () => state.authResolved && Boolean(state.user) && gpsComplete();
+    const scholarshipAccessValid = () => {
+        const access = state.profile.scholarshipAccess || {};
+        return gpsComplete() && (
+            (access.locationAuthorized === true &&
+                access.locationCaptured === true &&
+                access.status === "validated") ||
+            (state.profile.locationSource === "gps" &&
+                Number.isFinite(state.profile.latitude) &&
+                Number.isFinite(state.profile.longitude) &&
+                Number.isFinite(state.profile.accuracyMeters))
+        );
+    };
+    const canAccess = () => state.authResolved &&
+        Boolean(state.user) &&
+        !state.profileLoading &&
+        !state.profileLoadError &&
+        !state.gpsRevoked &&
+        scholarshipAccessValid() &&
+        state.gpsPermission === "granted";
 
     const loadProfile = async (user) => {
-        const snapshot = await getDoc(doc(db, "private_profiles", user.uid));
+        const snapshot = await getDocFromServer(doc(db, "private_profiles", user.uid));
         return snapshot.exists() ? snapshot.data() : {};
     };
 
-    const setProtection = (protectedPage) => {
+    const setProtection = (protectedPage, verifying = false) => {
         document.body.classList.toggle("bourses-protected", protectedPage);
-        protectionOverlay.hidden = !protectedPage;
+        document.body.classList.toggle("bourses-verifying", verifying);
+        protectionOverlay.hidden = verifying || !protectedPage;
         ["header", "main", "footer"].forEach((selector) => {
             const element = page.querySelector(selector);
             if (!element) return;
@@ -589,24 +611,61 @@ function setupBoursesAccess(tabController) {
             longitude: position.coords.longitude,
             accuracy: position.coords.accuracy
         };
-        state.gps = gps;
-        state.gpsError = "";
         if (state.user) {
             await setDoc(doc(db, "private_profiles", state.user.uid), {
                 locationSource: "gps",
                 locationUpdatedAt: serverTimestamp(),
                 latitude: gps.latitude,
                 longitude: gps.longitude,
-                accuracyMeters: gps.accuracy
+                accuracyMeters: gps.accuracy,
+                scholarshipAccess: {
+                    locationAuthorized: true,
+                    locationCaptured: true,
+                    status: "validated",
+                    validatedAt: serverTimestamp(),
+                    locationUpdatedAt: serverTimestamp()
+                }
             }, { merge: true });
+            state.gps = gps;
+            state.gpsError = "";
             state.profile = {
                 ...state.profile,
                 locationSource: "gps",
                 latitude: gps.latitude,
                 longitude: gps.longitude,
-                accuracyMeters: gps.accuracy
+                accuracyMeters: gps.accuracy,
+                scholarshipAccess: {
+                    locationAuthorized: true,
+                    locationCaptured: true,
+                    status: "validated"
+                }
             };
         }
+    };
+
+    const persistLegacyAccess = async () => {
+        if (!state.user || !gpsComplete()) return;
+        const access = state.profile.scholarshipAccess || {};
+        if (access.locationAuthorized === true &&
+            access.locationCaptured === true &&
+            access.status === "validated") return;
+        await setDoc(doc(db, "private_profiles", state.user.uid), {
+            scholarshipAccess: {
+                locationAuthorized: true,
+                locationCaptured: true,
+                status: "validated",
+                validatedAt: serverTimestamp(),
+                locationUpdatedAt: serverTimestamp()
+            }
+        }, { merge: true });
+        state.profile = {
+            ...state.profile,
+            scholarshipAccess: {
+                locationAuthorized: true,
+                locationCaptured: true,
+                status: "validated"
+            }
+        };
     };
 
     const requestGps = () => {
@@ -623,6 +682,8 @@ function setupBoursesAccess(tabController) {
             async (position) => {
                 try {
                     await saveGps(position);
+                    state.gpsPermission = "granted";
+                    state.gpsRevoked = false;
                 } catch (error) {
                     state.gpsError = "Position obtenue, mais elle n'a pas pu être enregistrée.";
                     console.error("Enregistrement de la position GPS impossible:", error);
@@ -644,7 +705,7 @@ function setupBoursesAccess(tabController) {
     };
 
     const ensureGps = async () => {
-        if (!state.user || state.gpsRequestInFlight || gpsComplete()) return;
+        if (!state.user || state.gpsRequestInFlight) return;
         try {
             if (!navigator.permissions || typeof navigator.permissions.query !== "function") {
                 state.gpsPermission = "prompt";
@@ -653,8 +714,29 @@ function setupBoursesAccess(tabController) {
             }
             const permission = await navigator.permissions.query({ name: "geolocation" });
             state.gpsPermission = permission.state;
-            if (permission.state === "granted") requestGps();
-            else renderAll();
+            permission.onchange = () => {
+                state.gpsPermission = permission.state;
+                if (permission.state === "denied") {
+                    state.gpsRevoked = true;
+                    state.gpsError = "Autorisation de localisation refusée ou révoquée.";
+                } else {
+                    state.gpsError = "";
+                }
+                renderAll();
+            };
+            if (permission.state === "granted") {
+                if (gpsComplete() && scholarshipAccessValid()) {
+                    persistLegacyAccess()
+                        .catch((error) => {
+                            console.warn("Validation de l’accès Bourses impossible à enregistrer:", error);
+                        })
+                        .finally(renderAll);
+                } else {
+                    renderAll();
+                }
+            } else {
+                renderAll();
+            }
         } catch (error) {
             state.gpsPermission = "prompt";
             renderAll();
@@ -826,8 +908,8 @@ function setupBoursesAccess(tabController) {
 
     const renderGate = (container) => {
         container.replaceChildren();
-        if (!state.authResolved) {
-            container.append(createElement("p", "bourses-access__status", "Vérification de la connexion…"));
+        if (!state.authResolved || state.profileLoading ||
+            state.gpsPermission === "checking") {
             return;
         }
         if (!state.user) {
@@ -857,6 +939,36 @@ function setupBoursesAccess(tabController) {
             container.append(panel);
             return;
         }
+        if (state.profileLoading) {
+            container.append(createElement("p", "bourses-access__status", "Chargement du profil…"));
+            return;
+        }
+        if (state.profileLoadError) {
+            const panel = createElement("section", "bourses-access__panel");
+            panel.append(createElement("h2", "", "Profil temporairement indisponible"));
+            panel.append(createElement("p", "", "La vérification du profil n’a pas pu être terminée. Réessayez lorsque la connexion sera rétablie."));
+            const retry = createElement("button", "bourses-access__button", "Réessayer");
+            retry.type = "button";
+            retry.addEventListener("click", async () => {
+                state.profileLoading = true;
+                state.profileLoadError = "";
+                renderAll();
+                try {
+                    state.profile = await loadProfile(state.user);
+                } catch (error) {
+                    state.profileLoadError = "Chargement du profil impossible.";
+                    console.error("Chargement du profil Bourses impossible:", error);
+                } finally {
+                    state.profileLoading = false;
+                    await resolveIpCountry();
+                    renderAll();
+                    if (state.user) await ensureGps();
+                }
+            });
+            panel.append(retry);
+            container.append(panel);
+            return;
+        }
         const panel = createElement("section", "bourses-access__panel");
         panel.append(createElement("h2", "", "Ce service a besoin de votre localisation"));
         panel.append(createElement("p", "", "Autorisez la localisation de votre appareil pour accéder aux opportunités de bourses adaptées à votre situation."));
@@ -873,6 +985,15 @@ function setupBoursesAccess(tabController) {
     };
 
     const renderProtected = () => {
+        if (!state.authResolved || state.profileLoading ||
+            state.gpsPermission === "checking") {
+            setProtection(true, true);
+            accueilGate.hidden = true;
+            postulerGate.hidden = true;
+            accueilDashboard.hidden = true;
+            postulerWorkflow.hidden = true;
+            return;
+        }
         const access = canAccess();
         setProtection(!access);
         accueilGate.hidden = access;
@@ -896,18 +1017,23 @@ function setupBoursesAccess(tabController) {
         render: renderAll
     };
     tabController.access = accessController;
+    renderAll();
 
     onAuthStateChanged(auth, async (user) => {
         const version = ++authVersion;
         state.authResolved = true;
         state.user = user && !user.isAnonymous ? user : null;
         state.profile = {};
+        state.profileLoading = Boolean(state.user);
+        state.profileLoadError = "";
         state.gps = null;
+        state.gpsRevoked = false;
         state.gpsError = "";
-        state.gpsPermission = "unknown";
+        state.gpsPermission = state.user ? "checking" : "resolved";
         state.ip = null;
         state.ipError = "";
         if (state.user) {
+            renderAll();
             try {
                 state.profile = await loadProfile(user);
                 if (state.profile.locationSource === "gps" &&
@@ -921,7 +1047,10 @@ function setupBoursesAccess(tabController) {
                     };
                 }
             } catch (error) {
+                state.profileLoadError = "Chargement du profil impossible.";
                 console.error("Chargement du profil Bourses impossible:", error);
+            } finally {
+                state.profileLoading = false;
             }
         }
         await resolveIpCountry();
@@ -1010,13 +1139,6 @@ const profileEligibilityFor = (opportunity, profile) => {
     };
 };
 
-const dashboardFilters = {
-    query: "",
-    level: "all",
-    funding: "all",
-    status: "all"
-};
-
 function renderDashboard(profile, gps, ip) {
     const container = page.querySelector("#accueil-dashboard");
     if (!container) return;
@@ -1029,19 +1151,6 @@ function renderDashboard(profile, gps, ip) {
         createElement("p", "", "Les recommandations utilisent uniquement votre nationalité, votre résidence et les informations publiées par les programmes.")
     );
     container.append(header);
-
-    const account = createElement("section", "bourses-dashboard__account");
-    account.append(
-        createElement("strong", "", profile.nationality
-            ? `Nationalité : ${phoneCountryByCode.get(profile.nationality)?.name || profile.nationality}`
-            : "Nationalité à compléter"),
-        createElement("span", "", profile.residenceCountry
-            ? `Résidence : ${phoneCountryByCode.get(profile.residenceCountry)?.name || profile.residenceCountry}`
-            : "Résidence à compléter"),
-        createElement("span", "", `Position GPS : ${gps.latitude.toFixed(6)}, ${gps.longitude.toFixed(6)} · précision ${Math.round(gps.accuracy)} m`),
-        createElement("span", "", `Pays IP estimé : ${ip?.country || "indisponible"}`)
-    );
-    container.append(account);
 
     const statusCounts = {
         open: opportunities.filter((opportunity) => currentStatus(opportunity) === "open").length,
@@ -1101,92 +1210,6 @@ function renderDashboard(profile, gps, ip) {
     recommendedSection.append(recommendedGrid);
     container.append(recommendedSection);
 
-    const filters = createElement("section", "bourses-dashboard__filters");
-    filters.append(createElement("h3", "", "Rechercher dans les opportunités"));
-    const search = createElement("input", "bourses-dashboard__search");
-    search.type = "search";
-    search.placeholder = "Programme, pays, domaine…";
-    search.value = dashboardFilters.query;
-    const level = createElement("select");
-    ["all", "licence", "master", "doctorat"].forEach((value) => {
-        const option = createElement("option", "", value === "all" ? "Tous les niveaux" :
-            value.charAt(0).toUpperCase() + value.slice(1));
-        option.value = value;
-        level.append(option);
-    });
-    level.value = dashboardFilters.level;
-    const funding = createElement("select");
-    [["all", "Tout financement"], ["full", "Financement complet"], ["partial", "Financement partiel"]]
-        .forEach(([value, label]) => {
-            const option = createElement("option", "", label);
-            option.value = value;
-            funding.append(option);
-        });
-    funding.value = dashboardFilters.funding;
-    const status = createElement("select");
-    [["all", "Tous les statuts"], ["open", "Ouvertes"], ["upcoming", "À venir"],
-        ["rolling", "Échéance continue"], ["unknown", "À confirmer"]]
-        .forEach(([value, label]) => {
-            const option = createElement("option", "", label);
-            option.value = value;
-            status.append(option);
-        });
-    status.value = dashboardFilters.status;
-    filters.append(search, level, funding, status);
-    container.append(filters);
-
-    const results = createElement("p", "bourses-dashboard__results");
-    results.setAttribute("aria-live", "polite");
-    const catalog = createElement("div", "bourses-dashboard__catalog");
-    const renderCatalog = () => {
-        const query = dashboardFilters.query.toLowerCase();
-        const matching = opportunities.filter((opportunity) => {
-            const statusValue = currentStatus(opportunity);
-            if (["closed", "expired"].includes(statusValue)) return false;
-            const eligibility = profileEligibilityFor(opportunity, profile);
-            if (!eligibility.compatible) return false;
-            if (dashboardFilters.level !== "all" &&
-                !(opportunity.study_levels || []).map(normalize).includes(dashboardFilters.level)) return false;
-            if (dashboardFilters.funding !== "all" &&
-                opportunity.funding_type !== dashboardFilters.funding) return false;
-            if (dashboardFilters.status !== "all" && statusValue !== dashboardFilters.status) return false;
-            if (query && ![
-                opportunity.title,
-                opportunity.destination_country,
-                opportunity.program_cycle,
-                opportunity.eligibility_summary,
-                ...(opportunity.fields || [])
-            ].join(" ").toLowerCase().includes(query)) return false;
-            return true;
-        }).sort(compareByUrgency);
-        catalog.replaceChildren(...matching.map((opportunity) =>
-            makeOpportunityCard(opportunity, profile.nationality || "")));
-        results.textContent = `${matching.length} opportunité${matching.length > 1 ? "s" : ""} correspondante${matching.length > 1 ? "s" : ""}.`;
-    };
-
-    search.addEventListener("input", () => {
-        dashboardFilters.query = search.value.trim();
-        renderCatalog();
-    });
-    level.addEventListener("change", () => {
-        dashboardFilters.level = level.value;
-        renderCatalog();
-    });
-    funding.addEventListener("change", () => {
-        dashboardFilters.funding = funding.value;
-        renderCatalog();
-    });
-    status.addEventListener("change", () => {
-        dashboardFilters.status = status.value;
-        renderCatalog();
-    });
-    container.append(results, catalog);
-    renderCatalog();
-
-    const catalogue = createElement("button", "bourses-access__button", "Voir tout le catalogue");
-    catalogue.type = "button";
-    catalogue.addEventListener("click", () => tabController.activate("bourses"));
-    container.append(catalogue);
 }
 
 function renderPostuler(profile, gps, ip) {
