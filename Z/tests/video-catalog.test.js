@@ -39,18 +39,30 @@ test("détecte les plateformes et déduplique les variantes YouTube", () => {
   assert.equal(detectVideoLink("https://example.test/video.mp4").platform, "direct");
 });
 
+test("conserve la catégorie films des bandes-annonces YouTube", () => {
+  const record = normalizeVideoRecord({
+    id: "yt-trailer",
+    url: "https://www.youtube.com/watch?v=abc123",
+    platform: "youtube",
+    category: "films",
+    trailerType: "trailer"
+  }, "https://example.test/Z/");
+  assert.equal(record.category, "films");
+  assert.equal(record.trailerType, "trailer");
+});
+
 test("ne prépare que des lecteurs officiels et ne transforme pas les pages en fichiers", () => {
   const youtube = normalizeVideoRecord({
     id: "yt",
     url: "https://www.youtube.com/watch?v=abc123"
   }, "https://example.test/Z/");
-  assert.equal(getOfficialEmbedUrl(youtube), "https://www.youtube.com/embed/abc123?rel=0&playsinline=1");
+  assert.equal(getOfficialEmbedUrl(youtube), "https://www.youtube.com/embed/abc123?playsinline=1&rel=0&enablejsapi=1");
 
   const vimeo = normalizeVideoRecord({
     id: "vm",
     url: "https://vimeo.com/76979871"
   }, "https://example.test/Z/");
-  assert.equal(getOfficialEmbedUrl(vimeo), "https://player.vimeo.com/video/76979871");
+  assert.equal(getOfficialEmbedUrl(vimeo), "https://player.vimeo.com/video/76979871?playsinline=1");
 
   const direct = normalizeVideoRecord({
     id: "mp4",
@@ -131,6 +143,34 @@ test("réessaie le chargement d'un fichier après une erreur réseau", async () 
   assert.equal(fileRequests, 2);
 });
 
+test("charge toutes les données en séquence pour éviter une rafale réseau", async () => {
+  const files = Array.from({ length: 3 }, (_, index) => ({
+    path: `videos/sequential-${index + 1}.json`,
+    order: index + 1,
+    count: 1
+  }));
+  const payloads = new Map([
+    ["https://example.test/Z/videos-index.json", { total: 3, files }],
+    ...files.map((file, index) => [
+      `https://example.test/Z/${file.path}`,
+      [{ id: `sequential-${index}`, url: `https://youtu.be/sequential${index}` }]
+    ])
+  ]);
+  let activeRequests = 0;
+  let maximumActiveRequests = 0;
+  const fetcher = async (url) => {
+    activeRequests += 1;
+    maximumActiveRequests = Math.max(maximumActiveRequests, activeRequests);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    activeRequests -= 1;
+    return { ok: true, json: async () => payloads.get(url) };
+  };
+  const catalog = await createVideoCatalog({ baseUrl: "https://example.test/Z/", fetcher });
+  const result = await catalog.loadAllVideos();
+  assert.equal(result.videos.length, 3);
+  assert.equal(maximumActiveRequests, 1);
+});
+
 test("l'index réel correspond aux fichiers et toutes les URL sont uniques", async () => {
   const root = new URL("../", import.meta.url);
   const index = JSON.parse(await readFile(new URL("videos-index.json", root), "utf8"));
@@ -145,7 +185,9 @@ test("l'index réel correspond aux fichiers et toutes les URL sont uniques", asy
   assert.equal(entries.length, index.total);
   assert.equal(new Set(entries.map((item) => item.id)).size, entries.length);
   assert.equal(new Set(entries.map((item) => canonicalVideoKey(item.url))).size, entries.length);
-  assert.equal(index.total, 15);
+  assert.equal(index.total, entries.length);
+  assert.ok(index.total >= 1001);
+  assert.ok(index.categories && Object.keys(index.categories).length >= 10);
 });
 
 test("charge un catalogue de test de plus de 3 000 vidéos sans requêtes répétées", async () => {

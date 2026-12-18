@@ -1,0 +1,67 @@
+{
+  "module": "scripts/lumesys-recommendation.js",
+  "generatedAt": "2026-12-17",
+  "profileStore": "private_profiles/{uid}.recommendationProfile",
+  "activityStore": "private_profiles/{uid}/activity_events",
+  "anonymousStore": "localStorage/lumesys_recommendation_v1",
+  "impressionsStore": "localStorage/lumesys_recommendation_impressions_v1",
+  "existingSourcesUsed": [
+    "private_profiles",
+    "public_profiles",
+    "utilisateurs",
+    "info_visitor_profiles",
+    "info_visitor_events",
+    "info_visitor_sessions",
+    "boursesApplications"
+  ],
+  "maturityLevels": 4,
+  "weights": {
+    "follow": 8,
+    "save": 5,
+    "complete": 5,
+    "share": 4,
+    "view": 2,
+    "search": 2,
+    "filter": 2,
+    "page": 1,
+    "hide": -6
+  },
+  "firestoreRulesChanged": false,
+  "catalogLinkedFiles": 1001,
+  "browserTests": {
+    "zCards": 12,
+    "oneActiveReader": true,
+    "hideAction": true,
+    "localProfileUpdate": true,
+    "responsiveWidths": [
+      320,
+      360,
+      390,
+      414,
+      768,
+      1024,
+      1366
+    ],
+    "overflowFailures": 0,
+    "lotsObserved": 1,
+    "boursesBrowserLoaded": false,
+    "informationsBrowserLoaded": true,
+    "informationsFeedFreshnessError": "Flux non à jour (généré le 08/12/2026)"
+  },
+  "profilesTested": {
+    "A_bourses": "not_run",
+    "B_sport": "not_run",
+    "C_newVisitor": "browser anonymous profile tested",
+    "D_changePreferences": "hide action tested locally"
+  },
+  "remainingVerification": [
+    "authenticated Firestore isolation",
+    "real Dailymotion/Vimeo videos",
+    "hundreds of browser scroll lots",
+    "bourses browser page due local navigation failure"
+  ],
+  "unitTests": {
+    "passed": 9,
+    "failed": 0
+  }
+}

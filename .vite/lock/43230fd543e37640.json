@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/Mr DIAKITE/Desktop/Code/diak-github",
+  "configFile": "C:/Users/Mr DIAKITE/Desktop/Code/diak-github/Z/vite.config.ts",
+  "mode": "development",
+  "pid": 19832,
+  "startTime": "win32:639332099575520436",
+  "urls": {
+    "local": [
+      "http://127.0.0.1:3001/"
+    ],
+    "network": []
+  }
+}

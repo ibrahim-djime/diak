@@ -215,6 +215,14 @@ export function normalizeVideoRecord(record, baseUrl) {
     }
   }
   if (typeof record.description === "string" && record.description.trim()) normalized.description = record.description.trim();
+  if (typeof record.category === "string" && record.category.trim()) {
+    normalized.category = record.category.trim();
+  } else if (record.trailerType || record.platform === "youtube") {
+    normalized.category = "films";
+  }
+  if (typeof record.trailerType === "string" && record.trailerType.trim()) {
+    normalized.trailerType = record.trailerType.trim();
+  }
   if (Array.isArray(record.tags)) {
     normalized.tags = record.tags.filter((tag) => typeof tag === "string").map((tag) => tag.trim()).filter(Boolean);
   }
@@ -346,11 +354,11 @@ export async function createVideoCatalog({ baseUrl, indexUrl, fetcher = globalTh
   }
 
   async function loadAllVideos() {
-    const allRows = await Promise.all(index.files.map((file) => loadFile(file)));
     const localIds = new Set();
     const localUrls = new Set();
     const videos = [];
-    allRows.forEach((rows, fileIndex) => {
+    for (let fileIndex = 0; fileIndex < index.files.length; fileIndex += 1) {
+      const rows = await loadFile(index.files[fileIndex]);
       for (const item of rows) {
         if (localIds.has(item.id)) {
           addError(`${index.files[fileIndex].path}: identifiant dupliqué « ${item.id} » ignoré.`);
@@ -362,7 +370,7 @@ export async function createVideoCatalog({ baseUrl, indexUrl, fetcher = globalTh
           videos.push(item);
         }
       }
-    });
+    }
     return { videos, errors: [...errors] };
   }
 

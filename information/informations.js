@@ -115,15 +115,29 @@
   }
 
   function logArticleEvent(action, article, extra) {
-    if (!window.InfoAnalytics || typeof window.InfoAnalytics.logEvent !== "function") return;
     const geo = getVisitorGeo();
-    window.InfoAnalytics.logEvent(action, Object.assign({
+    const details = Object.assign({
       articleId: String(article.id || articleKey(article)),
       category: String(article.category || ""),
       source: String(article.sourceId || article.sourceName || article.source || ""),
       region: String(geo && geo.region || article.region || ""),
       country: String(geo && geo.country || article.country || "")
-    }, extra || {}));
+    }, extra || {});
+    if (window.InfoAnalytics && typeof window.InfoAnalytics.logEvent === "function") {
+      window.InfoAnalytics.logEvent(action, details);
+    }
+    const mappedAction = action === "favorite_add" ? "save" :
+      action === "article_open" ? "view" :
+      action === "article_share" ? "share" :
+      action === "category_ignored" ? "hide" :
+      action === "category_interested" ? "follow" : "page";
+    window.LumesysRecommendations?.record(mappedAction, {
+      section: "informations",
+      contentId: details.articleId,
+      category: details.category,
+      source: details.source,
+      metadata: details
+    });
   }
 
   function observeArticleImpression(element, article) {

@@ -1,0 +1,48 @@
+﻿{
+    "generatedAt":  "2026-12-17T12:29:27.3535441+00:00",
+    "totalUniqueCandidates":  1000,
+    "target":  1000,
+    "reachedTarget":  true,
+    "videoFilesDownloaded":  false,
+    "linksOnly":  true,
+    "sources":  [
+                    "Sports-1M",
+                    "NBA-Games",
+                    "FIFA-World-Cup-Games"
+                ],
+    "validationStatus":  "Candidates not yet individually playback-tested",
+    "categories":  [
+                       {
+                           "name":  "football",
+                           "count":  63
+                       },
+                       {
+                           "name":  "basketball",
+                           "count":  202
+                       },
+                       {
+                           "name":  "athletics",
+                           "count":  23
+                       },
+                       {
+                           "name":  "other-sports",
+                           "count":  599
+                       },
+                       {
+                           "name":  "sports-combat",
+                           "count":  18
+                       },
+                       {
+                           "name":  "motor-sports",
+                           "count":  56
+                       },
+                       {
+                           "name":  "water-sports",
+                           "count":  21
+                       },
+                       {
+                           "name":  "sports-racket",
+                           "count":  18
+                       }
+                   ]
+}

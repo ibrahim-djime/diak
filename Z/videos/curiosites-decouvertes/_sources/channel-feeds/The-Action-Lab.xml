@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UC1VLQPn9cYSqx8plbk9RxxQ"/>
+ <id>yt:channel:1VLQPn9cYSqx8plbk9RxxQ</id>
+ <yt:channelId>1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+ <title>The Action Lab</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ"/>
+ <author>
+  <name>The Action Lab</name>
+  <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+ </author>
+ <published>2016-05-12T08:18:01+00:00</published>
+ <entry>
+  <id>yt:video:R8VM2NlWVZQ</id>
+  <yt:videoId>R8VM2NlWVZQ</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>Seeing Through Walls Using Nothing but Wi-Fi</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=R8VM2NlWVZQ"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-12-12T16:02:38+00:00</published>
+  <updated>2026-12-13T04:58:09+00:00</updated>
+  <media:group>
+   <media:title>Seeing Through Walls Using Nothing but Wi-Fi</media:title>
+   <media:content url="https://www.youtube.com/v/R8VM2NlWVZQ?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/R8VM2NlWVZQ/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Thanks to Wispr Flow for sponsoring this video! Check them out at https://ref.wisprflow.ai/the-action-lab-yt and use code ACTIONLAB for a free month of Wispr Flow Pro!
+
+RuView by rUv (@ruvnet) — 
+https://github.com/ruvnet/RuView
+(MIT License, © 2024 rUv)
+
+RavenScope by tmanish 
+https://github.com/tmanish/raven-scope
+(MIT License, © 2026 RavenScope contributors)
+
+Hardware: ESP32-S3 development board (N16R8) running RuView's CSI firmware.
+
+Note: For this video I used a modified version of RavenScope (added ESP32/CSI support, a live signal graph, and a full-screen display) and a lightly modified version of RuView's ESP32 firmware. All credit for the original projects goes to their creators. Check out their repos!
+
+Further reading
+&quot;DensePose From WiFi&quot; — Geng, Huang &amp; De la Torre, Carnegie Mellon University (2022): https://arxiv.org/abs/2301.00250
+IEEE 802.11bf — the upcoming Wi-Fi sensing standard: https://standards.ieee.org/beyond-standards/ieee-802-11bf-aims-to-enable-a-new-application-of-wlan-technology-wlan-sensing</media:description>
+   <media:community>
+    <media:starRating count="10667" average="5.00" min="1" max="5"/>
+    <media:statistics views="619431"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:1bzWdlIgvh8</id>
+  <yt:videoId>1bzWdlIgvh8</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>This Pile of Sticks Reveals a Strange Truth About AI</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=1bzWdlIgvh8"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-12-05T16:02:13+00:00</published>
+  <updated>2026-12-12T17:08:59+00:00</updated>
+  <media:group>
+   <media:title>This Pile of Sticks Reveals a Strange Truth About AI</media:title>
+   <media:content url="https://www.youtube.com/v/1bzWdlIgvh8?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/1bzWdlIgvh8/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Head to https://chime.yt.link/trQ1P6K for a $100 bonus and 4.00% APY on savings with our sponsor, Chime®
+
+Research papers:
+Plato's Key (the Germany → Paris experiment): https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key
+
+&quot;Proving and Improving the Platonic Representation Hypothesis with JEPAs&quot;  https://arxiv.org/abs/2610.39302
+
+
+Chime is a fintech, not a bank. Banking services and Chime Card provided by Chime’s bank partners.
+$100 Bonus: *Terms apply, must open the new account and complete qualifying activities to earn the rewards, up to a maximum of $100.00, as described in the offer terms at https://www.chime.com/join/promos/get100/?promo_code=paid100/#terms.
+Savings APY: No min. balance required. For more information on Annual Percentage Yields, go to chime.com/disclosures
+10x times national average: Comparison to national average rate on the FDIC’s National Rates and Rate Caps website, as of 10/07/2026.</media:description>
+   <media:community>
+    <media:starRating count="29779" average="5.00" min="1" max="5"/>
+    <media:statistics views="1437043"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:AfQO0LBwnLM</id>
+  <yt:videoId>AfQO0LBwnLM</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>Making a Tiny Star in a Bottle With Sonoluminescence</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=AfQO0LBwnLM"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-11-27T16:02:08+00:00</published>
+  <updated>2026-11-30T19:01:50+00:00</updated>
+  <media:group>
+   <media:title>Making a Tiny Star in a Bottle With Sonoluminescence</media:title>
+   <media:content url="https://www.youtube.com/v/AfQO0LBwnLM?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/AfQO0LBwnLM/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Check out the RayNeo smart glasses and take advantage of their Black Friday deals!
+Amazon: https://dada.link/SB9PZ1
+Official website: https://dada.link/CRjIHn 
+
+Orders placed before November 30 include:
+30-day risk-free trial
+6 months of complimentary GPT membership
+Free prescription lens service
+Use discount code RAYNEO5 for an extra 5% off (valid until November 30).
+Thanks to RayNeo for sponsoring this video! #RayNeo @rayneo_global</media:description>
+   <media:community>
+    <media:starRating count="6868" average="5.00" min="1" max="5"/>
+    <media:statistics views="320611"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:5LKDAW7Xx4Y</id>
+  <yt:videoId>5LKDAW7Xx4Y</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>This Simple Experiment Breaks Your Intuition About Pressure</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=5LKDAW7Xx4Y"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-11-21T16:02:12+00:00</published>
+  <updated>2026-11-28T17:08:06+00:00</updated>
+  <media:group>
+   <media:title>This Simple Experiment Breaks Your Intuition About Pressure</media:title>
+   <media:content url="https://www.youtube.com/v/5LKDAW7Xx4Y?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/5LKDAW7Xx4Y/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Thanks to Plaud for sponsoring! Use code: ACTION for 22% off 
+Note Pro: https://bit.ly/4jmb35q
+NotePin S: https://bit.ly/4C4k8Y0
+
+Amazon: https://amzn.to/4C7u7vM
+NotePin S: https://amzn.to/4jmsGlG
+Discount code: FHSXQ2RP
+
+Coanda gripper paper:https://www.sciencedirect.com/science/article/pii/S0007850608000905
+
+STL model I based my bernoulli gripper on:https://www.thingiverse.com/thing:5533211</media:description>
+   <media:community>
+    <media:starRating count="13106" average="5.00" min="1" max="5"/>
+    <media:statistics views="1215149"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:Kik9uM6GdOM</id>
+  <yt:videoId>Kik9uM6GdOM</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>This Is What You Should Actually Do In a Falling Elevator</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=Kik9uM6GdOM"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-11-14T16:02:13+00:00</published>
+  <updated>2026-12-11T11:38:01+00:00</updated>
+  <media:group>
+   <media:title>This Is What You Should Actually Do In a Falling Elevator</media:title>
+   <media:content url="https://www.youtube.com/v/Kik9uM6GdOM?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/Kik9uM6GdOM/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Go to https://buyraycon.com/THEACTIONLABOPEN to get up to 50% off. Thanks to Raycon for sponsoring!</media:description>
+   <media:community>
+    <media:starRating count="26759" average="5.00" min="1" max="5"/>
+    <media:statistics views="2057647"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:99rI-nOCajM</id>
+  <yt:videoId>99rI-nOCajM</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>Most People Get This Physics Question Wrong</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=99rI-nOCajM"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-11-07T16:02:35+00:00</published>
+  <updated>2026-12-06T18:46:18+00:00</updated>
+  <media:group>
+   <media:title>Most People Get This Physics Question Wrong</media:title>
+   <media:content url="https://www.youtube.com/v/99rI-nOCajM?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/99rI-nOCajM/hqdefault.jpg" width="480" height="360"/>
+   <media:description>100% whole-home power at 30% of the traditional cost. 
+
+Use code TITANTA5 for an extra 5% off your TITAN purchase, plus $300 off eligible official TITAN installation services, or get 3 FREE 160W solar panels on Amazon. Black Friday is ON—now’s the time to power up! ⚡
+(Code valid Nov 3–Dec 31. Installation discount applied at checkout. Amazon free-panel offer valid Nov 3–30. Combination terms apply.)
+
+🔗 Shop EcoFlow TITAN Series: https://bit.ly/4Bpfx2q
+🔗 EcoFlow TITAN Series on Amazon: https://amzn.to/48vcybe
+🔗 EcoFlow Black Friday Sales: https://bit.ly/4ih2ush
+
+#EcoFlow #EcoFlowTITAN #EcoFlowSmartHomePanel10 #HomeBackup #HomeBattery #SolarEnergy #SolarGenerator #SmartHomeEnergy #BlackFriday</media:description>
+   <media:community>
+    <media:starRating count="6906" average="5.00" min="1" max="5"/>
+    <media:statistics views="457580"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:qB7d062jcNg</id>
+  <yt:videoId>qB7d062jcNg</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>The Physics Problem With Tesla's Flying Car</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=qB7d062jcNg"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-10-31T15:03:30+00:00</published>
+  <updated>2026-12-16T12:59:37+00:00</updated>
+  <media:group>
+   <media:title>The Physics Problem With Tesla's Flying Car</media:title>
+   <media:content url="https://www.youtube.com/v/qB7d062jcNg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/qB7d062jcNg/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Thanks to Wispr Flow for sponsoring this video! Check them out at https://ref.wisprflow.ai/the-action-lab-yt and use code ACTIONLAB for a free month of Wispr Flow Pro!
+
+Thanks to Devin Graham for the rocket man footage: https://www.youtube.com/watch?v=2B0bxj_Plf8
+
+Tesla footage:
+https://www.youtube.com/watch?v=r5vsHHPVhJg
+https://www.youtube.com/watch?v=7p5LxFdc-Qg</media:description>
+   <media:community>
+    <media:starRating count="19097" average="5.00" min="1" max="5"/>
+    <media:statistics views="1163938"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:WzHKEXc-8f4</id>
+  <yt:videoId>WzHKEXc-8f4</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>The Sun Is the Wrong Color</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=WzHKEXc-8f4"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-10-24T15:02:18+00:00</published>
+  <updated>2026-10-30T10:27:29+00:00</updated>
+  <media:group>
+   <media:title>The Sun Is the Wrong Color</media:title>
+   <media:content url="https://www.youtube.com/v/WzHKEXc-8f4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/WzHKEXc-8f4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Check out CyboPal ONE on Kickstarter 🔗 https://www.kickstarter.com/projects/cybopal/cybopal-worlds-first-active-tracking-ai-robotic-monitor?ref=9qhzae
+The world’s first Desktop Robotic Terminal, featuring gesture and voice control to make your computer come alive.
+#CyboPalONE #CyboPal</media:description>
+   <media:community>
+    <media:starRating count="5008" average="5.00" min="1" max="5"/>
+    <media:statistics views="249849"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:jXzARHsTBQY</id>
+  <yt:videoId>jXzARHsTBQY</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>This Ring of Plasma Could Change the World</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=jXzARHsTBQY"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-10-17T15:03:27+00:00</published>
+  <updated>2026-10-24T16:23:18+00:00</updated>
+  <media:group>
+   <media:title>This Ring of Plasma Could Change the World</media:title>
+   <media:content url="https://www.youtube.com/v/jXzARHsTBQY?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/jXzARHsTBQY/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Spend less time searching and more time with the people who matter most. Head to https://zocdoc.com/actionlab to find and book the care you need. 🤧 #sponsored</media:description>
+   <media:community>
+    <media:starRating count="21015" average="5.00" min="1" max="5"/>
+    <media:statistics views="2139301"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:tYNYqdRoKzg</id>
+  <yt:videoId>tYNYqdRoKzg</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>Why the Universe Forbids Perfect Balance</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=tYNYqdRoKzg"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-10-10T15:02:06+00:00</published>
+  <updated>2026-10-17T15:49:51+00:00</updated>
+  <media:group>
+   <media:title>Why the Universe Forbids Perfect Balance</media:title>
+   <media:content url="https://www.youtube.com/v/tYNYqdRoKzg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/tYNYqdRoKzg/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Explore your AI visibility Today with Ahrefs: https://ahrefs.com/brand-radar</media:description>
+   <media:community>
+    <media:starRating count="26380" average="5.00" min="1" max="5"/>
+    <media:statistics views="2674209"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:Auju7duS_8A</id>
+  <yt:videoId>Auju7duS_8A</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>Virtual Particles: The Particles That Aren’t Real</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=Auju7duS_8A"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-09-26T15:03:05+00:00</published>
+  <updated>2026-10-05T17:32:07+00:00</updated>
+  <media:group>
+   <media:title>Virtual Particles: The Particles That Aren’t Real</media:title>
+   <media:content url="https://www.youtube.com/v/Auju7duS_8A?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/Auju7duS_8A/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Thanks to Wispr Flow for sponsoring this video! Check them out at https://ref.wisprflow.ai/the-action-lab-yt and use code ACTIONLAB for a free month of Wispr Flow Pro!
+
+Good site explaining virtual particles in more detail:
+https://profmattstrassler.com/articles-and-posts/particle-physics-basics/virtual-particles-what-are-they/</media:description>
+   <media:community>
+    <media:starRating count="5388" average="5.00" min="1" max="5"/>
+    <media:statistics views="296721"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:tz-kdE3aiJ4</id>
+  <yt:videoId>tz-kdE3aiJ4</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>Can You Cook a Chicken by Shaking It?</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=tz-kdE3aiJ4"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-09-20T15:02:20+00:00</published>
+  <updated>2026-12-15T13:27:50+00:00</updated>
+  <media:group>
+   <media:title>Can You Cook a Chicken by Shaking It?</media:title>
+   <media:content url="https://www.youtube.com/v/tz-kdE3aiJ4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/tz-kdE3aiJ4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>👉 Grab your free seat to the GPT 6 Astra Crash Course:
+https://links.outskill.com/THACSEP4
+🔐 100% Discount for the first 1000 people
+💥 Master GPT 6 Astra, Build Powerful AI Agent Workflows &amp; Unlock the Astra Power Playbook, All for Free!
+🎁 Bonuses worth $5100+ if you join and attend
+
+Slapping Chicken: https://www.youtube.com/watch?v=LHFhnnTWMgI</media:description>
+   <media:community>
+    <media:starRating count="10792" average="5.00" min="1" max="5"/>
+    <media:statistics views="504224"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:2zPRAej9h3o</id>
+  <yt:videoId>2zPRAej9h3o</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>CERN Built the Opposite of an Atomic Bomb</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=2zPRAej9h3o"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-09-12T15:02:12+00:00</published>
+  <updated>2026-12-04T00:43:38+00:00</updated>
+  <media:group>
+   <media:title>CERN Built the Opposite of an Atomic Bomb</media:title>
+   <media:content url="https://www.youtube.com/v/2zPRAej9h3o?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/2zPRAej9h3o/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Download the FREE Upside App here https://yt.link/wmuyS3z and use code actionlab to get an extra 25 cents back per gallon on your first tank of gas! Thank you Upside for sponsoring this video!
+
+Thanks to CERN for letting me visit! Checkout CERN here:
+https://home.cern/</media:description>
+   <media:community>
+    <media:starRating count="10543" average="5.00" min="1" max="5"/>
+    <media:statistics views="923742"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:y3P77vz0QyU</id>
+  <yt:videoId>y3P77vz0QyU</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>This Strange Wave Changed Physics Forever</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=y3P77vz0QyU"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-09-05T15:02:37+00:00</published>
+  <updated>2026-10-03T14:45:58+00:00</updated>
+  <media:group>
+   <media:title>This Strange Wave Changed Physics Forever</media:title>
+   <media:content url="https://www.youtube.com/v/y3P77vz0QyU?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/y3P77vz0QyU/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Start using AnyDesk, today and submit your science video: http://anydesk.com/science
+
+Lochness monster and internal solitary waves
+https://www.youtube.com/watch?v=1kBWVukeIYo
+
+Long Soliton Wave Video
+https://youtu.be/w-oDnvbV8mY?si=GlQahqaqEfK79I6U
+
+Solitons in nerve fibers
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1175000/
+
+Optical Solitons
+https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.45.1095</media:description>
+   <media:community>
+    <media:starRating count="28938" average="5.00" min="1" max="5"/>
+    <media:statistics views="6515907"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:OOdNOGEwKZY</id>
+  <yt:videoId>OOdNOGEwKZY</yt:videoId>
+  <yt:channelId>UC1VLQPn9cYSqx8plbk9RxxQ</yt:channelId>
+  <title>The Weird Connection Between Saliva and Quantum Physics</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=OOdNOGEwKZY"/>
+  <author>
+   <name>The Action Lab</name>
+   <uri>https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ</uri>
+  </author>
+  <published>2026-08-29T15:01:33+00:00</published>
+  <updated>2026-10-19T03:35:01+00:00</updated>
+  <media:group>
+   <media:title>The Weird Connection Between Saliva and Quantum Physics</media:title>
+   <media:content url="https://www.youtube.com/v/OOdNOGEwKZY?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/OOdNOGEwKZY/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Your data is being sold right now. My sponsor Aura will find the brokers selling it and remove you automatically. Try 14 days for free: https://aura.com/actionlab</media:description>
+   <media:community>
+    <media:starRating count="6849" average="5.00" min="1" max="5"/>
+    <media:statistics views="736525"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

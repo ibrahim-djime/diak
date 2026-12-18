@@ -1,0 +1,5002 @@
+[
+  {
+    "id": "video-ec3d845c3dbcf6a0a8a9",
+    "url": "https://www.youtube.com/embed/NFi8gLjRT8Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NFi8gLjRT8Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9e413643ee0da2673df8",
+    "url": "https://www.youtube.com/embed/uHHHBip8c1k",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:uHHHBip8c1k",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f77efa06356be84dc9ef",
+    "url": "https://www.youtube.com/embed/_ftlYIDZdYU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:_ftlYIDZdYU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1145bc667181c6d19212",
+    "url": "https://www.youtube.com/embed/58ljR9L8rRk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:58ljR9L8rRk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5c582a6f7d5e83e4e6c2",
+    "url": "https://www.youtube.com/embed/vvyR2QoopzE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:vvyR2QoopzE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-25d8410b613303ae2a44",
+    "url": "https://www.youtube.com/embed/wGJjVurPlMo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wGJjVurPlMo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e3205be85ee1470e24b0",
+    "url": "https://www.youtube.com/embed/7RoV-siHf_M",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:7RoV-siHf_M",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2ea55f2e46e87438357d",
+    "url": "https://www.youtube.com/embed/h1-otENUnII",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:h1-otENUnII",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e22c2c234a19bfb9e0b7",
+    "url": "https://www.youtube.com/embed/GihXIh9KORg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:GihXIh9KORg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ec2808077fe17f82c965",
+    "url": "https://www.youtube.com/embed/nCYg3_StBDQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:nCYg3_StBDQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6908f45a5931410cf757",
+    "url": "https://www.youtube.com/embed/5UYfouUWcLg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:5UYfouUWcLg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6cbd6541921afee7377c",
+    "url": "https://www.youtube.com/embed/zJJudlJx5C4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zJJudlJx5C4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d79703ca629f5fc62c49",
+    "url": "https://www.youtube.com/embed/DUX2aMIHFVQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:DUX2aMIHFVQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c3f527b3df5f4e4c76a6",
+    "url": "https://www.youtube.com/embed/TA5J-5TG3U0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:TA5J-5TG3U0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b4327f4ee91acacd3870",
+    "url": "https://www.youtube.com/embed/EtoQkgkYLEo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:EtoQkgkYLEo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-159e8ed06d48335610d8",
+    "url": "https://www.youtube.com/embed/H9n0dVEes6o",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:H9n0dVEes6o",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-dc4234993deb52ccfc5a",
+    "url": "https://www.youtube.com/embed/7yOH6IlMM0E",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:7yOH6IlMM0E",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-046441a8a1ef5c1ba6a9",
+    "url": "https://www.youtube.com/embed/YP9x3T0BRUE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:YP9x3T0BRUE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c67c3068aaa88fd7d5c9",
+    "url": "https://www.youtube.com/embed/iEqqxb2bfzM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:iEqqxb2bfzM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5edd68d3dfb318b143d4",
+    "url": "https://www.youtube.com/embed/WHoNJ-S3s4Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:WHoNJ-S3s4Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9da6b49279e05f28118c",
+    "url": "https://www.youtube.com/embed/WVF9VG34KmQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:WVF9VG34KmQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4b50bf9c2b73f56b51fd",
+    "url": "https://www.youtube.com/embed/J4k5LnFtcIM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:J4k5LnFtcIM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-13bc9a9911e6bac9155f",
+    "url": "https://www.youtube.com/embed/q0CCyll5SJs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:q0CCyll5SJs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-92ff003cd979170fa192",
+    "url": "https://www.youtube.com/embed/p5ujkN808iA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:p5ujkN808iA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-54d9074f6d46ca9c9672",
+    "url": "https://www.youtube.com/embed/bpLxD8fMfP8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bpLxD8fMfP8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-45d440990808da17775f",
+    "url": "https://www.youtube.com/embed/RDT0bS-DDq8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:RDT0bS-DDq8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-486e2ff2d0080d8e75fb",
+    "url": "https://www.youtube.com/embed/3DgpV2GIWeo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3DgpV2GIWeo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9640a0943181d251ebb8",
+    "url": "https://www.youtube.com/embed/w1POwawaO90",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:w1POwawaO90",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d2e2734da54b28e3c87d",
+    "url": "https://www.youtube.com/embed/ZO3nmWC9_Ww",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ZO3nmWC9_Ww",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3796e14296992d95137b",
+    "url": "https://www.youtube.com/embed/5T_9P_lLb14",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:5T_9P_lLb14",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2fe08e869d26398d2c43",
+    "url": "https://www.youtube.com/embed/LgCRN4O4udU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:LgCRN4O4udU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-315940be1a5947ff3cfe",
+    "url": "https://www.youtube.com/embed/YAL6H5SgNAs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:YAL6H5SgNAs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a821a1e4338238be1743",
+    "url": "https://www.youtube.com/embed/1cB2A_pMSDI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:1cB2A_pMSDI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-95c20b419752c4207c2b",
+    "url": "https://www.youtube.com/embed/D6anyakHoEk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:D6anyakHoEk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-68f1ccca95d806864329",
+    "url": "https://www.youtube.com/embed/au1g6qy_u6w",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:au1g6qy_u6w",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-049d18806fb4a0efec4b",
+    "url": "https://www.youtube.com/embed/-na1ykjeWR4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:-na1ykjeWR4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cf400a0974642e26cf51",
+    "url": "https://www.youtube.com/embed/ozrd9Zxc8x4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ozrd9Zxc8x4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-97b2eca9324dcbc8db6e",
+    "url": "https://www.youtube.com/embed/PYkRTGRk2nY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PYkRTGRk2nY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ae36e2a780649ff740ca",
+    "url": "https://www.youtube.com/embed/8P3GD2Cegcg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:8P3GD2Cegcg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9de02cf260a8426c672b",
+    "url": "https://www.youtube.com/embed/OpYXQv-flFo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:OpYXQv-flFo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0ea965b668fa621cc7aa",
+    "url": "https://www.youtube.com/embed/jvAvD7ZdQOo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jvAvD7ZdQOo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bf1203c33e935dba4435",
+    "url": "https://www.youtube.com/embed/lNP-NYWsCyA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:lNP-NYWsCyA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-97e9b28e535a9ac498a7",
+    "url": "https://www.youtube.com/embed/XXfdPPgTs4A",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:XXfdPPgTs4A",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3ab636d7167e15e34397",
+    "url": "https://www.youtube.com/embed/cv6MCa7HOLw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cv6MCa7HOLw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2e0c9b02157e6443df4c",
+    "url": "https://www.youtube.com/embed/30dPPsk9qyA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:30dPPsk9qyA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6ecba181179e92e74c0e",
+    "url": "https://www.youtube.com/embed/mQn_mkTxdKo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mQn_mkTxdKo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-335fde999b7499fe7102",
+    "url": "https://www.youtube.com/embed/_yTqZAYEdFQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:_yTqZAYEdFQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d2f7fedecba30922d1e1",
+    "url": "https://www.youtube.com/embed/4q7uW0w3ZRc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4q7uW0w3ZRc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bd75ce8e77408ce46404",
+    "url": "https://www.youtube.com/embed/OulXideMdGw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:OulXideMdGw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a5ddb1fdf3a8017e4f58",
+    "url": "https://www.youtube.com/embed/JHcpS78YYj0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:JHcpS78YYj0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d32e967931ad6d21c506",
+    "url": "https://www.youtube.com/embed/rWOqY9ksdGo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rWOqY9ksdGo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-67167b595a14b0cf8962",
+    "url": "https://www.youtube.com/embed/E5k7478hbic",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:E5k7478hbic",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0cfba931e8665a1e5c1a",
+    "url": "https://www.youtube.com/embed/PAktcofve00",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PAktcofve00",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-02122d9fe118a558a9d0",
+    "url": "https://www.youtube.com/embed/DA_nXp7lP1A",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:DA_nXp7lP1A",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b212fa58754c8b2bbb91",
+    "url": "https://www.youtube.com/embed/irYsVInEBCc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:irYsVInEBCc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b7c2d8e26ae6853bdaa6",
+    "url": "https://www.youtube.com/embed/HoafmaKDZN0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:HoafmaKDZN0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a81ef2b5a12e8033f777",
+    "url": "https://www.youtube.com/embed/cgZpMmA-D8Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cgZpMmA-D8Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6b9a3fd287dc1448462e",
+    "url": "https://www.youtube.com/embed/SsC8vP4Xi0w",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:SsC8vP4Xi0w",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8c7f5fc37680f61d6519",
+    "url": "https://www.youtube.com/embed/GZiTBMbg0XU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:GZiTBMbg0XU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3115eda987d8fd6d1e66",
+    "url": "https://www.youtube.com/embed/oc4CjBsEf-I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:oc4CjBsEf-I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5eb3ff97ac720f78eb83",
+    "url": "https://www.youtube.com/embed/foVxacJCVHM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:foVxacJCVHM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7e19139e48e9f0d423cb",
+    "url": "https://www.youtube.com/embed/Mb3ZzBNYj5Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Mb3ZzBNYj5Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b8973e7a0799ad29d492",
+    "url": "https://www.youtube.com/embed/E9_71K6xAcU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:E9_71K6xAcU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-90cd605d8c30d4e2ba3f",
+    "url": "https://www.youtube.com/embed/fEpoLAajuck",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:fEpoLAajuck",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e479a2bc1b31dcd8372b",
+    "url": "https://www.youtube.com/embed/4Pq4DShvEmw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4Pq4DShvEmw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0e97553e101b03254d28",
+    "url": "https://www.youtube.com/embed/9Wi3bWetX2E",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:9Wi3bWetX2E",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b1c4a7421be65acc4402",
+    "url": "https://www.youtube.com/embed/Gqhjx3gKlyQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Gqhjx3gKlyQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c29dda00101d00bf85df",
+    "url": "https://www.youtube.com/embed/68ULyPMjmJY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:68ULyPMjmJY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bda27e944c25803d7b03",
+    "url": "https://www.youtube.com/embed/f5Q8eq4LSUo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:f5Q8eq4LSUo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1cebc89e2d6bbff83128",
+    "url": "https://www.youtube.com/embed/mwcSCJ52LvY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mwcSCJ52LvY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0c4bfa7da277a43fc3b1",
+    "url": "https://www.youtube.com/embed/7NER1lAgNkw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:7NER1lAgNkw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ea087c4447e33fec6177",
+    "url": "https://www.youtube.com/embed/P3LuRM4cOj0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:P3LuRM4cOj0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c3993c51cb682a7187b3",
+    "url": "https://www.youtube.com/embed/cFvJaX3skwk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cFvJaX3skwk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6c680bafe0f3d4795566",
+    "url": "https://www.youtube.com/embed/g9C8ByX-PEY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:g9C8ByX-PEY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3b86404b7cae72234cc7",
+    "url": "https://www.youtube.com/embed/s2HN0X5BLrQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:s2HN0X5BLrQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-745dd8ed0592c1876184",
+    "url": "https://www.youtube.com/embed/ILAhxwbedlk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ILAhxwbedlk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-38568382dc2dc62e8ceb",
+    "url": "https://www.youtube.com/embed/qZw8kqBf1d0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:qZw8kqBf1d0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-075779546205889aa60f",
+    "url": "https://www.youtube.com/embed/7ovIY3DbYxE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:7ovIY3DbYxE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4495c05326385ef2d48e",
+    "url": "https://www.youtube.com/embed/6bgLZnwL0VQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:6bgLZnwL0VQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b6d774eff00d53080566",
+    "url": "https://www.youtube.com/embed/76OVFFpVA5E",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:76OVFFpVA5E",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7260b7708705a3c69a1e",
+    "url": "https://www.youtube.com/embed/9gf0nZn-Uro",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:9gf0nZn-Uro",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1fad1f7a9e80d9272f3d",
+    "url": "https://www.youtube.com/embed/fwwfV99VV8I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:fwwfV99VV8I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0d98e8dc068f4ee1bff3",
+    "url": "https://www.youtube.com/embed/MieKJa5YJd4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:MieKJa5YJd4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-871a5bce03dfb1139363",
+    "url": "https://www.youtube.com/embed/NuYURXdqpBU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NuYURXdqpBU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-302e10bc12270ac8d1a5",
+    "url": "https://www.youtube.com/embed/Q3Qaofr4orw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Q3Qaofr4orw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-63d1cbb491c77b563c2d",
+    "url": "https://www.youtube.com/embed/t0YLofY8wNw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:t0YLofY8wNw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c9b4581450afc703155a",
+    "url": "https://www.youtube.com/embed/wFcixiRD8C8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wFcixiRD8C8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-16ef1f8a3e95039a644d",
+    "url": "https://www.youtube.com/embed/L5DZs9cblbU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:L5DZs9cblbU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-58ee506d6ce46cfd3ff1",
+    "url": "https://www.youtube.com/embed/NeBRBSzdyUg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NeBRBSzdyUg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8d6eb0a043ec493509f4",
+    "url": "https://www.youtube.com/embed/mqx79us0xrI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mqx79us0xrI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cad8ce170196ac079aaa",
+    "url": "https://www.youtube.com/embed/7yVOKB6a2iE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:7yVOKB6a2iE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-173ac52a7c08b6107a69",
+    "url": "https://www.youtube.com/embed/xvN2JurVgpA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:xvN2JurVgpA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ddce95c42d4d184c81ea",
+    "url": "https://www.youtube.com/embed/oqzgyydZijA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:oqzgyydZijA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0b60b21bfa762f947a1b",
+    "url": "https://www.youtube.com/embed/X1cTSQufWls",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:X1cTSQufWls",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9467ef67f4781a18ead9",
+    "url": "https://www.youtube.com/embed/BzXZUvNy4-0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:BzXZUvNy4-0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d5767783abb8b0522c1e",
+    "url": "https://www.youtube.com/embed/eB6ZjmlmEG0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:eB6ZjmlmEG0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c08b80abebb6dfbd8e39",
+    "url": "https://www.youtube.com/embed/xqaWblWfRM0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:xqaWblWfRM0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d8525815c93669a3b0e0",
+    "url": "https://www.youtube.com/embed/Hdc7RJV4_5o",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Hdc7RJV4_5o",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2ae9d41c2375553caa85",
+    "url": "https://www.youtube.com/embed/qARm_c77mlU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:qARm_c77mlU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5239ce25041cad0ec5fe",
+    "url": "https://www.youtube.com/embed/y0g3vwWkqf8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:y0g3vwWkqf8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ce9f0affa492ea0da3d0",
+    "url": "https://www.youtube.com/embed/ci3maurDGcE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ci3maurDGcE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ab9f12fe92c4205589e4",
+    "url": "https://www.youtube.com/embed/egN4Fefi1uw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:egN4Fefi1uw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4a59590d1d4e0b6cf49a",
+    "url": "https://www.youtube.com/embed/HlyTU_zu3eE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:HlyTU_zu3eE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2b6549d5b5a5cf116e24",
+    "url": "https://www.youtube.com/embed/CtVhc09PXt8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:CtVhc09PXt8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-17653789aec6d230f748",
+    "url": "https://www.youtube.com/embed/Yr6dMxPRjtg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Yr6dMxPRjtg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f37afc24b6bca0b763ca",
+    "url": "https://www.youtube.com/embed/_djeD5EEnOc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:_djeD5EEnOc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-161c29c227ca2aa206ca",
+    "url": "https://www.youtube.com/embed/neEVkss3ZlI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:neEVkss3ZlI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3777dd3fa4176a1136c9",
+    "url": "https://www.youtube.com/embed/3IRQpnmMFyo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3IRQpnmMFyo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8d6cadc40d95f1fa36d6",
+    "url": "https://www.youtube.com/embed/2cKido9KpHU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:2cKido9KpHU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6bd6746c47235f200386",
+    "url": "https://www.youtube.com/embed/3NP6wlVzOaM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3NP6wlVzOaM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-50bbc61f2b80b8e2f6bf",
+    "url": "https://www.youtube.com/embed/M3DQsXdYSDU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:M3DQsXdYSDU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7ca1b278b39773cf921e",
+    "url": "https://www.youtube.com/embed/FkKurulDU_A",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:FkKurulDU_A",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-753f66efa9ac33273555",
+    "url": "https://www.youtube.com/embed/n1ifOFfVeJY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:n1ifOFfVeJY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-acfa9dc8b8613a75f3a5",
+    "url": "https://www.youtube.com/embed/pIwQNo09EDQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:pIwQNo09EDQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0723775d5ac86f3b3940",
+    "url": "https://www.youtube.com/embed/3a5T7gSxS48",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3a5T7gSxS48",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ee8892dba25aa53f2304",
+    "url": "https://www.youtube.com/embed/R7aIvqDbuYg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:R7aIvqDbuYg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-00fdb21a21eb55d89470",
+    "url": "https://www.youtube.com/embed/CnWj9BbM2LE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:CnWj9BbM2LE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1b4a6d8567932656cdf4",
+    "url": "https://www.youtube.com/embed/yf_3MlWn4QY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:yf_3MlWn4QY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-82d3b236c8ce460ef8c9",
+    "url": "https://www.youtube.com/embed/GSAqcW6zLVY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:GSAqcW6zLVY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ebad897f658f92a9be9f",
+    "url": "https://www.youtube.com/embed/A6G6weok8NA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:A6G6weok8NA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5598de90e6211ffeb677",
+    "url": "https://www.youtube.com/embed/ApglQCcWHVE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ApglQCcWHVE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9300e1a36d67c57fa90f",
+    "url": "https://www.youtube.com/embed/Cvym6uVKOc4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Cvym6uVKOc4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8cf49deea6d2f522b2a1",
+    "url": "https://www.youtube.com/embed/ma1dno-89k0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ma1dno-89k0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e68a5715d39d6c91339b",
+    "url": "https://www.youtube.com/embed/zgOEnC-KLXo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zgOEnC-KLXo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6a868802febf57e90e25",
+    "url": "https://www.youtube.com/embed/9RsxoP6oooQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:9RsxoP6oooQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2720a17af10219c3fbf6",
+    "url": "https://www.youtube.com/embed/NfHYdf_IpKY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NfHYdf_IpKY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2ec42eb458e7366575c6",
+    "url": "https://www.youtube.com/embed/cPJl1xQnR_Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cPJl1xQnR_Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5b1af259521e3246268b",
+    "url": "https://www.youtube.com/embed/uDOtcVtxURc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:uDOtcVtxURc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-20a818f60d9e0e9dcc7f",
+    "url": "https://www.youtube.com/embed/NgxrnP8Rm0U",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NgxrnP8Rm0U",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c3a954094f7fc49badd5",
+    "url": "https://www.youtube.com/embed/wZ-qs2G96xw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wZ-qs2G96xw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f4641a173a5570c21ff2",
+    "url": "https://www.youtube.com/embed/tbCJBTwVW7w",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tbCJBTwVW7w",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c8aa2ae49f8ee7839bbe",
+    "url": "https://www.youtube.com/embed/FXGnaTRhuUg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:FXGnaTRhuUg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f08359dc393520d860bf",
+    "url": "https://www.youtube.com/embed/P4dokkio4KQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:P4dokkio4KQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6553e44e96e5969dca4d",
+    "url": "https://www.youtube.com/embed/N9MueDBF0tY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:N9MueDBF0tY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-87a450c30eadb09ebe26",
+    "url": "https://www.youtube.com/embed/lLffGivbY-Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:lLffGivbY-Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3c2fdf6f34fd78d75b5c",
+    "url": "https://www.youtube.com/embed/3g2_eG0KiCE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3g2_eG0KiCE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fa7546ce57a96d788496",
+    "url": "https://www.youtube.com/embed/YQWEFxPEQzE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:YQWEFxPEQzE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5e4fa7e7cdda1f5d0f75",
+    "url": "https://www.youtube.com/embed/G8XJlr6BupU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:G8XJlr6BupU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-12638bc7357fce38034e",
+    "url": "https://www.youtube.com/embed/rHMMgJBUWh8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rHMMgJBUWh8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-af8fe1e9bad53de4e4cd",
+    "url": "https://www.youtube.com/embed/M290W9mOImA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:M290W9mOImA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8f4d9f940becb1bde1cd",
+    "url": "https://www.youtube.com/embed/s9r2rH8Qhr4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:s9r2rH8Qhr4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7d7a0df1f49d4b870044",
+    "url": "https://www.youtube.com/embed/oN4EGSvs7I8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:oN4EGSvs7I8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a323d30ebe371ee1d68f",
+    "url": "https://www.youtube.com/embed/MVWuhhtvgnM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:MVWuhhtvgnM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-62df9426a328239cde3c",
+    "url": "https://www.youtube.com/embed/B5fFXbyMkVs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:B5fFXbyMkVs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d192789e2c7ef5521161",
+    "url": "https://www.youtube.com/embed/5TRGxKCRumA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:5TRGxKCRumA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-03d7d73f5be6ee91d274",
+    "url": "https://www.youtube.com/embed/KGRGw48KhcU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:KGRGw48KhcU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-86c54553eec474e06b09",
+    "url": "https://www.youtube.com/embed/mIfU9UBA3Ko",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mIfU9UBA3Ko",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c2e4e32e70f5f52275de",
+    "url": "https://www.youtube.com/embed/TC0rJWNaYY0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:TC0rJWNaYY0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bfe189ed11fadfa71c8c",
+    "url": "https://www.youtube.com/embed/NhcOPtLLcR0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NhcOPtLLcR0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-de306ee0b8e9d1f66762",
+    "url": "https://www.youtube.com/embed/YgBIIFKONo8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:YgBIIFKONo8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cfa7c7b7693890e8f087",
+    "url": "https://www.youtube.com/embed/dwwfJNSW06c",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:dwwfJNSW06c",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-33dedce1c9162ce03e47",
+    "url": "https://www.youtube.com/embed/gbHh6GuGzzA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:gbHh6GuGzzA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5008b31bfbcadc78cff1",
+    "url": "https://www.youtube.com/embed/rkonq5YVvwM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rkonq5YVvwM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b7f36841084ff71d0ef6",
+    "url": "https://www.youtube.com/embed/PfSEL3nqa5c",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PfSEL3nqa5c",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-53d78a8a4a1a20772bd7",
+    "url": "https://www.youtube.com/embed/sxmFfXMAt2k",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:sxmFfXMAt2k",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ba60cff58e0261e71747",
+    "url": "https://www.youtube.com/embed/yzQJs71JXyQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:yzQJs71JXyQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f1e6eae3c44039f62a93",
+    "url": "https://www.youtube.com/embed/mOXLGxv579k",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mOXLGxv579k",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-715a8294d2eaa14343b8",
+    "url": "https://www.youtube.com/embed/wjKuAgMbS9o",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wjKuAgMbS9o",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-792a359a91aebea5ddb5",
+    "url": "https://www.youtube.com/embed/fFRjKgf7zaA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:fFRjKgf7zaA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3abe0ec29f0b83ec43f4",
+    "url": "https://www.youtube.com/embed/Eq3mYuXIP1I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Eq3mYuXIP1I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8658d449675d66c94bd2",
+    "url": "https://www.youtube.com/embed/DKIALu1a_ek",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:DKIALu1a_ek",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-75177609b95d604e2621",
+    "url": "https://www.youtube.com/embed/J4beb-mDL04",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:J4beb-mDL04",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a0549e5ed69d812b6b8a",
+    "url": "https://www.youtube.com/embed/L9tmlw4P_4w",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:L9tmlw4P_4w",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8198bc3d109fa400450e",
+    "url": "https://www.youtube.com/embed/4JGFdokRCY0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4JGFdokRCY0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4914de8985eacaead9d2",
+    "url": "https://www.youtube.com/embed/ncY1PEgSbI0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ncY1PEgSbI0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7e8697f7d1e9cb475758",
+    "url": "https://www.youtube.com/embed/4CbmjoALcd8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4CbmjoALcd8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-aef8bf2ce1123dc3a179",
+    "url": "https://www.youtube.com/embed/c1k5eg-cwh8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:c1k5eg-cwh8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e43f13a65530eadea854",
+    "url": "https://www.youtube.com/embed/tn_ZwYIfs-w",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tn_ZwYIfs-w",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ca5941c8e15cf2c6ea31",
+    "url": "https://www.youtube.com/embed/LujoR3uSzMs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:LujoR3uSzMs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d1ba6b0ea197a0312d62",
+    "url": "https://www.youtube.com/embed/em-Q2WCR73s",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:em-Q2WCR73s",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b13d9fa33256972d08e7",
+    "url": "https://www.youtube.com/embed/4QBVvyXtHzg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4QBVvyXtHzg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-904a40b5afcd8f341c91",
+    "url": "https://www.youtube.com/embed/LO4_JIl7GOw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:LO4_JIl7GOw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-972c8098aff2b86d5177",
+    "url": "https://www.youtube.com/embed/Jqo9iKKV_Eo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Jqo9iKKV_Eo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d6a260fe6ca639234627",
+    "url": "https://www.youtube.com/embed/HVztSvphYHk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:HVztSvphYHk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d2b009b53f956d8e6082",
+    "url": "https://www.youtube.com/embed/QOMygVidics",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:QOMygVidics",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4d9385cefb0b1b20ed85",
+    "url": "https://www.youtube.com/embed/nD40LSWAFkU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:nD40LSWAFkU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d7c7e2fb5904a229c743",
+    "url": "https://www.youtube.com/embed/ZSuSMCxJQDY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ZSuSMCxJQDY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7550c90f71c5ee4228e7",
+    "url": "https://www.youtube.com/embed/iD0QvQyhGSA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:iD0QvQyhGSA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-172c5cf92befec9f0503",
+    "url": "https://www.youtube.com/embed/W1LKE9uSV9k",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:W1LKE9uSV9k",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6d6e48de82f975ae612a",
+    "url": "https://www.youtube.com/embed/6Gg0UUlK3Ns",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:6Gg0UUlK3Ns",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d80273d9099d7d931ccc",
+    "url": "https://www.youtube.com/embed/Lkzanaj5JTU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Lkzanaj5JTU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-051077b37618e1b79d2f",
+    "url": "https://www.youtube.com/embed/wi5vwcf2xJ8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wi5vwcf2xJ8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bf9dc02ef92397884b2b",
+    "url": "https://www.youtube.com/embed/a8Op4W6P9pE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:a8Op4W6P9pE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3c0f3a4bd8a70dd9d9cb",
+    "url": "https://www.youtube.com/embed/kQzXNv3-3ik",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:kQzXNv3-3ik",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d74475dfe1aa0287dfce",
+    "url": "https://www.youtube.com/embed/UfhsBR8hiGA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:UfhsBR8hiGA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-dc930d1b5f0b97e60d00",
+    "url": "https://www.youtube.com/embed/PlTWhkpHm_Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PlTWhkpHm_Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-dcbca174878d549f50e7",
+    "url": "https://www.youtube.com/embed/RItEzaT0bss",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:RItEzaT0bss",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5a868d64b8a736fe216d",
+    "url": "https://www.youtube.com/embed/cKUaXstNVgk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cKUaXstNVgk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2f42f9d166533ef1bb1d",
+    "url": "https://www.youtube.com/embed/LjjyZaMWdhw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:LjjyZaMWdhw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-38c694fa2b1451d4ac00",
+    "url": "https://www.youtube.com/embed/jZgi8GCn9GM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jZgi8GCn9GM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5af8ee0164bb8d2efc34",
+    "url": "https://www.youtube.com/embed/nReUL6L1REs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:nReUL6L1REs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-56f7ec456b20bcf19639",
+    "url": "https://www.youtube.com/embed/j_XEHjExzwU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:j_XEHjExzwU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c4c278e7941e0d0ee4bf",
+    "url": "https://www.youtube.com/embed/UTS7A8wHcdk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:UTS7A8wHcdk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f02e50d298ba034478ec",
+    "url": "https://www.youtube.com/embed/z0pfqey12m0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:z0pfqey12m0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2d8b2034ef926d03af3f",
+    "url": "https://www.youtube.com/embed/bb0f7cx7kHY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bb0f7cx7kHY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5975f4384da40b3d3541",
+    "url": "https://www.youtube.com/embed/RNquB7Klv30",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:RNquB7Klv30",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8d1663f7f31292952196",
+    "url": "https://www.youtube.com/embed/WpxvjKXsVyc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:WpxvjKXsVyc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bafedee8003fd15d2e07",
+    "url": "https://www.youtube.com/embed/6RqgOapJEUI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:6RqgOapJEUI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fa8e0a12ea5f004024a2",
+    "url": "https://www.youtube.com/embed/0YsQXmN5voc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:0YsQXmN5voc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e6f24dd33b11f24ec6bb",
+    "url": "https://www.youtube.com/embed/MKQomFH3H2M",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:MKQomFH3H2M",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-14ed5619442f7a6bcf69",
+    "url": "https://www.youtube.com/embed/aWrUTShe3fY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:aWrUTShe3fY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-34763bd66d3efb99e61a",
+    "url": "https://www.youtube.com/embed/ZqJ0-IxFiTQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ZqJ0-IxFiTQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-01048cacf90a825da6e0",
+    "url": "https://www.youtube.com/embed/Nw__QiieK90",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Nw__QiieK90",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e78eb61d3ea0696b4314",
+    "url": "https://www.youtube.com/embed/gH4uksn7tQM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:gH4uksn7tQM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0d358b30381a54fde61d",
+    "url": "https://www.youtube.com/embed/U7Hv602KAxM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:U7Hv602KAxM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8c2378a8c1c12c9caccf",
+    "url": "https://www.youtube.com/embed/xnHV2imGU2I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:xnHV2imGU2I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1f6a1d0efbb37937864e",
+    "url": "https://www.youtube.com/embed/1eUhHa9wzJQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:1eUhHa9wzJQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c9176a2dd084b3533be5",
+    "url": "https://www.youtube.com/embed/Yf7ZNwxqmKk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Yf7ZNwxqmKk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5ca21a52d44ec6c75c09",
+    "url": "https://www.youtube.com/embed/einGTLfVxOE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:einGTLfVxOE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-af0bf52e9b93d0338b1d",
+    "url": "https://www.youtube.com/embed/G7MWM7m62v0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:G7MWM7m62v0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-34664a991222746d92d0",
+    "url": "https://www.youtube.com/embed/U10l9KEc7wk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:U10l9KEc7wk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a7420fb6b40c7ae21117",
+    "url": "https://www.youtube.com/embed/zB3fCk263LQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zB3fCk263LQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3cc52b10907580af8f92",
+    "url": "https://www.youtube.com/embed/aPypCCZCkNs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:aPypCCZCkNs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-67e32c900132853fd481",
+    "url": "https://www.youtube.com/embed/8QZg_QWihhs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:8QZg_QWihhs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9dd5d96c4932c7d575a2",
+    "url": "https://www.youtube.com/embed/tKSax7cqV18",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tKSax7cqV18",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-67680893882c8bfcf399",
+    "url": "https://www.youtube.com/embed/UBc5N_-xdqo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:UBc5N_-xdqo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-016d1ad3a083f97bba19",
+    "url": "https://www.youtube.com/embed/rPTLcEBI5Fc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rPTLcEBI5Fc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e2775b3f51e075eb38e2",
+    "url": "https://www.youtube.com/embed/vj8vTp7qGss",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:vj8vTp7qGss",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-93ba6299f5d0dbbafc3d",
+    "url": "https://www.youtube.com/embed/f9fPIJ2iLKY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:f9fPIJ2iLKY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-868b699430afa0651ecc",
+    "url": "https://www.youtube.com/embed/g_u7EI8gwrk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:g_u7EI8gwrk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6480c77ae6fa452beff1",
+    "url": "https://www.youtube.com/embed/yj7UQ2Usbzk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:yj7UQ2Usbzk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a0f618bb26587069dbf1",
+    "url": "https://www.youtube.com/embed/2HT8AXQoKZo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:2HT8AXQoKZo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-56d27d86e48c13528cbc",
+    "url": "https://www.youtube.com/embed/5iUsMcohd08",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:5iUsMcohd08",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-095796ea73c38d89cda3",
+    "url": "https://www.youtube.com/embed/bFyvbxuXL0g",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bFyvbxuXL0g",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-79412397d53f366b1552",
+    "url": "https://www.youtube.com/embed/IvQt8ykz3B4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:IvQt8ykz3B4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a7fb568b493eb78e4a4f",
+    "url": "https://www.youtube.com/embed/L9XGb-0SiMM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:L9XGb-0SiMM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fc1ec1f5245ddeccf81c",
+    "url": "https://www.youtube.com/embed/ZIoU_6pUoi4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ZIoU_6pUoi4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4b1ec41c68f2641cf030",
+    "url": "https://www.youtube.com/embed/oM-yjvraxf8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:oM-yjvraxf8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-82f49c9b56f47ae3026d",
+    "url": "https://www.youtube.com/embed/I1P5GuVHFQA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:I1P5GuVHFQA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3bd109747673e77bd9c2",
+    "url": "https://www.youtube.com/embed/sCbHxdSwisw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:sCbHxdSwisw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-88f5d00da4420c4ec2f1",
+    "url": "https://www.youtube.com/embed/fBXaoWeAsQ4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:fBXaoWeAsQ4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-88fe162d3ffba9eb7595",
+    "url": "https://www.youtube.com/embed/v1MHYHCeDV0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:v1MHYHCeDV0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a7103ab891588799eaca",
+    "url": "https://www.youtube.com/embed/HIL9xDzWV9M",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:HIL9xDzWV9M",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-84161700da1082e7226f",
+    "url": "https://www.youtube.com/embed/MxhxhMS5QiA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:MxhxhMS5QiA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1a04596d691a30b94927",
+    "url": "https://www.youtube.com/embed/uWuJauv0KnM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:uWuJauv0KnM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4d7eaed2dcd110c829d5",
+    "url": "https://www.youtube.com/embed/38GqqShQbZQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:38GqqShQbZQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-eb75ccfcc04f8ed79e1b",
+    "url": "https://www.youtube.com/embed/IryOWpm9LVc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:IryOWpm9LVc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-940b10a9fcc58c524293",
+    "url": "https://www.youtube.com/embed/8jRoZSWibM0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:8jRoZSWibM0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c9651e8e1c7e96b59e62",
+    "url": "https://www.youtube.com/embed/azTGrRUiRfw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:azTGrRUiRfw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ce63f7ec4ee49eb5d883",
+    "url": "https://www.youtube.com/embed/cC5etUINy88",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cC5etUINy88",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8dfa002ac9321b9f779c",
+    "url": "https://www.youtube.com/embed/sVxHhlS0mWw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:sVxHhlS0mWw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6d28450cc9deb18f860c",
+    "url": "https://www.youtube.com/embed/Sereo2evK6E",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Sereo2evK6E",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d89f912e737db5f0491c",
+    "url": "https://www.youtube.com/embed/Qq90KE1Zl6Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Qq90KE1Zl6Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2530cc83d2319f541660",
+    "url": "https://www.youtube.com/embed/PFAlDKTI6II",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PFAlDKTI6II",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f02b3a53004898035bc2",
+    "url": "https://www.youtube.com/embed/76HTCZmJb7I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:76HTCZmJb7I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-74781d07cd3536aefb09",
+    "url": "https://www.youtube.com/embed/dFm6ptNH6GU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:dFm6ptNH6GU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9e04c3717f01501d4557",
+    "url": "https://www.youtube.com/embed/myJVU7LNnXY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:myJVU7LNnXY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0d165f2fb6857a055df3",
+    "url": "https://www.youtube.com/embed/1G7bjOcvFYs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:1G7bjOcvFYs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7133f57d097aeaff5a1b",
+    "url": "https://www.youtube.com/embed/Pk8EVCUK5vI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Pk8EVCUK5vI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-30059726d28f80da26a8",
+    "url": "https://www.youtube.com/embed/bFQ3t05Icr8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bFQ3t05Icr8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-364f9bf2b5b36fc97263",
+    "url": "https://www.youtube.com/embed/Bfa8HtAYPCM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Bfa8HtAYPCM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-836dc6dbce537a1344e2",
+    "url": "https://www.youtube.com/embed/frv5JAwsfPA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:frv5JAwsfPA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-97324c95b1c9b2bad008",
+    "url": "https://www.youtube.com/embed/cKVO3tDdFFQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cKVO3tDdFFQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fbd1fdf2a7bfc107c79f",
+    "url": "https://www.youtube.com/embed/eaHUYqX5PG4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:eaHUYqX5PG4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c4c1d4fcaf11273891b7",
+    "url": "https://www.youtube.com/embed/Qsj_1SNrqVA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Qsj_1SNrqVA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cb67aa2e62a15820cc89",
+    "url": "https://www.youtube.com/embed/2cUYHMRSgy8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:2cUYHMRSgy8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cfbe58fad9c73b8f4705",
+    "url": "https://www.youtube.com/embed/jRFKsnyidjA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jRFKsnyidjA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7f97a2ca89703ae78588",
+    "url": "https://www.youtube.com/embed/bxgPF6d6Ht4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bxgPF6d6Ht4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0f7fb7c73fa54f61e754",
+    "url": "https://www.youtube.com/embed/SgKsi4cW3nw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:SgKsi4cW3nw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2e60220ad09557ba9816",
+    "url": "https://www.youtube.com/embed/B_CKusi3Ac4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:B_CKusi3Ac4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e5951eb678a4e8374ebf",
+    "url": "https://www.youtube.com/embed/rqSzacjHvJA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rqSzacjHvJA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bfe9c39f3e092a575926",
+    "url": "https://www.youtube.com/embed/MnyoHpbISYc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:MnyoHpbISYc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-649f75fff19e8ef86437",
+    "url": "https://www.youtube.com/embed/Zsvw0fGSiyM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Zsvw0fGSiyM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7e2b8ea284f4ea297780",
+    "url": "https://www.youtube.com/embed/TIlTe6TI4Cs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:TIlTe6TI4Cs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5bfdd118e5ebb21f360a",
+    "url": "https://www.youtube.com/embed/zwtG2Z83sTE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zwtG2Z83sTE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ad08588ce771c07fc07d",
+    "url": "https://www.youtube.com/embed/XE4uMWE1emU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:XE4uMWE1emU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1fdff0a39fd313e55cdd",
+    "url": "https://www.youtube.com/embed/ramzEoBjcV4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ramzEoBjcV4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bf7a03dd1a77cec470e7",
+    "url": "https://www.youtube.com/embed/ubdaMQW9q1g",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ubdaMQW9q1g",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3533e6b34a843b7f5073",
+    "url": "https://www.youtube.com/embed/TmxyvxlfQGE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:TmxyvxlfQGE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-acbda49767312401d9ce",
+    "url": "https://www.youtube.com/embed/TvgJ8WWiU_k",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:TvgJ8WWiU_k",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3153b34a2472c93ccf58",
+    "url": "https://www.youtube.com/embed/t7FW9r6hars",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:t7FW9r6hars",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3eaa49af95152e8e1ff1",
+    "url": "https://www.youtube.com/embed/I6vXEZ3iMV0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:I6vXEZ3iMV0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c4a29818dc78378e11f2",
+    "url": "https://www.youtube.com/embed/11oqnQtnRQo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:11oqnQtnRQo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4664d3a2b9488b74648a",
+    "url": "https://www.youtube.com/embed/rXNipIAWdBk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rXNipIAWdBk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-915acb2d7e3508ee0a85",
+    "url": "https://www.youtube.com/embed/kfi_XGII_p4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:kfi_XGII_p4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-67f04f3749ef6ce60f55",
+    "url": "https://www.youtube.com/embed/jL7os_o1bXY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jL7os_o1bXY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bd6e2df0d7da2191dc9e",
+    "url": "https://www.youtube.com/embed/eOXNbBslf9k",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:eOXNbBslf9k",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-57f81fcd96354070d92d",
+    "url": "https://www.youtube.com/embed/WgW4sekgPgI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:WgW4sekgPgI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1e426c1ad75b7eb1b556",
+    "url": "https://www.youtube.com/embed/RTbqOs0-A3Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:RTbqOs0-A3Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a05776fa9e2ef7b0a983",
+    "url": "https://www.youtube.com/embed/d9huQyVSsPI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:d9huQyVSsPI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9a9af34c0b8f0101f664",
+    "url": "https://www.youtube.com/embed/AkrROpBcsCk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:AkrROpBcsCk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-87320ecd5c95a20ce328",
+    "url": "https://www.youtube.com/embed/0SPkU9sTZek",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:0SPkU9sTZek",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c3bfdb9799afe724fac9",
+    "url": "https://www.youtube.com/embed/bhUCEDbAHi0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bhUCEDbAHi0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-48e98a9aebb0ccee86d3",
+    "url": "https://www.youtube.com/embed/u9UUEteGtYU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:u9UUEteGtYU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ab55c55394841b294aaf",
+    "url": "https://www.youtube.com/embed/Qoz1n6VG6Zo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Qoz1n6VG6Zo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ced7a9c77d5a27d45091",
+    "url": "https://www.youtube.com/embed/IPGhVXXJjRU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:IPGhVXXJjRU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-88acdeff92ea2c6439cd",
+    "url": "https://www.youtube.com/embed/mFt1s0XFbOI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mFt1s0XFbOI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3f27e9dbe502df8d1328",
+    "url": "https://www.youtube.com/embed/MthRCWf4TV8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:MthRCWf4TV8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f2b85b953512c28424d3",
+    "url": "https://www.youtube.com/embed/qeY7cTfSdzY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:qeY7cTfSdzY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c035849299c6c1df7d90",
+    "url": "https://www.youtube.com/embed/jvIN3rjldfI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jvIN3rjldfI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-42419f4e2eaf045405e6",
+    "url": "https://www.youtube.com/embed/phxZDv-oRw8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:phxZDv-oRw8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c2fdd32e6b5d572afc3f",
+    "url": "https://www.youtube.com/embed/BhrXY0Ui6QE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:BhrXY0Ui6QE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-068207ab424889d67f9b",
+    "url": "https://www.youtube.com/embed/DQo5PYhENyc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:DQo5PYhENyc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a6ab6917c251f84adf64",
+    "url": "https://www.youtube.com/embed/OVKtzlvQi2s",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:OVKtzlvQi2s",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b5371d3bd6336e534c1e",
+    "url": "https://www.youtube.com/embed/kgJQDOukZzU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:kgJQDOukZzU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f5abcae491c29af75950",
+    "url": "https://www.youtube.com/embed/h8jIxuO2APE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:h8jIxuO2APE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b8f99aadd771725004c7",
+    "url": "https://www.youtube.com/embed/tbj108zAZPc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tbj108zAZPc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3da6cd9d77cac79c3cc2",
+    "url": "https://www.youtube.com/embed/641IZIFR4SU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:641IZIFR4SU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-12ee80b12442923a633f",
+    "url": "https://www.youtube.com/embed/ey402cxltus",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ey402cxltus",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d4556af6c621cdd1ebc5",
+    "url": "https://www.youtube.com/embed/kNswNkw5lNk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:kNswNkw5lNk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cec4f381b7d67e36ddcd",
+    "url": "https://www.youtube.com/embed/kTige-4AhPk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:kTige-4AhPk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-33111a463b421e780b63",
+    "url": "https://www.youtube.com/embed/5UhVvvbadus",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:5UhVvvbadus",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-72183a1eb4faabea141a",
+    "url": "https://www.youtube.com/embed/1bqATsw7Jvw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:1bqATsw7Jvw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bf1bfa956c4d34e01ea7",
+    "url": "https://www.youtube.com/embed/K1cjtHUDldY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:K1cjtHUDldY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cc33eebfe32e2ae29b0f",
+    "url": "https://www.youtube.com/embed/MJZF9r0woBU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:MJZF9r0woBU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cf8f4762ef151094b0b7",
+    "url": "https://www.youtube.com/embed/t4pKPLUbO_w",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:t4pKPLUbO_w",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f53e0276a213f538410c",
+    "url": "https://www.youtube.com/embed/ym6jGwBXR8o",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ym6jGwBXR8o",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f8f8609bdb0b93562f5f",
+    "url": "https://www.youtube.com/embed/8Q1GOiTxUXg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:8Q1GOiTxUXg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b45c049e3f84cc64e1ed",
+    "url": "https://www.youtube.com/embed/6yGjKPCu4EQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:6yGjKPCu4EQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1b830d087af746673ec8",
+    "url": "https://www.youtube.com/embed/JFhEnMN6Uh0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:JFhEnMN6Uh0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9cc6542e9ec71110bf63",
+    "url": "https://www.youtube.com/embed/KZvAR_-vLJA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:KZvAR_-vLJA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-39d0ce81628f72bb3975",
+    "url": "https://www.youtube.com/embed/M4ZwQPtqmj0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:M4ZwQPtqmj0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-449ff2c0434cdf70c0cf",
+    "url": "https://www.youtube.com/embed/Olz5mwADItY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Olz5mwADItY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-90a208ed451d367a2bfa",
+    "url": "https://www.youtube.com/embed/RC-ZugFxhlY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:RC-ZugFxhlY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6fca113fa7ea104febf8",
+    "url": "https://www.youtube.com/embed/9nTB9XDVbW8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:9nTB9XDVbW8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9aa1a5a1bdbd0ee61d51",
+    "url": "https://www.youtube.com/embed/ZqSIBAM8EdI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ZqSIBAM8EdI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3bf6493e14b66e938d6d",
+    "url": "https://www.youtube.com/embed/ppaJZjaCHz4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ppaJZjaCHz4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-aa5beda40e294df46de6",
+    "url": "https://www.youtube.com/embed/wlO7ay8i88U",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wlO7ay8i88U",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1816a70bb9278720d0b6",
+    "url": "https://www.youtube.com/embed/QqxOuZ5MM_U",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:QqxOuZ5MM_U",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bb67d0b2d180f192294d",
+    "url": "https://www.youtube.com/embed/L8ESwTg09Ck",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:L8ESwTg09Ck",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9a14dea7dd574414dce6",
+    "url": "https://www.youtube.com/embed/I-03Qo3g30I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:I-03Qo3g30I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0adeae388006090087fd",
+    "url": "https://www.youtube.com/embed/PzvvNmuzEmY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PzvvNmuzEmY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-243cd7c08da48361c2ed",
+    "url": "https://www.youtube.com/embed/zEusYX_3-b4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zEusYX_3-b4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0762f71ac51bfe96e523",
+    "url": "https://www.youtube.com/embed/t7fHyMXWw9o",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:t7fHyMXWw9o",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e8dd1dd60586a2a63ea6",
+    "url": "https://www.youtube.com/embed/IeZ7U08I65Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:IeZ7U08I65Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-977a5e4a8901f98de9f8",
+    "url": "https://www.youtube.com/embed/j-6d4siO9KA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:j-6d4siO9KA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-da47b293bd43b7448128",
+    "url": "https://www.youtube.com/embed/vX_enUO5K0Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:vX_enUO5K0Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3fac142451edf594442f",
+    "url": "https://www.youtube.com/embed/JBA0eQjUoyk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:JBA0eQjUoyk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d3debfe0cfde841cdf60",
+    "url": "https://www.youtube.com/embed/vZ58uj6RwSQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:vZ58uj6RwSQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cc9f51ed8177cea8dcd4",
+    "url": "https://www.youtube.com/embed/HtlMaLTlHc4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:HtlMaLTlHc4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-068961d3d822604e00f9",
+    "url": "https://www.youtube.com/embed/Iuv0gqvLccI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Iuv0gqvLccI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d1ba4f3e06e61e4c408a",
+    "url": "https://www.youtube.com/embed/xh1AlY9L35I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:xh1AlY9L35I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6c82c036ff6348329d96",
+    "url": "https://www.youtube.com/embed/RRdFEXM5Jmg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:RRdFEXM5Jmg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1c39f47e2a85193f176a",
+    "url": "https://www.youtube.com/embed/43wQI7g8RVk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:43wQI7g8RVk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-996f8c73995afe6831d4",
+    "url": "https://www.youtube.com/embed/zJnrRV00IEk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zJnrRV00IEk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-97340af282502f9a5d7f",
+    "url": "https://www.youtube.com/embed/G_GUxcTlKJg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:G_GUxcTlKJg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b561c3c89fc1b1b2ef42",
+    "url": "https://www.youtube.com/embed/bLBhp6T5lmU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bLBhp6T5lmU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-afb1915417261186ede2",
+    "url": "https://www.youtube.com/embed/PuXgHMD_rtU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PuXgHMD_rtU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c0e945b40c2f9895568f",
+    "url": "https://www.youtube.com/embed/sQF3FV1yTT0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:sQF3FV1yTT0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-24ef6985a74e120f58ed",
+    "url": "https://www.youtube.com/embed/13KaxdaLkVc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:13KaxdaLkVc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-aa86a0dc8b4e731aafba",
+    "url": "https://www.youtube.com/embed/rL1KxXvwzL4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rL1KxXvwzL4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f3eef379829cf3bd9e7d",
+    "url": "https://www.youtube.com/embed/Q-uCII9Rtz0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Q-uCII9Rtz0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5a4164619eaa47c332b8",
+    "url": "https://www.youtube.com/embed/R07domAX6C8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:R07domAX6C8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a71c8bdd0d48574a67b2",
+    "url": "https://www.youtube.com/embed/wcpS4-D4UMQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wcpS4-D4UMQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c91804cb16b70bd09c17",
+    "url": "https://www.youtube.com/embed/TYbUtWKH_28",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:TYbUtWKH_28",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cdff48db3c887004c14e",
+    "url": "https://www.youtube.com/embed/5l-XHcyCHF4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:5l-XHcyCHF4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2d818b90213d321e02ce",
+    "url": "https://www.youtube.com/embed/UrxSlqSVLW0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:UrxSlqSVLW0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ccd0f39a37fd18961fd4",
+    "url": "https://www.youtube.com/embed/TGB9fz9acp0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:TGB9fz9acp0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c077b34c659ee0c5b8fb",
+    "url": "https://www.youtube.com/embed/uAaalWAUOZI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:uAaalWAUOZI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f781caeb42d768af63e5",
+    "url": "https://www.youtube.com/embed/hrOTxUp9SBc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:hrOTxUp9SBc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-de2845ff24675ef15272",
+    "url": "https://www.youtube.com/embed/Q9ecZm1VIOo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Q9ecZm1VIOo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0cbff1edef476bd87372",
+    "url": "https://www.youtube.com/embed/u-KDRmOYSb0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:u-KDRmOYSb0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6493a265998bcc29b80b",
+    "url": "https://www.youtube.com/embed/lI24Aiu3EK4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:lI24Aiu3EK4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b51eff0dd557cfa777b6",
+    "url": "https://www.youtube.com/embed/ntsNAlgZ0d4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ntsNAlgZ0d4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4d8cc956405e1bdb2172",
+    "url": "https://www.youtube.com/embed/hbfQ7k7Z3aA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:hbfQ7k7Z3aA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-504dd63ac3a7740b9ec7",
+    "url": "https://www.youtube.com/embed/udjyHg2_flE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:udjyHg2_flE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-95366ac8cf37d4caae79",
+    "url": "https://www.youtube.com/embed/PWI4bbTPAIQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:PWI4bbTPAIQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9f275cd5e682c00b804d",
+    "url": "https://www.youtube.com/embed/NUPmU6whcag",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NUPmU6whcag",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0c819b2038efd55b7635",
+    "url": "https://www.youtube.com/embed/4TzjH1zaDfw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4TzjH1zaDfw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d2541d6b047a6989837b",
+    "url": "https://www.youtube.com/embed/3RPM27AeBOg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3RPM27AeBOg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-916646890ba97bd51fcf",
+    "url": "https://www.youtube.com/embed/wIiYez21CSE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wIiYez21CSE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e0e77c268884b3800722",
+    "url": "https://www.youtube.com/embed/L89TXeVTXRc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:L89TXeVTXRc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-77250b54a7027a9fe9d8",
+    "url": "https://www.youtube.com/embed/ai96bPvnd60",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ai96bPvnd60",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f8d6d9a04eb918ce3689",
+    "url": "https://www.youtube.com/embed/r4VjP5PX1I8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:r4VjP5PX1I8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6a1d9155374e896f4c1a",
+    "url": "https://www.youtube.com/embed/wVG1Kf-QpA8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wVG1Kf-QpA8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1db9d7250adb0742d00a",
+    "url": "https://www.youtube.com/embed/j9DTmESkgto",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:j9DTmESkgto",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-60112cf16cdb4e56ed0f",
+    "url": "https://www.youtube.com/embed/KhkQyn-WblM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:KhkQyn-WblM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2acabc7db4ded7f6e4b5",
+    "url": "https://www.youtube.com/embed/iXc6VC0myEo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:iXc6VC0myEo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-39dd4ffc9d9db0faf307",
+    "url": "https://www.youtube.com/embed/-tuGNsZPikQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:-tuGNsZPikQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-07968c92d29a51930349",
+    "url": "https://www.youtube.com/embed/brwk7aLCTgA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:brwk7aLCTgA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5a1205acbc6db8c9def2",
+    "url": "https://www.youtube.com/embed/vEPjeVW6rN8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:vEPjeVW6rN8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-75759622463d68d8f38a",
+    "url": "https://www.youtube.com/embed/Xj1xxgZCmds",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Xj1xxgZCmds",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-00ed1882983cd5e43914",
+    "url": "https://www.youtube.com/embed/0QMECx5Tws8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:0QMECx5Tws8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-412a7234c4bcefb82e8c",
+    "url": "https://www.youtube.com/embed/lwPGTPjlxNo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:lwPGTPjlxNo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6a67fc2d5d047e1e90d7",
+    "url": "https://www.youtube.com/embed/Nev6EhVPzbw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Nev6EhVPzbw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fdf605fce69d34acbefe",
+    "url": "https://www.youtube.com/embed/rJKPSTjx1ow",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rJKPSTjx1ow",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1086c5b66c48b0f9d85c",
+    "url": "https://www.youtube.com/embed/fmoH9If_F48",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:fmoH9If_F48",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-394a2d58d2c157786380",
+    "url": "https://www.youtube.com/embed/jT75QMjRkD0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jT75QMjRkD0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0ff2f3c0fd5590d431e4",
+    "url": "https://www.youtube.com/embed/BMuWytsAx2g",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:BMuWytsAx2g",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9ec9c5bb613f0d50b37d",
+    "url": "https://www.youtube.com/embed/_HVj-jZX3R8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:_HVj-jZX3R8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-dc1fb6abd958dbb3ff65",
+    "url": "https://www.youtube.com/embed/bSrB8ITcPiY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bSrB8ITcPiY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-22c6d3b9fd091bd93ddd",
+    "url": "https://www.youtube.com/embed/YW0xFSM9ko4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:YW0xFSM9ko4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b6f3691cc20a91c78ea1",
+    "url": "https://www.youtube.com/embed/baM9tqnyxj0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:baM9tqnyxj0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c0b065ce231affc4ba0e",
+    "url": "https://www.youtube.com/embed/L50Azbh34sk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:L50Azbh34sk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1e141af8a5a4b02f363f",
+    "url": "https://www.youtube.com/embed/CI-dnuK8-Rc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:CI-dnuK8-Rc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-beb044d3175f0f86956c",
+    "url": "https://www.youtube.com/embed/DMGFoEdCcRk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:DMGFoEdCcRk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ee8cf945d3d01496f889",
+    "url": "https://www.youtube.com/embed/P2H4fTMMHNE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:P2H4fTMMHNE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-725cf1e44bf8c74edccb",
+    "url": "https://www.youtube.com/embed/7J5E2xSoKg8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:7J5E2xSoKg8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-016e93c3ae6e7951fb1f",
+    "url": "https://www.youtube.com/embed/sIhSy28z3-I",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:sIhSy28z3-I",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-54392e8817b97a143cac",
+    "url": "https://www.youtube.com/embed/0tThUiCiT-8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:0tThUiCiT-8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8f9f346517020355fae5",
+    "url": "https://www.youtube.com/embed/ANCfukeWY-M",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ANCfukeWY-M",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-60a06f0f244adb0de7a9",
+    "url": "https://www.youtube.com/embed/fCELqnopNm8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:fCELqnopNm8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e825bee8f6a41ee6395d",
+    "url": "https://www.youtube.com/embed/sum3DN4Jjbs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:sum3DN4Jjbs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a9caaf2d3ba7f8f2a560",
+    "url": "https://www.youtube.com/embed/QJbtktnZPBc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:QJbtktnZPBc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4feb6a0cefef346d52a4",
+    "url": "https://www.youtube.com/embed/IFAsKSL62SQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:IFAsKSL62SQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2aa2e0d8ccef239377b5",
+    "url": "https://www.youtube.com/embed/6qnYCdp9CIs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:6qnYCdp9CIs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5615be89e711315e73ed",
+    "url": "https://www.youtube.com/embed/BlJHY0jApi0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:BlJHY0jApi0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5e6aa9c2b0f86b5990a4",
+    "url": "https://www.youtube.com/embed/x_FaiGncAVs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:x_FaiGncAVs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-74c2faf69e2ba67dc6e8",
+    "url": "https://www.youtube.com/embed/lcAL72SJCJ8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:lcAL72SJCJ8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-53aeb508a3e14b456f4e",
+    "url": "https://www.youtube.com/embed/tbpMZPw17o0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tbpMZPw17o0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-750551e6f305a6ebd21a",
+    "url": "https://www.youtube.com/embed/oKlnv8sQEyY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:oKlnv8sQEyY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f0881b03caa4dc09bf4a",
+    "url": "https://www.youtube.com/embed/gvUKCrq_iec",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:gvUKCrq_iec",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-795d50df60c00dc56bc3",
+    "url": "https://www.youtube.com/embed/v7UhOHgKRis",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:v7UhOHgKRis",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-80e5992751fbb807bc6d",
+    "url": "https://www.youtube.com/embed/0AXOu1SKde4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:0AXOu1SKde4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8b9a3183a0dc8bd610f7",
+    "url": "https://www.youtube.com/embed/D9E5ETR9e4Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:D9E5ETR9e4Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-81a4c05666bb1f5d2a97",
+    "url": "https://www.youtube.com/embed/45kvj5E7sA4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:45kvj5E7sA4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-187c6f9207c31e7c8a3c",
+    "url": "https://www.youtube.com/embed/BXxtQBGQTX0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:BXxtQBGQTX0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-05cc1cdacba95ca0951c",
+    "url": "https://www.youtube.com/embed/qngZudEhVzE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:qngZudEhVzE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a11b88e8fbe95a47ceca",
+    "url": "https://www.youtube.com/embed/mi4zoymJ3JE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mi4zoymJ3JE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-dc7cbe825bdacae01775",
+    "url": "https://www.youtube.com/embed/8vozjfDycV0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:8vozjfDycV0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2015825b789319cadaf9",
+    "url": "https://www.youtube.com/embed/KWj6I2zUeuk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:KWj6I2zUeuk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-06775d6d1a91b06cfb42",
+    "url": "https://www.youtube.com/embed/C9w4V0cd7_w",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:C9w4V0cd7_w",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4ecbd83740679665d920",
+    "url": "https://www.youtube.com/embed/HQs3l34setw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:HQs3l34setw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-60d43de11a52992e73b1",
+    "url": "https://www.youtube.com/embed/3Ce8DZKJ2xg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3Ce8DZKJ2xg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-122fc11d3cdf2a33d955",
+    "url": "https://www.youtube.com/embed/oUnlGSGP7VM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:oUnlGSGP7VM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-49b91a43ba7940351b34",
+    "url": "https://www.youtube.com/embed/hkXY9CxTeCU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:hkXY9CxTeCU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0d307ec25d6dbfd4c2b5",
+    "url": "https://www.youtube.com/embed/mJKQMbffcEs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mJKQMbffcEs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7736ffda4b0492adebfd",
+    "url": "https://www.youtube.com/embed/1sffYOXq4Iw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:1sffYOXq4Iw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ef720698f2a56a78df9f",
+    "url": "https://www.youtube.com/embed/ec_OUwoF_ns",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ec_OUwoF_ns",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-eb6c5adb6d4a25d070cf",
+    "url": "https://www.youtube.com/embed/4VE2_O3pRg4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4VE2_O3pRg4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2023e5cd1b49404ee5ee",
+    "url": "https://www.youtube.com/embed/WaTH7QAKJPc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:WaTH7QAKJPc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7c304b8337acff0fe1da",
+    "url": "https://www.youtube.com/embed/JYjboEsQfew",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:JYjboEsQfew",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-83a7d7851a7574262c9b",
+    "url": "https://www.youtube.com/embed/qFWPvy2s6Xw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:qFWPvy2s6Xw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-32d1e4762677fdc9065d",
+    "url": "https://www.youtube.com/embed/0LtMT6okUI0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:0LtMT6okUI0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d3e2d3777096282ecf1e",
+    "url": "https://www.youtube.com/embed/7gL4lYzucqg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:7gL4lYzucqg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9f6e8fbc30f200b9c829",
+    "url": "https://www.youtube.com/embed/OrfWQnvCnTk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:OrfWQnvCnTk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-57ddd5ac171d499fc551",
+    "url": "https://www.youtube.com/embed/NJNXcpBTSbA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:NJNXcpBTSbA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d93476c57ef4f7bcff76",
+    "url": "https://www.youtube.com/embed/UoOiwyFOn_E",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:UoOiwyFOn_E",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9e2a2995a344567ad77c",
+    "url": "https://www.youtube.com/embed/94VHHRPfFAg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:94VHHRPfFAg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-caec54f05738830c6157",
+    "url": "https://www.youtube.com/embed/nzwSq7cvryw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:nzwSq7cvryw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6915ec9446b7912dd852",
+    "url": "https://www.youtube.com/embed/OBrqhjHC7NI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:OBrqhjHC7NI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-bff6d7247ffbd4891bd1",
+    "url": "https://www.youtube.com/embed/YrEqz8QZBLg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:YrEqz8QZBLg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f8e23d09cb92c9ae407e",
+    "url": "https://www.youtube.com/embed/JsdTmDuLlsQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:JsdTmDuLlsQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8b3ff0915ad4c1589bdd",
+    "url": "https://www.youtube.com/embed/6DZJk5FYJOI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:6DZJk5FYJOI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-20c4378df7c7ab175847",
+    "url": "https://www.youtube.com/embed/KkddkRK7SFg",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:KkddkRK7SFg",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-68e5fed873f103692dcf",
+    "url": "https://www.youtube.com/embed/tTZNkncr5V4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tTZNkncr5V4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e5a01dced579b007875d",
+    "url": "https://www.youtube.com/embed/FKUPXwvRjec",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:FKUPXwvRjec",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-63514bd8c2e46f01b77e",
+    "url": "https://www.youtube.com/embed/rmrSMl_grGE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:rmrSMl_grGE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-22bcb7d899dfd90fba4d",
+    "url": "https://www.youtube.com/embed/4hSvX1OMYUQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:4hSvX1OMYUQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9c1dd04d776946b8af8f",
+    "url": "https://www.youtube.com/embed/mEvFrR3o8BI",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:mEvFrR3o8BI",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-051c914f5a23f71874c2",
+    "url": "https://www.youtube.com/embed/_j75Pb_JUsQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:_j75Pb_JUsQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fd9a0165d3abbe4c9a4e",
+    "url": "https://www.youtube.com/embed/9IZ42IXDpuc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:9IZ42IXDpuc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7d9f93b8818d90afc6d3",
+    "url": "https://www.youtube.com/embed/ajRdpDWHl4Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ajRdpDWHl4Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d084b11333d65799f8cf",
+    "url": "https://www.youtube.com/embed/KIhaY-kpRZc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:KIhaY-kpRZc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-6ae3f8c73b62a5753569",
+    "url": "https://www.youtube.com/embed/ebZyUn8xP1Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ebZyUn8xP1Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-9683151c812d700c5d2a",
+    "url": "https://www.youtube.com/embed/zhDckoRjQJE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zhDckoRjQJE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-de0b0db97391c901be86",
+    "url": "https://www.youtube.com/embed/3cb1NrXXKRQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:3cb1NrXXKRQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1217b5904c028e4de295",
+    "url": "https://www.youtube.com/embed/Ik1uhBT4VlQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Ik1uhBT4VlQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-936f65eb70ea8f00c1d5",
+    "url": "https://www.youtube.com/embed/FEof_a94l9c",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:FEof_a94l9c",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-657b5747f630b793da07",
+    "url": "https://www.youtube.com/embed/V8QHKqamgFw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:V8QHKqamgFw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a0300eb604e6361d0255",
+    "url": "https://www.youtube.com/embed/eWssbTpVQKw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:eWssbTpVQKw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1a7671ade989086b70b1",
+    "url": "https://www.youtube.com/embed/asXx7qj4Q48",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:asXx7qj4Q48",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-56d97100ab698f3b3d86",
+    "url": "https://www.youtube.com/embed/xES_iuFYa7k",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:xES_iuFYa7k",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ba014564fac88360e30a",
+    "url": "https://www.youtube.com/embed/DbTTRH-iJfk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:DbTTRH-iJfk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-cf17cc678497d1713818",
+    "url": "https://www.youtube.com/embed/Q1Kr46vX_PE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Q1Kr46vX_PE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3670d526463ae20b9c5b",
+    "url": "https://www.youtube.com/embed/wDgmgy-31lk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:wDgmgy-31lk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fbef6afdb66ccdbca51d",
+    "url": "https://www.youtube.com/embed/jhYtXcbWPgY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jhYtXcbWPgY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-31b4265b9430dc269400",
+    "url": "https://www.youtube.com/embed/i6DHD6IRHhM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:i6DHD6IRHhM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-103228e1dd7eec5f4e8d",
+    "url": "https://www.youtube.com/embed/DMuIUqts-qE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:DMuIUqts-qE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2f94b9c094786b932872",
+    "url": "https://www.youtube.com/embed/SDUnfLskE40",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:SDUnfLskE40",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-ca12b96ab630469c5d1b",
+    "url": "https://www.youtube.com/embed/tc5P8Wfr_2s",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tc5P8Wfr_2s",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-61f19c3f2d1596e2136f",
+    "url": "https://www.youtube.com/embed/Hz-ZCHp41aU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Hz-ZCHp41aU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f193e8a91012760683c6",
+    "url": "https://www.youtube.com/embed/t3SCtntCemU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:t3SCtntCemU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-112c204be5db61cf8b01",
+    "url": "https://www.youtube.com/embed/C4P8VCekA3Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:C4P8VCekA3Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8cb603bd4f20c28ab8aa",
+    "url": "https://www.youtube.com/embed/u4okhX3UyNs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:u4okhX3UyNs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7db08ea351c215b03df2",
+    "url": "https://www.youtube.com/embed/cH_ymnmarRU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:cH_ymnmarRU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-e40788fc4d7aa8796e7f",
+    "url": "https://www.youtube.com/embed/noq2I5Sew9A",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:noq2I5Sew9A",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-720bb728b341913ad6a6",
+    "url": "https://www.youtube.com/embed/WOAzFxMGHYY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:WOAzFxMGHYY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-5dde4f06f95609889dac",
+    "url": "https://www.youtube.com/embed/jHwb6FOiF9Y",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jHwb6FOiF9Y",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0b09ec6f129313f67162",
+    "url": "https://www.youtube.com/embed/pwPJblZrylA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:pwPJblZrylA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8e40533f7ade6cd62f58",
+    "url": "https://www.youtube.com/embed/IqD6qnug7tc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:IqD6qnug7tc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7b159a79e3d3ffb7f8bf",
+    "url": "https://www.youtube.com/embed/tORIcHdB7XU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:tORIcHdB7XU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-07fa279501b716be46da",
+    "url": "https://www.youtube.com/embed/WYENRXA9eZo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:WYENRXA9eZo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-b90a2f57cb7df20b0247",
+    "url": "https://www.youtube.com/embed/QzIT9A8Dcaw",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:QzIT9A8Dcaw",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-0929aca0c9104726fc5d",
+    "url": "https://www.youtube.com/embed/OF04vsifQDM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:OF04vsifQDM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-967cd119150ac4a84025",
+    "url": "https://www.youtube.com/embed/SnyYQ8yOyt8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:SnyYQ8yOyt8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-fccef8efb864aae049c1",
+    "url": "https://www.youtube.com/embed/VGk2elLGNPs",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:VGk2elLGNPs",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-c02fda1487e2762cc119",
+    "url": "https://www.youtube.com/embed/CSGi2mBh0Os",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:CSGi2mBh0Os",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4f68d169275265014c41",
+    "url": "https://www.youtube.com/embed/h3ZSwP3qjUo",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:h3ZSwP3qjUo",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-d5604f709f68a64d15b3",
+    "url": "https://www.youtube.com/embed/QjpcJRUopu0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:QjpcJRUopu0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8eab7d01f635c9080da6",
+    "url": "https://www.youtube.com/embed/ZJBz-ShP0tU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:ZJBz-ShP0tU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-96df382dfa6c1f208f13",
+    "url": "https://www.youtube.com/embed/LLW9JfCfpEE",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:LLW9JfCfpEE",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2dc8352813b35e317561",
+    "url": "https://www.youtube.com/embed/RvsZmTcJkjk",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:RvsZmTcJkjk",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8d52ffff1e552cfc767d",
+    "url": "https://www.youtube.com/embed/zTBUsnGoSuU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:zTBUsnGoSuU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-a57bea050a5cc5f289c7",
+    "url": "https://www.youtube.com/embed/bF02mkPk4x0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:bF02mkPk4x0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-4d347f3a95808af3244b",
+    "url": "https://www.youtube.com/embed/V1UdcLr04P0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:V1UdcLr04P0",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-7b1427478add05894f71",
+    "url": "https://www.youtube.com/embed/BvK7lGichF8",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:BvK7lGichF8",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-2b3d53687ac635dea165",
+    "url": "https://www.youtube.com/embed/y0vx0a5cLzA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:y0vx0a5cLzA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-f09a79eff4677c22614d",
+    "url": "https://www.youtube.com/embed/jE5YiNtBAeY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:jE5YiNtBAeY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-987324f55e145b760f9b",
+    "url": "https://www.youtube.com/embed/KtK7b_pqnCU",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:KtK7b_pqnCU",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-49e57455395865d9e59e",
+    "url": "https://www.youtube.com/embed/APXZKV2L5yc",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:APXZKV2L5yc",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-1984333c686a07390117",
+    "url": "https://www.youtube.com/embed/IzO0bqSz3cA",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:IzO0bqSz3cA",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-98b9509243e013ad865c",
+    "url": "https://www.youtube.com/embed/Wp0eyPyv53U",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Wp0eyPyv53U",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-caaf5a82117c414fd1b0",
+    "url": "https://www.youtube.com/embed/U4j0LewYwuQ",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:U4j0LewYwuQ",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-040f8f68222443990410",
+    "url": "https://www.youtube.com/embed/BpzQBBKHyyM",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:BpzQBBKHyyM",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-42b93cf5885fc49b60ea",
+    "url": "https://www.youtube.com/embed/kDNC0KOs5S4",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:kDNC0KOs5S4",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-3ab45480a74f9efbd6ed",
+    "url": "https://www.youtube.com/embed/Q-y3yAXn5sY",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:Q-y3yAXn5sY",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-8221b1731d264cac1f9f",
+    "url": "https://www.youtube.com/embed/VZvzYrrqs-Q",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:VZvzYrrqs-Q",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-29a3b4df16951e0b6c4d",
+    "url": "https://www.youtube.com/embed/9JQLHkGfN14",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:9JQLHkGfN14",
+    "category": "astuces-apprentissage"
+  },
+  {
+    "id": "video-df3d25bdf32dbd564dfd",
+    "url": "https://www.youtube.com/embed/CcwpI3Zg7H0",
+    "platform": "youtube",
+    "type": "embed",
+    "playbackMode": "official-embed",
+    "availability": "non vérifié",
+    "canonicalKey": "youtube:CcwpI3Zg7H0",
+    "category": "astuces-apprentissage"
+  }
+]

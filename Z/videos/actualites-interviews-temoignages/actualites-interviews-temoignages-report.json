@@ -1,0 +1,117 @@
+﻿{
+    "category":  "Actualités, interviews et témoignages",
+    "generatedAt":  "2026-12-17T12:54:18.0057546Z",
+    "target":  1000,
+    "collected":  1000,
+    "uniqueVideoIds":  1000,
+    "remaining":  0,
+    "archiveAFPAvailable":  2883,
+    "recentRSSCandidates":  105,
+    "metadataCompleteFromRSS":  105,
+    "archiveWithoutTitle":  895,
+    "duplicateCount":  0,
+    "categoryDistribution":  [
+                                 {
+                                     "category":  "actualites",
+                                     "count":  999
+                                 },
+                                 {
+                                     "category":  "interviews",
+                                     "count":  1
+                                 }
+                             ],
+    "sourceDistribution":  [
+                               {
+                                   "source":  "RFI",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "BBC News Africa",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "DW News",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "BBC News",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "Associated Press",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "AP Archive",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "Jeune Afrique",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "AFP NewsVideoDataset",
+                                   "count":  895
+                               }
+                           ],
+    "actualites":  999,
+    "interviews":  1,
+    "temoignages":  0,
+    "sourceDownloadStatus":  [
+                                 {
+                                     "source":  "AFP NewsVideoDataset",
+                                     "sourceType":  "archive",
+                                     "linesRead":  2883,
+                                     "uniqueVideoIds":  2883,
+                                     "status":  "success"
+                                 },
+                                 {
+                                     "source":  "RFI",
+                                     "sourceType":  "YouTube RSS",
+                                     "videosCollected":  15,
+                                     "status":  "success"
+                                 },
+                                 {
+                                     "source":  "BBC News Africa",
+                                     "sourceType":  "YouTube RSS",
+                                     "videosCollected":  15,
+                                     "status":  "success"
+                                 },
+                                 {
+                                     "source":  "DW News",
+                                     "sourceType":  "YouTube RSS",
+                                     "videosCollected":  15,
+                                     "status":  "success"
+                                 },
+                                 {
+                                     "source":  "BBC News",
+                                     "sourceType":  "YouTube RSS",
+                                     "videosCollected":  15,
+                                     "status":  "success"
+                                 },
+                                 {
+                                     "source":  "Associated Press",
+                                     "sourceType":  "YouTube RSS",
+                                     "videosCollected":  15,
+                                     "status":  "success"
+                                 },
+                                 {
+                                     "source":  "AP Archive",
+                                     "sourceType":  "YouTube RSS",
+                                     "videosCollected":  15,
+                                     "status":  "success"
+                                 },
+                                 {
+                                     "source":  "Jeune Afrique",
+                                     "sourceType":  "YouTube RSS",
+                                     "videosCollected":  15,
+                                     "status":  "success"
+                                 }
+                             ],
+    "verificationStatus":  "candidate-unverified",
+    "youtubePlaybackTested":  false,
+    "videoFilesDownloaded":  false,
+    "frontendIndexUpdated":  false,
+    "rightsVerifiedForCommercialUse":  false,
+    "note":  "Les URL AFP sont des références de recherche sans titres enrichis. Les publications RSS contiennent leurs titres et dates. Tous les liens nécessitent une vérification de disponibilité, de lecture et de droits avant publication."
+}

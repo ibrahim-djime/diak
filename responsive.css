@@ -1,0 +1,367 @@
+/*
+ * Shared responsive rules for Lumesys pages.
+ * Keep page-specific desktop layouts untouched; these rules activate at 1024px.
+ */
+
+html {
+  max-width: 100%;
+}
+
+body {
+  max-width: 100%;
+  min-width: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+picture,
+video,
+canvas,
+iframe,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+iframe,
+canvas {
+  width: 100%;
+}
+
+main,
+section,
+article,
+aside,
+header,
+nav,
+footer,
+div {
+  min-width: 0;
+}
+
+table {
+  max-width: 100%;
+}
+
+pre,
+code,
+blockquote,
+figcaption,
+figure {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+figure {
+  margin-inline: 0;
+}
+
+table,
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th {
+  min-width: 0;
+}
+
+input,
+button,
+textarea,
+select {
+  max-width: 100%;
+}
+
+@media screen and (max-width: 1024px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body {
+    margin-inline: 0;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  span,
+  a,
+  li,
+  td,
+  th {
+    overflow-wrap: anywhere;
+  }
+
+  .top-navbar,
+  .contest-header,
+  .information-header,
+  .bourses-header,
+  .z-header,
+  .site-header,
+  .chat-header,
+  .dossier-header,
+  .accueil-bienvenue {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  main,
+  [role="main"],
+  .main,
+  .container,
+  .content,
+  .wrapper,
+  .page,
+  .section,
+  .information-main,
+  .contest-main,
+  .bourses-main,
+  .lumina-messenger {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  header,
+  nav,
+  form,
+  section,
+  article,
+  aside,
+  fieldset {
+    max-width: 100%;
+  }
+
+  .tabs,
+  .tabs-nav,
+  .information-tabs,
+  .main-tab-list,
+  .contest-subtabs,
+  .faculty-row,
+  .dossier-workbench__categories,
+  .z-nav-tabs,
+  .messenger-navigation,
+  .chat-tabs,
+  [role="tablist"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .tabs > *,
+  .tabs-nav > *,
+  .information-tabs > *,
+  .main-tab-list > *,
+  .contest-subtabs > *,
+  .faculty-row > *,
+  .dossier-workbench__categories > *,
+  .z-nav-tabs > *,
+  .messenger-navigation > *,
+  [role="tablist"] > * {
+    flex: 0 0 auto;
+  }
+
+  [role="dialog"] {
+    max-width: 100%;
+  }
+
+  [role="dialog"] > *,
+  .modal,
+  .modal > *,
+  .detail-modal__panel,
+  .popup,
+  .overlay,
+  .panel,
+  .bourses-access__panel {
+    max-width: calc(100vw - 24px);
+  }
+
+  .bourses-protection-overlay {
+    padding: 12px;
+  }
+
+  .bourses-protection-overlay .bourses-access-gate,
+  .bourses-access-gate,
+  .bourses-access__panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .detail-modal__panel,
+  .popup,
+  .modal,
+  .bourses-access__panel {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  table,
+  .table,
+  .data-table,
+  .table-responsive,
+  .table-container,
+  .scroll-table {
+    max-width: 100%;
+  }
+
+  .table-responsive,
+  .table-container,
+  .scroll-table,
+  [data-table-scroll],
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  form,
+  fieldset,
+  label,
+  .form,
+  .form-group,
+  .form-field,
+  .input-group {
+    min-width: 0;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    width: 100%;
+  }
+
+  button,
+  .button,
+  .btn,
+  [role="button"] {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .grid,
+  .cards,
+  .card-grid,
+  .cards-grid,
+  .product-grid,
+  .products-grid,
+  .information-cards,
+  .information-grid,
+  .dynamic-content,
+  .orientation-content,
+  .download-discovery,
+  .lumeco-offers-banner,
+  .diala-ad-banner,
+  [class*="-grid"],
+  [class*="grid-"] {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+
+  .bourses-protection-overlay {
+    padding: 8px !important;
+  }
+
+  .bourses-protection-overlay .bourses-access-gate,
+  .bourses-access-gate {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    margin: 0 !important;
+    padding: 16px !important;
+  }
+
+  .bourses-access__panel {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .grid,
+  .cards,
+  .card-grid,
+  .cards-grid,
+  .product-grid,
+  .products-grid,
+  .information-cards,
+  .information-grid,
+  .dynamic-content,
+  .orientation-content,
+  .download-discovery,
+  .lumeco-offers-banner,
+  .diala-ad-banner,
+  [class*="-grid"],
+  [class*="grid-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .card,
+  .ccard,
+  .product,
+  .item,
+  .offer,
+  [class*="-card"] {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .lumeco-offers-banner,
+  .diala-ad-banner {
+    display: grid;
+  }
+
+  .two-columns,
+  .three-columns,
+  .columns,
+  .row,
+  .flex-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hamburger-dropdown,
+  .mobile-menu,
+  .sidebar,
+  .filter-panel {
+    max-width: 100vw;
+  }
+
+  .detail-modal__panel,
+  .popup,
+  .modal,
+  .bourses-access__panel {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+  }
+}
+
+@media screen and (max-width: 360px) {
+  body {
+    min-width: 0;
+  }
+
+  .detail-modal__panel,
+  .popup,
+  .modal,
+  .bourses-access__panel {
+    width: calc(100vw - 8px);
+    max-width: calc(100vw - 8px);
+  }
+}

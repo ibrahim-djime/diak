@@ -1,0 +1,183 @@
+{
+  "catalogTotal": 1001,
+  "catalogUnique": 1001,
+  "discovered": 1018,
+  "verified": 995,
+  "rejected": 23,
+  "duplicatesRemoved": 23,
+  "platforms": {
+    "youtube": 1001
+  },
+  "languages": {
+    "unknown": 1001
+  },
+  "genres": {
+    "not-inferred": 1001
+  },
+  "sources": {
+    "Liste publique de bandes-annonces": 995,
+    "Warner Bros.": 2,
+    "Paramount Pictures": 1,
+    "Universal Pictures": 2,
+    "Paramount Movies": 1
+  },
+  "recentCount": 0,
+  "olderCount": 0,
+  "pendingLinks": [
+    {
+      "id": "fTgdUVYWfqI",
+      "status": "rejected",
+      "error": "http-404"
+    },
+    {
+      "id": "G1BD8EgwmPA",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "Fctrac1sye0",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "jHoXeTe3_jo",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "M7nx4AqzINY",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "p6Z--vBiV4",
+      "status": "rejected",
+      "error": "http-400"
+    },
+    {
+      "id": "N9xkBc07q7I",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "p13-p14",
+      "status": "rejected",
+      "error": "http-400"
+    },
+    {
+      "id": "xF3khYcsFz0",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "b7vFJmXkoxU",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "khIZwbXDF0",
+      "status": "rejected",
+      "error": "http-400"
+    },
+    {
+      "id": "sw94qSJX4U",
+      "status": "rejected",
+      "error": "http-400"
+    },
+    {
+      "id": "_-ZOMkLysMo",
+      "status": "rejected",
+      "error": "http-404"
+    },
+    {
+      "id": "Lm8p5rlrSk",
+      "status": "rejected",
+      "error": "http-400"
+    },
+    {
+      "id": "Qk5MZB5CbEQ",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "rNzfrtAo2As",
+      "status": "rejected",
+      "error": "http-403"
+    },
+    {
+      "id": "er1-8PowOc",
+      "status": "rejected",
+      "error": "http-400"
+    },
+    {
+      "id": "UovkaNEnlmQ",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "YMcauPBDuKM",
+      "status": "rejected",
+      "error": "http-403"
+    },
+    {
+      "id": "k_5bS92wp8c",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "oLGArKe8_Uo",
+      "status": "rejected",
+      "error": "http-401"
+    },
+    {
+      "id": "ty-qmfHWGZI",
+      "status": "rejected",
+      "error": "http-404"
+    },
+    {
+      "id": "FhQtAVDmRhg",
+      "status": "rejected",
+      "error": "http-404"
+    }
+  ],
+  "errors": {
+    "embedsNotTestedInCandidateBatch": 1001
+  },
+  "method": "YouTube oEmbed existence and title verification on 2026-12-17; official embed URLs generated from real video IDs.",
+  "categories": {
+    "films": 1001,
+    "games": 0,
+    "music": 0,
+    "fun": 0
+  },
+  "catalogCategory": "films",
+  "catalogVerifiedNote": "1001 entries generated from an oEmbed-verified pool or verified official trailers.",
+  "htmlCatalogSectionRemoved": true,
+  "navigationReduced": true,
+  "navTabs": [
+    "home",
+    "films",
+    "games",
+    "music"
+  ],
+  "browserResponsiveWidths": [
+    320,
+    360,
+    390,
+    414,
+    768,
+    1024,
+    1366
+  ],
+  "browserOverflowFailures": 0,
+  "browserCardsAtEachWidth": 12,
+  "browserActiveReadersAtEachWidth": 1,
+  "dailymotionTested": 0,
+  "vimeoTested": 0,
+  "youtubeEmbedsBrowserTested": 1,
+  "youtubeEmbedRestrictions": "YouTube may return Error 153 for file-origin or HTTP referrer restrictions; individual playback status remains to be tested per deployed origin.",
+  "gamesVideos": 0,
+  "musicVideos": 0,
+  "funVideos": 0,
+  "contentStatus": "categories other than films/home contain no real data"
+}

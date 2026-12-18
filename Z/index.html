@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="z.css" />
   <link rel="stylesheet" href="../Lang/language.css?v=20261215-central-language-r14" />
   <script defer src="../Lang/language.js?v=20261215-central-language-r14"></script>
+<link rel="stylesheet" href="../responsive.css?v=20261217-responsive-r1">
 </head>
 <body>
   <header class="site-header">
@@ -16,50 +17,22 @@
       <small>FUN</small>
     </a>
     <nav class="tabs" aria-label="Navigation principale">
-      <a class="tab active" href="index.html" aria-current="page">🏠 <span>Z</span></a>
-      <a class="tab" href="film.html">🎬 <span>Films &amp; Séries</span></a>
-      <a class="tab" href="jeux.html">🎮 <span>Jeux</span></a>
-      <a class="tab nav-desktop-only" href="musique.html">🎵 <span>Musique</span></a>
-      <a class="tab nav-desktop-only" href="index.html" aria-current="page">📺 <span>Vidéos</span></a>
-      <a class="tab" href="fun.html">😂 <span>Memes &amp; Fun</span></a>
-    </nav>
-    <div class="header-actions">
-      <button id="toggleSearchBtn" class="header-button" type="button" aria-expanded="false" aria-controls="zFeedToolbar" aria-label="Recherche et filtres">
-        <span class="button-long">Recherche et filtres</span><span class="button-short" aria-hidden="true">⌕</span>
+      <button class="tab active" type="button" data-z-category="home" aria-label="Accueil Z" title="Accueil Z" aria-current="page">
+        <span class="tab-icon" aria-hidden="true" data-icon="house"></span>
       </button>
-      <a class="header-button" href="#zSourcesSection" aria-label="Catalogue des sources">
-        <span class="button-long">Catalogue des sources</span><span class="button-short" aria-hidden="true">📂</span>
-      </a>
-    </div>
+      <button class="tab" type="button" data-z-category="films" aria-label="Films et séries" title="Films et séries">
+        <span class="tab-icon" aria-hidden="true" data-icon="clapperboard"></span>
+      </button>
+      <button class="tab" type="button" data-z-category="gaming" aria-label="Jeux" title="Jeux">
+        <span class="tab-icon" aria-hidden="true" data-icon="gamepad-2"></span>
+      </button>
+      <button class="tab" type="button" data-z-category="music" aria-label="Musique" title="Musique">
+        <span class="tab-icon" aria-hidden="true" data-icon="music-2"></span>
+      </button>
+    </nav>
   </header>
 
   <main class="z-feed-page">
-    <section id="zFeedToolbar" class="z-feed-toolbar" aria-label="Recherche et filtres" hidden>
-      <label class="z-search-wrap">
-        <span>Rechercher</span>
-        <input type="search" id="zSearchInput" placeholder="Titre, URL ou plateforme" autocomplete="off" />
-      </label>
-      <label class="z-filter-wrap">
-        <span>Plateforme</span>
-        <select id="zPlatformFilter">
-          <option value="all">Toutes les vidéos</option>
-          <option value="youtube">YouTube</option>
-          <option value="vimeo">Vimeo</option>
-          <option value="dailymotion">Dailymotion</option>
-          <option value="tiktok">TikTok</option>
-          <option value="instagram">Instagram</option>
-          <option value="facebook">Facebook</option>
-          <option value="x">X</option>
-          <option value="reddit">Reddit</option>
-          <option value="pinterest">Pinterest</option>
-          <option value="other">Autres plateformes</option>
-          <option value="direct">Fichiers vidéo directs</option>
-          <option value="favorites">Favoris</option>
-        </select>
-      </label>
-      <button id="closeSearchBtn" class="header-button" type="button">Fermer</button>
-    </section>
-
     <section id="videoFeedStream" class="z-feed-stream" aria-label="Fil vidéo vertical" tabindex="0">
       <div id="feedTopSpacer" class="feed-spacer" aria-hidden="true"></div>
       <p id="feedPlaceholder" class="feed-placeholder" role="status">Chargement du catalogue vidéo…</p>
@@ -81,19 +54,6 @@
     </div>
     <div id="zToast" class="z-toast" role="status" aria-live="polite"></div>
   </main>
-
-  <section class="z-sources-section" id="zSourcesSection">
-    <div class="z-section-header">
-      <h2>Catalogue des outils de téléchargement</h2>
-      <p>Cette liste reste distincte du fil vidéo.</p>
-    </div>
-    <div class="z-sources-stats" aria-live="polite">
-      <span id="zStatTotal">0</span> sources ·
-      <span id="zStatVerified">0</span> vérifiées ·
-      <span id="zStatAccessible">0</span> accessibles
-    </div>
-    <div class="z-sources-grid" id="zSourcesGrid"></div>
-  </section>
 
   <script type="module" src="z.js"></script>
 </body>

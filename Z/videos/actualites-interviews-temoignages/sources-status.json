@@ -1,0 +1,51 @@
+﻿[
+    {
+        "source":  "AFP NewsVideoDataset",
+        "sourceType":  "archive",
+        "linesRead":  2883,
+        "uniqueVideoIds":  2883,
+        "status":  "success"
+    },
+    {
+        "source":  "RFI",
+        "sourceType":  "YouTube RSS",
+        "videosCollected":  15,
+        "status":  "success"
+    },
+    {
+        "source":  "BBC News Africa",
+        "sourceType":  "YouTube RSS",
+        "videosCollected":  15,
+        "status":  "success"
+    },
+    {
+        "source":  "DW News",
+        "sourceType":  "YouTube RSS",
+        "videosCollected":  15,
+        "status":  "success"
+    },
+    {
+        "source":  "BBC News",
+        "sourceType":  "YouTube RSS",
+        "videosCollected":  15,
+        "status":  "success"
+    },
+    {
+        "source":  "Associated Press",
+        "sourceType":  "YouTube RSS",
+        "videosCollected":  15,
+        "status":  "success"
+    },
+    {
+        "source":  "AP Archive",
+        "sourceType":  "YouTube RSS",
+        "videosCollected":  15,
+        "status":  "success"
+    },
+    {
+        "source":  "Jeune Afrique",
+        "sourceType":  "YouTube RSS",
+        "videosCollected":  15,
+        "status":  "success"
+    }
+]

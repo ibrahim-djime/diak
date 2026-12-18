@@ -10,7 +10,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:videos": "node --test tests/video-catalog.test.js",
-    "import:videos": "node tools/import-videos.js"
+    "import:videos": "node tools/import-videos.js",
+    "import:all-catalogs": "node tools/import-all-catalogs.js"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

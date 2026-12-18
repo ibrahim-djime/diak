@@ -1281,6 +1281,12 @@ function renderPostuler(profile, gps, ip) {
                 await setDoc(doc(db, "private_profiles", user.uid), {
                     boursesSelectedOpportunityId: opportunity.id
                 }, { merge: true });
+                window.LumesysRecommendations?.record("follow", {
+                    section: "bourses",
+                    contentId: opportunity.id,
+                    category: "bourses",
+                    metadata: { action: "opportunity_selected" }
+                });
                 profile.boursesSelectedOpportunityId = opportunity.id;
                 renderPostuler(profile, gps, ip);
             } catch (error) {
@@ -1372,6 +1378,12 @@ async function saveApplicationStatus(profile, opportunityId, status) {
             ...(profile.boursesApplications || {}),
             [opportunityId]: { status }
         };
+        window.LumesysRecommendations?.record(status === "submitted" ? "complete" : "save", {
+            section: "bourses",
+            contentId: opportunityId,
+            category: "bourses",
+            metadata: { status }
+        });
         renderPostuler(profile, null, null);
     } catch (error) {
         console.error("Enregistrement du suivi de candidature impossible:", error);

@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCZYTClx2T1of7BRZ86-8fow"/>
+ <id>yt:channel:ZYTClx2T1of7BRZ86-8fow</id>
+ <yt:channelId>ZYTClx2T1of7BRZ86-8fow</yt:channelId>
+ <title>SciShow</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow"/>
+ <author>
+  <name>SciShow</name>
+  <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+ </author>
+ <published>2011-10-20T16:11:13+00:00</published>
+ <entry>
+  <id>yt:video:SOV2_nVJ1tQ</id>
+  <yt:videoId>SOV2_nVJ1tQ</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>The Very Weird Experiment to Prove Memories Are Edible</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=SOV2_nVJ1tQ"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-16T18:00:04+00:00</published>
+  <updated>2026-12-16T18:18:48+00:00</updated>
+  <media:group>
+   <media:title>The Very Weird Experiment to Prove Memories Are Edible</media:title>
+   <media:content url="https://www.youtube.com/v/SOV2_nVJ1tQ?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/SOV2_nVJ1tQ/hqdefault.jpg" width="480" height="360"/>
+   <media:description>In the 1950s, grad student James McConnell started a decades-long research project where he attempted to prove memories could be transferred between animals (mostly planarian flatworms). Some scientists were able to replicate his findings, some weren't. Who was right? 
+
+Hosted by: Savannah Geary (they/them)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/u/1/d/e/2PACX-1vRYQBbbNlGC4W6VQxvap4GWikxUBCPQsG7I_CYWcE4nGfoA3eHMIVLC3apLK1X3S20UElZy9jTj6Qaw/pub</media:description>
+   <media:community>
+    <media:starRating count="2215" average="5.00" min="1" max="5"/>
+    <media:statistics views="103765"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:IGlUaa5arfM</id>
+  <yt:videoId>IGlUaa5arfM</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>What Crochet Taught Us About Geometry</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=IGlUaa5arfM"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-15T18:00:24+00:00</published>
+  <updated>2026-12-15T18:07:08+00:00</updated>
+  <media:group>
+   <media:title>What Crochet Taught Us About Geometry</media:title>
+   <media:content url="https://www.youtube.com/v/IGlUaa5arfM?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/IGlUaa5arfM/hqdefault.jpg" width="480" height="360"/>
+   <media:description>There’s a long history of artists helping mathematicians visualize new and abstract concepts. And in the late 1990s, a mathematician, educator, and avid crafter introduced the field to a new visualization tool: crochet!
+
+Check out Taimina's book Experiencing Geometry: Euclidean and Non-Euclidean with History
+
+https://projecteuclid.org/ebooks/books-by-independent-authors/Experiencing-Geometry/toc/10.3792/euclid/9781429799850
+
+Check out the pattern we used for our hyperbolic plane crochet model here:
+
+https://pi.math.cornell.edu/~dtaimina/crochet/hplane.htm
+
+
+Hosted by: Madelyn Leembruggen (she/her)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vR90073-IyN9GKubYupYruKYM_1KH3aYWkeb3toSdGIItIoU1q-WZiGIC9D1oc6GUs17vqv86mzK3OV/pub</media:description>
+   <media:community>
+    <media:starRating count="3650" average="5.00" min="1" max="5"/>
+    <media:statistics views="143021"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:87eqB4QvLGk</id>
+  <yt:videoId>87eqB4QvLGk</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>Forget GLP-1s, We Have Mushrooms</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=87eqB4QvLGk"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-14T18:00:19+00:00</published>
+  <updated>2026-12-14T18:19:05+00:00</updated>
+  <media:group>
+   <media:title>Forget GLP-1s, We Have Mushrooms</media:title>
+   <media:content url="https://www.youtube.com/v/87eqB4QvLGk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/87eqB4QvLGk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Visit https://brilliant.org/scishow/ to get started with Brilliant’s tutor for free and get 20% off your annual premium subscription.
+
+Turkey tail mushrooms, a.k.a. Trametes versicolor, have been used in traditional medicine for thousands of years to treat a whole slew of conditions. You may also find it in your local supplement-selling shop. But what does the peer-reviewed scientific literature have to say about their health effects? Turns out, there's some promising research out there for multiple diseases.
+
+Hosted by: Madelyn Leembruggen (she/her)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources:
+https://docs.google.com/document/d/e/2PACX-1vQyo7xYBFCHteHXNLHMIOvPzRntqaqeZ2kVkaX0VP-f726Wm7NI7DVQSttKNvP-iQh-opDyLnN3avji/pub</media:description>
+   <media:community>
+    <media:starRating count="6960" average="5.00" min="1" max="5"/>
+    <media:statistics views="398727"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:jt0tjfJuZi0</id>
+  <yt:videoId>jt0tjfJuZi0</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>How many continents are there?</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/jt0tjfJuZi0"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-11T19:32:40+00:00</published>
+  <updated>2026-12-14T21:54:35+00:00</updated>
+  <media:group>
+   <media:title>How many continents are there?</media:title>
+   <media:content url="https://www.youtube.com/v/jt0tjfJuZi0?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/jt0tjfJuZi0/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Hint: if you said 7... mmmmmmmmm kind of? 
+Actually, nobody agrees on this one. 
+
+Watch the full video to find out why.</media:description>
+   <media:community>
+    <media:starRating count="1342" average="5.00" min="1" max="5"/>
+    <media:statistics views="40619"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:UAYFoeL5zDU</id>
+  <yt:videoId>UAYFoeL5zDU</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>How Many Continents Are There?</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=UAYFoeL5zDU"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-11T18:00:27+00:00</published>
+  <updated>2026-12-14T21:56:00+00:00</updated>
+  <media:group>
+   <media:title>How Many Continents Are There?</media:title>
+   <media:content url="https://www.youtube.com/v/UAYFoeL5zDU?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/UAYFoeL5zDU/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Most people believe there are seven continents, but that's not the only model for dividing the world. And if you ask a geologist, all of them have it wrong. 
+
+Hosted by: Denali Kincaid (they/them)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vQeHX5423eWf1m7rDIYK6gcxAYYsFKJISGOVR1C-NJ4TITzYWSJ9pO1szAd-p_bcz7i1gMgBYDkSi18/pub</media:description>
+   <media:community>
+    <media:starRating count="5757" average="5.00" min="1" max="5"/>
+    <media:statistics views="380731"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:OQ1oaTbHDVA</id>
+  <yt:videoId>OQ1oaTbHDVA</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>The Mistake That Made Graphene Even Weirder</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=OQ1oaTbHDVA"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-10T18:00:13+00:00</published>
+  <updated>2026-12-13T21:09:31+00:00</updated>
+  <media:group>
+   <media:title>The Mistake That Made Graphene Even Weirder</media:title>
+   <media:content url="https://www.youtube.com/v/OQ1oaTbHDVA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/OQ1oaTbHDVA/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Check out JMP’s workshop here: https://www.jmp.com/scishow-dataviz 
+
+When graphene was discovered in 2004, it was quickly hailed as a wonder material. But five years later, a mistake made in the lab unlocked another suite of almost magical properties that eventually expanded to materials beyond graphene. All it took was a little twist.
+
+Hosted by: Johnny Dickson (he/him)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/u/1/d/e/2PACX-1vS4fsNzH8awTVvYPbjWna0An1vG0qXQj29tL0BVJqRxcDK_AycGTClgOb1pvmHOGo9Lh1NcfjbbY2LD/pub</media:description>
+   <media:community>
+    <media:starRating count="6198" average="5.00" min="1" max="5"/>
+    <media:statistics views="415080"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:mYm0AfJPxG0</id>
+  <yt:videoId>mYm0AfJPxG0</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>Why Aren't We Symmetrical On The Inside?</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=mYm0AfJPxG0"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-09T18:00:06+00:00</published>
+  <updated>2026-12-12T23:08:00+00:00</updated>
+  <media:group>
+   <media:title>Why Aren't We Symmetrical On The Inside?</media:title>
+   <media:content url="https://www.youtube.com/v/mYm0AfJPxG0?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/mYm0AfJPxG0/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Your typical human body looks pretty darn symmetrical on the outside. It is also pretty darn *asymmetrical* on the inside. Like, why is my gall bladder on the right side, and my spleen on the left? And why does my heart look like that? Turns out, there are a few good reasons why we're not symmetrical on the inside.
+
+Hosted by: Madelyn Leembruggen
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vReEuklW29W2cSZGOrrto0T5DBtrUgfBD5CL78DzXs6EPjCBhMqsynopxR4mUTZCIPz-kv7kdYqg0Er/pub</media:description>
+   <media:community>
+    <media:starRating count="4552" average="5.00" min="1" max="5"/>
+    <media:statistics views="237584"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:bTy1nu0nYLQ</id>
+  <yt:videoId>bTy1nu0nYLQ</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>Your Body Probably Isn't 98.6 Degrees</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=bTy1nu0nYLQ"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-08T18:00:10+00:00</published>
+  <updated>2026-12-11T21:48:31+00:00</updated>
+  <media:group>
+   <media:title>Your Body Probably Isn't 98.6 Degrees</media:title>
+   <media:content url="https://www.youtube.com/v/bTy1nu0nYLQ?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/bTy1nu0nYLQ/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Visit https://brilliant.org/scishow/ to get started with Brilliant’s tutor for free and get 20% off your annual premium subscription.
+
+
+Is your body temperature a &quot;perfect&quot; 37°C (98.6°F), or do you typically ring in a little cooler? Way back in the 1860s, average human body temperature was set at 37°C. But modern doctors think that number might now be too hot.
+
+Hosted by: Madelyn Leembruggen (she/her)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vQrPdXfWxoOHz4animuB0-F945wjPxHuVI6V_glCB9F1dKA3OE8PP1NKNuvJQtz_s72ouxrDH20m5Qb/pub</media:description>
+   <media:community>
+    <media:starRating count="6623" average="5.00" min="1" max="5"/>
+    <media:statistics views="444613"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:ZoIVe7oYn3c</id>
+  <yt:videoId>ZoIVe7oYn3c</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>Why Is Our Calendar So Weird?</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=ZoIVe7oYn3c"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-07T18:00:00+00:00</published>
+  <updated>2026-12-15T01:42:04+00:00</updated>
+  <media:group>
+   <media:title>Why Is Our Calendar So Weird?</media:title>
+   <media:content url="https://www.youtube.com/v/ZoIVe7oYn3c?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/ZoIVe7oYn3c/hqdefault.jpg" width="480" height="360"/>
+   <media:description>How sharp is your brain, really? Take the Matiks Brain Rot Test and find out, then beat your score in live duels against real people. Get 20% off the annual plan https://lr.matiks.org/?offer=us-yearly-20off&amp;c=JPkZHi
+
+If you think our calendar is messy---with its uneven months, leap days, and February always drawing the short straw---wait until you learn how it came to be! It's somehow kind of physics' fault, as so many inconvenient things seem to be.
+
+Hosted by: Johnny Dickson (he/him)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources:
+https://docs.google.com/document/d/e/2PACX-1vRsQN8dIngnJabwdFNQ4TK_ZAU27ozovfUc8_db0dtRuM1j9IpgplBlYEkdpvwqCZyHyX07_05JeyEX/pub</media:description>
+   <media:community>
+    <media:starRating count="3357" average="5.00" min="1" max="5"/>
+    <media:statistics views="142805"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:ij1OCs04vQQ</id>
+  <yt:videoId>ij1OCs04vQQ</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>Everything You Know About Volcanoes Is Wrong</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=ij1OCs04vQQ"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-04T18:00:28+00:00</published>
+  <updated>2026-12-07T22:50:57+00:00</updated>
+  <media:group>
+   <media:title>Everything You Know About Volcanoes Is Wrong</media:title>
+   <media:content url="https://www.youtube.com/v/ij1OCs04vQQ?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/ij1OCs04vQQ/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Maybe you've heard a thing or two about volcanoes. But chances are high that some of what you've heard is pretty wrong. Never fear, our Resident Volcanologist is here to clear up some of the most common volcano  myths.
+
+Hosted by: Denali Kincaid (they/them)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vQnxePqOwHbfmpiwoepriAekpeQ62eBiQx5H6Yo224eTNRlFIh3MKr9JBPY_bqQUnXxHyvY0gZSY8gu/pub</media:description>
+   <media:community>
+    <media:starRating count="8169" average="5.00" min="1" max="5"/>
+    <media:statistics views="382258"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:ZkF2NRlp-9Q</id>
+  <yt:videoId>ZkF2NRlp-9Q</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>How Gambling Led to Quantum Mechanics</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=ZkF2NRlp-9Q"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-03T18:00:38+00:00</published>
+  <updated>2026-12-16T02:18:57+00:00</updated>
+  <media:group>
+   <media:title>How Gambling Led to Quantum Mechanics</media:title>
+   <media:content url="https://www.youtube.com/v/ZkF2NRlp-9Q?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/ZkF2NRlp-9Q/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Visit https://brilliant.org/scishow/ to get started with Brilliant’s tutor for free and get 20% off your annual premium subscription.
+
+The first person to factor math into gambling was a failed Renaissance-era physician who took to dice to pay his bills. He had no way of knowing his calculations were laying the foundation for almost all of modern science, and quantum mechanics, in particular. 
+
+To learn even more about Gerolama Cardona’s life and research, check out the book The Quantum Astrologer’s Handbook by Michael Brooks!
+
+Hosted by: Madelyn Leembruggen (she/her)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/u/1/d/e/2PACX-1vQRWvoQb5cUGliTIvKSDgZFVnYY-806aB8qZR3R94RSNwtHJ_ubxnnDcTOmgKhgHGTP5v8T4CSwG7Na/pub</media:description>
+   <media:community>
+    <media:starRating count="2820" average="5.00" min="1" max="5"/>
+    <media:statistics views="133084"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:u8N9_CmRQLY</id>
+  <yt:videoId>u8N9_CmRQLY</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>Were the Enhanced Games Safe?</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=u8N9_CmRQLY"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-02T18:00:13+00:00</published>
+  <updated>2026-12-05T21:07:07+00:00</updated>
+  <media:group>
+   <media:title>Were the Enhanced Games Safe?</media:title>
+   <media:content url="https://www.youtube.com/v/u8N9_CmRQLY?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/u8N9_CmRQLY/hqdefault.jpg" width="480" height="360"/>
+   <media:description>On May 24, 2026, a new kind of competition took place. It was called the Enhanced Games, and the majority of athletes were competing /doped/. But is doping safe, and is it worth it? Here's everything we know about the substances used for doping in sports, from steroids to EPO to peptides.
+
+Hosted by: Madelyn Leembruggen (she/her) 
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vQzgj7rDZYzv7ZT0ZaMLHp4R3J5X-seBZCDR-Uy53WcZbGKjca_A5u_tcu6Z3j2nsJ1LlwDHuK0RcrW/pub</media:description>
+   <media:community>
+    <media:starRating count="3562" average="5.00" min="1" max="5"/>
+    <media:statistics views="219491"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:bx0glWbuP20</id>
+  <yt:videoId>bx0glWbuP20</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>The Himalayas Are Upside Down</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=bx0glWbuP20"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-12-01T18:00:25+00:00</published>
+  <updated>2026-12-04T22:18:53+00:00</updated>
+  <media:group>
+   <media:title>The Himalayas Are Upside Down</media:title>
+   <media:content url="https://www.youtube.com/v/bx0glWbuP20?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/bx0glWbuP20/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Subscribe to the SciShow Rocks Box to receive your own kyanite here! https://complexly.info/rocksbox 
+
+There's a mystery to how the Himalayas formed, one that's puzzled researchers for ages. And the same stone was not only the proof of the paradox, but the key to solving it. This month's Rocks Box is blue kyanite!
+
+Hosted by: Savannah Geary (they/them)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vRq6o88ditD7yIVS2jmPhUYEcgBSJNzVST_ad01NT7weuD75bxC1s_ye-5ObEDw7MMkWLPlqCfF9mOQ/pub</media:description>
+   <media:community>
+    <media:starRating count="5130" average="5.00" min="1" max="5"/>
+    <media:statistics views="246891"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:J8P45fKIeOA</id>
+  <yt:videoId>J8P45fKIeOA</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>That Time Albert Einstein Invented a Refrigerator</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=J8P45fKIeOA"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-11-30T18:00:33+00:00</published>
+  <updated>2026-12-03T22:42:50+00:00</updated>
+  <media:group>
+   <media:title>That Time Albert Einstein Invented a Refrigerator</media:title>
+   <media:content url="https://www.youtube.com/v/J8P45fKIeOA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/J8P45fKIeOA/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Sharpen your memory, math speed, and focus with Matiks, the mind sport. The first 100 people to sign up get 30% off the annual plan for Black Friday: https://lr.matiks.org/?offer=BLACKFRIDAY30&amp;c=jjBjms
+
+Albert Einstein is famous for stuff like reinventing gravity and our perception of spacetime. He is much less famous for reinventing a common household appliance. And yet, in the 1920s and 1930s, that's exactly what he and fellow physicist Leó Szilárd teamed up to do: come up with a refrigerator that was less likely to kill you.
+
+Hosted by: Savannah Geary (they/them)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources:
+https://docs.google.com/document/d/e/2PACX-1vSgbNkrNvYRPAlX2ax3mCyPBV1ttP2sQCgeGESlOrW0pnTt6X3B7SOGeZ9Ye7Dz26c7gUMLP1eBRhbp/pub</media:description>
+   <media:community>
+    <media:starRating count="2954" average="5.00" min="1" max="5"/>
+    <media:statistics views="124169"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:IAVZ8p_igiU</id>
+  <yt:videoId>IAVZ8p_igiU</yt:videoId>
+  <yt:channelId>UCZYTClx2T1of7BRZ86-8fow</yt:channelId>
+  <title>Geologists Blame Everything on Theia</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=IAVZ8p_igiU"/>
+  <author>
+   <name>SciShow</name>
+   <uri>https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow</uri>
+  </author>
+  <published>2026-11-27T18:00:08+00:00</published>
+  <updated>2026-12-01T20:59:57+00:00</updated>
+  <media:group>
+   <media:title>Geologists Blame Everything on Theia</media:title>
+   <media:content url="https://www.youtube.com/v/IAVZ8p_igiU?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/IAVZ8p_igiU/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Sharpen your memory, math speed, and focus with Matiks, the mind sport. The first 100 people to sign up get 30% off the annual plan for Black Friday: https://lr.matiks.org/?offer=BLACKFRIDAY30&amp;c=RJNTCh
+
+Despite a few plot holes in the theory, it's generally accepted that about 4.5 billion years ago, a baby Earth was hit by a Mars-sized protoplanet named Theia. This collision is most famous for creating the Moon, but geologists have found plenty of other things to blame Theia on, too. Like Earth's weird mantle plumes, its magnetic field, and why it's covered in water.
+
+Hosted by: Denali Kincaid (they/them)
+----------
+Support us for $8/month on Patreon and keep SciShow going!
+https://www.patreon.com/scishow
+Or support us directly: https://complexly.com/support
+Join our SciShow email list to get the latest news and highlights: 
+https://mailchi.mp/scishow/email
+----------
+Huge thanks go to the following Patreon supporters for helping us keep SciShow free for everyone forever: ., Adam Brainard, Alex Hackman, Anita, Anne Herrington, Bethany Matthews, Blood Doctor Kelly, Chris Curry, Chris Mackey, Chris Peters, Cye Stoner, David Johnston, Eric Jensen, Friso, Garrett Galloway, J.V. Rosenbalm, Jaap Westera, Jacob Puthoff, Jason A Saslow, Jeremy Mattern, Jon Coffman, Joseph Ruf, Jp Lynch, Kevin Bealer, Kevin Knupp, Lyndsay Brown, Matt Curls, Piya Shedden, Shaji John, Steve Gums, Timos Gies, Toyas Dhake, yeyette
+----------
+Looking for SciShow elsewhere on the internet?
+SciShow Tangents Podcast: https://scishow-tangents.simplecast.com/
+TikTok: https://www.tiktok.com/@scishow 
+Instagram: http://instagram.com/thescishow
+Facebook: http://www.facebook.com/scishow
+Bluesky: https://bsky.app/profile/scishow.bsky.social
+
+#SciShow #science #education #learning #complexly
+----------
+Sources: https://docs.google.com/document/d/e/2PACX-1vTfFGQ3M0UU77MotKYxru6vYUMKrMrAt-c9nhZpO4t2iemP-dwRlS3iX59jyrb8cu4LD3dPL74rELmA/pub</media:description>
+   <media:community>
+    <media:starRating count="12127" average="5.00" min="1" max="5"/>
+    <media:statistics views="734666"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

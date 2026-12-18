@@ -1,0 +1,66 @@
+﻿{
+    "generatedAt":  "2026-12-17T12:44:22.1312405+00:00",
+    "target":  1000,
+    "totalUniqueCandidates":  1000,
+    "targetReached":  true,
+    "channelCandidates":  180,
+    "audiosetCandidates":  820,
+    "sourceDistribution":  [
+                               {
+                                   "source":  "National Geographic",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "Kurzgesagt",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "Veritasium",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "The Action Lab",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "SciShow",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "TED-Ed",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "BBC Earth",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "RealLifeLore",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "PBS Eons",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "Natural World Facts",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "Space and Science",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "DW Documentary",
+                                   "count":  15
+                               },
+                               {
+                                   "source":  "Google-AudioSet",
+                                   "count":  820
+                               }
+                           ],
+    "videosDownloaded":  false,
+    "validationStatus":  "candidate-unverified",
+    "note":  "AudioSet provides 10-second sound-labelled segments, not editorially verified documentary titles.",
+    "licence":  "AudioSet CC BY 4.0; individual video rights remain with their owners."
+}

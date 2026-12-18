@@ -1,16 +1,10 @@
 import { getOfficialEmbedUrl, createVideoCatalog, VIDEO_BATCH_SIZE } from "./video-catalog.js";
-import {
-  SOURCES_CATALOG,
-  PRICING_LABELS,
-  STATUS_LABELS,
-  STATUS_BADGE_CLASS,
-  getVerifiedCount,
-  getAccessibleCount
-} from "./sources-catalog.js";
+import "../scripts/lumesys-recommendation.js";
 
 const FAVORITES_KEY = "z_video_favorites_v1";
 const MAX_DOM_CARDS = 36;
 const VIRTUALIZE_AT = 48;
+const CATEGORY_ALIASES = Object.freeze({ games: "gaming" });
 
 let catalog = null;
 let catalogVideos = [];
@@ -18,6 +12,7 @@ let catalogFullyLoaded = false;
 let allVideosPromise = null;
 let feedItems = catalogVideos;
 let currentFilter = "all";
+let currentCategory = "home";
 let currentSearch = "";
 let renderedCount = 0;
 let firstRenderedIndex = 0;
@@ -31,6 +26,7 @@ let viewedIds = new Set();
 let searchTimer = null;
 let batchObserver = null;
 let cardObserver = null;
+const impressionTimers = new Map();
 let eventQueue = [];
 let eventFlushTimer = null;
 let analyticsDb = null;
@@ -54,6 +50,34 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;"
   })[character]);
+}
+
+function normalizeCategory(value) {
+  const category = String(value || "").trim().toLocaleLowerCase();
+  return CATEGORY_ALIASES[category] || category;
+}
+
+function iconSvg(name) {
+  const icons = {
+    "heart": '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
+    "house": '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>',
+    "clapperboard": '<path d="M20.2 6L3 11l-1-3 17.2-5z"/><path d="M3 11v10h18V6"/><path d="M7 2l4 4M13 1l4 4"/>',
+    "gamepad-2": '<line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect width="20" height="12" x="2" y="6" rx="4"/>',
+    "music-2": '<circle cx="8" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M11 18V5l10-2v13M11 9l10-2"/>',
+    "bookmark-plus": '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/>',
+    "share-2": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+    "copy": '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    "external-link": '<path d="M15 3h6v6M10 14l11-11"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    "chevron-up": '<path d="M18 15l-6-6-6 6"/>',
+    "chevron-down": '<path d="M6 9l6 6 6-6"/>',
+    "volume-2": '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    "volume-x": '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M22 9l-6 6M16 9l6 6"/>',
+    "play": '<polygon points="6 3 20 12 6 21 6 3"/>',
+    "pause": '<rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/>',
+    "maximize": '<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>'
+    ,"x": '<path d="M18 6L6 18M6 6l12 12"/>'
+  };
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name] || ""}</svg>`;
 }
 
 function showToast(message) {
@@ -117,10 +141,18 @@ function setFavorite(video, button) {
   saveFavorites();
   const saved = favorites.has(video.id);
   button.setAttribute("aria-pressed", String(saved));
-  button.querySelector(".action-icon").textContent = saved ? "★" : "☆";
-  button.querySelector(".action-label").textContent = saved ? "Favori" : "Ajouter";
+  button.title = saved ? "Retirer des favoris" : "Ajouter aux favoris";
+  button.setAttribute("aria-label", saved ? "Retirer des favoris" : "Ajouter aux favoris");
+  button.classList.toggle("is-liked", saved);
   showToast(saved ? "Vidéo ajoutée aux favoris." : "Vidéo retirée des favoris.");
   logZEvent(saved ? "favorite" : "unfavorite", { videoId: video.id, platform: video.platform });
+  globalThis.LumesysRecommendations?.record(saved ? "save" : "unlike", {
+    section: "z",
+    contentId: video.id,
+    category: video.category || "films",
+    source: video.sourceChannel,
+    metadata: { platform: video.platform }
+  });
   if (currentFilter === "favorites") applySelection();
 }
 
@@ -137,6 +169,12 @@ async function shareVideo(video) {
         url: video.url
       });
       logZEvent("share", { videoId: video.id, platform: video.platform });
+      globalThis.LumesysRecommendations?.record("share", {
+        section: "z",
+        contentId: video.id,
+        category: video.category || "films",
+        source: video.sourceChannel
+      });
       return;
     }
     await copyText(video.url);
@@ -182,6 +220,14 @@ async function ensureAllVideosLoaded() {
 function filteredVideos(videos) {
   const query = currentSearch.trim().toLocaleLowerCase();
   return videos.filter((video) => {
+    const category = normalizeCategory(currentCategory);
+    const videoCategory = normalizeCategory(video.category);
+    const matchesCategory = category === "home"
+      ? true
+      : category === "films"
+        ? (videoCategory === "films" || Boolean(video.trailerType))
+        : (videoCategory === category);
+    if (!matchesCategory) return false;
     const matchesPlatform = currentFilter === "all" ||
       (currentFilter === "favorites" ? favorites.has(video.id) : video.platform === currentFilter);
     if (!matchesPlatform) return false;
@@ -201,17 +247,30 @@ function currentListIsComplete() {
   return catalogFullyLoaded || currentFilter !== "all" || Boolean(currentSearch.trim());
 }
 
-function formatAvailability(status) {
-  if (status === "disponible") return "Disponibilité : disponible";
-  if (status === "inaccessible") return "Disponibilité : inaccessible";
-  return "Disponibilité : non vérifiée";
-}
-
 function formatPlaybackMode(video) {
   if (video.playbackMode === "direct") return "Fichier vidéo direct";
   if (video.type === "embed") return "URL d'intégration officielle";
   if (video.playbackMode === "official-embed") return "Page vidéo · lecteur officiel disponible";
   return "Lien non intégrable · ouverture de la source";
+}
+
+function postPlayerCommand(card, platform, command) {
+  const iframe = card.querySelector(".video-player-host iframe");
+  if (!iframe?.contentWindow) return;
+  if (platform === "youtube") {
+    iframe.contentWindow.postMessage(JSON.stringify({
+      event: "command",
+      func: command === "mute" ? "mute" : command === "unmute" ? "unMute" : command,
+      args: []
+    }), "*");
+  } else if (platform === "vimeo") {
+    iframe.contentWindow.postMessage(JSON.stringify({
+      method: command === "mute" ? "setMuted" : command === "unmute" ? "setMuted" : command,
+      value: command === "mute" ? true : command === "unmute" ? false : undefined
+    }), "*");
+  } else if (platform === "dailymotion") {
+    iframe.contentWindow.postMessage(JSON.stringify({ command }), "*");
+  }
 }
 
 function createCard(video, index) {
@@ -221,65 +280,69 @@ function createCard(video, index) {
   card.dataset.videoId = video.id;
   card.dataset.hasThumbnail = String(Boolean(video.thumbnail));
   card.dataset.platform = video.platform;
+  card.dataset.category = normalizeCategory(video.category);
+  card.dataset.trailer = String(Boolean(video.trailerType));
 
   const embedUrl = video.type === "direct" ? null : getOfficialEmbedUrl(video);
   card.dataset.playerSupported = String(Boolean(embedUrl || video.type === "direct"));
-  const availability = formatAvailability(video.availability);
   const titleMarkup = video.title ? `<h2 class="feed-card-title">${escapeHtml(video.title)}</h2>` : "";
   const thumbnailMarkup = video.thumbnail
     ? `<img class="video-thumbnail" src="${escapeHtml(video.thumbnail)}" alt="" loading="lazy" />`
     : "";
-  const playerLabel = video.type === "direct" ? "Charger le fichier vidéo" : "Charger le lecteur officiel";
   const noEmbedMarkup = !embedUrl && video.type !== "direct"
-    ? '<p class="embed-note">Aucun lecteur officiel disponible pour ce lien. Ouvrez la vidéo originale.</p>'
+    ? '<p class="embed-note">Lecture intégrée indisponible.</p>'
     : "";
 
   card.innerHTML = `
     <div class="video-canvas">
       <div class="video-player-host" aria-live="polite"></div>
       ${thumbnailMarkup}
-      <button class="load-player-button" type="button" ${embedUrl || video.type === "direct" ? "" : "hidden"}>${playerLabel}</button>
       ${noEmbedMarkup}
-      <span class="video-platform-badge">${escapeHtml(video.platformLabel)}</span>
     </div>
     <div class="video-actions" aria-label="Actions vidéo">
-      <button class="video-action favorite-action" type="button" aria-label="Ajouter aux favoris" aria-pressed="${favorites.has(video.id)}">
-        <span class="action-icon">${favorites.has(video.id) ? "★" : "☆"}</span><span class="action-label">${favorites.has(video.id) ? "Favori" : "Ajouter"}</span>
+      <button class="video-action favorite-action${favorites.has(video.id) ? " is-liked" : ""}" type="button" title="${favorites.has(video.id) ? "Retirer des favoris" : "Ajouter aux favoris"}" aria-label="${favorites.has(video.id) ? "Retirer des favoris" : "Ajouter aux favoris"}" aria-pressed="${favorites.has(video.id)}">
+        ${iconSvg("heart")}
       </button>
-      <button class="video-action share-action" type="button" aria-label="Partager cette vidéo"><span class="action-icon">↗</span><span class="action-label">Partager</span></button>
-      <button class="video-action copy-action" type="button" aria-label="Copier le lien vidéo"><span class="action-icon">⧉</span><span class="action-label">Copier</span></button>
-      <a class="video-action original-action" href="${escapeHtml(video.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la vidéo originale"><span class="action-icon">↗</span><span class="action-label">Original</span></a>
-      <button class="video-action previous-action" type="button" aria-label="Vidéo précédente"><span class="action-icon">↑</span><span class="action-label">Précédent</span></button>
-      <button class="video-action next-action" type="button" aria-label="Vidéo suivante"><span class="action-icon">↓</span><span class="action-label">Suivant</span></button>
+      <button class="video-action share-action" type="button" title="Partager" aria-label="Partager cette vidéo">${iconSvg("share-2")}</button>
+      <button class="video-action copy-action" type="button" title="Copier le lien" aria-label="Copier le lien vidéo">${iconSvg("copy")}</button>
+      <button class="video-action hide-action" type="button" title="Moins de contenus comme celui-ci" aria-label="Masquer ce type de contenu">${iconSvg("x")}</button>
     </div>
     <div class="feed-card-caption">
       ${titleMarkup}
-      <p class="feed-card-platform">${escapeHtml(video.platformLabel)}</p>
-      <p class="feed-card-type">${escapeHtml(formatPlaybackMode(video))}</p>
-      <p class="feed-card-availability">${availability}</p>
     </div>
   `;
 
-  card.querySelector(".load-player-button")?.addEventListener("click", () => {
-    if (activePlayerCard === card) return;
-    if (activePlayerCard) deactivatePlayer(activePlayerCard);
-    activateCard(card, video, { autoplay: false });
-    const player = card.querySelector("video");
-    if (player) { player.muted = false; player.play().catch(() => {}); }
-  });
   card.querySelector(".favorite-action").addEventListener("click", (event) => setFavorite(video, event.currentTarget));
+  card.addEventListener("dblclick", (event) => {
+    if (event.target.closest(".video-actions")) return;
+    const heart = card.querySelector(".favorite-action");
+    if (!favorites.has(video.id)) setFavorite(video, heart);
+  });
+  card.querySelector(".hide-action")?.addEventListener("click", () => {
+    globalThis.LumesysRecommendations?.record("hide", {
+      section: "z",
+      contentId: video.id,
+      category: video.category || "films",
+      source: video.sourceChannel
+    });
+    showToast("Ce type de contenu sera proposé moins souvent.");
+  });
   card.querySelector(".share-action").addEventListener("click", () => shareVideo(video));
   card.querySelector(".copy-action").addEventListener("click", async () => {
     try {
       await copyText(video.url);
       showToast("Lien vidéo copié.");
+      globalThis.LumesysRecommendations?.record("share", {
+        section: "z",
+        contentId: video.id,
+        category: video.category || "films",
+        source: video.sourceChannel
+      });
     } catch (error) {
       console.error("Impossible de copier le lien vidéo.", error);
       showToast(error.message || "La copie du lien a échoué.");
     }
   });
-  card.querySelector(".previous-action").addEventListener("click", () => goToIndex(index - 1));
-  card.querySelector(".next-action").addEventListener("click", () => goToIndex(index + 1));
   cardObserver?.observe(card);
   return card;
 }
@@ -321,10 +384,38 @@ function activateCard(card, video, options = {}) {
     player.playsInline = true;
     player.preload = "metadata";
     player.muted = auto;
-    player.autoplay = auto;
+    player.autoplay = false;
     player.src = video.url;
-    player.addEventListener("play", () => logZEvent("play", { videoId: video.id, platform: video.platform }));
-    player.addEventListener("ended", () => logZEvent("complete", { videoId: video.id, platform: video.platform }));
+    player.addEventListener("play", () => {
+      logZEvent("play", { videoId: video.id, platform: video.platform });
+      globalThis.LumesysRecommendations?.record("view_start", {
+        section: "z",
+        contentId: video.id,
+        category: video.category || "films",
+        source: video.sourceChannel
+      });
+    });
+    player.addEventListener("timeupdate", () => {
+      if (!Number.isFinite(player.duration) || player.duration <= 0) return;
+      if (player.currentTime / player.duration < 0.5) return;
+      if (card.dataset.significant === "true") return;
+      card.dataset.significant = "true";
+      globalThis.LumesysRecommendations?.record("significant_view", {
+        section: "z",
+        contentId: video.id,
+        category: video.category || "films",
+        source: video.sourceChannel
+      });
+    });
+    player.addEventListener("ended", () => {
+      logZEvent("complete", { videoId: video.id, platform: video.platform });
+      globalThis.LumesysRecommendations?.record("complete", {
+        section: "z",
+        contentId: video.id,
+        category: video.category || "films",
+        source: video.sourceChannel
+      });
+    });
     player.addEventListener("error", () => {
       showToast("Lecture directe impossible. Ouvrez la vidéo originale.");
       logZEvent("playback_error", { videoId: video.id, platform: video.platform, reason: "media-error" });
@@ -370,7 +461,9 @@ function appendPage(videos, startIndex) {
   placeholder.hidden = true;
   endMessage.hidden = true;
   const fragment = document.createDocumentFragment();
-  videos.forEach((video, offset) => fragment.appendChild(createCard(video, startIndex + offset)));
+  videos.forEach((video, offset) => {
+    fragment.appendChild(createCard(video, startIndex + offset));
+  });
   feed.insertBefore(fragment, sentinel);
   renderedCount = Math.max(renderedCount, startIndex + videos.length);
   if (firstRenderedIndex === 0 && startIndex > 0) firstRenderedIndex = startIndex;
@@ -433,8 +526,7 @@ function updateEndMessage() {
       summary.textContent = `Fin des résultats : ${feedItems.length} vidéo(s).`;
     } else {
       const total = catalog?.index.total ?? catalogVideos.length;
-      const missing = Math.max(0, 3000 - total);
-      summary.textContent = `Catalogue réel : ${total} lien(s) vidéo. ${missing ? `Il en manque ${missing} pour atteindre l'objectif de 3 000.` : "L'objectif de 3 000 liens est atteint."}`;
+      summary.textContent = `Catalogue central : ${total} lien(s) vidéo uniques.`;
     }
   }
   endMessage.hidden = false;
@@ -461,7 +553,26 @@ async function loadMore() {
     if (nextPage.length) {
       appendPage(nextPage, renderedCount);
     } else {
-      updateEndMessage();
+      const category = normalizeCategory(currentCategory);
+      const base = catalogVideos.filter((video) => {
+        const videoCategory = normalizeCategory(video.category);
+        const matchesCategory = category === "home"
+          ? true
+          : category === "films"
+            ? (videoCategory === "films" || Boolean(video.trailerType))
+            : videoCategory === category;
+        return matchesCategory;
+      });
+      const ranked = globalThis.LumesysRecommendations?.rank(base, {
+        category: currentCategory,
+        limit: VIDEO_BATCH_SIZE
+      }) || base.slice(0, VIDEO_BATCH_SIZE);
+      if (ranked.length) {
+        feedItems.push(...ranked);
+        appendPage(ranked, renderedCount);
+      } else {
+        updateEndMessage();
+      }
     }
     updateEndMessage();
   } catch (error) {
@@ -473,6 +584,7 @@ async function loadMore() {
 }
 
 async function applySelection() {
+  if (!catalog) return;
   const version = resetFeed([], false);
   clearError();
   setLoading(true, "Recherche dans le catalogue complet…");
@@ -480,9 +592,19 @@ async function applySelection() {
     const videos = await ensureAllVideosLoaded();
     if (version !== streamGeneration) return;
     const filtered = filteredVideos(videos);
-    resetFeed(filtered, true);
+    const ranked = globalThis.LumesysRecommendations?.rank(filtered, {
+      category: currentCategory,
+      limit: filtered.length
+    }) || filtered;
+    resetFeed(ranked, true);
     if (!filtered.length) {
       placeholder.hidden = false;
+      const emptyMessages = {
+        gaming: "Aucune vidéo de jeux n'est disponible actuellement.",
+        music: "Aucun contenu musical n'est disponible actuellement.",
+        fun: "Aucun contenu fun n'est disponible actuellement."
+      };
+      placeholder.textContent = emptyMessages[currentCategory] || "Aucune vidéo ne correspond à la sélection.";
       updateEndMessage();
       return;
     }
@@ -536,25 +658,44 @@ function setupObservers() {
   cardObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const card = entry.target;
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
         const index = Number(card.dataset.feedIndex);
         activeIndex = index;
         const video = feedItems[index];
-        if (!viewedIds.has(card.dataset.videoId)) {
-          viewedIds.add(card.dataset.videoId);
-          logZEvent("view", { videoId: card.dataset.videoId, platform: video?.platform });
+        if (!impressionTimers.has(card.dataset.videoId) && !viewedIds.has(card.dataset.videoId)) {
+          const timer = window.setTimeout(() => {
+            if (!card.isConnected || card.dataset.visible !== "true") return;
+            viewedIds.add(card.dataset.videoId);
+            logZEvent("impression", { videoId: card.dataset.videoId, platform: video?.platform });
+            globalThis.LumesysRecommendations?.recordImpression(video);
+            globalThis.LumesysRecommendations?.record("impression", {
+              section: "z",
+              contentId: card.dataset.videoId,
+              category: video?.category || "films",
+              source: video?.sourceChannel
+            });
+          }, 1000);
+          impressionTimers.set(card.dataset.videoId, timer);
         }
-        // Auto-lecture de la vidéo active (fil vertical). Une seule vidéo à la fois.
+        card.dataset.visible = "true";
         if (video && video.availability !== "inaccessible" && activePlayerCard !== card) {
           const canPlay = video.type === "direct" || Boolean(getOfficialEmbedUrl(video));
           if (canPlay) activateCard(card, video, { autoplay: true });
+        }
+      }
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.5) {
+        card.dataset.visible = "false";
+        const timer = impressionTimers.get(card.dataset.videoId);
+        if (timer) {
+          window.clearTimeout(timer);
+          impressionTimers.delete(card.dataset.videoId);
         }
       }
       if (activePlayerCard === card && (!entry.isIntersecting || entry.intersectionRatio < 0.6)) {
         deactivatePlayer(card);
       }
     }
-  }, { root: feed, threshold: [0, 0.6] });
+  }, { root: feed, threshold: [0, 0.5, 0.6] });
   batchObserver = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.isIntersecting)) loadMore();
   }, { root: feed, rootMargin: "120% 0px", threshold: 0 });
@@ -609,6 +750,44 @@ function setupToolbar() {
   });
 }
 
+function setupCategoryNavigation() {
+  const tabs = [...document.querySelectorAll("[data-z-category]")];
+  for (const tab of tabs) {
+    const slot = tab.querySelector(".tab-icon");
+    const name = slot?.dataset.icon;
+    if (slot && name) slot.innerHTML = iconSvg(name);
+  }
+  const params = new URL(document.URL).hash.replace(/^#/, "");
+  const initialCategory = normalizeCategory(new URLSearchParams(params).get("category"));
+  if (initialCategory && tabs.some((tab) => tab.dataset.zCategory === initialCategory)) {
+    currentCategory = initialCategory;
+  }
+  for (const tab of tabs) {
+    const active = tab.dataset.zCategory === currentCategory;
+    tab.classList.toggle("active", active);
+    if (active) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+    tab.addEventListener("click", () => {
+      currentCategory = tab.dataset.zCategory;
+      for (const item of tabs) {
+        const selected = item === tab;
+        item.classList.toggle("active", selected);
+        if (selected) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      }
+      const url = new URL(document.URL);
+      url.hash = `category=${encodeURIComponent(currentCategory)}`;
+      history.replaceState(null, "", url);
+      globalThis.LumesysRecommendations?.record("filter", {
+        section: "z",
+        category: currentCategory
+      });
+      applySelection();
+    });
+  }
+  if (initialCategory) applySelection();
+}
+
 function setupKeyboard() {
   window.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -624,57 +803,6 @@ function setupKeyboard() {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && activePlayerCard) deactivatePlayer(activePlayerCard);
   });
-}
-
-function renderSourcesCatalog() {
-  const grid = document.getElementById("zSourcesGrid");
-  document.getElementById("zStatTotal").textContent = String(SOURCES_CATALOG.length);
-  document.getElementById("zStatVerified").textContent = String(getVerifiedCount(SOURCES_CATALOG));
-  document.getElementById("zStatAccessible").textContent = String(getAccessibleCount(SOURCES_CATALOG));
-  grid.replaceChildren();
-
-  for (const source of SOURCES_CATALOG) {
-    const card = document.createElement("article");
-    card.className = "z-source-card";
-    const name = document.createElement("h3");
-    name.textContent = source.name;
-    const url = document.createElement("p");
-    url.className = "z-source-url";
-    url.textContent = source.url;
-    const description = document.createElement("p");
-    description.className = "z-source-desc";
-    description.textContent = source.description;
-    const platforms = document.createElement("p");
-    platforms.className = "z-source-tags";
-    platforms.textContent = source.platforms.join(" · ");
-    const badges = document.createElement("p");
-    badges.className = "z-source-badges";
-    const status = document.createElement("span");
-    status.className = `status-badge ${STATUS_BADGE_CLASS[source.status] || "status-indisponible"}`;
-    status.textContent = STATUS_LABELS[source.status] || source.status;
-    const pricing = document.createElement("span");
-    pricing.className = `pricing-badge pricing-${source.pricing}`;
-    pricing.textContent = PRICING_LABELS[source.pricing] || source.pricing;
-    badges.append(status, pricing);
-    const actions = document.createElement("div");
-    actions.className = "z-source-actions";
-    const open = document.createElement("a");
-    open.className = "header-button";
-    open.href = source.url;
-    open.target = "_blank";
-    open.rel = "noopener noreferrer";
-    open.textContent = "Ouvrir";
-    const details = document.createElement("button");
-    details.className = "header-button";
-    details.type = "button";
-    details.textContent = "Détails";
-    details.addEventListener("click", () => showToast(
-      `${source.name} · ${source.category} · ${source.platforms.join(", ")} · ${PRICING_LABELS[source.pricing] || source.pricing} · ${STATUS_LABELS[source.status] || source.status}`
-    ));
-    actions.append(open, details);
-    card.append(name, url, description, platforms, badges, actions);
-    grid.appendChild(card);
-  }
 }
 
 async function initAnalytics() {
@@ -749,7 +877,7 @@ async function initializeCatalog() {
   setLoading(true, "Lecture de l'index vidéo…");
   try {
     catalog = await createVideoCatalog({ baseUrl: new URL("./", document.baseURI).href });
-    await loadMore();
+    await applySelection();
   } catch (error) {
     showError(error);
   } finally {
@@ -779,12 +907,19 @@ function setupNavigation() {
 
 function init() {
   favorites = readFavorites();
-  setupToolbar();
+  window.addEventListener("lumesys-recommendation-ready", () => {
+    const likedIds = globalThis.LumesysRecommendations?.getProfile()?.preferences?.likedIds;
+    if (Array.isArray(likedIds)) {
+      likedIds.forEach((id) => favorites.add(id));
+      saveFavorites();
+    }
+    if (catalog) applySelection();
+  });
+  setupCategoryNavigation();
   setupObservers();
   setupKeyboard();
   setupRetry();
   setupNavigation();
-  renderSourcesCatalog();
   void initAnalytics();
   initializeCatalog();
 }

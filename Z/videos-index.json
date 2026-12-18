@@ -1,11 +1,426 @@
 {
-  "version": 1,
-  "total": 15,
+  "version": 3,
+  "total": 36445,
   "files": [
     {
-      "path": "videos/videos-001.json",
+      "path": "videos/catalog-001.json",
       "order": 1,
-      "count": 15
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-002.json",
+      "order": 2,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-003.json",
+      "order": 3,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-004.json",
+      "order": 4,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-005.json",
+      "order": 5,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-006.json",
+      "order": 6,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-007.json",
+      "order": 7,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-008.json",
+      "order": 8,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-009.json",
+      "order": 9,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-010.json",
+      "order": 10,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-011.json",
+      "order": 11,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-012.json",
+      "order": 12,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-013.json",
+      "order": 13,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-014.json",
+      "order": 14,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-015.json",
+      "order": 15,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-016.json",
+      "order": 16,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-017.json",
+      "order": 17,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-018.json",
+      "order": 18,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-019.json",
+      "order": 19,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-020.json",
+      "order": 20,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-021.json",
+      "order": 21,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-022.json",
+      "order": 22,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-023.json",
+      "order": 23,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-024.json",
+      "order": 24,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-025.json",
+      "order": 25,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-026.json",
+      "order": 26,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-027.json",
+      "order": 27,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-028.json",
+      "order": 28,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-029.json",
+      "order": 29,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-030.json",
+      "order": 30,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-031.json",
+      "order": 31,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-032.json",
+      "order": 32,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-033.json",
+      "order": 33,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-034.json",
+      "order": 34,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-035.json",
+      "order": 35,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-036.json",
+      "order": 36,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-037.json",
+      "order": 37,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-038.json",
+      "order": 38,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-039.json",
+      "order": 39,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-040.json",
+      "order": 40,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-041.json",
+      "order": 41,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-042.json",
+      "order": 42,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-043.json",
+      "order": 43,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-044.json",
+      "order": 44,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-045.json",
+      "order": 45,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-046.json",
+      "order": 46,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-047.json",
+      "order": 47,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-048.json",
+      "order": 48,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-049.json",
+      "order": 49,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-050.json",
+      "order": 50,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-051.json",
+      "order": 51,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-052.json",
+      "order": 52,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-053.json",
+      "order": 53,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-054.json",
+      "order": 54,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-055.json",
+      "order": 55,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-056.json",
+      "order": 56,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-057.json",
+      "order": 57,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-058.json",
+      "order": 58,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-059.json",
+      "order": 59,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-060.json",
+      "order": 60,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-061.json",
+      "order": 61,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-062.json",
+      "order": 62,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-063.json",
+      "order": 63,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-064.json",
+      "order": 64,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-065.json",
+      "order": 65,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-066.json",
+      "order": 66,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-067.json",
+      "order": 67,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-068.json",
+      "order": 68,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-069.json",
+      "order": 69,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-070.json",
+      "order": 70,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-071.json",
+      "order": 71,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-072.json",
+      "order": 72,
+      "count": 500
+    },
+    {
+      "path": "videos/catalog-073.json",
+      "order": 73,
+      "count": 445
     }
-  ]
+  ],
+  "generation": "z-unified-catalog-20261217",
+  "generatedAt": "2026-12-17",
+  "minimumVerified": 1001,
+  "categories": {
+    "humour": {
+      "label": "Humour, blagues et sketchs",
+      "count": 10136
+    },
+    "music": {
+      "label": "Musique et danse",
+      "count": 1313
+    },
+    "sports": {
+      "label": "Football et sport",
+      "count": 1000
+    },
+    "films": {
+      "label": "Films, séries et anime",
+      "count": 2079
+    },
+    "astuces": {
+      "label": "Astuces et apprentissage",
+      "count": 11840
+    },
+    "curiosites": {
+      "label": "Curiosités et découvertes",
+      "count": 1000
+    },
+    "lifestyle": {
+      "label": "Lifestyle, cuisine et voyages",
+      "count": 2211
+    },
+    "gaming": {
+      "label": "Gaming et e-sport",
+      "count": 5866
+    },
+    "actualites": {
+      "label": "Actualités, interviews et témoignages",
+      "count": 1000
+    },
+    "personnalites": {
+      "label": "Personnalités et célébrités",
+      "count": 0
+    }
+  },
+  "importStats": {
+    "files": 24,
+    "entries": 109152,
+    "extracted": 122157,
+    "unique": 36445,
+    "rejected": 0,
+    "duplicates": 101927,
+    "added": 20230,
+    "existing": 16215
+  }
 }

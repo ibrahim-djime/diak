@@ -119,10 +119,15 @@ export function parseImportContent(content, extension) {
     const urlColumn = headers.findIndex((header) => ["url", "link", "src", "video", "videourl"].includes(header));
     if (urlColumn >= 0) {
       const titleColumn = headers.findIndex((header) => ["title", "name", "titre"].includes(header));
-      return rows.slice(1).flatMap((cells) => findCandidates(cells[urlColumn] || "").map((url) => ({
-        url,
-        ...(titleColumn >= 0 && cells[titleColumn]?.trim() ? { title: cells[titleColumn].trim() } : {})
-      })));
+      return rows.slice(1).flatMap((cells) => {
+        const rawValue = (cells[urlColumn] || "").trim();
+        const candidates = findCandidates(rawValue);
+        if (!candidates.length && rawValue) candidates.push(rawValue);
+        return candidates.map((url) => ({
+          url,
+          ...(titleColumn >= 0 && cells[titleColumn]?.trim() ? { title: cells[titleColumn].trim() } : {})
+        }));
+      });
     }
     return rows.flatMap((cells) => cells.flatMap((cell) => findUrls(cell).map((url) => ({ url }))));
   }
