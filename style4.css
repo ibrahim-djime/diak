@@ -1596,15 +1596,26 @@ header.navbar { /* SÃ©lecteur de lâ€™en-tÃªte avec classe navbar */
 
 
   .logo {
-     width: 4vw;    /* 4% de la largeur du viewport */
+    width: auto;
+    max-width: calc(100% - 64px);
     display: flex;
     align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
   .logo-text {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
     font-size: 5vw;
     font-weight: bold; /* Met le texte en gras */
     font-family: 'PlayfairDisplaySC-Bold', 'Roboto-Black', 'Robot-Rebels', Arial, sans-serif;
+    white-space: nowrap;
+    writing-mode: horizontal-tb;
+    word-break: normal;
+    overflow-wrap: normal;
+    flex-shrink: 0;
    background: linear-gradient(270deg,
     #4a4a4a,  /* Gris profond */
     #2c3e50,  /* Gris-bleu foncÃ© */

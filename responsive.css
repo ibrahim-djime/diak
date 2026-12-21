@@ -161,6 +161,13 @@ select {
     scrollbar-width: thin;
   }
 
+  .tabs-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    overflow: hidden;
+  }
+
   .tabs > *,
   .tabs-nav > *,
   .information-tabs > *,
@@ -172,6 +179,19 @@ select {
   .messenger-navigation > *,
   [role="tablist"] > * {
     flex: 0 0 auto;
+  }
+
+  .tabs-nav > * {
+    width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .logo-text {
+    white-space: nowrap;
+    writing-mode: horizontal-tb;
+    word-break: normal;
+    overflow-wrap: normal;
   }
 
   [role="dialog"] {
