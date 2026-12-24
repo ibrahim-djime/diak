@@ -12,6 +12,15 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { auth, provider, db } from "../profile/firebase-init.js";
 import { listPhoneCountries, parseInternationalPhone } from "../profile/phone-utils.js";
+import {
+    classifyGeolocationError,
+    getAppPermissionStatus,
+    getBrowserLocationGuide,
+    getDeviceLocationGuide,
+    getDeviceLocationStatus,
+    isAndroidAppEnvironment,
+    openLocationSettings
+} from "./location-settings.js";
 
 const page = document;
 const carousel = page.querySelector("[data-scholarship-carousel]");
@@ -535,7 +544,9 @@ function setupBoursesAccess(tabController) {
         gpsPermission: "unknown",
         gpsRevoked: false,
         gpsError: "",
+        gpsErrorKind: "",
         gpsRequestInFlight: false,
+        gpsSettingsGuide: "",
         ip: null,
         ipError: "",
         authError: ""
@@ -668,6 +679,24 @@ function setupBoursesAccess(tabController) {
         };
     };
 
+    const classifyPermissionDenied = async () => {
+        const appPermission = await getAppPermissionStatus(window);
+        return appPermission === "denied"
+            ? "app-permission-denied"
+            : "browser-permission-denied";
+    };
+
+    const classifyGpsError = async (error) => {
+        const kind = classifyGeolocationError(error);
+        if (kind === "permission-denied") return classifyPermissionDenied();
+        if (kind === "position-unavailable") {
+            const deviceStatus = await getDeviceLocationStatus(window);
+            if (deviceStatus === "disabled") return "device-location-disabled";
+            return "position-unavailable";
+        }
+        return kind;
+    };
+
     const requestGps = () => {
         if (state.gpsRequestInFlight) return;
         if (!navigator.geolocation) {
@@ -677,6 +706,8 @@ function setupBoursesAccess(tabController) {
         }
         state.gpsRequestInFlight = true;
         state.gpsError = "Demande d'autorisation en cours…";
+        state.gpsErrorKind = "";
+        state.gpsSettingsGuide = "";
         renderAll();
         navigator.geolocation.getCurrentPosition(
             async (position) => {
@@ -692,12 +723,25 @@ function setupBoursesAccess(tabController) {
                     renderAll();
                 }
             },
-            (error) => {
+            async (error) => {
                 state.gpsRequestInFlight = false;
-                state.gpsPermission = error.code === error.PERMISSION_DENIED ? "denied" : "prompt";
-                state.gpsError = error.code === error.PERMISSION_DENIED
-                    ? "Autorisation refusée. Autorisez la localisation dans les réglages du navigateur puis réessayez."
-                    : "La position actuelle est indisponible. Vérifiez le GPS, le Wi-Fi ou les réseaux mobiles puis réessayez.";
+                state.gpsErrorKind = await classifyGpsError(error);
+                state.gpsPermission = state.gpsErrorKind.endsWith("permission-denied")
+                    ? "denied"
+                    : "prompt";
+                if (state.gpsErrorKind === "app-permission-denied") {
+                    state.gpsError = "L’autorisation de localisation de l’application est refusée.";
+                } else if (state.gpsErrorKind === "browser-permission-denied") {
+                    state.gpsError = "L’autorisation de localisation du navigateur est refusée ou bloquée.";
+                } else if (state.gpsErrorKind === "device-location-disabled") {
+                    state.gpsError = "La localisation de l’appareil est désactivée.";
+                } else if (state.gpsErrorKind === "timeout") {
+                    state.gpsError = "La demande de localisation a dépassé le délai autorisé.";
+                } else if (state.gpsErrorKind === "position-unavailable") {
+                    state.gpsError = "La position est temporairement indisponible. Vérifiez le GPS, le Wi-Fi ou les réseaux mobiles.";
+                } else {
+                    state.gpsError = "La position actuelle n’a pas pu être obtenue.";
+                }
                 renderAll();
             },
             { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
@@ -714,14 +758,26 @@ function setupBoursesAccess(tabController) {
             }
             const permission = await navigator.permissions.query({ name: "geolocation" });
             state.gpsPermission = permission.state;
-            permission.onchange = () => {
+            if (permission.state === "denied") {
+                state.gpsErrorKind = await classifyPermissionDenied();
+                state.gpsError = state.gpsErrorKind === "app-permission-denied"
+                    ? "L’autorisation de localisation de l’application est refusée."
+                    : "L’autorisation de localisation du navigateur est refusée ou bloquée.";
+            }
+            permission.onchange = async () => {
                 state.gpsPermission = permission.state;
                 if (permission.state === "denied") {
                     state.gpsRevoked = true;
-                    state.gpsError = "Autorisation de localisation refusée ou révoquée.";
+                    state.gpsErrorKind = await classifyPermissionDenied();
+                    state.gpsError = state.gpsErrorKind === "app-permission-denied"
+                        ? "L’autorisation de localisation de l’application est refusée."
+                        : "L’autorisation de localisation du navigateur est refusée ou bloquée.";
                 } else {
                     state.gpsError = "";
+                    state.gpsErrorKind = "";
+                    state.gpsRevoked = false;
                 }
+                state.gpsSettingsGuide = "";
                 renderAll();
             };
             if (permission.state === "granted") {
@@ -873,6 +929,61 @@ function setupBoursesAccess(tabController) {
         container.append(ip);
     };
 
+    const renderGpsSettingsActions = (container) => {
+        if (!state.gpsErrorKind) return;
+        const appEnvironment = isAndroidAppEnvironment(window);
+        const settingsKind = ["device-location-disabled", "position-unavailable"].includes(state.gpsErrorKind)
+            ? "device"
+            : "app";
+        const canOpenAppSettings = appEnvironment &&
+            (state.gpsErrorKind === "app-permission-denied" ||
+                state.gpsErrorKind === "browser-permission-denied" ||
+                state.gpsErrorKind === "device-location-disabled" ||
+                state.gpsErrorKind === "position-unavailable");
+        if (canOpenAppSettings) {
+            const openSettings = createElement("button",
+                "bourses-access__button bourses-access__button--secondary",
+                settingsKind === "device"
+                    ? "Ouvrir les réglages de localisation"
+                    : "Ouvrir les réglages de l’application");
+            openSettings.type = "button";
+            openSettings.addEventListener("click", async () => {
+                openSettings.disabled = true;
+                const opened = await openLocationSettings(window, settingsKind);
+                if (!opened) {
+                    state.gpsSettingsGuide = settingsKind === "device"
+                        ? getDeviceLocationGuide(window)
+                        : "Ouvrez les réglages de l’application, puis Autorisations > Localisation, autorisez la localisation et revenez ici.";
+                    renderAll();
+                }
+            });
+            container.append(openSettings);
+        } else if (state.gpsErrorKind === "browser-permission-denied") {
+            const guide = createElement("button",
+                "bourses-access__button bourses-access__button--secondary",
+                "Afficher les réglages du navigateur");
+            guide.type = "button";
+            guide.addEventListener("click", () => {
+                state.gpsSettingsGuide = getBrowserLocationGuide(window);
+                renderAll();
+            });
+            container.append(guide);
+        } else if (["device-location-disabled", "position-unavailable"].includes(state.gpsErrorKind)) {
+            const guide = createElement("button",
+                "bourses-access__button bourses-access__button--secondary",
+                "Afficher les réglages de localisation");
+            guide.type = "button";
+            guide.addEventListener("click", () => {
+                state.gpsSettingsGuide = getDeviceLocationGuide(window);
+                renderAll();
+            });
+            container.append(guide);
+        }
+        if (state.gpsSettingsGuide) {
+            container.append(createElement("p", "bourses-location__note", state.gpsSettingsGuide));
+        }
+    };
+
     const renderGpsInfo = (container) => {
         const gps = createElement("section", "bourses-location bourses-location--gps");
         const title = createElement("h3", "", "Position actuelle de l’appareil");
@@ -894,14 +1005,10 @@ function setupBoursesAccess(tabController) {
                 "Autorisez la localisation pour utiliser les onglets Accueil et Postuler.");
             const request = createElement("button", "bourses-access__button", "Autoriser ma localisation");
             request.type = "button";
-            request.disabled = state.gpsRequestInFlight || state.gpsPermission === "denied";
+            request.disabled = state.gpsRequestInFlight;
             request.addEventListener("click", requestGps);
             gps.append(message, request);
-            if (state.gpsPermission === "denied") {
-                const help = createElement("p", "bourses-location__note",
-                    "Ouvrez les réglages de localisation du navigateur pour autoriser ce site, puis réessayez.");
-                gps.append(help);
-            }
+            renderGpsSettingsActions(gps);
         }
         container.append(gps);
     };
@@ -981,6 +1088,7 @@ function setupBoursesAccess(tabController) {
         request.disabled = state.gpsRequestInFlight;
         request.addEventListener("click", requestGps);
         panel.append(request);
+        renderGpsSettingsActions(panel);
         container.append(panel);
     };
 
@@ -1029,6 +1137,8 @@ function setupBoursesAccess(tabController) {
         state.gps = null;
         state.gpsRevoked = false;
         state.gpsError = "";
+        state.gpsErrorKind = "";
+        state.gpsSettingsGuide = "";
         state.gpsPermission = state.user ? "checking" : "resolved";
         state.ip = null;
         state.ipError = "";
